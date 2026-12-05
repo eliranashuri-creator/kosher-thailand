@@ -1,0 +1,18 @@
+{
+  "site_name": "תאילנד כשרה",
+  "site_name_en": "Kosher Thailand",
+  "base_url": "https://eliranashuri-creator.github.io/kosher-thailand",
+  "base_path": "/kosher-thailand",
+  "updated": "2026-12-05",
+  "affiliate": {
+    "booking_aid": "",
+    "agoda_cid": "",
+    "klook_aid": "",
+    "gyg_partner_id": "",
+    "twelvego_z": ""
+  },
+  "forms": {
+    "join": "",
+    "report": ""
+  }
+}
