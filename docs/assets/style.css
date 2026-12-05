@@ -162,6 +162,29 @@ h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;font-weight:700}
 .reg .eyebrow{color:var(--rc)}
 .reg .item{display:block}
 
+/* blog */
+.plist{display:grid;gap:14px;margin-top:14px}
+.pcard{display:flex;gap:12px;background:var(--card);border-radius:var(--r);padding:10px;text-decoration:none;color:inherit;box-shadow:var(--sh)}
+.pcard .ph{flex:none;width:104px;height:104px;border-radius:16px;overflow:hidden;background:var(--soft)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover}
+.pcard .pc{display:flex;flex-direction:column;gap:3px;min-width:0;padding:2px 0}
+.pcard .cat{font-size:11.5px;font-weight:600;color:var(--pri)}
+.pcard b{font-size:16px;line-height:1.3}
+.pcard small{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .pm{font-size:12px;color:var(--muted);margin-top:auto}
+.post .lead{font-size:18px;color:var(--ink2);margin:16px 0 0;font-weight:500}
+.pbody{max-width:720px;font-size:16.5px;line-height:1.8}
+.pbody h2{font-size:22px;margin-top:30px}
+.pbody h3{font-size:18px;margin-top:22px}
+.pbody table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0;background:var(--card);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
+.pbody th,.pbody td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.pbody th{background:var(--pril);color:var(--pri);font-weight:600}
+.pbody blockquote{margin:16px 0;padding:14px 16px;background:var(--pril);border-radius:var(--r2);color:var(--ink2)}
+.pbody blockquote p{margin:0}
+.pbody .sources,.pbody h2#sources+ul{font-size:13.5px;color:var(--muted)}
+.dcta{width:100%;max-width:420px}
+@media (min-width:860px){.plist{grid-template-columns:1fr 1fr}.pcard .ph{width:140px;height:120px}}
+
 /* bottom nav */
 .bnav{position:fixed;bottom:12px;right:12px;left:12px;height:66px;border-radius:24px;background:var(--card);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;z-index:20;max-width:520px;margin:0 auto;padding:0 8px;box-shadow:0 10px 30px rgba(40,44,90,.14)}
 .bnav a{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;height:46px;border-radius:16px;margin:0 3px}
