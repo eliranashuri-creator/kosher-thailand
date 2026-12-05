@@ -18,6 +18,7 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 - [Kashrut levels in Thailand](https://kohsher.com/kashrut/)
 - [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](https://kohsher.com/info/)
 - [Shabbat times and Chabad Shabbat meals](https://kohsher.com/shabbat/)
+- [Etiquette in Thailand for Israeli travelers](https://kohsher.com/etiquette/)
 - [Personal PDF guide builder](https://kohsher.com/my-guide/)
 
 ## Site

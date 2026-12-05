@@ -108,6 +108,14 @@ EXT = 'target="_blank" rel="noopener"'
 
 def tel(p):
     return "tel:" + re.sub(r"[^\d+]", "", p)
+WA_HELLO = "היי, הגעתי אליכם דרך אתר KohSher.com"
+WA_ICON = ('<svg class="waic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/>'
+           '<path fill="#fff" d="M17.3 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a7.6 7.6 0 01-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>')
+
+def wa_link(p, text=WA_HELLO):
+    w = wa(p)
+    return (w + "?text=" + quote_plus(text)) if w else None
+
 def wa(p):
     digits = re.sub(r"\D", "", p)
     # מספרי סלולר תאילנדיים: 66 + 6/8/9
@@ -211,7 +219,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <div class="fbrand"><a class="brand" href="{BASE}/"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"></a><p class="tagl">{e(CFG['tagline'])}</p>
 <p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
 <div><h4>יעדים</h4>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
-<div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
+<div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
 <div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/no-cert/">ללא תעודה</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
 </div>
 <div class="wrap legalbar"><a href="{BASE}/accessibility/">הצהרת נגישות</a><a href="{BASE}/privacy/">מדיניות פרטיות</a><a href="{BASE}/terms/">תנאי שימוש</a><span>© 2026 KohSher</span></div></footer>
@@ -248,8 +256,8 @@ def food_item(f, show_dest=False):
     links = '<a href="%s" %s>ניווט</a>' % (gmaps(f["name"] + " " + f["addr"] + " Thailand"), EXT)
     if f.get("phone"):
         links += '<a dir="ltr" href="%s">%s</a>' % (tel(f["phone"]), e(f["phone"]))
-        w = wa(f["phone"])
-        if w: links += '<a href="%s" %s>וואטסאפ</a>' % (w, EXT)
+        w = wa_link(f["phone"])
+        if w: links += '<a class="walink" href="%s" %s>%s וואטסאפ</a>' % (w, EXT, WA_ICON)
     hours = e(f.get("hours") or "").replace(" · ", "<br>")
     note = '<span class="fnote">%s</span>' % e(f["note"]) if f.get("note") else ""
     return f"""<article class="fitem" data-tags="{food_tags(f)}">
@@ -266,8 +274,9 @@ def chabad_block(c, dest):
     if c.get("phone"):
         links += '<a dir="ltr" href="%s">%s</a>' % (tel(c["phone"]), e(c["phone"]))
         w = wa(c["phone"])
+        if w: links += '<a class="walink" href="%s" %s>%s וואטסאפ</a>' % (wa_link(c["phone"]), EXT, WA_ICON)
         if w:
-            btns = '<a class="btn pri" href="%s?text=%s" %s>הרשמה לסעודת שבת בוואטסאפ</a>' % (w, quote_plus("שלום, אשמח להירשם לסעודת שבת. מספר סועדים: "), EXT)
+            btns = '<a class="btn pri wabtn" href="%s" %s>%s הרשמה לסעודת שבת בוואטסאפ</a>' % (wa_link(c["phone"], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: "), EXT, WA_ICON)
         else:
             btns = '<a class="btn pri" href="%s">התקשרו להרשמה לשבת</a>' % tel(c["phone"])
     note = '<p class="note" style="margin-top:12px">%s</p>' % e(c["note"]) if c.get("note") else ""
@@ -572,7 +581,7 @@ def home():
 </section>
 
 <section class="sec split">
-<div class="card"><span class="eyebrow">איך לקרוא את הסימונים</span><h2>שתי רמות כשרות בתאילנד</h2>
+<div class="card">{ill("food", "", "ill card-ill")}<span class="eyebrow">איך לקרוא את הסימונים</span><h2>שתי רמות כשרות בתאילנד</h2>
 <p class="sub">רוב המקומות מושגחים על ידי אחד משני גופים, והם לא אותו דבר. אנחנו מסמנים כל מקום, ואתם מחליטים.</p>
 <div class="item"><div class="row"><h3>ועד הכשרות של חב״ד</h3>{lvl_badge('mehadrin')}</div><p>הגוף של שלוחי חב״ד בתאילנד. חלב ישראל, בשר חלק.</p></div>
 <div class="item"><div class="row"><h3>איגוד הרבנים</h3>{lvl_badge('igud')}</div><p>גוף כשרות ישראלי פרטי. מקל בחלב נכרי.</p></div>
@@ -610,6 +619,7 @@ def home():
 # ---------- static content pages ----------
 def kashrut():
     body = f"""<div class="wrap prose">
+{ill("food", "שקשוקה, חומוס, פיתות וסלט לצד קארי ירוק תאילנדי ומנגו", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">רמות כשרות</div><h1 style="font-size:40px">מה אומר כל סימון</h1>
 <p style="font-size:19px">בתאילנד פועלים כמה גופי כשרות, ולא כולם מחזיקים באותה רמה. אנחנו לא פוסקים ולא ממליצים על רמה. אנחנו מסמנים כל מקום לפי מי שמשגיח עליו, כדי שתוכלו להחליט בעצמכם.</p>
 <h2>{lvl_badge('mehadrin')} מהדרין - חב״ד</h2>
@@ -639,8 +649,15 @@ def kashrut():
          "acceptedAnswer": {"@type": "Answer", "text": "לא בהכרח. מסעדה ישראלית בלי תעודת כשרות בתוקף איננה כשרה. מבקשים לראות תעודה."}}]}
     write("kashrut", page("kashrut/", "רמות כשרות בתאילנד: חב״ד, איגוד הרבנים ומה ביניהם", "ההבדל בין כשרות מהדרין של ועד הכשרות חב״ד תאילנד לבין איגוד הרבנים, מה המצב כרגע, ואיך מסתדרים עם אוכל בלי מסעדה.", body, active="", jsonld=[faq]))
 
+def ill(name, alt, cls="ill"):
+    """איור בסגנון האתר (צבעי מים, רקע שקוף)."""
+    from PIL import Image
+    w, h = Image.open(os.path.join(ROOT, "src/illus/ill-%s.webp" % name)).size
+    return '<figure class="%s"><img src="%s/assets/illus/ill-%s.webp?v=%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></figure>' % (cls, BASE, name, ASSET_V, w, h, e(alt))
+
 def info():
     content = open(os.path.join(ROOT, "content/info.html"), encoding="utf-8").read()
+    content = re.sub(r"\{ILL:([a-z]+):([^}]+)\}", lambda m: ill(m.group(1), m.group(2)), content)
     content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{KLOOK_ESIM}", e(klook("Thailand eSIM")))
     qs = [
         ("כמה זמן ישראלים יכולים לשהות בתאילנד בלי ויזה?", "מ-15 בספטמבר 2026: עד 30 יום בפטור מוויזה. בדרך כלל אפשר להאריך פעם אחת במשרד ההגירה, או להוציא ויזת תייר מראש באתר ה-e-Visa."),
@@ -674,6 +691,22 @@ def info():
 </div>"""
     write("info", page("info/", "מידע למטייל בתאילנד: ויזה, TDAC, טיסות, כסף וחוקים", "המדריך המעשי לתאילנד לישראלים: פטור ויזה ל-30 יום, TDAC, טיסות ישירות, ביטחון, כסף ועמלות, תחבורה, בריאות, וייפ וקנאביס, ציוד כשר ושבת.", body, active="", jsonld=[faq_ld(qs)]))
 
+def etiquette():
+    content = open(os.path.join(ROOT, "content/etiquette.html"), encoding="utf-8").read().replace("{BASE}", BASE)
+    content = re.sub(r"\{ILL:([a-z]+):([^}]+)\}", lambda m: ill(m.group(1), m.group(2)) if os.path.exists(os.path.join(ROOT, "src/illus/ill-%s.webp" % m.group(1))) else "", content)
+    qs = [
+        ("איך מתנהגים במקדש בתאילנד?", "מכסים כתפיים וברכיים, חולצים נעליים בכניסה, לא מטפסים ולא נשענים על פסלי בודהה ולא מפנים אליהם את הרגליים. נשים לא נוגעות בנזירים."),
+        ("מה אסור להגיד על המלך בתאילנד?", "פגיעה בכבוד בית המלוכה היא עבירה פלילית בתאילנד. לא מתבדחים על המלך, גם לא ברשתות, ולא דורכים על שטרות ומטבעות, שיש עליהם את דמותו."),
+        ("איך אומרים תודה בתאית?", "קופ קון קא (אישה) או קופ קון קראפ (גבר)."),
+        ("מתמקחים בתאילנד?", "בשווקים כן, עם חיוך ובמידה. בחנויות עם מחיר מודבק ובמסעדות לא מתמקחים."),
+    ]
+    body = f"""<div class="wrap prose pbody info">
+<div class="eyebrow" style="margin-top:10px">להיות אורחים טובים</div><h1 style="font-size:40px">כללי התנהגות בתאילנד</h1>
+{content}
+<h2 id="faq">שאלות נפוצות</h2>{faq_html(qs)}
+</div>"""
+    write("etiquette", page("etiquette/", "כללי התנהגות בתאילנד: להיות אורחים טובים", "מה מקובל בתאילנד ומה פוגע: מקדשים, בית המלוכה, ראש ורגליים, מיקוח, ים וטבע. מדריך קצר וידידותי למטייל הישראלי.", body, active="", jsonld=[faq_ld(qs)]))
+
 def shabbat():
     cards = ""
     for d in DESTS:
@@ -681,11 +714,12 @@ def shabbat():
         reg = ""
         if ch and ch[0].get("phone"):
             w = wa(ch[0]["phone"])
-            reg = '<a href="%s" %s>הרשמה לשבת בוואטסאפ</a>' % (w, EXT) if w else '<a dir="ltr" href="%s">%s</a>' % (tel(ch[0]["phone"]), e(ch[0]["phone"]))
+            reg = '<a class="walink" href="%s" %s>%s הרשמה לשבת בוואטסאפ</a>' % (wa_link(ch[0]["phone"], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: "), EXT, WA_ICON) if w else '<a dir="ltr" href="%s">%s</a>' % (tel(ch[0]["phone"]), e(ch[0]["phone"]))
         cards += f"""<article class="item" data-shabbat="{d['lat']},{d['lon']}"><div class="row"><h3><a href="{BASE}/d/{d['slug']}/#shabbat">{e(d['name'])}</a></h3>
 <span class="meta">נרות <b class="sh-in">--:--</b> · צאת <b class="sh-out">--:--</b></span></div>
 <p class="sh-par muted" style="font-size:13px"></p><p>{e(d['shabbat'])}</p><div class="links">{reg}</div></article>"""
     body = f"""<div class="wrap prose">
+{ill("shabbat", "שולחן שבת עם נרות, חלה וגביע מול מפרץ טרופי בשקיעה", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">שבת וחגים</div><h1 style="font-size:40px">שבת בתאילנד</h1>
 <p style="font-size:19px">זמני השבת הקרובה בכל יעד, ואיפה עושים סעודות. ההרשמה לסעודות נסגרת בדרך כלל ביום חמישי, ובחגים מוקדם יותר.</p>
 {cards}
@@ -965,10 +999,10 @@ def assets():
     region_name = {r: REGIONS[r]["name"] for r in REGIONS}
     data = {
         "updated": UPD_HE,
-        "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]]} for d in DESTS],
-        "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours"]} for f in P["food"]],
+        "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "url": URL + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]]} for d in DESTS],
+        "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
-        "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
+        "site": URL, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
                     "booking": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else aff_wrap(agoda_hotel(h["agoda_id"], h.get("agoda_path")))} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
@@ -976,6 +1010,7 @@ def assets():
     for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg"]:
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
+    shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
     if os.path.exists(os.path.join(ROOT, "src/brand/og.png")):
         shutil.copy(os.path.join(ROOT, "src/brand/og.png"), os.path.join(a, "og.png"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
@@ -985,7 +1020,7 @@ def assets():
 INDEXNOW_KEY = "030c7e0f554cf7b5e22898add4a905c3"
 
 def machine(pub=()):
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/"] + ["d/%s/" % d["slug"] for d in DESTS] + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     sm += "".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n" % (URL, u, lm.get(u, UPD)) for u in urls) + "</urlset>\n"
@@ -1003,6 +1038,7 @@ def machine(pub=()):
               "- [Kashrut levels in Thailand](%s/kashrut/)" % URL,
               "- [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](%s/info/)" % URL,
               "- [Shabbat times and Chabad Shabbat meals](%s/shabbat/)" % URL,
+              "- [Etiquette in Thailand for Israeli travelers](%s/etiquette/)" % URL,
               "- [Personal PDF guide builder](%s/my-guide/)" % URL, ""]
     if pub:
         lines += ["## Blog (Hebrew)"] + ["- [%s](%s/%s): %s" % (p["title"], URL, post_url(p), p["description"]) for p in pub[:40]] + [""]
@@ -1042,6 +1078,6 @@ if __name__ == "__main__":
     os.makedirs(OUT)
     assets(); home()
     for d in DESTS: dest_page(d)
-    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); pub = blog(); notfound(); machine(pub)
+    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)
