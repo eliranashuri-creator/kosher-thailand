@@ -11,6 +11,10 @@
   function phoneLinks(p){if(!p)return '';var w=wa(p);return ' · '+lnk('tel:'+digits(p),'<bdi dir="ltr">'+esc(p)+'</bdi>')+(w?' · '+lnk(w,'WhatsApp'):'')}
   function heDate(iso){var d=new Date(iso.slice(0,10)+'T12:00:00');return d.toLocaleDateString(FRL?'fr-FR':EN?'en-GB':'he-IL',{weekday:'long',day:'numeric',month:'long'})}
 
+  // תאריך חזרה לא יכול להיות לפני ההגעה
+  (function(){var td=new Date().toISOString().slice(0,10),s=form.start,en=form.end;s.min=td;en.min=td;
+    function fix(){if(s.value){en.min=s.value;if(!en.value||en.value<s.value){var t=new Date(s.value);t.setDate(t.getDate()+7);en.value=t.toISOString().slice(0,10)}}}
+    s.addEventListener('change',fix);en.addEventListener('change',function(){if(s.value&&en.value&&en.value<s.value)en.value=s.value});})();
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var picked=[].slice.call(form.querySelectorAll('input[name=dest]:checked')).map(function(i){return i.value});
