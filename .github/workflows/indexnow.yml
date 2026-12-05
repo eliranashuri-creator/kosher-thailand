@@ -1,0 +1,30 @@
+# מודיע ל-Bing ולמנועי IndexNow על עמודים שהשתנו באתר, אחרי כל דחיפה ל-main
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for GitHub Pages
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: Notify IndexNow
+        env:
+          KEY: 030c7e0f554cf7b5e22898add4a905c3
+          HOST: kohsher.com
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then URLS=$(grep -o '<loc>[^<]*' docs/sitemap.xml | sed 's/<loc>//'); else
+          URLS=$(git diff --name-only HEAD~1 HEAD -- 'docs/**index.html' | sed -e 's#^docs/##' -e 's#index.html$##' -e "s#^#https://$HOST/#" | head -500); fi
+          [ -z "$URLS" ] && { echo "no page changes"; exit 0; }
+          echo "$URLS"
+          JSON=$(printf '%s\n' "$URLS" | python3 -c "import sys,json,os;u=[l.strip() for l in sys.stdin if l.strip()];print(json.dumps({'host':os.environ['HOST'],'key':os.environ['KEY'],'keyLocation':'https://'+os.environ['HOST']+'/'+os.environ['KEY']+'.txt','urlList':u}))")
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$JSON"
