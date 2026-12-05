@@ -567,15 +567,15 @@ def dest_page(d):
 {food_html}
 <div class="panel" style="margin-top:14px"><h3 style="font-size:18px">אוכל כשר מעבר למסעדות</h3><p style="margin:6px 0 0">{e(G['food'])}</p></div>
 <p class="small" style="margin-top:12px"><a href="{e(CFG['forms']['report'] + '&ref=' + slug) if CFG['forms']['report'] else BASE + '/join/#report'}" {EXT}>ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
-<section class="sec" id="shops"><h2>חנויות וסופרים ב{e(d['name'])}</h2>
+<section class="sec" id="shops">{ill("shop", "פינת מכולת כשרה עם מדפים, חלה, יין ונרות שבת", "ill sec-ill")}<h2>חנויות וסופרים ב{e(d['name'])}</h2>
 <p class="sub">איפה קונים מוצרים כשרים לבישול, לטיולים ולשבת. במכולות של חב״ד הכול כשר, בסופרים הרגילים בודקים סמל כשרות מוכר על כל מוצר. <a href="https://www.thaikashrut.com/" {EXT}>רשימת המוצרים הכשרים של ועד הכשרות בתאילנד</a></p>
 {shops_html}</section>
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
-<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
+<section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
 {DATEBAR}{hotels_html}</section>
 <section class="sec" id="todo"><h2>אטרקציות</h2><p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
-<section class="sec" id="getting"><h2>איך מגיעים ואיך מתניידים</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
+<section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>איך מגיעים ואיך מתניידים</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 <section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
 <div class="sec only-m">{guide_cta}</div>
 <p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
@@ -864,6 +864,7 @@ def guide():
     checks = "".join('<label><input type="checkbox" name="dest" value="%s"> %s</label>' % (d["slug"], e(d["name"])) for d in DESTS)
     body = f"""<div class="wrap">
 <section class="no-print prose" style="max-width:none">
+{ill("guide", "חוברת טיול פתוחה עם מפת תאילנד, קודי QR, דרכון ומשקפי שמש", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">המדריך שלי</div><h1 style="font-size:40px">החוברת האישית שלכם</h1>
 <p style="font-size:19px">בוחרים לאן ומתי. מקבלים חוברת PDF עם זמני שבת וחגים לתאריכים שלכם, בתי חב״ד, כל האוכל הכשר בדרך, וקודי QR להזמנת מלונות. אפשר להדפיס או לשמור בטלפון.</p>
 <form class="form panel" id="guideform">
@@ -887,6 +888,7 @@ def join():
     def btn(u, t):
         return '<a class="btn pri" href="%s" %s>%s</a>' % (e(u), EXT, t) if u else '<span class="btn sec2" aria-disabled="true">הטופס ייפתח בקרוב</span>'
     body = f"""<div class="wrap prose">
+{ill("join", "ידיים של שף תולות תעודה ממוסגרת במטבח של מסעדה תאילנדית", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">הוספה ועדכון</div><h1 style="font-size:40px">יש לכם מקום כשר בתאילנד?</h1>
 <p style="font-size:19px">הרישום באתר חינם, לבתי חב״ד, למסעדות בתעודה ולמלונות שמגישים אוכל כשר או נמצאים במרחק הליכה מחב״ד.</p>
 <section class="panel"><h2 style="margin-top:0">הוספת מקום או עדכון פרטים</h2>
@@ -903,6 +905,7 @@ def about():
     imgs = [HERO] + [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()] + [dict(x["img"], alt=x["name"]) for x in ATTR if x.get("img")]
     cred = "".join('<li><a href="%s" %s>%s</a> · %s · %s</li>' % (e(i["src"]), EXT, e(i["alt"]), e(i["by"]), e(i["lic"])) for i in imgs)
     body = f"""<div class="wrap prose">
+{ill("chabad", "בית קהילה מזמין ברחוב תאילנדי, עם שולחנות ערוכים לסעודת שבת", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">אודות</div><h1 style="font-size:40px">מי אנחנו</h1>
 <p style="font-size:19px">KohSher הוא מדריך עצמאי למטיילים ששומרים כשרות. אנחנו לא גוף כשרות, לא בית חב״ד ולא סוכנות נסיעות. אספנו למקום אחד את מה שמטייל צריך: איפה אוכלים, איפה מתפללים, איפה עושים שבת ואיפה ישנים קרוב.</p>
 <h2>איך המידע נאסף</h2>
@@ -1094,6 +1097,7 @@ def blog():
     listing = "".join(post_card(p).replace('<a class="pcard"', '<a class="pcard" data-tags="%s"' % e(p.get("category", "")), 1) for p in pub)
     body = f"""<div class="wrap">
 <div class="greet"><div><p class="muted">בלוג</p><h1>מהשטח</h1></div><a class="iconbtn" href="{BASE}/blog/feed.xml" aria-label="RSS">{icon('book')}</a></div>
+{ill("blog", "יומן מסע פתוח עם ציורים של סירת לונגטייל ומקדש, קפה קר ומצלמה", "ill hero-ill")}
 <p class="muted" style="margin:8px 0 0">כתבות מעשיות לטיול כשר בתאילנד: שבת, אוכל, יעדים ומה שחשוב לדעת לפני הטיסה. כל כתבה נבדקת מול מקורות לפני פרסום.</p>
 {chips}
 <div class="plist" id="plist">{listing or '<p class="note">הכתבה הראשונה בדרך.</p>'}</div>
@@ -1110,7 +1114,7 @@ def blog():
     return pub
 
 def notfound():
-    body = f"""<div class="wrap prose" style="padding:40px 14px"><h1 style="font-size:40px">העמוד לא נמצא</h1>
+    body = f"""<div class="wrap prose" style="padding:40px 14px">{ill("lost", "שלט עץ עם חיצים ריקים, מפה ומצפן על חוף טרופי", "ill hero-ill")}<h1 style="font-size:40px">העמוד לא נמצא</h1>
 <p>אולי הקישור השתנה. נסו מהיעדים:</p><p>{' · '.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</p></div>"""
     write("404.html", page("404.html", "העמוד לא נמצא", "העמוד לא נמצא", body, active=""))
 
