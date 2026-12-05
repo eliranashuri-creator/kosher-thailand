@@ -193,6 +193,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="msvalidate.01" content="AEF3B3418CF99A9C8C7B3C2B02ECC482">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canon)}">
