@@ -159,6 +159,18 @@ def transfer_url(slug):
     return kiwitaxi(slug) if slug in KIWI else (klook_airport(AIRPORT[slug]) if slug in AIRPORT else "")
 def fly_attr(route):
     return 'href="%s" data-fly="%s" data-tpl="%s"' % (e(flights(route)), route, e(tp_tpl("aviasales")))
+APTS = [("BKK", "בנגקוק - סוברנבהומי", "Bangkok - Suvarnabhumi", "Bangkok - Suvarnabhumi"), ("DMK", "בנגקוק - דון מואנג", "Bangkok - Don Mueang", "Bangkok - Don Mueang"),
+        ("HKT", "פוקט", "Phuket", "Phuket"), ("USM", "קוסמוי", "Koh Samui", "Koh Samui"), ("CNX", "צ'יאנג מאי", "Chiang Mai", "Chiang Mai"),
+        ("KBV", "קראבי", "Krabi", "Krabi"), ("URT", "סוראט תאני (מעבורות לקוסמוי וקופנגן)", "Surat Thani (ferries to Samui and Phangan)", "Surat Thani (ferries pour Samui et Phangan)"),
+        ("CEI", "צ'יאנג ראי", "Chiang Rai", "Chiang Rai"), ("UTP", "פטאיה - אוטפאו", "Pattaya - U-Tapao", "Pattaya - U-Tapao")]
+def fly_search(frm="BKK", to="HKT"):
+    REG("תאריך<0/>", "Date<0/>", "Date<0/>")
+    REG("נוסעים<0><1>{n0}</1><3>{n1}</3><5>{n2}</5><7>{n3}</7><9>{n4}</9><11>{n5}</11></0>", "Passengers<0><1>{n0}</1><3>{n1}</3><5>{n2}</5><7>{n3}</7><9>{n4}</9><11>{n5}</11></0>", "Passagers<0><1>{n0}</1><3>{n1}</3><5>{n2}</5><7>{n3}</7><9>{n4}</9><11>{n5}</11></0>")
+    opt = lambda sel: "".join('<option value="%s"%s>%s</option>' % (c, " selected" if c == sel else "", e(L3(h, en, fr))) for c, h, en, fr in APTS)
+    return (f'<form class="flysearch card" data-flysearch data-tpl="{e(tp_tpl("aviasales"))}"><h3 class="ic ic-flight">' + L3("חיפוש טיסות פנים בתאילנד", "Search domestic flights in Thailand", "Rechercher des vols intérieurs en Thaïlande") + '</h3>'
+            + '<div class="fsgrid"><label>' + L3("מ-", "From", "De") + f'<select name="f">{opt(frm)}</select></label><label>' + L3("אל", "To", "Vers") + f'<select name="t">{opt(to)}</select></label>'
+            + '<label>' + L3("תאריך", "Date", "Date") + '<input type="date" name="d"></label><label>' + L3("נוסעים", "Passengers", "Passagers") + '<select name="a">' + "".join('<option%s>%d</option>' % (" selected" if i == 2 else "", i) for i in range(1, 7)) + '</select></label></div>'
+            + '<button class="btn pri" type="submit">' + L3("להשוואת מחירים", "Compare prices", "Comparer les prix") + '</button><p class="small muted">' + L3("משווים בין כל חברות התעופה, כולל לואו-קוסט. שימו לב לתוספת על מזוודה.", "Compare every airline, including low-cost. Watch out for baggage fees.", "Comparez toutes les compagnies, low-cost comprises. Attention aux frais de bagages.") + '</p></form>')
 def kit_data(slug):
     return {"fly": FLY[slug][0], "tpl": tp_tpl("aviasales"), "transfer": transfer_url(slug), "bikes": bikes(slug) if slug in BIKES else "", "esim": YESIM}
 KIT_IC = {"טיסות": "flight", "הסעה מהשדה": "transfer", "להתנייד בעצמכם": "scooter", "אינטרנט": "esim", "אוטובוס, רכבת ומעבורת": "ticket"}
@@ -636,6 +648,7 @@ def dest_page(d):
     if YESIM:
         K.append(kit("אינטרנט", "eSIM לתאילנד", "מפעילים עוד בארץ ונוחתים עם אינטרנט, בלי לחפש כרטיס SIM בשדה.", YESIM, "Yesim"))
     getting += '<h3 style="margin-top:18px">להזמין את הדרך</h3><div class="kitgrid">' + "".join(K) + "</div>"
+    getting += fly_search("BKK", APT.get(slug, "HKT") if slug != "bangkok" else "HKT")
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
@@ -824,6 +837,7 @@ def home():
 
 <section class="sec" id="trip"><div class="sh"><div><h2>להזמין את הטיול</h2><p class="sub">טיסה, הסעה מהשדה ואינטרנט - כל מה שצריך לפני שנוחתים. את המלונות ליד חב״ד תמצאו בעמוד של כל יעד.</p></div></div>
 <div class="kitgrid">{kit("טיסות", "טיסות מישראל לבנגקוק", "ישירות ובקונקשן. משווים מחירים בין כל החברות.", flights("TLV-BKK-r"), "Aviasales", "TLV-BKK-r")}{kit("הסעה מהשדה", "מסוברנבהומי למלון", "נהג מחכה עם שלט ומחיר קבוע מראש, בלי מיקוח במונית.", kiwitaxi("bangkok"), "Kiwitaxi")}{kit("אינטרנט", "eSIM לתאילנד", "מפעילים עוד בארץ ונוחתים עם אינטרנט.", YESIM, "Yesim")}{kit("אוטובוס, רכבת ומעבורת", "כרטיסים בין היעדים", "בנגקוק, האיים והצפון. משווים ומזמינים מראש.", twelvego(), "12Go")}</div>
+{fly_search()}
 </section>
 
 <section class="sec split">
@@ -895,7 +909,7 @@ def info():
     content = open(os.path.join(ROOT, "content/info.html"), encoding="utf-8").read()
     content = re.sub(r"\{ILL:([a-z]+):([^}]+)\}", lambda m: ill(m.group(1), m.group(2)), content)
     content = re.sub(r"\{KLOOK:([^}]+)\}", lambda m: e(tp("klook", "https://www.klook.com/en-US/search/result/?query=" + quote_plus(m.group(1)))), content)
-    content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{YESIM}", e(YESIM)).replace("{FLY_TLV}", fly_attr("TLV-BKK-r")).replace("{FLY_HKT}", fly_attr("BKK-HKT")).replace("{KIWI_BKK}", e(kiwitaxi("bangkok"))).replace("{BIKES_HKT}", e(bikes("phuket"))).replace("{TWELVEGO}", e(twelvego()))
+    content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{YESIM}", e(YESIM)).replace("{FLY_TLV}", fly_attr("TLV-BKK-r")).replace("{FLY_HKT}", fly_attr("BKK-HKT")).replace("{KIWI_BKK}", e(kiwitaxi("bangkok"))).replace("{BIKES_HKT}", e(bikes("phuket"))).replace("{TWELVEGO}", e(twelvego())).replace("{FLYSEARCH}", fly_search())
     qs = [
         ("כמה זמן ישראלים יכולים לשהות בתאילנד בלי ויזה?", "מ-15 בספטמבר 2026: עד 30 יום בפטור מוויזה. בדרך כלל אפשר להאריך פעם אחת במשרד ההגירה, או להוציא ויזת תייר מראש באתר ה-e-Visa."),
         ("מה זה TDAC והאם הוא עולה כסף?", "כרטיס נחיתה דיגיטלי שחובה למלא מאז 1 במאי 2025, עד שלושה ימים לפני ההגעה. הוא חינם באתר הרשמי tdac.immigration.go.th. אתרים שגובים כסף הם מתווכים."),

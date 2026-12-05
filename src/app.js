@@ -67,6 +67,12 @@
   }
   function allFly(){document.querySelectorAll('a[data-fly]').forEach(setFly)}
   allFly();
+  // חיפוש טיסות פנים
+  document.querySelectorAll('[data-flysearch]').forEach(function(f){
+    var d=f.querySelector('[name=d]');d.min=today;var dd=getD();d.value=(dd&&dd.ci&&dd.ci>=today)?dd.ci:plusD(null,30);
+    f.addEventListener('submit',function(ev){ev.preventDefault();var fr=f.f.value,to=f.t.value;if(fr===to)return;var dt=d.value||plusD(null,30);
+      var u=f.getAttribute('data-tpl').replace('{url}',encodeURIComponent('https://www.aviasales.com/search/'+fr+dm(dt)+to+f.a.value));window.open(u,'_blank','noopener')});
+  });
   document.querySelectorAll('[data-dates]').forEach(function(bar){
     var ci=bar.querySelector('[name=ci]'),co=bar.querySelector('[name=co]'),ad=bar.querySelector('[name=ad]'),msg=bar.querySelector('.dmsg');
     var d=getD();if(d){ci.value=d.ci||'';co.value=d.co||'';if(d.ad)ad.value=d.ad}
