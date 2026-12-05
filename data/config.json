@@ -41,6 +41,19 @@
     "yesim": {
       "campaign_id": 224,
       "p": 5998
-    }
+    },
+    "aviasales": {
+      "campaign_id": 100,
+      "p": 4114
+    },
+    "kiwitaxi": {
+      "campaign_id": 1,
+      "p": 647
+    },
+    "bikesbooking": {
+      "campaign_id": 57,
+      "p": 1767
+    },
+    "_twelvego_note": "When 12Go is approved in Travelpayouts, add 'twelvego': {campaign_id, p} here and every 12Go link switches automatically."
   }
 }

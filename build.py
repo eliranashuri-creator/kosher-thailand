@@ -84,10 +84,42 @@ AIRPORT = {"bangkok": "bkk-suvarnabhumi-airport", "pattaya": "bkk-suvarnabhumi-a
 def gyg(q):
     u = "https://www.getyourguide.com/s/?q=" + quote_plus(q)
     return u + ("&partner_id=" + AFF["gyg_partner_id"] if AFF["gyg_partner_id"] else "")
-def twelvego(frm, to):
+def twelvego(frm=None, to=None):
+    """כל קישורי 12Go עוברים כאן. כשהתוכנית תאושר ב-Travelpayouts מוסיפים 'twelvego' ל-config וכולם עוברים אוטומטית."""
     slug = lambda s: s.lower().replace(" ", "-")
-    u = "https://12go.asia/en/travel/%s/%s" % (slug(frm), slug(to))
+    u = "https://12go.asia/en/travel/%s/%s" % (slug(frm), slug(to)) if frm else "https://12go.asia/en"
+    if TP.get("twelvego"): return tp("twelvego", u)
     return u + ("?z=" + AFF["twelvego_z"] if AFF["twelvego_z"] else "")
+def tp_tpl(prog):
+    """תבנית tp.media עם {url} - ה-JS משלים את הקישור עם התאריכים שהמטייל בחר."""
+    pr = TP[prog]
+    return "https://tp.media/r?campaign_id=%d&marker=%s&p=%d&trs=%s&u={url}" % (pr["campaign_id"], TP["marker"], pr["p"], TP["trs"])
+def flights(route):
+    """route: 'TLV-BKK-r' (הלוך-חזור) או 'BKK-HKT' (כיוון אחד). ה-href הבסיסי נפתח בעוד 30 יום; ה-JS מחליף לתאריכים שנבחרו."""
+    import datetime
+    p = route.split("-"); t = datetime.date.fromisoformat(UPD) + datetime.timedelta(days=30); r = t + datetime.timedelta(days=14)
+    path = p[0] + t.strftime("%d%m") + p[1] + (r.strftime("%d%m") if len(p) > 2 else "") + "2"
+    return tp("aviasales", "https://www.aviasales.com/search/" + path)
+KIWI = {"bangkok": "suvarnabhumi-airport", "pattaya": "suvarnabhumi-airport", "phuket": "phuket/routes", "krabi": "krabi/routes",
+        "koh-samui": "ko-samui-city/routes", "koh-phangan": "ko-samui-city/routes"}
+def kiwitaxi(slug):
+    return tp("kiwitaxi", "https://kiwitaxi.com/en/thailand/" + KIWI.get(slug, ""))
+BIKES = {"bangkok": "Bangkok", "pattaya": "Pattaya", "phuket": "Phuket", "krabi": "Krabi", "koh-samui": "Ko-Samui", "chiang-mai": "Chiang-Mai"}
+def bikes(slug):
+    return tp("bikesbooking", "https://bikesbooking.com/en/rent-a-motorcycle-in-%s/" % BIKES[slug])
+FLY = {"bangkok": ("TLV-BKK-r", "טיסות מישראל לבנגקוק", "ישירות ובקונקשן. משווים מחירים בין כל החברות ונפתח ישר על התאריכים שבחרתם."),
+       "pattaya": ("TLV-BKK-r", "טיסות מישראל לבנגקוק", "פטאיה נמצאת כשעתיים נסיעה משדה סוברנבהומי. משווים מחירים בין כל החברות."),
+       "phuket": ("BKK-HKT", "טיסה מבנגקוק לפוקט", "כשעה וחצי טיסה, הרבה טיסות ביום. משווים מחירים בין כל החברות."),
+       "krabi": ("BKK-KBV", "טיסה מבנגקוק לקראבי", "כשעה וחצי טיסה לשדה של קראבי. משווים מחירים בין כל החברות."),
+       "koh-samui": ("BKK-USM", "טיסה מבנגקוק לקוסמוי", "כשעה טיסה. הטיסות לקוסמוי יקרות יחסית, כדאי להשוות מוקדם."),
+       "koh-phangan": ("BKK-USM", "טיסה מבנגקוק לקוסמוי", "אין שדה בקופנגן. טסים לקוסמוי וממשיכים במעבורת."),
+       "chiang-mai": ("BKK-CNX", "טיסה מבנגקוק לצ'יאנג מאי", "כשעה ורבע טיסה. משווים מחירים בין כל החברות."),
+       "pai": ("BKK-CNX", "טיסה מבנגקוק לצ'יאנג מאי", "אין שדה בפאי. טסים לצ'יאנג מאי וממשיכים במיניוואן."),
+       }
+def kit(eyebrow, title, text, href, brand, fly=None):
+    extra = (' data-fly="%s" data-tpl="%s"' % (fly, e(tp_tpl("aviasales")))) if fly else ""
+    return f'<a class="card linkcard kit" href="{e(href)}" {SP}{extra}><span class="eyebrow">{eyebrow}</span><h3>{title}</h3><p>{text}</p><span class="more">ל-<bdi>{brand}</bdi> ←</span></a>'
+
 def booking_hotel(slug):
     u = "https://www.booking.com/hotel/th/%s.he.html" % slug
     return u + ("?aid=" + AFF["booking_aid"] if AFF["booking_aid"] else "")
@@ -456,10 +488,20 @@ def dest_page(d):
     frm = FROM[slug]
     to = d["en"]
     getting = f"""<p>{e(d['getting'])}</p>"""
+    K = []
+    fr, ft, fx = FLY[slug]
+    K.append(kit("טיסות", ft, fx, flights(fr), "Aviasales", fr))
     if frm != to:
-        getting += f'<a class="btn sec2" href="{twelvego(frm, to)}" {SP}>כרטיסים מ{e(FROM_HE[frm])} ל{e(d["name"])} ב-<bdi>12Go</bdi></a>'
+        K.append(kit("אוטובוס, רכבת ומעבורת", "כרטיסים מ%s ל%s" % (e(FROM_HE[frm]), e(d["name"])), "משווים בין כל דרכי ההגעה ומזמינים מראש, עם כרטיס בטלפון.", twelvego(frm, to), "12Go"))
     if slug in AIRPORT:
-        getting += f' <a class="btn sec2" href="{e(klook_airport(AIRPORT[slug]))}" {SP} style="margin-top:8px">הסעה פרטית מהשדה ב-<bdi>Klook</bdi></a>'
+        K.append(kit("הסעה מהשדה", "נהג מחכה עם שלט", "מחיר קבוע מראש עד דלת המלון, בלי מיקוח במונית בשדה.", klook_airport(AIRPORT[slug]), "Klook"))
+    if slug in KIWI:
+        K.append(kit("הסעה מהשדה", "הסעה פרטית או מיניוואן", "השוואה נוספת למשפחות ולקבוצות עם הרבה מזוודות.", kiwitaxi(slug), "Kiwitaxi"))
+    if slug in BIKES:
+        K.append(kit("להתנייד בעצמכם", "השכרת קטנוע", "מזמינים מראש מחברה מדורגת, עם קסדה וביטוח. רק עם רישיון אופנוע בתוקף.", bikes(slug), "BikesBooking"))
+    if YESIM:
+        K.append(kit("אינטרנט", "eSIM לתאילנד", "מפעילים עוד בארץ ונוחתים עם אינטרנט, בלי לחפש כרטיס SIM בשדה.", YESIM, "Yesim"))
+    getting += '<h3 style="margin-top:18px">להזמין את הדרך</h3><div class="kitgrid">' + "".join(K) + "</div>"
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
@@ -630,6 +672,10 @@ def home():
 <div class="accent gcta"><span class="eyebrow">המדריך שלי</span><h2>המסלול שלכם, בחוברת PDF אחת</h2>
 <p>בוחרים יעדים ותאריכים ומקבלים חוברת עם זמני שבת וחגים לימים שלכם, כל המקומות הכשרים בדרך, וקודי QR להזמנת המלונות.</p>
 <a class="btn pri" href="{BASE}/my-guide/">להכין את המדריך</a></div>
+</section>
+
+<section class="sec" id="trip"><div class="sh"><div><h2>להזמין את הטיול</h2><p class="sub">טיסה, הסעה מהשדה ואינטרנט - כל מה שצריך לפני שנוחתים. את המלונות ליד חב״ד תמצאו בעמוד של כל יעד.</p></div></div>
+<div class="kitgrid">{kit("טיסות", "טיסות מישראל לבנגקוק", "ישירות ובקונקשן. משווים מחירים בין כל החברות.", flights("TLV-BKK-r"), "Aviasales", "TLV-BKK-r")}{kit("הסעה מהשדה", "מסוברנבהומי למלון", "נהג מחכה עם שלט ומחיר קבוע מראש, בלי מיקוח במונית.", kiwitaxi("bangkok"), "Kiwitaxi")}{kit("אינטרנט", "eSIM לתאילנד", "מפעילים עוד בארץ ונוחתים עם אינטרנט.", YESIM, "Yesim")}{kit("אוטובוס, רכבת ומעבורת", "כרטיסים בין היעדים", "בנגקוק, האיים והצפון. משווים ומזמינים מראש.", twelvego(), "12Go")}</div>
 </section>
 
 <section class="sec split">

@@ -56,6 +56,17 @@
     return u.toString();
   };
   var today=new Date().toISOString().slice(0,10);
+  // טיסות (Aviasales): בונים את החיפוש לפי התאריכים שנבחרו, או בעוד 30 יום כברירת מחדל
+  function plusD(base,n){var t=base?new Date(base):new Date();t.setDate(t.getDate()+n);return t.toISOString().slice(0,10)}
+  function dm(x){return x.slice(8,10)+x.slice(5,7)}
+  function setFly(a){
+    var r=a.getAttribute('data-fly').split('-'),dd=getD()||{},ad=String(dd.ad||2);
+    var ci=dd.ci&&dd.ci>=today?dd.ci:plusD(null,30),co=dd.co&&dd.co>ci?dd.co:plusD(ci,14);
+    var path=r[0]+dm(ci)+r[1]+(r[2]?dm(co):'')+ad;
+    a.href=a.getAttribute('data-tpl').replace('{url}',encodeURIComponent('https://www.aviasales.com/search/'+path));
+  }
+  function allFly(){document.querySelectorAll('a[data-fly]').forEach(setFly)}
+  allFly();
   document.querySelectorAll('[data-dates]').forEach(function(bar){
     var ci=bar.querySelector('[name=ci]'),co=bar.querySelector('[name=co]'),ad=bar.querySelector('[name=ad]'),msg=bar.querySelector('.dmsg');
     var d=getD();if(d){ci.value=d.ci||'';co.value=d.co||'';if(d.ad)ad.value=d.ad}
@@ -67,10 +78,12 @@
       var n=v.ci&&v.co?nights(v.ci,v.co):0;
       msg.textContent=n>0?T('מעולה. כל כפתורי ההזמנה בעמוד ייפתחו על '+n+' לילות, '+v.ad+' מבוגרים, בלי לאבד את המיקום ליד חב"ד.','Great. Every booking button on this page will open for '+n+' nights, '+v.ad+' adults, without losing the location near Chabad.','Parfait. Chaque bouton de réservation de cette page s\'ouvrira pour '+n+' nuits, '+v.ad+' adultes, sans perdre l\'emplacement près du Beth Habad.'):T('בוחרים כאן תאריכים, וכל כפתורי ההזמנה נפתחים ישר עליהם - בלי לשנות תאריכים באתר ההזמנה ולאבד את המיקום ליד חב"ד.','Pick dates here and every booking button opens right on them - no need to change dates on the booking site and lose the location near Chabad.');
       bar.classList.toggle('set',n>0);
+      allFly();
     }
     [ci,co,ad].forEach(function(el){el.addEventListener('change',upd)});upd();
   });
   document.addEventListener('click',function(e){
+    var f=e.target.closest&&e.target.closest('a[data-fly]');if(f){setFly(f);return}
     var a=e.target.closest&&e.target.closest('a[href*="booking.com"],a[href*="agoda.com"],a[data-raw]');
     if(!a)return;
     var raw=a.getAttribute('data-raw');
