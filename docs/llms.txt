@@ -21,6 +21,11 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 - [Etiquette in Thailand for Israeli travelers](https://kohsher.com/etiquette/)
 - [Personal PDF guide builder](https://kohsher.com/my-guide/)
 
+## Blog (Hebrew)
+- [30 יום במקום 60: איך מתכננים טיול לתאילנד תחת כללי הוויזה החדשים](https://kohsher.com/blog/visa-30-days-israelis/): מאז 15 בספטמבר 2026 ישראלים מקבלים 30 יום בלי ויזה. מה זה אומר על מסלול של חודשיים, מתי כדאי להאריך, ומה לא לעשות במעבר יבשתי.
+- [שבת ראשונה בקוסמוי: מה לדעת לפני שנרשמים לסעודה](https://kohsher.com/blog/first-shabbat-koh-samui/): איפה נרשמים, עד מתי, איפה לישון כדי ללכת ברגל, ומה עושים עם הזמן שבין קבלת שבת לסעודה. כל מה שכדאי לדעת לפני השבת הראשונה בצ'אוונג.
+- [מהדרין, איגוד או "בלי חזיר": מדריך מהיר לכשרות בתאילנד](https://kohsher.com/blog/kashrut-levels-thailand/): יש בתאילנד שני גופי כשרות מרכזיים, ועוד הרבה מסעדות ישראליות בלי תעודה בכלל. ככה מבינים מה עומד מאחורי כל שלט, בלי לנחש.
+
 ## English version
 The full site is also available in English under https://kohsher.com/en/ (same data, same kashrut labels).
 - [Home (English)](https://kohsher.com/en/)
