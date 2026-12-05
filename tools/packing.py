@@ -19,7 +19,7 @@ PACK = [
   ("סידור, כיפה וציצית", "Siddur, kippah and tzitzit", "Siddour, kippa et tsitsit", "", "", "", 0),
   ("תפילין, בתיק היד", "Tefillin, in your carry-on", "Tefilines, en bagage à main", "לא שולחים במזוודה שעלולה ללכת לאיבוד.", "Never in a suitcase that might get lost.", "Jamais dans une valise qui risque de se perdre.", 1),
   ("שעון שבת קטן (טיימר)", "Small Shabbat timer", "Petite minuterie de Chabbat", "לאור ולמזגן בחדר. עם מתאם לשקע המקומי.", "For the room's light and air conditioning. With an adapter for local sockets.", "Pour la lumière et la climatisation. Avec un adaptateur pour les prises locales.", 0),
-  ("פמוטים קלים ונרות שבת", "Light candlesticks and Shabbat candles", "Chandeliers légers et bougies de Chabbat", "בהרבה מלונות אסור להדליק אש בחדר. שואלים בקבלה, או מדליקים בבית חב״ד.", "Many hotels ban open flames in rooms. Ask reception, or light at the Chabad house.", "Beaucoup d'hôtels interdisent les flammes. Demandez à la réception, ou allumez au Beth Habad.", 1),
+  ("פמוטים קלים ונרות שבת", "Light candlesticks and Shabbat candles", "Chandeliers légers et bougies de Chabbat", "בהרבה מלונות אסור להדליק אש בחדר. שואלים בקבלה, או מדליקים בבית חב״ד.", "Many hotels ban open flames in rooms. Ask reception, or light at the Chabad House.", "Beaucoup d'hôtels interdisent les flammes. Demandez à la réception, ou allumez au Beth Habad.", 1),
   ("חולצה לבנה ובגד לשבת", "A white shirt and Shabbat clothes", "Une chemise blanche et une tenue de Chabbat", "לסעודות בבתי חב״ד.", "For the Chabad meals.", "Pour les repas au Beth Habad.", 0),
   ("חנוכייה ונרות, בדצמבר", "Menorah and candles, in December", "Hanoukia et bougies, en décembre", "", "", "", 0)]),
  ("clothes", None, ("ביגוד", "Clothing", "Vêtements"), [
