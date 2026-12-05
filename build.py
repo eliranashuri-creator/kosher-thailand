@@ -99,31 +99,52 @@ ICON = {
 def icon(n, s=20):
     return '<svg width="%d" height="%d" viewBox="0 0 20 20" aria-hidden="true">%s</svg>' % (s, s, ICON[n])
 
-MAP_OUTLINE = "M70 10L120 5L150 40L182 62L200 112L172 140L176 176L150 192L122 182L112 204L102 232L96 270L90 300L97 330L112 362L122 400L106 406L90 372L76 332L70 292L76 252L80 216L70 192L56 152L40 112L46 60Z"
-MAP_REG = {
-    "north": "M40 112L46 60L70 10L120 5L150 40L140 95L90 110Z",
-    "central": "M90 160L150 150L176 176L150 192L122 182L112 204L80 216L70 192Z",
-    "gulf": "M96 270L130 262L150 300L120 320L90 300Z",
-    "andaman": "M90 300L97 330L112 362L122 400L106 406L90 372L76 332L70 292Z",
-}
-MAP_TAG_TOP = {"north": 30, "central": 140, "gulf": 245, "andaman": 335}
-MAP_DOT = {"north": (82, 62), "central": (116, 188), "gulf": (134, 300), "andaman": (78, 352)}
+GEO = json.load(open(os.path.join(ROOT, "data/map.json"), encoding="utf-8"))
+REGION_FILL = {"north": "#A9C4A6", "central": "#EDC683", "gulf": "#93C7C3", "andaman": "#E0A08A"}
+# תוויות יעד: (צד, הזזה אנכית)
+LABEL = {"pai": ("r", -2), "chiang-mai": ("r", 6), "bangkok": ("l", 4), "pattaya": ("r", 5),
+         "koh-phangan": ("r", -4), "koh-samui": ("r", 10), "krabi": ("r", 4), "phuket": ("l", 4)}
 
 def map_block():
-    paths = '<path d="%s" fill="#E2D3B5"/>' % MAP_OUTLINE
+    R = GEO["ref"]
+    xi, y16, y11, xs = R["x101_2"], R["y16"], R["y11"], R["x99_45"]
+    th = GEO["Thailand"]
+    pts = GEO["pts"]
+    col = {"north": "#2E5B4A", "central": "#8A5410", "gulf": "#1F6F78", "andaman": "#8E3B2E"}
+    svg = ['<defs><clipPath id="thclip"><path d="%s"/></clipPath>'
+           '<filter id="wc" x="-50%%" y="-50%%" width="200%%" height="200%%"><feGaussianBlur stdDeviation="14"/></filter>'
+           '<pattern id="waves" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 6q3.5-4 7 0t7 0" fill="none" stroke="#B9D3CC" stroke-width=".8"/></pattern></defs>' % th,
+           '<rect width="360" height="600" fill="#E3EEE8"/><rect width="360" height="600" fill="url(#waves)" opacity=".7"/>']
+    for n in ["Myanmar", "Laos", "Cambodia", "Vietnam", "Malaysia"]:
+        svg.append('<path d="%s" fill="#EFE7D6" stroke="#D3C4A6" stroke-width=".8"/>' % GEO[n])
+    # הילות ים סביב האיים
+    svg.append('<g filter="url(#wc)" opacity=".75"><circle cx="%.0f" cy="%.0f" r="34" fill="%s"/><circle cx="%.0f" cy="%.0f" r="30" fill="%s"/></g>'
+               % (pts["koh-samui"][0], pts["koh-samui"][1] - 4, REGION_FILL["gulf"], pts["phuket"][0] + 6, pts["phuket"][1], REGION_FILL["andaman"]))
+    svg.append('<path d="%s" fill="#F6EEDC"/>' % th)
+    blobs = {"north": [(85, 95, 70), (110, 150, 45)], "central": [(140, 270, 55), (115, 215, 40), (155, 315, 30)],
+             "gulf": [(125, 470, 38)], "andaman": [(80, 490, 34)]}
+    svg.append('<g clip-path="url(#thclip)"><g filter="url(#wc)">')
     for r in REGION_ORDER:
-        paths += '<a href="#r-%s" aria-label="%s"><path d="%s" fill="%s"/></a>' % (r, REGIONS[r]["name"], MAP_REG[r], REGIONS[r]["fill"])
-    paths += '<path d="%s" fill="none" stroke="#1E1A16" stroke-width="2"/>' % MAP_OUTLINE
-    for r in REGION_ORDER:
-        x, y = MAP_DOT[r]
-        paths += '<circle cx="%d" cy="%d" r="5" fill="#1E1A16"/>' % (x, y)
-    tags = ""
-    rot = {"north": -3, "central": 2, "gulf": -2, "andaman": 3}
-    for r in REGION_ORDER:
-        names = " · ".join(d["name"] for d in DESTS if d["region"] == r)
-        tags += ('<a class="tag" href="#r-%s" style="top:%dpx;transform:rotate(%ddeg)"><small style="color:%s">%s</small><b>%s</b></a>'
-                 % (r, MAP_TAG_TOP[r], rot[r], REGIONS[r]["color"], REGIONS[r]["name"], e(names)))
-    return ('<div class="mapbox"><svg viewBox="0 0 220 420" role="img" aria-label="מפה מאוירת של תאילנד בארבעה אזורים">%s</svg>%s</div>' % (paths, tags))
+        for x, y, rad in blobs[r]:
+            svg.append('<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (x, y, rad, REGION_FILL[r]))
+    svg.append('</g></g><path d="%s" fill="none" stroke="#3A2E22" stroke-width="1.1" stroke-linejoin="round"/>' % th)
+    for x, y, t in [(30, 40, "מיאנמר"), (245, 70, "לאוס"), (300, 350, "קמבודיה"), (200, 590, "מלזיה")]:
+        svg.append('<text x="%d" y="%d" class="nb" text-anchor="middle">%s</text>' % (x, y, t))
+    for x, y, r, cls, t in [(108, 140, "north", "rg", "הצפון"), (112, 232, "central", "rg", "המרכז"),
+                            (232, 478, "gulf", "sea", "מפרץ תאילנד"), (36, 405, "andaman", "sea", "ים אנדמן")]:
+        svg.append('<a href="#r-%s"><text x="%d" y="%d" class="%s" text-anchor="middle" fill="%s">%s</text></a>' % (r, x, y, cls, col[r], t))
+    # נקודות יעד
+    for d in DESTS:
+        x, y = GEO["pts"][d["slug"]]
+        side, dy = LABEL[d["slug"]]
+        tx = x + 9 if side == "r" else x - 9
+        anchor = "end" if side == "r" else "start"  # RTL: end = צד שמאל של הטקסט
+        svg.append('<a href="%s/d/%s/" aria-label="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="#FFFDF8" stroke="#8E3B2E" stroke-width="1.2" stroke-dasharray="2 1.5"/>'
+                   '<circle cx="%.1f" cy="%.1f" r="3.2" fill="#8E3B2E"/><text x="%.1f" y="%.1f" class="pl" text-anchor="%s">%s</text></a>'
+                   % (BASE, d["slug"], e(d["name"]), x, y, x, y, tx, y + dy, anchor, e(d["name"])))
+    # שושנת רוחות
+    svg.append('<g transform="translate(325 40)"><circle r="16" fill="#FFFDF8" stroke="#8E3B2E" stroke-width=".8"/><path d="M0-13L4 0 0 13-4 0Z" fill="#8E3B2E"/><path d="M0-13L4 0H-4Z" fill="#3A2E22"/><text y="-19" text-anchor="middle" class="cp">N</text></g>')
+    return '<div class="mapbox"><svg viewBox="0 3 360 594" role="img" aria-label="מפה של תאילנד: ארבעה אזורים ושמונה יעדים">%s</svg></div>' % "".join(svg)
 
 # ---------- layout ----------
 NAV = [("", "בית"), ("#destinations", "יעדים"), ("kashrut/", "רמות כשרות"), ("info/", "מידע למטייל"), ("my-guide/", "המדריך שלי"), ("join/", "הוספת מקום")]
@@ -421,7 +442,7 @@ def home():
 
 <section class="sec split" id="map">
 <div><div class="eyebrow">ארבעה אזורים, ארבעה טיולים</div><h2 style="margin-top:6px">תאילנד מחולקת לפי עונות</h2>
-<p>הצפון ההררי, המרכז העירוני, איי המפרץ וחופי אנדמן. לכל אזור עונה אחרת, ולכן מסלול טוב מתחיל בשאלה מתי נוסעים. לחצו על אזור במפה.</p>
+<p>הצפון ההררי, המרכז העירוני, איי המפרץ וחופי אנדמן. לכל אזור עונה אחרת, ולכן מסלול טוב מתחיל בשאלה מתי נוסעים. לחצו על יעד במפה כדי להיכנס אליו.</p>
 {map_block()}</div>
 <div>{regions}</div>
 </section>

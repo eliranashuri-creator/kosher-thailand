@@ -62,11 +62,17 @@ h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
 .btn.block{display:flex;width:100%}
 
 /* map */
-.mapbox{position:relative;height:420px;margin-top:8px}
-.mapbox svg{position:absolute;right:0;top:0;height:400px;width:auto}
-.tag{position:absolute;left:0;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:6px 12px;text-decoration:none;color:var(--ink);min-width:44px}
-.tag small{display:block;font-size:11px;font-weight:700}
-.tag b{font-family:var(--serif);font-size:16px}
+.mapbox{margin:14px auto 0;max-width:440px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);background:#E3EEE8;box-shadow:0 1px 0 var(--line)}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .mz{opacity:.9;transition:opacity .2s}
+.mapbox a:hover .mz,.mapbox a:focus .mz{opacity:1}
+.mapbox text{font-family:var(--sans);paint-order:stroke;stroke-linejoin:round}
+.mapbox .nb{font-size:11px;letter-spacing:2px;fill:#A8977B;font-weight:600}
+.mapbox .sea{font-family:var(--serif);font-style:italic;font-weight:700;font-size:16px;stroke:#E3EEE8;stroke-width:3}
+.mapbox .rg{font-family:var(--serif);font-size:17px;font-weight:900;stroke:#F8F2E4;stroke-width:4}
+.mapbox .pl{font-size:13.5px;font-weight:800;fill:#1E1A16;stroke:#FFFDF8;stroke-width:3.5}
+.mapbox .cp{font-size:9px;font-weight:800;fill:#8E3B2E}
+.mapbox a:hover .pl{fill:#8E3B2E}
 
 /* rail */
 .rail{display:flex;gap:12px;overflow-x:auto;padding:4px 0 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
