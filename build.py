@@ -1038,7 +1038,7 @@ def assets():
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
-    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg", "thailand-map-en.webp", "thailand-map-en.jpg"]:
+    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg", "thailand-map-en.webp", "thailand-map-en.jpg", "thailand-map-fr.webp", "thailand-map-fr.jpg"]:
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
@@ -1125,7 +1125,7 @@ LANGS = {
     "en": {"file": "data/en.json", "og": "en_US", "booking": ".en-gb.html", "map": "thailand-map-en.", "label": "EN", "name": "English",
            "wa": ("Hi, I found you through KohSher.com", "Hi, I found you through KohSher.com. I'd like to register for a Shabbat meal. Number of guests: "),
            "regions": {"north": "The North", "central": "Central", "gulf": "Gulf of Thailand", "andaman": "Andaman Sea"}},
-    "fr": {"file": "data/fr.json", "og": "fr_FR", "booking": ".fr.html", "map": "thailand-map-en.", "label": "FR", "name": "Français",
+    "fr": {"file": "data/fr.json", "og": "fr_FR", "booking": ".fr.html", "map": "thailand-map-fr.", "label": "FR", "name": "Français",
            "wa": ("Bonjour, je vous ai trouvés via KohSher.com", "Bonjour, je vous ai trouvés via KohSher.com. Je souhaite m'inscrire au repas de Chabbat. Nombre de personnes : "),
            "regions": {"north": "Le Nord", "central": "Le Centre", "gulf": "Golfe de Thaïlande", "andaman": "Mer d'Andaman"}},
 }
