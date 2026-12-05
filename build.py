@@ -380,7 +380,7 @@ def chabad_block(c, dest):
     note = '<p class="note" style="margin-top:12px">%s</p>' % e(c["note"]) if c.get("note") else ""
     return f"""<div class="panel" style="margin-top:12px">
 <div class="eyebrow" style="color:var(--stamp)">העוגן היהודי</div>
-<h3 style="font-size:24px;margin-top:4px">{e(c['name'])}</h3>
+<h3 style="font-size:24px;margin-top:4px">{('<a href="%s/chabad/%s/">%s</a>' % (BASE, c["slug"], e(c["name"]))) if c.get("slug") else e(c["name"])}</h3>
 <p class="muted" style="margin:4px 0 0">{e(c.get('rabbi') or '')}{' · ' if c.get('rabbi') else ''}{e(c['addr'])}</p>
 <div class="svc">{svc}</div>
 <div class="item" style="border:0;padding:8px 0 0"><div class="links">{links}</div></div>
@@ -1246,7 +1246,7 @@ def assets():
 INDEXNOW_KEY = "030c7e0f554cf7b5e22898add4a905c3"
 
 def machine(pub=()):
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
@@ -1483,11 +1483,80 @@ def make_en(L="en"):
         open(os.path.join(ROOT, L + "-missing.txt"), "w", encoding="utf-8").write("\n".join(sorted(missing)) + "\n--- data.en.js ---\n" + "\n".join(leftover))
     print(L, "pages:", n)
 
+# ---------- עמוד לכל בית חב״ד / בית כנסת ----------
+def chabad_page(c):
+    d = dname(c["dest"]); slug = c["slug"]
+    X, XE = d["name"], d["en"]
+    nm_he = c["name"]; nm_en, nm_fr = TRL(nm_he, "en"), TRL(nm_he, "fr")
+    full = nm_he if X in nm_he else "%s, %s" % (nm_he, X)
+    full_en = nm_en if XE in nm_en else "%s, %s" % (nm_en, XE)
+    full_fr = nm_fr if XE in nm_fr else "%s, %s" % (nm_fr, XE)
+    h1 = L3("%s %d" % (full, YEAR), "%s %d" % (full_en, YEAR), "%s %d" % (full_fr, YEAR))
+    ttl = L3("%s %d: שבת, אוכל כשר ומלונות קרובים" % (full, YEAR), "%s %d: Shabbat, kosher food and nearby hotels" % (full_en, YEAR), "%s %d : Chabbat, nourriture casher et hôtels proches" % (full_fr, YEAR))
+    L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
+    REG("<0>/</0><2>%s</2>" % nm_he, "<0>/</0><2>%s</2>" % nm_en, "<0>/</0><2>%s</2>" % nm_fr)
+    desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
+    tu = transfer_url(d["slug"])
+    bar = '<div class="bkbar">'
+    bar += f'<a class="btn pri" href="{booking_near(c["lat"], c["lon"])}" {SP}>' + L3("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche") + '</a>'
+    bar += f'<a class="btn sec2 ic ic-flight" {fly_attr(FLY[d["slug"]][0])} {SP}>' + L3("טיסה", "Flight", "Vol") + '</a>'
+    if tu: bar += f'<a class="btn sec2 ic ic-transfer" href="{e(tu)}" {SP}>' + L3("הסעה מהשדה", "Airport transfer", "Transfert aéroport") + '</a>'
+    if YESIM: bar += f'<a class="btn sec2 ic ic-esim" href="{e(YESIM)}" {SP}>eSIM</a>'
+    bar += '</div>'
+    # שאלות ותשובות
+    daily = any("מניין" in sv or "תפילות" in sv for sv in c["services"])
+    meals = any("סעודות שבת" in sv for sv in c["services"])
+    JWh = "בית חב״ד" if "חב״ד" in nm_he else ("בית הלל" if "הלל" in nm_he else "בית הכנסת")
+    JWe = {"בית חב״ד": ("the Chabad house", "le Beth Habad"), "בית הלל": ("Hillel House", "la Maison Hillel"), "בית הכנסת": ("the synagogue", "la synagogue")}[JWh]
+    qs = []
+    qs.append((L3("איך נרשמים לסעודת שבת ב%s?" % nm_he, "How do you sign up for a Shabbat meal at %s?" % nm_en, "Comment s'inscrire au repas de Chabbat à %s ?" % nm_fr),
+               L3("שולחים הודעת וואטסאפ עד יום חמישי, עם מספר הסועדים. בשבתות עמוסות ובחגים נרשמים מוקדם יותר.", "Send a WhatsApp message by Thursday with the number of guests. On busy Shabbatot and holidays, sign up earlier.", "Envoyez un message WhatsApp avant jeudi avec le nombre de personnes. Pour les Chabbats chargés et les fêtes, inscrivez-vous plus tôt.") if meals else
+               L3("כדאי לברר מראש מול %s אם יש ארוחות שבת ומה המחיר." % JWh, "Check in advance with %s whether there are Shabbat meals and what they cost." % JWe[0], "Renseignez-vous à l'avance auprès de %s sur les repas de Chabbat et leur prix." % JWe[1])))
+    qs.append((L3("יש מניין ב%s?" % nm_he, "Is there a minyan at %s?" % nm_en, "Y a-t-il un minyan à %s ?" % nm_fr),
+               L3("כן, יש מניין יומי. את השעות כדאי לבדוק מראש בוואטסאפ.", "Yes, there is a daily minyan. Check the times in advance on WhatsApp.", "Oui, il y a un minyan quotidien. Vérifiez les horaires à l'avance sur WhatsApp.") if daily else
+               L3("יש תפילות בשבת. במהלך השבוע כדאי לתאם מראש בוואטסאפ.", "There are services on Shabbat. On weekdays, coordinate in advance on WhatsApp.", "Il y a des offices le Chabbat. En semaine, organisez-vous à l'avance sur WhatsApp.")))
+    qs.append((L3("יש מקווה ב%s?" % X, "Is there a mikveh in %s?" % XE, "Y a-t-il un mikvé à %s ?" % XE),
+               L3("כן, יש מקווה, בתיאום מראש.", "Yes, there is a mikveh, by appointment.", "Oui, il y a un mikvé, sur rendez-vous.") if (c.get("mikveh") or d.get("mikveh")) else
+               L3("לא ידוע לנו על מקווה ביעד. המקוואות הקרובים נמצאים בבתי חב״ד הגדולים.", "We don't know of a mikveh here. The nearest are at the larger Chabad houses.", "Nous ne connaissons pas de mikvé ici. Les plus proches sont dans les grands Beth Habad.")))
+    qs.append((L3("איפה לישון קרוב ל%s?" % nm_he, "Where to stay near %s?" % nm_en, "Où dormir près de %s ?" % nm_fr),
+               L3("בשבת מרחק הליכה קובע. למטה המלונות שבדקנו ממוינים לפי המרחק, וכפתור לחיפוש כל המלונות עד קילומטר.", "On Shabbat, walking distance is what matters. Below are the hotels we checked, sorted by distance, plus a search for every hotel within a kilometer.", "Le Chabbat, c'est la distance à pied qui compte. Ci-dessous, les hôtels vérifiés triés par distance, et une recherche de tous les hôtels à moins d'un kilomètre.")))
+    qa_html = "".join('<h2>%s</h2>%s' % (e(q), qa(e(a))) for q, a in qs[:3])
+    # מלונות לפי מרחק מהמקום הזה
+    hs = [h for h in P["hotels"] if h["dest"] == d["slug"] and h.get("lat")]
+    hs.sort(key=lambda h: dist_m(h["lat"], h["lon"], c["lat"], c["lon"]))
+    hotels_html = ('<div class="rail">' + "".join(hotel_card(h, d) for h in hs[:8]) + "</div>") if hs else ""
+    others = [x for x in P["chabad"] if x["dest"] == d["slug"] and x is not c]
+    oth = ("<h2>" + L3("עוד בתי כנסת ב%s" % X, "More synagogues in %s" % XE, "Autres synagogues à %s" % XE) + "</h2><ul>" + "".join('<li><a href="%s/chabad/%s/">%s</a></li>' % (BASE, x["slug"], e(x["name"])) for x in others) + "</ul>") if others else ""
+    nf = len(by_dest("food", d["slug"]))
+    food_line = L3("ב%s יש %d מקומות אוכל בתעודה, עם רמת הכשרות של כל אחד." % (X, nf), "%s has %d certified kosher places to eat, each with its kashrut level." % (XE, nf), "%s compte %d adresses certifiées casher, chacune avec son niveau de cacherout." % (XE, nf)) if nf else L3("האוכל הכשר ב%s עובר דרך %s." % (X, JWh), "Kosher food in %s goes through %s." % (XE, JWe[0]), "À %s, la nourriture casher passe par %s." % (XE, JWe[1]))
+    bbox = "%f,%f,%f,%f" % (c["lon"] - .006, c["lat"] - .004, c["lon"] + .006, c["lat"] + .004)
+    osm = f'<iframe title="{e(L3("מפה", "Map", "Carte"))}" loading="lazy" style="width:100%;height:240px;border:1px solid var(--line);border-radius:var(--r);margin-top:12px" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={c["lat"]},{c["lon"]}"></iframe>'
+    body = f"""<div class="wrap">
+<nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/d/{d['slug']}/">{e(X)}</a><span>/</span><b>{e(nm_he)}</b></nav>
+<div class="prose" style="max-width:none"><div class="eyebrow" style="margin-top:10px">{e(X)}</div><h1 style="font-size:36px">{e(h1)}</h1>
+<p class="lead2">{e(desc)}</p></div>
+{bar}
+<div class="dlayout"><div class="dmain">
+<section class="sec">{chabad_block(c, d)}{osm}</section>
+<section class="sec">{qa_html}</section>
+<section class="sec">{shabbat_card(d)}</section>
+<section class="sec" id="hotels"><h2>{e(qs[3][0])}</h2>{qa(e(qs[3][1]), '<a class="btn pri" href="%s" %s>%s</a>' % (booking_near(c["lat"], c["lon"]), SP, L3("כל המלונות עד ק״מ ב-Booking", "All hotels within 1 km on Booking", "Tous les hôtels à moins d'1 km sur Booking")))}{DATEBAR}{hotels_html}</section>
+<section class="sec"><h2>{e(L3("אוכל כשר ב%s" % X, "Kosher food in %s" % XE, "Nourriture casher à %s" % XE))}</h2><p>{e(food_line)}</p><a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
+<section class="sec">{oth}<p><a href="{BASE}/d/{d['slug']}/">{e(L3("המדריך המלא ל%s הכשרה" % X, "The full guide to kosher %s" % XE, "Le guide complet de %s casher" % XE))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p></section>
+<p class="small muted">{e(L3("נבדק לאחרונה", "Last checked", "Dernière vérification"))}: {UPD_HE}</p>
+</div></div></div>"""
+    ld = [{"@context": "https://schema.org", "@type": ["PlaceOfWorship", "Synagogue"], "name": nm_he, "url": URL + "/chabad/%s/" % slug,
+           "address": {"@type": "PostalAddress", "streetAddress": c["addr"], "addressLocality": XE, "addressCountry": "TH"},
+           "geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}, **({"telephone": c["phone"]} if c.get("phone") else {})},
+          faq_ld(qs), breadcrumb([("בית", ""), (X, "d/%s/" % d["slug"]), (nm_he, "chabad/%s/" % slug)])]
+    write("chabad/" + slug, page("chabad/%s/" % slug, ttl, desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
+
 if __name__ == "__main__":
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     assets(); home()
     for d in DESTS: dest_page(d)
+    for c in P["chabad"]: chabad_page(c)
     kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     for L in LANGS: make_en(L)
     n = sum(len(f) for _, _, f in os.walk(OUT))
