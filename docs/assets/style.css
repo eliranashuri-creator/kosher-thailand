@@ -442,3 +442,9 @@ html.a-gray{filter:grayscale(1)}
 .legalbar{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:14px;margin-top:18px;border-top:1px solid var(--line);font-size:13px}
 .legalbar a{color:inherit}.legalbar span{margin-inline-start:auto;opacity:.7}
 .pricel{font-size:12.5px;font-weight:700;color:var(--muted,#5b6b70);margin:2px 0 6px}
+.toc{margin:16px 0 6px}
+.tldr{margin:16px 0 8px;border-inline-start:5px solid var(--pri)}
+.tldr ol{padding-inline-start:20px;margin:8px 0 0}.tldr li{margin:8px 0;line-height:1.65}
+.info h2{scroll-margin-top:80px}
+.info table{display:block;overflow-x:auto}
+@media(min-width:600px){.info table{display:table}}
