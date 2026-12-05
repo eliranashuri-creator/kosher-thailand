@@ -1,4 +1,5 @@
 (function(){
+  var EN=document.documentElement.lang==='en';function T(h,e){return EN?e:h}
   // תפריט נייד
   var mb=document.querySelector('.mbtn'),menu=document.getElementById('menu');
   if(mb&&menu){mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});}
@@ -33,7 +34,7 @@
     e.preventDefault();var q=(document.getElementById('q').value||'').trim().toLowerCase();if(!q)return;
     var hit=(window.KT_DEST||[]).find(function(d){return d.name.indexOf(q)>-1||d.en.toLowerCase().indexOf(q)>-1});
     if(hit)location.href=sf.getAttribute('data-base')+'/d/'+hit.slug+'/';
-    else alert('לא מצאנו יעד בשם הזה. נסו: בנגקוק, קוסמוי, פוקט, צ\'יאנג מאי');
+    else alert(T('לא מצאנו יעד בשם הזה. נסו: בנגקוק, קוסמוי, פוקט, צ\'יאנג מאי','No destination by that name. Try: Bangkok, Koh Samui, Phuket, Chiang Mai'));
   });}
 
   // תאריכים: נבחרים אצלנו ומוצמדים לכל קישור Booking / Agoda, כדי שנקודת החיפוש ליד חב"ד לא תאבד
@@ -64,7 +65,7 @@
       if(ci.value&&(!co.value||co.value<=ci.value)){var t=new Date(ci.value);t.setDate(t.getDate()+3);co.value=t.toISOString().slice(0,10)}
       var v={ci:ci.value,co:co.value,ad:ad.value};setD(v);
       var n=v.ci&&v.co?nights(v.ci,v.co):0;
-      msg.textContent=n>0?('מעולה. כל כפתורי ההזמנה בעמוד ייפתחו על '+n+' לילות, '+v.ad+' מבוגרים, בלי לאבד את המיקום ליד חב"ד.'):'בוחרים כאן תאריכים, וכל כפתורי ההזמנה נפתחים ישר עליהם - בלי לשנות תאריכים באתר ההזמנה ולאבד את המיקום ליד חב"ד.';
+      msg.textContent=n>0?T('מעולה. כל כפתורי ההזמנה בעמוד ייפתחו על '+n+' לילות, '+v.ad+' מבוגרים, בלי לאבד את המיקום ליד חב"ד.','Great. Every booking button on this page will open for '+n+' nights, '+v.ad+' adults, without losing the location near Chabad.'):T('בוחרים כאן תאריכים, וכל כפתורי ההזמנה נפתחים ישר עליהם - בלי לשנות תאריכים באתר ההזמנה ולאבד את המיקום ליד חב"ד.','Pick dates here and every booking button opens right on them - no need to change dates on the booking site and lose the location near Chabad.');
       bar.classList.toggle('set',n>0);
     }
     [ci,co,ad].forEach(function(el){el.addEventListener('change',upd)});upd();
@@ -81,26 +82,27 @@
   function fmt(iso){return iso.slice(11,16)}
   document.querySelectorAll('[data-shabbat]').forEach(function(el){
     var p=el.getAttribute('data-shabbat').split(',');
-    var u='https://www.hebcal.com/shabbat?cfg=json&geo=pos&M=on&lg=he-x-NoNikud&tzid=Asia/Bangkok&latitude='+p[0]+'&longitude='+p[1];
+    var u='https://www.hebcal.com/shabbat?cfg=json&geo=pos&M=on&lg='+T('he-x-NoNikud','s')+'&tzid=Asia/Bangkok&latitude='+p[0]+'&longitude='+p[1];
     fetch(u).then(function(r){return r.json()}).then(function(j){
       var c=j.items.find(function(i){return i.category==='candles'}),h=j.items.find(function(i){return i.category==='havdalah'}),pa=j.items.find(function(i){return i.category==='parashat'});
-      el.querySelector('.sh-par').textContent=pa?(pa.hebrew||pa.title):'';
+      el.querySelector('.sh-par').textContent=pa?(EN?pa.title:(pa.hebrew||pa.title)):'';
       el.querySelector('.sh-in').textContent=c?fmt(c.date):'-';
       el.querySelector('.sh-out').textContent=h?fmt(h.date):'-';
-    }).catch(function(){el.querySelector('.sh-par').textContent='לא הצלחנו לטעון את הזמנים כרגע'});
+    }).catch(function(){el.querySelector('.sh-par').textContent=T('לא הצלחנו לטעון את הזמנים כרגע','Could not load the times right now')});
   });
 })();
 // תפריט נגישות
 (function(){
-  var K='kt_a11y',opts=[['a-big','הגדלת טקסט'],['a-contrast','ניגודיות גבוהה'],['a-links','הדגשת קישורים'],['a-font','גופן קריא'],['a-gray','גווני אפור']];
+  var EN=document.documentElement.lang==='en';function T(h,e){return EN?e:h}
+  var K='kt_a11y',opts=[['a-big',T('הגדלת טקסט','Larger text')],['a-contrast',T('ניגודיות גבוהה','High contrast')],['a-links',T('הדגשת קישורים','Highlight links')],['a-font',T('גופן קריא','Readable font')],['a-gray',T('גווני אפור','Grayscale')]];
   function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
   function set(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
   var on=get();on.forEach(function(c){document.documentElement.classList.add(c)});
-  var b=document.createElement('button');b.className='a11y-btn no-print';b.setAttribute('aria-label','תפריט נגישות');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','a11ypan');
+  var b=document.createElement('button');b.className='a11y-btn no-print';b.setAttribute('aria-label',T('תפריט נגישות','Accessibility menu'));b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','a11ypan');
   b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5m0 0l-3 6m3-6l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  var p=document.createElement('div');p.className='a11y-pan no-print';p.id='a11ypan';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','הגדרות נגישות');
-  var h='<h2>נגישות</h2>';opts.forEach(function(o){h+='<button type="button" data-a="'+o[0]+'" aria-pressed="'+(on.indexOf(o[0])>-1)+'">'+o[1]+'</button>'});
-  h+='<button type="button" data-a="reset">איפוס</button><a href="/accessibility/">הצהרת נגישות</a>';p.innerHTML=h;
+  var p=document.createElement('div');p.className='a11y-pan no-print';p.id='a11ypan';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label',T('הגדרות נגישות','Accessibility settings'));
+  var h='<h2>'+T('נגישות','Accessibility')+'</h2>';opts.forEach(function(o){h+='<button type="button" data-a="'+o[0]+'" aria-pressed="'+(on.indexOf(o[0])>-1)+'">'+o[1]+'</button>'});
+  h+='<button type="button" data-a="reset">'+T('איפוס','Reset')+'</button><a href="'+T('/accessibility/','/en/accessibility/')+'">'+T('הצהרת נגישות','Accessibility statement')+'</a>';p.innerHTML=h;
   document.body.appendChild(b);document.body.appendChild(p);
   b.addEventListener('click',function(){p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.querySelector('button').focus()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});

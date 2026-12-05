@@ -19,7 +19,7 @@ h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;font-weight:700}
 .eyebrow{font-size:12px;letter-spacing:.5px;font-weight:600;color:var(--pri);margin-bottom:4px}
 .muted{color:var(--muted)}
 .small{font-size:13px;margin:0}
-.skip{position:absolute;right:-999px}.skip:focus{right:10px;top:10px;background:#fff;padding:8px;z-index:99}
+.skip{position:absolute;inset-inline-start:-9999px}.skip:focus{inset-inline-start:10px;top:10px;background:#fff;padding:8px;z-index:99}
 
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
@@ -458,3 +458,9 @@ html.a-gray{filter:grayscale(1)}
 .walink{display:inline-flex;align-items:center;gap:5px}
 .waic{flex:none;vertical-align:middle}
 .wabtn{display:inline-flex;align-items:center;gap:8px}.wabtn .waic{background:#fff;border-radius:50%;padding:1px}
+/* language switch + LTR */
+.topend{display:flex;align-items:center;gap:8px}
+.langsw{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink2);background:var(--card);border-radius:var(--pill);padding:8px 12px;box-shadow:var(--sh);line-height:1}
+.langsw:hover{color:var(--pri)}
+[dir=ltr] .tagl,[dir=ltr] .prose{text-align:left}
+[dir=ltr] .apphead .iconbtn:first-child svg{transform:scaleX(-1)}
