@@ -7,7 +7,7 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 ## Destinations
 - [Koh Samui / קוסמוי](https://kohsher.com/d/koh-samui/): 23 certified food places, 1 Chabad/community, 9 hotels reviewed.
 - [Bangkok / בנגקוק](https://kohsher.com/d/bangkok/): 4 certified food places, 3 Chabad/community, 6 hotels reviewed.
-- [Phuket / פוקט](https://kohsher.com/d/phuket/): 8 certified food places, 1 Chabad/community, 5 hotels reviewed.
+- [Phuket / פוקט](https://kohsher.com/d/phuket/): 8 certified food places, 1 Chabad/community, 4 hotels reviewed.
 - [Chiang Mai / צ'יאנג מאי](https://kohsher.com/d/chiang-mai/): 1 certified food places, 1 Chabad/community, 4 hotels reviewed.
 - [Koh Phangan / קופנגן](https://kohsher.com/d/koh-phangan/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.
 - [Pai / פאי](https://kohsher.com/d/pai/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.

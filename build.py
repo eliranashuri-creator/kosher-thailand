@@ -8,6 +8,7 @@ OUT = os.path.join(ROOT, "docs")
 CFG = json.load(open(os.path.join(ROOT, "data/config.json"), encoding="utf-8"))
 DESTS = json.load(open(os.path.join(ROOT, "data/destinations.json"), encoding="utf-8"))
 P = json.load(open(os.path.join(ROOT, "data/places.json"), encoding="utf-8"))
+P["hotels"] = [h for h in P["hotels"] if h.get("booking_slug")]  # עובדים רק עם Booking
 AREAS = json.load(open(os.path.join(ROOT, "data/areas.json"), encoding="utf-8"))
 BASE = CFG["base_path"].rstrip("/")
 URL = CFG["base_url"].rstrip("/")
@@ -323,8 +324,7 @@ def hotel_card(h, dest):
     fit = '<div class="meta" style="margin-top:6px;font-weight:700;color:var(--mehadrin)">%s</div>' % e(h["fit"]) if h.get("fit") else ""
     btns = ""
     nm = e(h["name"])
-    if h.get("booking_slug"): btns += '<a class="btn pri" href="%s" %s aria-label="מחירים וזמינות של %s ב-Booking">Booking</a>' % (booking_hotel(h["booking_slug"]), SP, nm)
-    if h.get("agoda_id"): btns += '<a class="btn sec2" href="%s" %s%s aria-label="מחירים וזמינות של %s ב-Agoda">Agoda</a>' % (aff_wrap(agoda_hotel(h["agoda_id"], h.get("agoda_path"))), SP, aff_data(agoda_hotel(h["agoda_id"], h.get("agoda_path"))), nm)
+    if h.get("booking_slug"): btns += '<a class="btn pri block" href="%s" %s aria-label="מחירים וזמינות של %s ב-Booking">מחירים וזמינות ב-<bdi>Booking</bdi></a>' % (booking_hotel(h["booking_slug"]), SP, nm)
     ar = AREAS.get(h.get("area") or "")
     if h.get("photo"):
         ph = '<div class="hph"><img src="%s" alt="%s" loading="lazy"></div>' % (e(h["photo"]), e(h["name"]))
@@ -337,7 +337,7 @@ def hotel_card(h, dest):
 <div><span class="walk">{e(walk_label(h))}</span> <span class="meta muted" style="font-size:13px">{e(h['tier'])}</span></div>
 <h3>{e(h['name'])}</h3><div class="meta muted" style="font-size:12.5px;margin-top:2px">{e(walk_from(h))}</div>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
-{('<p class="small muted" style="margin:0 0 8px">' + e(h['flag']) + '</p>') if h.get('flag') else ''}<div class="pricel">מחירים וזמינות למלון הזה:</div><div class="two">{btns}</div>
+{('<p class="small muted" style="margin:0 0 8px">' + e(h['flag']) + '</p>') if h.get('flag') else ''}{btns}
 </article>"""
 
 def shabbat_card(d):
@@ -420,14 +420,14 @@ def dest_page(d):
         short = c["name"].split(" (")[0]
         hotels_html += f"""<div class="panel" style="margin-top:12px"><h3 style="font-size:18px">כל המלונות עד ק״מ מ{e(short)}</h3>
 <p style="margin:6px 0 12px">החיפוש נפתח בנקודה המדויקת של {e(short)}, מסונן לעד קילומטר הליכה וממוין מהקרוב לרחוק. בשבת, מרחק הליכה הוא מה שקובע.</p>
-<a class="btn pri block" href="{booking_near(c['lat'], c['lon'])}" {SP}>למלונות הקרובים ב-Booking</a></div>"""
+<a class="btn pri block" href="{booking_near(c['lat'], c['lon'])}" {SP}>למלונות הקרובים ב-<bdi>Booking</bdi></a></div>"""
 
     frm = FROM[slug]
     to = d["en"]
     getting = f"""<p>{e(d['getting'])}</p>"""
     if frm != to:
-        getting += f'<a class="btn sec2" href="{twelvego(frm, to)}" {SP}>כרטיסים מ{e(FROM_HE[frm])} ל{e(d["name"])} ב-12Go</a>'
-    getting += f' <a class="btn sec2" href="{klook("airport transfer " + to)}" {SP} style="margin-top:8px">הסעה מהשדה ב-Klook</a>'
+        getting += f'<a class="btn sec2" href="{twelvego(frm, to)}" {SP}>כרטיסים מ{e(FROM_HE[frm])} ל{e(d["name"])} ב-<bdi>12Go</bdi></a>'
+    getting += f' <a class="btn sec2" href="{klook("airport transfer " + to)}" {SP} style="margin-top:8px">הסעה מהשדה ב-<bdi>Klook</bdi></a>'
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
@@ -498,7 +498,7 @@ def dest_page(d):
             "@type": "LodgingBusiness", "name": h["name"], "description": h["info"],
             "address": {"@type": "PostalAddress", "addressLocality": d["en"], "addressCountry": "TH"},
             **({"geo": {"@type": "GeoCoordinates", "latitude": h["lat"], "longitude": h["lon"]}} if h.get("lat") else {}),
-            "url": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else agoda_hotel(h["agoda_id"], h.get("agoda_path"))}} for i, h in enumerate(hotels)],
+            "url": booking_hotel(h["booking_slug"])}} for i, h in enumerate(hotels)],
     }, faq_ld(G["faq"]), breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
     desc = ("אוכל כשר ב%s: בית חב״ד, %d מקומות בתעודה עם רמת הכשרות, זמני שבת, איפה לישון ליד חב״ד ושאלות נפוצות." % (d["name"], len(food))) if food else ("%s כשר: בית חב״ד, סעודות שבת, זמני שבת, איפה לישון ליד חב״ד ושאלות נפוצות." % d["name"])
     write("d/" + slug, page("d/%s/" % slug, "%s כשר: חב״ד, מסעדות ומלונות" % d["name"], desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
@@ -788,7 +788,7 @@ def about():
 <h2>איך המידע נאסף</h2>
 <p>ממקורות פומביים: אתרי בתי חב״ד, רשימות גופי הכשרות, אתרי המסעדות והמלונות, וממטיילים ובעלי מקומות. ליד כל עמוד מופיע מתי נבדק לאחרונה. מצאתם טעות? <a href="{BASE}/join/#report">ספרו לנו</a>.</p>
 <h2>גילוי נאות</h2>
-<p>חלק מהקישורים למלונות, אטרקציות והסעות (Booking, Agoda, Klook, GetYourGuide, 12Go) הם קישורי שותפים. אם תזמינו דרכם, נקבל עמלה קטנה, בלי תוספת מחיר עבורכם. העמלות לא משפיעות על הסימון של רמת הכשרות, ורישום המקומות באתר חינם.</p>
+<p>חלק מהקישורים למלונות, אטרקציות והסעות (Booking, Klook, GetYourGuide, 12Go) הם קישורי שותפים. אם תזמינו דרכם, נקבל עמלה קטנה, בלי תוספת מחיר עבורכם. העמלות לא משפיעות על הסימון של רמת הכשרות, ורישום המקומות באתר חינם.</p>
 <h2>קרדיטים לתמונות</h2>
 <p>התמונות מוויקישיתוף (Wikimedia Commons), ברישיונות Creative Commons:</p>
 <ul style="font-size:14px">{cred}</ul>
@@ -821,7 +821,7 @@ def accessibility():
 <h2>מגבלות ידועות</h2>
 <ul>
 <li>מפת האזורים בעמוד הבית היא איור. כל היעדים שמופיעים בה זמינים גם כקישורי טקסט ברשימת היעדים ובתפריט.</li>
-<li>מפות OpenStreetMap משובצות, אתרי הזמנה (Booking, Agoda, Klook, GetYourGuide, 12Go) וזמני שבת מ-Hebcal מגיעים מצדדים שלישיים, ורמת הנגישות שלהם באחריותם.</li>
+<li>מפות OpenStreetMap משובצות, אתרי הזמנה (Booking, Klook, GetYourGuide, 12Go) וזמני שבת מ-Hebcal מגיעים מצדדים שלישיים, ורמת הנגישות שלהם באחריותם.</li>
 <li>קובץ ה-PDF של "המדריך שלי" נוצר אוטומטית בדפדפן, וייתכן שלא יהיה נגיש במלואו לקוראי מסך. כל התוכן שבו מופיע גם בעמודי האתר.</li>
 </ul>
 <h2>נתקלתם בבעיה?</h2>
@@ -847,7 +847,7 @@ def privacy():
 <h2>שירותים חיצוניים בעמודים</h2>
 <p>כדי להציג את האתר אנחנו טוענים תוכן משירותים חיצוניים, ולכן הדפדפן שלכם פונה אליהם ישירות ומעביר להם כתובת IP: Google Fonts (גופן), Wikimedia Commons (תמונות), OpenStreetMap (מפות), Hebcal (זמני שבת, לפי מיקום היעד ולא לפי המיקום שלכם) ו-cdnjs (ספריות להפקת ה-PDF). לכל אחד מהם מדיניות פרטיות משלו.</p>
 <h2>קישורי שותפים</h2>
-<p>חלק מהקישורים מובילים ל-Booking, Agoda, Klook, GetYourGuide ו-12Go, ואנחנו עשויים לקבל עמלה על הזמנה. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות (cookies) כדי לשייך את ההזמנה אלינו. קישורי Agoda עוברים דרך רשת השותפים CJ (Commission Junction), שמשתמשת בעוגיות ובקוד מעקב לאותה מטרה. אפשר לחסום או למחוק עוגיות בהגדרות הדפדפן, ולקרוא עוד ב<a href="https://www.cj.com/legal/privacy-policy-services" target="_blank" rel="noopener">מדיניות הפרטיות של CJ</a>. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.</p>
+<p>חלק מהקישורים מובילים ל-Booking, Klook, GetYourGuide ו-12Go, ואנחנו עשויים לקבל עמלה על הזמנה. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות (cookies) כדי לשייך את ההזמנה אלינו. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.</p>
 <h2>הזכויות שלכם</h2>
 <p>לפי חוק הגנת הפרטיות, התשמ״א-1981, אתם יכולים לבקש לעיין במידע שנשמר עליכם אצלנו, לתקן אותו או למחוק אותו. כתבו לנו ל-{MAILA} ונטפל בבקשה.</p>
 <h2>אבטחה ושמירה</h2>
@@ -1004,7 +1004,7 @@ def assets():
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
         "site": URL, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
-                    "booking": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else aff_wrap(agoda_hotel(h["agoda_id"], h.get("agoda_path")))} for h in P["hotels"]],
+                    "booking": booking_hotel(h["booking_slug"])} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
