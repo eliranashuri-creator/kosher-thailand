@@ -211,6 +211,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}">
+<script defer src="{BASE}/assets/t.js?v={ASSET_V}"></script>
 <link rel="alternate" type="text/plain" title="LLM summary" href="{BASE}/llms.txt">
 {ROBOTS}
 <link rel="alternate" hreflang="he" href="{e(canon)}"><link rel="alternate" hreflang="x-default" href="{e(canon)}">
@@ -846,7 +847,7 @@ def accessibility():
 def privacy():
     body = f"""<div class="wrap prose legal">
 <div class="eyebrow" style="margin-top:10px">פרטיות</div><h1 style="font-size:40px">מדיניות פרטיות</h1>
-<p style="font-size:19px">בקצרה: אנחנו לא מבקשים מכם להירשם, לא שומרים פרטים אישיים על השרת ולא מוכרים מידע. הנה הפירוט המלא.</p>
+<p style="font-size:19px">בקצרה: אנחנו לא מבקשים מכם להירשם, לא שומרים פרטים אישיים, לא משתמשים בעוגיות ולא מוכרים מידע. אוספים רק סטטיסטיקה אנונימית על השימוש באתר. הנה הפירוט המלא.</p>
 <h2>מי אנחנו</h2>
 <p>KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד, שמופעל על ידי {e(CFG.get('operator', ''))}. בכל שאלה על פרטיות אפשר לפנות אלינו בכתובת {MAILA}.</p>
 <h2>מה נשמר אצלכם בדפדפן</h2>
@@ -855,8 +856,10 @@ def privacy():
 <ul>
 <li><b>פנייה במייל או בטופס:</b> אם תכתבו לנו או תמלאו טופס הוספת מקום או דיווח, נקבל את מה שכתבתם, כולל שם ופרטי קשר אם מסרתם. נשתמש בזה רק כדי לטפל בפנייה ולעדכן את האתר. מסירת המידע אינה חובה חוקית, אבל בלעדיו לא נוכל לחזור אליכם.</li>
 <li><b>נתוני גלישה טכניים:</b> האתר מאוחסן ב-GitHub Pages ומוגש דרך Cloudflare. כמו כל אתר, השרתים שלהם רושמים נתונים טכניים כמו כתובת IP וסוג דפדפן, לצורכי אבטחה ותפעול.</li>
-<li><b>סטטיסטיקה:</b> אנחנו לא משתמשים כרגע בכלי מעקב או פרסום. אם נוסיף כלי סטטיסטיקה, נעדכן כאן.</li>
+<li><b>סטטיסטיקת שימוש אנונימית:</b> כדי להבין אילו עמודים שימושיים, האתר אוסף סטטיסטיקה אנונימית: צפיות בעמודים, לחיצות על כפתורים ולחיצות על קישורים יוצאים לאתרי הזמנה. לא משתמשים בעוגיות, לא שומרים כתובת IP ולא אוספים שום דבר שמקלידים באתר. כדי לחבר צפיות של אותו ביקור, נשמר בדפדפן מזהה אקראי זמני שנמחק כשסוגרים את הלשונית. הנתונים נשמרים בשרת של Cloudflare עד 13 חודשים, ואז נמחקים. לא משתמשים בכלי פרסום או במעקב חוצה אתרים.</li>
 </ul>
+<h2 lang="en" dir="ltr" style="text-align:left">Anonymous usage statistics (English)</h2>
+<p lang="en" dir="ltr" style="text-align:left">To understand which pages are useful, the site collects anonymous statistics: page views, button clicks and clicks on outbound links to booking sites. We use no cookies, store no IP addresses and collect nothing you type. A temporary random ID is kept in your browser's session storage to group views from the same visit and is deleted when you close the tab. The data is stored on a Cloudflare server for up to 13 months and then deleted. We use no advertising or cross-site tracking.</p>
 <h2>שירותים חיצוניים בעמודים</h2>
 <p>כדי להציג את האתר אנחנו טוענים תוכן משירותים חיצוניים, ולכן הדפדפן שלכם פונה אליהם ישירות ומעביר להם כתובת IP: Google Fonts (גופן), Wikimedia Commons (תמונות), OpenStreetMap (מפות), Hebcal (זמני שבת, לפי מיקום היעד ולא לפי המיקום שלכם) ו-cdnjs (ספריות להפקת ה-PDF). לכל אחד מהם מדיניות פרטיות משלו.</p>
 <h2>קישורי שותפים</h2>
@@ -869,7 +872,7 @@ def privacy():
 <p>אם נשנה את המדיניות, הגרסה העדכנית תופיע כאן עם תאריך העדכון.</p>
 <p class="muted">עודכן ב-{UPD_HE}.</p>
 </div>"""
-    write("privacy", page("privacy/", "מדיניות פרטיות", "מדיניות הפרטיות של KohSher: בלי הרשמה ובלי מעקב, מה נשמר בדפדפן, שירותים חיצוניים, קישורי שותפים והזכויות שלכם.", body, active=""))
+    write("privacy", page("privacy/", "מדיניות פרטיות", "מדיניות הפרטיות של KohSher: בלי הרשמה ובלי עוגיות, סטטיסטיקה אנונימית בלבד, מה נשמר בדפדפן, שירותים חיצוניים, קישורי שותפים והזכויות שלכם.", body, active=""))
 
 def terms():
     body = f"""<div class="wrap prose legal">
@@ -1008,7 +1011,7 @@ def notfound():
 # ---------- assets & machine files ----------
 def assets():
     a = os.path.join(OUT, "assets"); os.makedirs(a, exist_ok=True)
-    for f in ["style.css", "app.js", "guide.js"]:
+    for f in ["style.css", "app.js", "guide.js", "t.js"]:
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(a, f))
     region_name = {r: REGIONS[r]["name"] for r in REGIONS}
     data = {
