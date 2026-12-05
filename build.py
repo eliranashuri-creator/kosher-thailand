@@ -84,6 +84,12 @@ def agoda_hotel(hid, path=None):
         return u + ("&cid=" + AFF["agoda_cid"] if AFF["agoda_cid"] else "")
     u = "https://www.agoda.com/he-il/partners/partnersearch.aspx?hid=%d" % hid
     return u + ("&cid=" + AFF["agoda_cid"] if AFF["agoda_cid"] else "")
+def aff_wrap(u):
+    """עוטף קישור Agoda בתבנית CJ כשהיא מוגדרת."""
+    w = AFF.get("agoda_wrap")
+    return w.replace("{url}", quote_plus(u)) if w and "agoda.com" in u else u
+def aff_data(u):
+    return (' data-raw="%s" data-wrap="%s"' % (e(u), e(AFF["agoda_wrap"]))) if AFF.get("agoda_wrap") and "agoda.com" in u else ""
 def booking_near(lat, lon, meters=1000):
     """חיפוש Booking סביב נקודה מדויקת, מסונן לרדיוס וממוין לפי מרחק."""
     u = ("https://www.booking.com/searchresults.he.html?dest_type=latlong&latitude=%.6f&longitude=%.6f"
@@ -309,7 +315,7 @@ def hotel_card(h, dest):
     btns = ""
     nm = e(h["name"])
     if h.get("booking_slug"): btns += '<a class="btn pri" href="%s" %s aria-label="מחירים וזמינות של %s ב-Booking">Booking</a>' % (booking_hotel(h["booking_slug"]), SP, nm)
-    if h.get("agoda_id"): btns += '<a class="btn sec2" href="%s" %s aria-label="מחירים וזמינות של %s ב-Agoda">Agoda</a>' % (agoda_hotel(h["agoda_id"], h.get("agoda_path")), SP, nm)
+    if h.get("agoda_id"): btns += '<a class="btn sec2" href="%s" %s%s aria-label="מחירים וזמינות של %s ב-Agoda">Agoda</a>' % (aff_wrap(agoda_hotel(h["agoda_id"], h.get("agoda_path"))), SP, aff_data(agoda_hotel(h["agoda_id"], h.get("agoda_path"))), nm)
     ar = AREAS.get(h.get("area") or "")
     if h.get("photo"):
         ph = '<div class="hph"><img src="%s" alt="%s" loading="lazy"></div>' % (e(h["photo"]), e(h["name"]))
@@ -970,7 +976,7 @@ def assets():
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours"]} for f in P["food"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
         "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
-                    "booking": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else agoda_hotel(h["agoda_id"], h.get("agoda_path"))} for h in P["hotels"]],
+                    "booking": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else aff_wrap(agoda_hotel(h["agoda_id"], h.get("agoda_path")))} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)

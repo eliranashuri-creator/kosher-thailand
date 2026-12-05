@@ -9,7 +9,9 @@
     "agoda_cid": "",
     "klook_aid": "",
     "gyg_partner_id": "",
-    "twelvego_z": ""
+    "twelvego_z": "",
+    "agoda_wrap": "",
+    "_note": "agoda_wrap: CJ deep link template with {url}, e.g. https://www.dpbolvw.net/click-PID-AID?url={url}. When set, Agoda links are wrapped and dates are applied to the inner URL."
   },
   "forms": {
     "join": "",

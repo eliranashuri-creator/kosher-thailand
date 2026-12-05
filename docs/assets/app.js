@@ -70,8 +70,11 @@
     [ci,co,ad].forEach(function(el){el.addEventListener('change',upd)});upd();
   });
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="booking.com"],a[href*="agoda.com"]');
-    if(a){a.href=window.KT_withDates(a.href)}
+    var a=e.target.closest&&e.target.closest('a[href*="booking.com"],a[href*="agoda.com"],a[data-raw]');
+    if(!a)return;
+    var raw=a.getAttribute('data-raw');
+    if(raw){a.href=a.getAttribute('data-wrap').replace('{url}',encodeURIComponent(window.KT_withDates(raw)))}
+    else{a.href=window.KT_withDates(a.href)}
   },true);
 
   // זמני שבת מ-Hebcal
