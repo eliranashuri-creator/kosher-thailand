@@ -93,7 +93,6 @@
 "KohSher | כל מה שכשר בתאילנד, במקום אחד": "KohSher | Everything kosher in Thailand, in one place",
 "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, {n0} מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד.": "The guide for kosher travelers in Thailand: every Chabad house, {n0} certified restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad in Bangkok, Koh Samui, Phuket, Chiang Mai and more.",
 "סירת לונגטייל בחוף ריילי, קראבי": "Longtail boat on Railay Beach, Krabi",
-"לאן נוסעים? בנגקוק, קוסמוי, פאי...": "Where to? Bangkok, Koh Samui, Pai...",
 "חוף צ'אוונג נוי בקוסמוי": "Chaweng Noi Beach, Koh Samui",
 "שקיעה מעל מקדש וואט ארון בבנגקוק": "Sunset over Wat Arun, Bangkok",
 "סירות זנב ארוך בחוף פטונג בפוקט": "Longtail boats on Patong Beach, Phuket",
@@ -1649,5 +1648,6 @@
 "<0>עכשיו בצ'יאנג מאי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>Now in Chiang Mai</0><2>--:--</2><4>Thailand time</4>",
 "<0>עכשיו בקוסמוי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>Now in Koh Samui</0><2>--:--</2><4>Thailand time</4>",
 "<0>עכשיו בקופנגן</0><2>--:--</2><4>שעון תאילנד</4>": "<0>Now in Koh Phangan</0><2>--:--</2><4>Thailand time</4>",
-"<0>עכשיו בקראבי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>Now in Krabi</0><2>--:--</2><4>Thailand time</4>"
+"<0>עכשיו בקראבי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>Now in Krabi</0><2>--:--</2><4>Thailand time</4>",
+"לאן? קוסמוי, פאי...": "Where? Samui, Pai..."
 }

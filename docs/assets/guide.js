@@ -16,7 +16,7 @@
     function fix(){if(s.value){en.min=s.value;if(!en.value||en.value<s.value){var t=new Date(s.value);t.setDate(t.getDate()+7);en.value=t.toISOString().slice(0,10)}}}
     s.addEventListener('change',fix);en.addEventListener('change',function(){if(s.value&&en.value&&en.value<s.value)en.value=s.value});})();
   var ICO={pin:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',wa:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>',tel:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'};
-  function btn(u,t,cls,ic){return '<a class="gb '+(cls||'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+(ic?ICO[ic]:'')+'<span>'+t+'</span></a>'}
+  function btn(u,t,cls,ic){return '<a class="gb '+(cls||'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+(ic?ICO[ic]:'')+(/^\+?[\d\s()-]{7,}$/.test(t)?'<span dir="ltr" style="direction:ltr;unicode-bidi:isolate">':'<span>')+t+'</span></a>'}
   function fdate(iso){var d=new Date(iso.slice(0,10)+'T12:00:00');return d.toLocaleDateString(FRL?'fr-FR':EN?'en-GB':'he-IL',{day:'numeric',month:'numeric'})}
   function lvcls(l){return l==='mehadrin'?'m':l==='igud'?'i':'v'}
   var STATE=null;
@@ -45,7 +45,7 @@
   function brand(){return '<div class="gbrand"><a href="'+SITE+'" target="_blank" rel="noopener"><img src="'+LOGO+'" alt="KohSher" width="178" height="40"></a><a class="gsite" href="'+SITE+'" target="_blank" rel="noopener">kohsher.com ←</a></div>'}
   var SUP=T('KohSher הוא אתר עצמאי וחינמי. הזמנה דרך הקישורים בחוברת מזכה אותנו בעמלה קטנה מהספק, והמחיר שלכם נשאר אותו מחיר. כך אנחנו ממשיכים לבדוק ולעדכן את המידע.','KohSher is an independent, free site. Booking through the links in this booklet earns us a small commission from the provider, and your price stays the same. That is how we keep the information checked and updated.','KohSher est un site indépendant et gratuit. Réserver via les liens de ce livret nous rapporte une petite commission du fournisseur, et votre prix reste le même. C\'est ainsi que nous continuons à vérifier et mettre à jour les informations.');
   function shabbatItems(cal){return cal.filter(function(x){return x.category==='candles'||x.category==='havdalah'||x.category==='holiday'||x.category==='parashat'})}
-  function evName(x){return EN?x.title:(x.hebrew||x.title)}
+  function evName(x){return EN?String(x.title||'').replace(/\s*:\s*\d{1,2}[:h]\d{2}\s*([ap]m)?\s*$/i,''):(x.hebrew||x.title)}
 
   // ---------- גרסת מסך (נייד/מחשב) ----------
   function renderScreen(st,R){
@@ -62,17 +62,17 @@
       var items=shabbatItems(R.cals[i]);
       h+='<section class="gdest" id="g-'+d.slug+'"><div class="ghero" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(4,33,46,.85)),url(\''+esc(d.img)+'\')"><span>'+esc(d.regionName)+'</span><h3>'+esc(d.name)+'</h3></div>';
       ch.forEach(function(c){var w=wa(c.phone);
-        h+='<div class="gcard"><div class="gk">'+T('בית חב״ד ובית כנסת','Chabad and synagogue','Beth Habad et synagogue')+'</div><h4>'+esc(c.name)+'</h4><p class="gm">'+esc(c.rabbi||'')+(c.rabbi?' · ':'')+esc(c.addr)+'</p><div class="gtags">'+c.services.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div><div class="gbtns">'+btn(nav(c.name+' '+c.addr+' '+d.en),T('ניווט','Directions','Itinéraire'),'',"pin")+(w?btn(w,T('וואטסאפ','WhatsApp','WhatsApp'),'wa',"wa"):'')+(c.phone?btn('tel:'+digits(c.phone),c.phone,'',"tel"):'')+'</div></div>'});
+        h+='<div class="gcard"><div class="gk">'+T('בית חב״ד ובית כנסת','Chabad and synagogue','Beth Habad et synagogue')+'</div><h4>'+esc(c.name)+'</h4><p class="gm">'+esc(c.rabbi||'')+(c.rabbi?' · ':'')+'<bdi dir=\"ltr\" style=\"unicode-bidi:isolate;direction:ltr\">'+esc(c.addr)+'</bdi>'+'</p><div class="gtags">'+c.services.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div><div class="gbtns">'+btn(nav(c.name+' '+c.addr+' '+d.en),T('ניווט','Directions','Itinéraire'),'',"pin")+(w?btn(w,T('וואטסאפ','WhatsApp','WhatsApp'),'wa',"wa"):'')+(c.phone?btn('tel:'+digits(c.phone),c.phone,'',"tel"):'')+'</div></div>'});
       if(items.length){h+='<div class="gcard"><div class="gk">'+T('שבתות וחגים בזמן שלכם כאן','Shabbat and holidays during your stay','Chabbat et fêtes pendant votre séjour')+'</div><ul class="gtl">'+items.map(function(x){return '<li><b>'+esc(fdate(x.date))+'</b><span>'+esc(evName(x))+(x.date.length>10?' · '+x.date.slice(11,16):'')+'</span></li>'}).join('')+'</ul></div>'}
       if(ht.length){h+='<h4 class="gsh">'+T('מלונות ליד חב״ד','Hotels near Chabad','Hôtels près du Beth Habad')+'</h4><div class="grail">';ht.forEach(function(x){var bu=window.KT_withDates?KT_withDates(x.booking,{ci:st.start,co:st.end,ad:2}):x.booking;
         h+='<div class="gcard gimg">'+(x.img?'<div class="gph" style="background-image:url(\''+esc(x.img)+'\')"></div>':'')+'<div class="gin"><h4>'+esc(x.name)+'</h4><p class="gm">'+esc(x.tier)+' · '+esc(x.walk)+'</p>'+(x.info?'<p class="gfit">'+esc(x.info)+'</p>':'')+'<div class="gbtns">'+btn(bu,T('מחירים והזמנה','Prices and booking','Prix et réservation'),'pri')+'</div></div></div>'});h+='</div>'}
       if(food.length){h+='<h4 class="gsh">'+T('אוכל כשר','Kosher food','Nourriture casher')+'</h4><div class="ggrid">';food.forEach(function(f){var w=wa(f.phone);
         h+='<div class="gcard gsm"><div class="grow"><h4>'+esc(f.name)+'</h4><span class="glv '+lvcls(f.level)+'">'+esc(LV[f.level]||'')+'</span></div><p class="gm">'+esc(f.kind)+(f.hours?' · '+esc(f.hours):'')+'</p><div class="gbtns">'+btn(nav(f.name+' '+(f.addr||'')+' Thailand'),T('ניווט','Directions','Itinéraire'),'sm',"pin")+(w?btn(w,'WhatsApp','sm wa',"wa"):(f.phone?btn('tel:'+digits(f.phone),f.phone,'sm',"tel"):''))+'</div></div>'});h+='</div>'}
-      if(shp.length){h+='<h4 class="gsh">'+T('חנויות וסופרים','Shops and supermarkets','Épiceries et supermarchés')+'</h4><div class="ggrid">';shp.forEach(function(f){h+='<div class="gcard gsm"><h4>'+esc(f.name)+'</h4><p class="gm">'+esc(f.kind)+' · '+esc(f.addr||'')+'</p><div class="gbtns">'+btn(nav(f.name+' '+(f.addr||'')+' Thailand'),T('ניווט','Directions','Itinéraire'),'sm',"pin")+'</div></div>'});h+='</div>'}
+      if(shp.length){h+='<h4 class="gsh">'+T('חנויות וסופרים','Shops and supermarkets','Épiceries et supermarchés')+'</h4><div class="ggrid">';shp.forEach(function(f){h+='<div class="gcard gsm"><h4>'+esc(f.name)+'</h4><p class="gm">'+esc(f.kind)+(f.addr?' · <bdi dir="ltr" style="unicode-bidi:isolate;direction:ltr">'+esc(f.addr)+'</bdi>':'')+'</p><div class="gbtns">'+btn(nav(f.name+' '+(f.addr||'')+' Thailand'),T('ניווט','Directions','Itinéraire'),'sm',"pin")+'</div></div>'});h+='</div>'}
       if(at.length){h+='<h4 class="gsh">'+T('אטרקציות','Attractions','Attractions')+'</h4><div class="grail">';at.forEach(function(x){
         h+='<div class="gcard gimg">'+(x.img?'<div class="gph" style="background-image:url(\''+esc(x.img)+'\')"></div>':'')+'<div class="gin"><h4>'+esc(x.name)+'</h4>'+(x.time?'<p class="gm">'+esc(x.time)+'</p>':'')+(x.tip?'<p class="gfit">'+esc(x.tip)+'</p>':'')+'<div class="gbtns">'+btn(x.url,x.bk?T('כרטיסים והזמנה','Tickets and booking','Billets et réservation'):T('סיורים ב-Klook','Tours on Klook','Visites sur Klook'),x.bk?'pri':'')+'</div></div></div>'});h+='</div>'}
       var ku=kitUrls(d,st);if(ku.length){h+='<div class="gcard"><div class="gk">'+T('להזמין את הדרך','Book the journey','Réserver le trajet')+'</div><div class="gbtns">'+ku.map(function(k){return btn(k[0],k[1])}).join('')+'</div></div>'}
-      h+='<p class="glink">'+btn(d.url,T('כל המידע המעודכן על '+d.name,'All the latest on '+d.name,'Toutes les infos sur '+d.name),'alt')+'</p></section>';
+      h+='<div class="gbtns glink">'+btn(d.url,T('כל המידע המעודכן על '+d.name,'All the latest on '+d.name,'Toutes les infos sur '+d.name),'alt')+'</div></section>';
     });
     h+='<div class="gcard"><div class="gk">'+T('משפטים שימושיים','Useful phrases','Phrases utiles')+'</div><p>'+T('להראות למוכר בשוק או בדוכן:','Show this at a market or food stall:','À montrer au marché ou à un stand :')+'</p><p class="gthai">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู</p><p class="gm">'+T('בלי בשר, בלי רוטב דגים, בלי חזיר','No meat, no fish sauce, no pork','Sans viande, sans sauce de poisson, sans porc')+'</p></div>';
     h+='<div class="gcard gend"><img src="'+LOGO+'" alt="KohSher" width="214" height="48"><p>'+T('כל המידע מתעדכן באתר: מסעדות חדשות, זמני שבת, מלונות ליד חב״ד ועוד.','Everything is kept up to date on the site: new restaurants, Shabbat times, hotels near Chabad and more.','Tout est mis à jour sur le site : nouveaux restaurants, horaires de Chabbat, hôtels près du Beth Habad et plus.')+'</p><div class="gbtns">'+btn(SITE,T('חזרה לאתר KohSher','Back to KohSher','Retour sur KohSher'))+'</div></div>';
@@ -96,7 +96,7 @@
       var at=(D.attr||[]).filter(function(x){return x.dest===d.slug&&x.bk}).slice(0,4);
       var items=shabbatItems(R.cals[i]);
       h+='<div class="pp"><div class="phead"><img class="pmark" src="'+LOGO+'" alt="KohSher" width="107" height="24"><span>'+esc(d.regionName)+'</span><h2>'+esc(d.name)+'</h2></div><div class="pcols"><div>';
-      ch.forEach(function(c){h+='<div class="pbox"><h3>'+esc(c.name)+'</h3><p>'+esc(c.rabbi||'')+'</p><p>'+esc(c.addr)+'</p>'+(c.phone?'<p class="pph" dir="ltr">'+esc(c.phone)+'</p>':'')+'<p class="pm">'+c.services.map(esc).join(' · ')+'</p></div>'});
+      ch.forEach(function(c){h+='<div class="pbox"><h3>'+esc(c.name)+'</h3><p>'+esc(c.rabbi||'')+'</p><p>'+'<bdi dir=\"ltr\" style=\"unicode-bidi:isolate;direction:ltr\">'+esc(c.addr)+'</bdi>'+'</p>'+(c.phone?'<p class="pph" dir="ltr">'+esc(c.phone)+'</p>':'')+'<p class="pm">'+c.services.map(esc).join(' · ')+'</p></div>'});
       h+='</div><div>';
       if(items.length){h+='<div class="pbox"><h3>'+T('שבתות וחגים','Shabbat and holidays','Chabbat et fêtes')+'</h3><table class="pt">'+items.map(function(x){return '<tr><td>'+esc(fdate(x.date))+'</td><td>'+esc(evName(x))+'</td><td dir="ltr">'+(x.date.length>10?x.date.slice(11,16):'')+'</td></tr>'}).join('')+'</table></div>'}
       var ku=kitUrls(d,st);if(ku.length){h+='<div class="pbox"><h3>'+T('להזמין את הדרך','Book the journey','Réserver le trajet')+'</h3><div class="pqs">'+ku.slice(0,4).map(function(k){return qr(k[0],k[1])}).join('')+'</div></div>'}
@@ -107,7 +107,7 @@
       if(at.length){h+='<h3 class="ph3">'+T('אטרקציות - סורקים להזמנה','Attractions - scan to book','Attractions - scannez pour réserver')+'</h3><div class="pqs">'+at.map(function(x){return qr(x.url,'<b>'+esc(x.name)+'</b>'+(x.time?'<br>'+esc(x.time):''))}).join('')+'</div>'}
       h+='</div>';
     });
-    h+='<div class="pp"><h2>'+T('משפטים שימושיים','Useful phrases','Phrases utiles')+'</h2><p class="pthai">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู</p><p>'+T('בלי בשר, בלי רוטב דגים, בלי חזיר','No meat, no fish sauce, no pork','Sans viande, sans sauce de poisson, sans porc')+'</p><p class="pm">'+T('פירות שלמים בקליפה לא צריכים השגחה. בפירות חתוכים שואלים באיזו סכין חתכו.','Whole, unpeeled fruit needs no supervision. For cut fruit, ask which knife was used.','Les fruits entiers non épluchés ne nécessitent pas de surveillance. Pour les fruits coupés, demandez quel couteau a servi.')+'</p><p class="pm">kohsher.com</p></div></div>';
+    h+='<div class="pp pfin"><h2>'+T('משפטים שימושיים','Useful phrases','Phrases utiles')+'</h2><p class="pthai">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู</p><p>'+T('בלי בשר, בלי רוטב דגים, בלי חזיר','No meat, no fish sauce, no pork','Sans viande, sans sauce de poisson, sans porc')+'</p><p class="pm">'+T('פירות שלמים בקליפה לא צריכים השגחה. בפירות חתוכים שואלים באיזו סכין חתכו.','Whole, unpeeled fruit needs no supervision. For cut fruit, ask which knife was used.','Les fruits entiers non épluchés ne nécessitent pas de surveillance. Pour les fruits coupés, demandez quel couteau a servi.')+'</p><p class="pm">kohsher.com</p></div></div>';
     return h;
   }
   function makeQR(root){root.querySelectorAll('.qr').forEach(function(el){if(el.childNodes.length)return;try{new QRCode(el,{text:el.getAttribute('data-url'),width:96,height:96,correctLevel:QRCode.CorrectLevel.L})}catch(e){}})}
@@ -125,10 +125,36 @@
   }
   window.addEventListener('afterprint',function(){document.body.classList.remove('gp')});
   document.getElementById('pr').addEventListener('click',doPrint);
+  // PDF לנייד: עמוד לכל חלק (שער, כל יעד, סיום), גובה העמוד לפי התוכן - בלי רווחים מבוזבזים, עם קישורים לחיצים
+  function makePdf(el,btn){
+    var JS=window.jspdf&&window.jspdf.jsPDF;if(!JS||!window.html2canvas){window.print();return}
+    var lbl=btn.innerHTML;btn.disabled=true;btn.innerHTML=T('מכינים את ה-PDF...','Preparing the PDF...','Préparation du PDF...');
+    var W=430,host=document.createElement('div');host.className='gpdf';host.setAttribute('dir',document.documentElement.dir||'rtl');
+    host.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;z-index:-1;opacity:1;pointer-events:none';
+    var cl=el.cloneNode(true);host.appendChild(cl);document.body.appendChild(host);
+    var pages=[],cur=null;[].slice.call(cl.children).forEach(function(n){
+      if(!cur||n.tagName==='SECTION'||(cur.sec&&n.tagName!=='SECTION')){cur={sec:n.tagName==='SECTION',el:document.createElement('div')};cur.el.className='gpage';pages.push(cur)}
+      cur.el.appendChild(n)});
+    pages.forEach(function(p){cl.appendChild(p.el)});
+    var pdf=null,MMW=120,i=0,blh=document.body.style.lineHeight;document.body.style.lineHeight='normal';host.style.lineHeight='1.6';
+    function done(){host.remove();document.body.style.lineHeight=blh;btn.disabled=false;btn.innerHTML=lbl}
+    function next(){
+      if(i>=pages.length){pdf.save(T('KohSher-hamadrich-sheli.pdf','KohSher-my-guide.pdf','KohSher-mon-guide.pdf'));done();return}
+      var pg=pages[i++].el;
+      html2canvas(pg,{scale:2,useCORS:true,backgroundColor:'#F4F6F5',logging:false,windowWidth:W+40,onclone:function(d){var st=d.createElement('style');st.textContent='img{display:inline-block!important;vertical-align:top}body{line-height:normal!important}.gpdf{line-height:1.6}';d.head.appendChild(st)}}).then(function(cv){
+        var k=MMW/pg.offsetWidth,h=pg.offsetHeight*k,o=h>=MMW?'p':'l';
+        if(!pdf)pdf=new JS({unit:'mm',format:[MMW,h],orientation:o,compress:true});else pdf.addPage([MMW,h],o);
+        pdf.addImage(cv.toDataURL('image/jpeg',0.88),'JPEG',0,0,MMW,h);
+        var b=pg.getBoundingClientRect();
+        pg.querySelectorAll('a[href]').forEach(function(a){var r=a.getBoundingClientRect();if(!r.width||a.getAttribute('href').charAt(0)==='#')return;
+          pdf.link((r.left-b.left)*k,(r.top-b.top)*k,r.width*k,r.height*k,{url:a.href})});
+        next();
+      }).catch(function(){done();window.print()});
+    }
+    next();
+  }
   document.getElementById('dl').addEventListener('click',function(){
-    var el=out.querySelector('.gv');if(!el)return;
-    if(window.html2pdf){html2pdf().set({margin:[4,4,4,4],filename:T('KohSher-hamadrich-sheli.pdf','KohSher-my-guide.pdf','KohSher-mon-guide.pdf'),enableLinks:true,image:{type:'jpeg',quality:0.9},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:[120,213]},pagebreak:{mode:['css','legacy'],avoid:['.gcard','.ghero','.gsh']}}).from(el).save()}
-    else window.print();
+    var el=out.querySelector('.gv');if(!el)return;makePdf(el,this);
   });
   // פתיחה מקישור (למשל "גרסה להדפסה" מתוך ה-PDF)
   (function(){var q=new URLSearchParams(location.search),d=q.get('d');if(!d)return;

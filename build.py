@@ -365,6 +365,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 def write(path, content):
     fp = os.path.join(OUT, path, "index.html") if not path.endswith(".html") else os.path.join(OUT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
+    content = re.sub(r'<bdi dir="ltr">(\+?[\d][\d \-]{6,}\d)</bdi>', r'<bdi dir="ltr" class="nw">\1</bdi>', content)
     open(fp, "w", encoding="utf-8").write(content)
 
 def credit(img):
@@ -539,13 +540,13 @@ def poi_map(d, ch, food, shops, hotels, center=None):
     have = {t for t, _, _ in POI_T if f'data-t="{t}"' in "".join(pts)}
     for t, ic, lb in POI_T: REG("<0>%s</0>%s" % (ic, lb[0]), "<0>%s</0>%s" % (ic, lb[1]), "<0>%s</0>%s" % (ic, lb[2]))
     for h_, en_, fr_ in (("חצי יום", "Half a day", "Une demi-journée"), ("יום", "A day", "Une journée"), ("יום חוף", "A beach day", "Une journée plage"), ("יום שלם", "A full day", "Une journée entière"),
-                         ("ערב", "An evening", "Une soirée"), ("שעה", "An hour", "Une heure"), ("שעה-שעתיים", "1-2 hours", "1 à 2 heures"), ("שעתיים", "2 hours", "2 heures"), ("שעתיים-שלוש", "2-3 hours", "2 à 3 heures")):
+                         ("ערב", "An evening", "Une soirée"), ("שעה", "An hour", "Une heure"), ("שעה-שעתיים", "1-2 hours", "1 à 2 heures"), ("שעתיים", "2 hours", "2 heures"), ("שעתיים-שלוש", "2-3 hours", "2 à 3 heures"), ("חצי יום-יום", "Half a day to a full day", "Une demi-journée à une journée")):
         L3(h_, en_, fr_)
     leg = "".join(f'<button type="button" class="pmk pm-{t}" data-t="{t}" aria-pressed="true"><i>{ic}</i>{L3(*lb)}</button>' for t, ic, lb in POI_T if t in have)
     c0 = center or (d["lat"], d["lon"])
     return (f'<div class="poimap" data-c="{c0[0]:.5f},{c0[1]:.5f}"><h3>' + L3("כל המקומות על המפה", "Everything on the map", "Tout sur la carte") + f'</h3><div class="pmleg" role="toolbar">{leg}</div>'
             f'<div class="pmbox" role="region" aria-label="{e(L3("מפה", "Map", "Carte"))}"></div><ul class="pmlist" hidden>' + "".join(pts) + '</ul>'
-            '<p class="small muted">' + L3("לוחצים על נקודה לניווט או להזמנה. אפשר להסתיר סוגים בלחיצה על המקרא.", "Tap a point for directions or booking. Tap the legend to hide a type.", "Touchez un point pour l'itinéraire ou la réservation. Touchez la légende pour masquer un type.") + '</p></div>')
+            '<p class="small muted">' + L3("לוחצים על נקודה לניווט או להזמנה. מגדילים בגלגלת או בשתי אצבעות, ומסתירים סוגים בלחיצה על המקרא.", "Tap a point for directions or booking. Zoom with the scroll wheel or two fingers, and tap the legend to hide a type.", "Touchez un point pour l'itinéraire ou la réservation. Zoomez avec la molette ou deux doigts, et touchez la légende pour masquer un type.") + '</p></div>')
 
 FROM = {"bangkok": "Bangkok", "koh-samui": "Bangkok", "phuket": "Bangkok", "chiang-mai": "Bangkok",
         "koh-phangan": "Koh Samui", "pai": "Chiang Mai", "krabi": "Phuket", "pattaya": "Bangkok"}
@@ -851,7 +852,7 @@ def home():
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
 <h1>{e(L3("תאילנד כשר %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
 <p>בתי חב״ד, מסעדות בתעודה עם רמת הכשרות של כל אחת, זמני שבת ומלונות במרחק הליכה. שמונה יעדים, מידע שנבדק.</p>
-<form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן נוסעים? בנגקוק, קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn pri">חיפוש</button></form>
+<form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן? קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn pri">חיפוש</button></form>
 <div class="quick">{regchips}</div>
 </div>
 {credit(HERO)}
@@ -1062,7 +1063,7 @@ def guide():
 <div id="bk-actions" class="no-print two" hidden style="margin:16px 0"><button class="btn pri" id="dl">{e(L3("הורדה לנייד - PDF עם קישורים", "Download for phone - PDF with links", "Télécharger pour mobile - PDF avec liens"))}</button><button class="btn sec2" id="pr">{e(L3("גרסה להדפסה - עם קודי QR", "Print version - with QR codes", "Version imprimable - avec QR codes"))}</button></div>
 <section id="booklet" aria-live="polite"></section>
 </div>"""
-    scripts = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>\n'
+    scripts = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>\n'
                '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>\n'
                '<script src="%s/assets/guide.js?v=%s"></script>\n'
                '<script>(function(){var q=new URLSearchParams(location.search).get("d");if(q){var c=document.querySelector(\'input[name=dest][value="\'+q+\'"]\');if(c)c.checked=true}})();</script>\n') % (BASE, ASSET_V)
@@ -1441,18 +1442,32 @@ def make_en(L="en"):
     import sys, re as _re
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from i18n import translate_doc, nmask, nunmask, HE
-    from bs4 import BeautifulSoup
+    from bs4 import BeautifulSoup, NavigableString
     from urllib.parse import urlsplit, parse_qs, quote_plus as qp, unquote_plus
     table = json.load(open(os.path.join(ROOT, LC["file"]), encoding="utf-8"))
     for _he, _tr in AUTO.items():
         _v = _tr[0] if L == "en" else _tr[1]
-        table[_he if "{n0}" in _he else nmask(_he)[0]] = _v if "{n0}" in _v else nmask(_v)[0]
+        if "{n0}" in _he: table[_he] = _v; continue
+        _k, _kn = nmask(_he)
+        if "{n0}" in _v or not _kn: table[_k] = _v; continue
+        # ממסכים בתרגום רק מספרים שמופיעים גם במקור, לפי הסדר; מספר שקיים רק בתרגום נשאר כמו שהוא
+        _used = set()
+        def _mrep(m, _kn=_kn, _used=_used):
+            for i, x in enumerate(_kn):
+                if x == m.group(0) and i not in _used: _used.add(i); return "{n%d}" % i
+            return m.group(0)
+        table[_k] = _re.sub(r"\d+", _mrep, _v)
     for _k in [k for k in table if k.endswith(" | KohSher")]:
         table.setdefault(_k[:-10], table[_k][:-10] if table[_k].endswith(" | KohSher") else table[_k])
+    TAIL = {}
+    for _k, _v in table.items():
+        if _k.startswith("<0>") and "</0> " in _k and "</0>" in _v and _k.count("<") == 2:
+            _tv = _v.split("</0>", 1)[1].strip(); TAIL.setdefault(_k.split("</0> ", 1)[1], _tv[:1].upper() + _tv[1:])
     def tr_text(t):
         if not t or not HE.search(t): return t
         k, nums = nmask(t.strip())
         if k in table: return nunmask(table[k], nums)
+        if k in TAIL: return nunmask(TAIL[k], nums)
         return _re.sub(r"\s+", " ", HE.sub("", t)).strip() if HE.search(t) else t
     PHRASES = sorted({x[k] for x in P["food"] + P["chabad"] + P["shops"] for k in ("name", "addr") if x.get(k) and HE.search(x[k])}, key=len, reverse=True)
     WA_EN = {WA_HELLO: LC["wa"][0], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ": LC["wa"][1]}
@@ -1495,6 +1510,21 @@ def make_en(L="en"):
         path = "" if relf == "index.html" else (relf[:-len("index.html")] if relf.endswith("index.html") else relf)
         path = path.replace(os.sep, "/").lstrip("./") if path not in ("", ".") else ""
         translate_doc(soup, table, missing)
+        if L == "fr":
+            # יציאה מפריז כברירת מחדל בכרטיסי טיסה כלליים (לא באלה שמדברים במפורש על ישראל)
+            for _el in soup.find_all(attrs={"data-fly": True}):
+                if _el["data-fly"].startswith("TLV-") and not re.search(r"Isra|Tel", _el.get_text()):
+                    _el["data-fly"] = "PAR-" + _el["data-fly"][4:]
+                    if _el.get("href"): _el["href"] = _el["href"].replace("/search/TLV", "/search/PAR").replace("%2Fsearch%2FTLV", "%2Fsearch%2FPAR")
+            # טיפוגרפיה צרפתית: רווח צר לא שביר לפני : ; ? !
+            for _t in soup.find_all(string=True):
+                if _t.parent.name in ("script", "style"): continue
+                _NX = r"(?=[A-ZÉ]|comité |centre |restaurant |site )"
+                if _re.search(r"\b(?:à|de) le " + _NX, _t):
+                    _new = _re.sub(r"\bde le " + _NX, "du ", _re.sub(r"\bà le " + _NX, "au ", str(_t)))
+                    _ns = NavigableString(_new); _t.replace_with(_ns); _t = _ns
+                if not _re.search(r" [:;?!»]|« ", _t): continue
+                _t.replace_with(_re.sub(r"« ", "«\u00a0", _re.sub(r" »", "\u00a0»", _re.sub(r" ([:;?!])(?=\s|$|<|\W)", "\u202f\\1", str(_t)))))
         _fx = FR_X() if L == "fr" else {}
         for _x in soup.select(".fr-only"):
             k = _x.get("data-fr")

@@ -161,7 +161,7 @@
   function draw(m){
     var box=m.querySelector('.pmbox');box.setAttribute('dir','ltr');
     var c=m.getAttribute('data-c').split(',').map(Number);
-    var map=L.map(box,{scrollWheelZoom:false,tap:true}).setView(c,15);
+    var map=L.map(box,{scrollWheelZoom:true,tap:true}).setView(c,15);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
     var groups={},all=[];
     m.querySelectorAll('.pmlist li').forEach(function(li){
