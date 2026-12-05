@@ -150,3 +150,34 @@
     }).catch(function(){box.querySelector('.wxdays').innerHTML=''});
   });
 })();
+/* מפת נקודות עניין - Leaflet נטען רק כשהמפה מתקרבת למסך */
+(function(){
+  var maps=document.querySelectorAll('.poimap');if(!maps.length)return;
+  var V='1.9.4',B='https://cdnjs.cloudflare.com/ajax/libs/leaflet/'+V+'/',loading=null;
+  function lib(){if(window.L)return Promise.resolve();if(loading)return loading;
+    loading=new Promise(function(ok,no){var c=document.createElement('link');c.rel='stylesheet';c.href=B+'leaflet.min.css';document.head.appendChild(c);
+      var s=document.createElement('script');s.src=B+'leaflet.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});return loading}
+  var IC={chabad:'✡',food:'🍽',shop:'🛒',hotel:'🛏',attr:'📸'};
+  function draw(m){
+    var box=m.querySelector('.pmbox');box.setAttribute('dir','ltr');
+    var c=m.getAttribute('data-c').split(',').map(Number);
+    var map=L.map(box,{scrollWheelZoom:false,tap:true}).setView(c,15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+    var groups={},all=[];
+    m.querySelectorAll('.pmlist li').forEach(function(li){
+      var t=li.getAttribute('data-t'),ll=li.getAttribute('data-ll').split(',').map(Number);
+      var ic=L.divIcon({className:'pmpin pm-'+t,html:'<i>'+IC[t]+'</i>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
+      var pop=document.createElement('div');pop.className='pmpop';pop.setAttribute('dir',document.documentElement.dir||'rtl');pop.innerHTML=li.innerHTML;
+      var mk=L.marker(ll,{icon:ic,title:li.querySelector('h4').textContent,zIndexOffset:t==='chabad'?1000:0}).bindPopup(pop,{maxWidth:260});
+      (groups[t]=groups[t]||L.layerGroup().addTo(map)).addLayer(mk);all.push(ll);
+    });
+    if(all.length>1)map.fitBounds(all,{padding:[28,28],maxZoom:16});
+    m.querySelectorAll('.pmk').forEach(function(b){b.addEventListener('click',function(){
+      var t=b.getAttribute('data-t'),on=b.getAttribute('aria-pressed')!=='false';
+      b.setAttribute('aria-pressed',on?'false':'true');if(groups[t]){on?map.removeLayer(groups[t]):groups[t].addTo(map)}
+    })});
+  }
+  function go(m){lib().then(function(){draw(m)}).catch(function(){m.querySelector('.pmbox').style.display='none'})}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);go(en.target)}})},{rootMargin:'400px'});maps.forEach(function(m){io.observe(m)})}
+  else maps.forEach(go);
+})();

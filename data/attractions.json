@@ -30,7 +30,9 @@
    "by": "Koudkeu",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Namuang_waterfall_2.jpg"
-  }
+  },
+  "lat": 9.4615,
+  "lon": 100.00803
  },
  {
   "id": "samui-fisherman",
@@ -40,7 +42,9 @@
   "blurb": "טיילת עם בתי עץ ישנים, גלריות ומסעדות מול המים. בימי שישי בערב מתקיים בה שוק לילה גדול, ולכן מי ששומר שבת יבקר בה ביום חול.",
   "time": "ערב",
   "when": "ערב חול",
-  "tip": "בבופוט יש כמה מסעדות כשרות. אפשר לשלב ארוחת ערב עם הטיול."
+  "tip": "בבופוט יש כמה מסעדות כשרות. אפשר לשלב ארוחת ערב עם הטיול.",
+  "lat": 9.55867,
+  "lon": 100.03153
  },
  {
   "id": "samui-kotao",
@@ -90,7 +94,9 @@
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew,_Temple_of_Emerald_Buddha,_Bangkok,_Thailand.jpg"
   },
-  "klook": 6761
+  "klook": 6761,
+  "lat": 13.74935,
+  "lon": 100.49186
  },
  {
   "id": "bkk-watpho",
@@ -107,7 +113,9 @@
    "lic": "CC BY-SA 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Wat_Pho,_Bangkok,_Tailandia,_2013-08-22,_DD_06.jpg"
   },
-  "klook": 127367
+  "klook": 127367,
+  "lat": 13.74635,
+  "lon": 100.49274
  },
  {
   "id": "bkk-watarun",
@@ -124,7 +132,9 @@
    "lic": "CC BY-SA 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_37.jpg"
   },
-  "klook": 127367
+  "klook": 127367,
+  "lat": 13.7439,
+  "lon": 100.48851
  },
  {
   "id": "bkk-chatuchak",
@@ -140,7 +150,9 @@
    "by": "Mussi Katz",
    "lic": "CC0",
    "src": "https://commons.wikimedia.org/wiki/File:Toy_car_parking_lot-_rows_of_colorful_model_cars_for_sale_at_Chatuchak_Weekend_Market,_Bangkok.jpg"
-  }
+  },
+  "lat": 13.80027,
+  "lon": 100.55112
  },
  {
   "id": "bkk-boat",
@@ -224,7 +236,9 @@
    "by": "Christophe95",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Thalang_Road,_Old_Phuket_Town.jpg"
-  }
+  },
+  "lat": 7.88478,
+  "lon": 98.38922
  },
  {
   "id": "hkt-bigbuddha",
@@ -240,7 +254,9 @@
    "by": "Subhrajyoti07",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg"
-  }
+  },
+  "lat": 7.82774,
+  "lon": 98.31281
  },
  {
   "id": "hkt-kata",
@@ -256,7 +272,9 @@
    "by": "ADwarf",
    "lic": "Public domain",
    "src": "https://commons.wikimedia.org/wiki/File:Phuket_-_Kata_Beach_001.jpg"
-  }
+  },
+  "lat": 7.81936,
+  "lon": 98.29805
  },
  {
   "id": "hkt-promthep",
@@ -272,7 +290,9 @@
    "by": "Phuket@photographer.net",
    "lic": "CC BY 2.0",
    "src": "https://commons.wikimedia.org/wiki/File:Beautiful_Sunset_on_Promthep_Cape,_Phuket_island,_Thailand.jpg"
-  }
+  },
+  "lat": 7.76432,
+  "lon": 98.3054
  },
  {
   "id": "cnx-suthep",
@@ -349,7 +369,9 @@
    "by": "Vyacheslav Argenberg",
    "lic": "CC BY 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang,_Stupa,_Chiang_Mai,_Thailand.jpg"
-  }
+  },
+  "lat": 18.78714,
+  "lon": 98.98678
  },
  {
   "id": "cnx-sticky",
@@ -382,7 +404,9 @@
    "by": "Mmarkin",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg"
-  }
+  },
+  "lat": 9.77906,
+  "lon": 100.05302
  },
  {
   "id": "kpg-thansadet",
@@ -398,7 +422,9 @@
    "by": "Alexey Komarov",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Than_Sadet_Waterfall_National_Park,_May,_2018-6.jpg"
-  }
+  },
+  "lat": 9.7456,
+  "lon": 100.05926
  },
  {
   "id": "kpg-koma",
@@ -430,7 +456,9 @@
    "by": "zhaffsky (Flickr)",
    "lic": "CC BY-SA 2.0",
    "src": "https://commons.wikimedia.org/wiki/File:Hat_Rin_from_above.jpg"
-  }
+  },
+  "lat": 9.67651,
+  "lon": 100.06697
  },
  {
   "id": "kpg-viewpoint",
@@ -462,7 +490,9 @@
    "by": "Sgroey",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Pai_canyon_1.jpg"
-  }
+  },
+  "lat": 19.30318,
+  "lon": 98.45065
  },
  {
   "id": "pai-hotsprings",
@@ -472,7 +502,9 @@
   "blurb": "בריכות מים חמים טבעיים בתוך יער, כ-20 דקות מהעיירה. נעים במיוחד בבוקר קריר של חורף.",
   "time": "שעתיים",
   "when": "בוקר",
-  "tip": "יש דמי כניסה לפארק הלאומי."
+  "tip": "יש דמי כניסה לפארק הלאומי.",
+  "lat": 19.30741,
+  "lon": 98.47598
  },
  {
   "id": "pai-mopaeng",
@@ -488,7 +520,9 @@
    "by": "Christophe95",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Mo_Paeng_Waterfall_1.jpg"
-  }
+  },
+  "lat": 19.37901,
+  "lon": 98.37546
  },
  {
   "id": "pai-walking",
@@ -553,7 +587,9 @@
    "by": "Krzysztof Golik",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:West_Rai_Leh_(11).jpg"
-  }
+  },
+  "lat": 8.01154,
+  "lon": 98.83779
  },
  {
   "id": "kbi-aonang",
@@ -569,7 +605,9 @@
    "by": "kallerna",
    "lic": "CC BY-SA 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_panorama_3.jpg"
-  }
+  },
+  "lat": 8.03109,
+  "lon": 98.82188
  },
  {
   "id": "kbi-tiger",
@@ -586,7 +624,9 @@
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Wat_Tham_Suea_SF0001.jpg"
   },
-  "klook": 1454
+  "klook": 1454,
+  "lat": 8.12515,
+  "lon": 98.92591
  },
  {
   "id": "kbi-emerald",
@@ -637,7 +677,9 @@
    "lic": "CC BY 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Truth_2016-02-19-02.jpg"
   },
-  "klook": 1109
+  "klook": 1109,
+  "lat": 12.97278,
+  "lon": 100.88915
  },
  {
   "id": "pty-larn",
@@ -654,7 +696,9 @@
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Panorama_of_Pattaya_city_from_Sunrise_Viewpoint_on_Ko_Lan_island.jpg"
   },
-  "klook": 11424
+  "klook": 11424,
+  "lat": 12.92742,
+  "lon": 100.77497
  },
  {
   "id": "pty-floating",
@@ -670,7 +714,9 @@
    "by": "Jonashtand",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:202307_Pattaya_Floating_Market_09.jpg"
-  }
+  },
+  "lat": 12.86857,
+  "lon": 100.90652
  },
  {
   "id": "pty-nongnooch",
@@ -703,6 +749,8 @@
    "by": "Ruslik0",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Wat_Khao_Phra_Yai_(Pattaya)_04.JPG"
-  }
+  },
+  "lat": 12.91407,
+  "lon": 100.86869
  }
 ]

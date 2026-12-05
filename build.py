@@ -510,6 +510,43 @@ def attractions(d):
 </article>"""
     return '<div class="rail">' + out + '</div>'
 
+POI_T = [("chabad", "✡", ("חב״ד ובתי כנסת", "Chabad and synagogues", "Beth Habad et synagogues")),
+         ("food", "🍽", ("אוכל כשר", "Kosher food", "Restaurants casher")),
+         ("shop", "🛒", ("קניות כשרות", "Kosher shopping", "Courses casher")),
+         ("hotel", "🛏", ("מלונות", "Hotels", "Hôtels")),
+         ("attr", "📸", ("אטרקציות", "Attractions", "Attractions"))]
+def poi_map(d, ch, food, shops, hotels, center=None):
+    """מפה אינטראקטיבית (Leaflet) עם כל נקודות העניין שיש להן קואורדינטות מאומתות. התוכן ב-HTML כדי שיתורגם."""
+    nav_l = L3("ניווט", "Directions", "Itinéraire")
+    pts = []
+    def li(t, lat, lon, name, sub="", bk="", bkl=""):
+        nav = "https://www.google.com/maps/search/?api=1&hl=iw&query=%.5f,%.5f" % (lat, lon)
+        b = f'<a class="btn sec2" href="{e(nav)}" {EXT}>{nav_l}</a>'
+        if bk: b = f'<a class="btn pri" href="{e(bk)}" {SP}>{bkl}</a> ' + b
+        pts.append(f'<li data-t="{t}" data-ll="{lat:.5f},{lon:.5f}"><h4>{e(name)}</h4>' + (f'<p>{e(sub)}</p>' if sub else "") + f'<div>{b}</div></li>')
+    for c in ch:
+        if c.get("lat"): li("chabad", c["lat"], c["lon"], c["name"], c.get("addr", ""))
+    for f in food:
+        if f.get("lat"): li("food", f["lat"], f["lon"], f["name"], f.get("kind", ""))
+    for s_ in shops:
+        if s_.get("lat"): li("shop", s_["lat"], s_["lon"], s_["name"], s_.get("addr", ""))
+    for h in hotels:
+        if h.get("lat") and h.get("booking_slug"):
+            li("hotel", h["lat"], h["lon"], h["name"], h.get("tier", ""), booking_hotel(h["booking_slug"]), L3("מחירים ב-Booking", "Prices on Booking", "Prix sur Booking"))
+    for x in [a for a in ATTR if a["dest"] == d["slug"] and a.get("lat")]:
+        li("attr", x["lat"], x["lon"], x["name"], x.get("time", ""), attr_url(x), L3("כרטיסים וסיורים", "Tickets and tours", "Billets et visites"))
+    if len(pts) < 2: return ""
+    have = {t for t, _, _ in POI_T if f'data-t="{t}"' in "".join(pts)}
+    for t, ic, lb in POI_T: REG("<0>%s</0>%s" % (ic, lb[0]), "<0>%s</0>%s" % (ic, lb[1]), "<0>%s</0>%s" % (ic, lb[2]))
+    for h_, en_, fr_ in (("חצי יום", "Half a day", "Une demi-journée"), ("יום", "A day", "Une journée"), ("יום חוף", "A beach day", "Une journée plage"), ("יום שלם", "A full day", "Une journée entière"),
+                         ("ערב", "An evening", "Une soirée"), ("שעה", "An hour", "Une heure"), ("שעה-שעתיים", "1-2 hours", "1 à 2 heures"), ("שעתיים", "2 hours", "2 heures"), ("שעתיים-שלוש", "2-3 hours", "2 à 3 heures")):
+        L3(h_, en_, fr_)
+    leg = "".join(f'<button type="button" class="pmk pm-{t}" data-t="{t}" aria-pressed="true"><i>{ic}</i>{L3(*lb)}</button>' for t, ic, lb in POI_T if t in have)
+    c0 = center or (d["lat"], d["lon"])
+    return (f'<div class="poimap" data-c="{c0[0]:.5f},{c0[1]:.5f}"><h3>' + L3("כל המקומות על המפה", "Everything on the map", "Tout sur la carte") + f'</h3><div class="pmleg" role="toolbar">{leg}</div>'
+            f'<div class="pmbox" role="region" aria-label="{e(L3("מפה", "Map", "Carte"))}"></div><ul class="pmlist" hidden>' + "".join(pts) + '</ul>'
+            '<p class="small muted">' + L3("לוחצים על נקודה לניווט או להזמנה. אפשר להסתיר סוגים בלחיצה על המקרא.", "Tap a point for directions or booking. Tap the legend to hide a type.", "Touchez un point pour l'itinéraire ou la réservation. Touchez la légende pour masquer un type.") + '</p></div>')
+
 FROM = {"bangkok": "Bangkok", "koh-samui": "Bangkok", "phuket": "Bangkok", "chiang-mai": "Bangkok",
         "koh-phangan": "Koh Samui", "pai": "Chiang Mai", "krabi": "Phuket", "pattaya": "Bangkok"}
 FROM_HE = {"Bangkok": "בנגקוק", "Koh Samui": "קוסמוי", "Chiang Mai": "צ'יאנג מאי", "Phuket": "פוקט"}
@@ -558,7 +595,7 @@ def dest_page(d):
     lat, lon = d["lat"], d["lon"]
     if ch: lat, lon = ch[0]["lat"], ch[0]["lon"]
     bbox = "%f,%f,%f,%f" % (lon - .008, lat - .005, lon + .008, lat + .005)
-    osm = f'<iframe title="מפת {e(d["name"])}" loading="lazy" style="width:100%;height:260px;border:1px solid var(--line);border-radius:var(--r);margin-top:12px" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={lat},{lon}"></iframe>'
+    osm = poi_map(d, ch, food, shops, hotels, (lat, lon))
 
     if food:
         chips = '<div class="chips" data-chips="#foodlist" role="toolbar" aria-label="סינון">'
@@ -1728,7 +1765,7 @@ def chabad_page(c):
     nf = len(by_dest("food", d["slug"]))
     food_line = L3("ב%s יש %d מקומות אוכל בתעודה, עם רמת הכשרות של כל אחד." % (X, nf), "%s has %d certified kosher places to eat, each with its kashrut level." % (XE, nf), "%s compte %d adresses certifiées casher, chacune avec son niveau de cacherout." % (XE, nf)) if nf else L3("האוכל הכשר ב%s עובר דרך %s." % (X, JWh), "Kosher food in %s goes through %s." % (XE, JWe[0]), "À %s, la nourriture casher passe par %s." % (XE, JWe[1]))
     bbox = "%f,%f,%f,%f" % (c["lon"] - .006, c["lat"] - .004, c["lon"] + .006, c["lat"] + .004)
-    osm = f'<iframe title="{e(L3("מפה", "Map", "Carte"))}" loading="lazy" style="width:100%;height:240px;border:1px solid var(--line);border-radius:var(--r);margin-top:12px" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={c["lat"]},{c["lon"]}"></iframe>'
+    osm = poi_map(d, [c], by_dest("food", d["slug"]), by_dest("shops", d["slug"]), hs, (c["lat"], c["lon"]))
     body = f"""<div class="wrap">
 <nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/d/{d['slug']}/">{e(X)}</a><span>/</span><b>{e(nm_he)}</b></nav>
 <div class="prose" style="max-width:none"><div class="eyebrow" style="margin-top:10px">{e(X)}</div><h1 style="font-size:36px">{e(h1)}</h1>
