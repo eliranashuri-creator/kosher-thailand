@@ -688,6 +688,7 @@ def dest_page(d):
 <div class="dmain">
 <section class="sec" id="about"><h2>על המקום</h2><p class="lead2">{e(d['intro'])}</p>
 <div class="note" style="margin-top:12px"><b>מתי לנסוע:</b> {e(G['season'])}</div>
+<div class="wx" data-wx="{d['lat']},{d['lon']}"><div class="wxtop"><div class="wxclock"><span class="eyebrow">{e(L3("עכשיו ב%s" % d["name"], "Now in %s" % d["en"], "En ce moment à %s" % d["en"]))}</span><b data-thclock>--:--</b><span class="small muted">{e(L3("שעון תאילנד", "Thailand time", "Heure de Thaïlande"))}</span></div><div class="wxnow"><span class="wxi"></span><b class="wxt">--°</b><span class="wxd small"></span></div></div><div class="wxdays"></div><p class="wxsrc">{e(L3("תחזית: Open-Meteo", "Forecast: Open-Meteo", "Prévisions : Open-Meteo"))}</p></div>
 <p class="small muted" lang="en" dir="ltr" style="text-align:left;margin-top:12px">Kosher {e(d['en'])}: {JE}, kosher restaurants with their certification level, Shabbat times and hotels within walking distance of {JE2}. Verified {UPD}.</p></section>
 <section class="sec" id="chabad"><h2>{e(q_ch)}</h2>{qa(e(a_ch), btn_near)}{chabad_html}{osm}
 <h2 style="margin-top:26px">{e(q_sh)}</h2>{qa(e(a_sh), btn_sh)}</section>
@@ -819,7 +820,7 @@ def home():
 {credit(HERO)}
 </section>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
-<div class="trust"><span><b>{tot_food}</b> מקומות אוכל בתעודה</span><span><b>{tot_ch}</b> בתי חב״ד וקהילות</span><span><b>{tot_h}</b> מלונות שנמדד מרחקם מחב״ד</span><span class="upd">עודכן {UPD_HE}</span></div>
+<div class="trust"><span><b>{tot_food}</b> מקומות אוכל בתעודה</span><span><b>{tot_ch}</b> בתי חב״ד וקהילות</span><span><b>{tot_h}</b> מלונות שנמדד מרחקם מחב״ד</span><span class="upd">עודכן {UPD_HE}</span><span class="thtime">{e(L3("השעה בתאילנד", "Time in Thailand", "Heure en Thaïlande"))} <b data-thclock>--:--</b></span></div>
 {home_bar()}
 
 <section class="sec" id="destinations"><div class="sh"><div><h2>לאן נוסעים</h2><p class="sub">כל יעד עם בית חב״ד, אוכל כשר, שבת ומלונות קרובים</p></div></div>

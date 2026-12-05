@@ -1640,5 +1640,14 @@
 ", מחולקת לקטגוריות.": ", classée par catégorie.",
 "<0>מוצרים ארוזים:</0> בסופרים הגדולים, כמו Villa Market, Tops ו-Gourmet Market בבנגקוק, יש מוצרים מיובאים עם הכשר מוכר. ועד הכשרות של חב״ד תאילנד מפרסם": "<0>Produits emballés :</0> les grands supermarchés comme Villa Market, Tops et Gourmet Market à Bangkok proposent des produits importés avec un hechsher reconnu. L'autorité de cacherout du Habad Thaïlande publie une",
 "<0>מוצרים ארוזים:</0> ברשתות הסופר יש מוצרים עם סמל כשרות בינלאומי. ועד הכשרות של חב״ד תאילנד מפרסם": "<0>Produits emballés :</0> les chaînes de supermarchés proposent des produits avec des labels casher internationaux. L'autorité de cacherout du Habad Thaïlande publie une",
-"רשימת מוצרים כשרים בתאילנד": "liste des produits casher en Thaïlande"
+"רשימת מוצרים כשרים בתאילנד": "liste des produits casher en Thaïlande",
+"<0><1>{n0}</1> מקומות אוכל בתעודה</0><4><5>{n1}</5> בתי חב״ד וקהילות</4><8><9>{n2}</9> מלונות שנמדד מרחקם מחב״ד</8><12>עודכן {n3}.{n4}.{n5}</12><14>השעה בתאילנד <15>--:--</15></14>": "<0><1>{n0}</1> adresses certifiées</0><4><5>{n1}</5> Beth Habad et communautés</4><8><9>{n2}</9> hôtels mesurés depuis le Beth Habad</8><12>Mis à jour le {n3}.{n4}.{n5}</12><14>Heure en Thaïlande <15>--:--</15></14>",
+"<0>עכשיו בבנגקוק</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Bangkok</0><2>--:--</2><4>Heure de Thaïlande</4>",
+"<0>עכשיו בפאי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Pai</0><2>--:--</2><4>Heure de Thaïlande</4>",
+"<0>עכשיו בפוקט</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Phuket</0><2>--:--</2><4>Heure de Thaïlande</4>",
+"<0>עכשיו בפטאיה</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Pattaya</0><2>--:--</2><4>Heure de Thaïlande</4>",
+"<0>עכשיו בצ'יאנג מאי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Chiang Mai</0><2>--:--</2><4>Heure de Thaïlande</4>",
+"<0>עכשיו בקוסמוי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Koh Samui</0><2>--:--</2><4>Heure de Thaïlande</4>",
+"<0>עכשיו בקופנגן</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Koh Phangan</0><2>--:--</2><4>Heure de Thaïlande</4>",
+"<0>עכשיו בקראבי</0><2>--:--</2><4>שעון תאילנד</4>": "<0>En ce moment à Krabi</0><2>--:--</2><4>Heure de Thaïlande</4>"
 }

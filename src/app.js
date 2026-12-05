@@ -130,3 +130,23 @@
     else{var i=on.indexOf(a);if(i>-1){on.splice(i,1);document.documentElement.classList.remove(a)}else{on.push(a);document.documentElement.classList.add(a)}t.setAttribute('aria-pressed',String(i<0))}
     set(on)});
 })();
+
+// שעון תאילנד ומזג אוויר
+(function(){
+  var LG=document.documentElement.lang,FRL=LG==='fr',EN=LG!=='he';function T(h,e,f){return FRL?f:EN?e:h}
+  var loc=FRL?'fr-FR':EN?'en-GB':'he-IL';
+  function tick(){var t=new Date().toLocaleTimeString(loc,{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',hour12:false});document.querySelectorAll('[data-thclock]').forEach(function(el){el.textContent=t})}
+  tick();setInterval(tick,30000);
+  var W={0:['☀️','בהיר','Clear','Dégagé'],1:['🌤️','בהיר ברובו','Mostly clear','Plutôt dégagé'],2:['⛅','מעונן חלקית','Partly cloudy','Partiellement nuageux'],3:['☁️','מעונן','Cloudy','Nuageux'],45:['🌫️','ערפל','Fog','Brouillard'],48:['🌫️','ערפל','Fog','Brouillard'],51:['🌦️','טפטוף','Drizzle','Bruine'],53:['🌦️','טפטוף','Drizzle','Bruine'],55:['🌦️','טפטוף','Drizzle','Bruine'],61:['🌧️','גשם קל','Light rain','Pluie légère'],63:['🌧️','גשם','Rain','Pluie'],65:['🌧️','גשם כבד','Heavy rain','Forte pluie'],80:['🌦️','ממטרים','Showers','Averses'],81:['🌧️','ממטרים','Showers','Averses'],82:['⛈️','ממטרים חזקים','Heavy showers','Fortes averses'],95:['⛈️','סופת רעמים','Thunderstorm','Orage'],96:['⛈️','סופת רעמים','Thunderstorm','Orage'],99:['⛈️','סופת רעמים','Thunderstorm','Orage']};
+  function wc(c){return W[c]||W[c<50?3:c<70?63:c<90?81:95]}
+  document.querySelectorAll('[data-wx]').forEach(function(box){
+    var p=box.getAttribute('data-wx').split(',');
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=5')
+    .then(function(r){return r.json()}).then(function(j){
+      var c=wc(j.current.weather_code);box.querySelector('.wxi').textContent=c[0];box.querySelector('.wxt').textContent=Math.round(j.current.temperature_2m)+'°';box.querySelector('.wxd').textContent=T(c[1],c[2],c[3]);
+      var h='';for(var i=1;i<j.daily.time.length;i++){var k=wc(j.daily.weather_code[i]);var dn=new Date(j.daily.time[i]+'T12:00:00').toLocaleDateString(loc,{weekday:'short'});
+        h+='<div class="wxday"><span>'+dn+'</span><i>'+k[0]+'</i><b>'+Math.round(j.daily.temperature_2m_max[i])+'°</b><small>'+Math.round(j.daily.temperature_2m_min[i])+'°</small>'+(j.daily.precipitation_probability_max[i]!=null?'<small class="wxr">💧'+j.daily.precipitation_probability_max[i]+'%</small>':'')+'</div>'}
+      box.querySelector('.wxdays').innerHTML=h;box.classList.add('on');
+    }).catch(function(){box.querySelector('.wxdays').innerHTML=''});
+  });
+})();

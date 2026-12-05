@@ -547,3 +547,10 @@ html[lang=he] .xl-only{display:none}
   @page{size:A4;margin:12mm}
 }
 @media(max-width:600px){.grail{grid-template-columns:1fr 1fr}.gph{height:90px}.gimg .gin{padding:10px}.gimg h4{font-size:15px}.gimg .gb{padding:7px 10px;font-size:13px}}
+.wx{margin-top:14px;border-radius:var(--r);padding:16px 18px;color:#fff;background:linear-gradient(135deg,#0b6e8a,#066F5D 60%,#04594B);box-shadow:var(--sh)}
+.wxtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wxclock{display:flex;flex-direction:column}.wxclock .eyebrow{color:#cdeee6}.wxclock b{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}.wxclock .muted{color:#cdeee6}
+.wxnow{display:flex;flex-direction:column;align-items:center;text-align:center}.wxi{font-size:34px;line-height:1}.wxt{font-size:30px}.wxd{color:#e6f6f2}
+.wxdays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.wxday{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:1px;font-size:13px}.wxday i{font-style:normal;font-size:20px}.wxday small{opacity:.85}.wxr{font-size:11px}
+.wxsrc{margin:8px 0 0;font-size:11px;opacity:.7}
+.thtime b{font-variant-numeric:tabular-nums}
