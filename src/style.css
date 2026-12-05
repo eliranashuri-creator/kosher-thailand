@@ -472,3 +472,7 @@ html[lang=fr] .topnav a{padding:8px 10px;font-size:14px}
 .kitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:10px}
 @media(max-width:600px){.kit{padding:14px}.kit h3{font-size:15.5px}.kit p{font-size:13px}}
 .kit h3{font-size:17px}.kit p{font-size:14px}
+.tier{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2);font-weight:600;margin-inline-start:6px}.tier img{flex:none}
+.hcard .walk{vertical-align:middle}.hcard .tier{vertical-align:middle}
+.btn:has(>bdi){display:inline-block;text-align:center;min-height:0;padding-top:14px;padding-bottom:14px;line-height:1.45}
+.btn.block:has(>bdi){display:block}

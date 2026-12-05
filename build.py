@@ -371,6 +371,7 @@ def walk_from(h):
     src = n[1].replace("בית הכנסת ", "").split(" (")[0]
     return "מ%s · כ-%s מ'" % (src if src.startswith("בית") else "בית הכנסת " + src, int(round(n[0] / 10.0) * 10)) if n[0] >= 25 else src
 
+TIER_IC = {"תקציבי": "budget", "ביניים": "mid", "יוקרה": "luxury"}
 def hotel_card(h, dest):
     fit = '<div class="meta" style="margin-top:6px;font-weight:700;color:var(--mehadrin)">%s</div>' % e(h["fit"]) if h.get("fit") else ""
     btns = ""
@@ -385,7 +386,7 @@ def hotel_card(h, dest):
     else:
         ph = ""
     return f"""<article class="hcard">{ph}
-<div><span class="walk">{e(walk_label(h))}</span> <span class="meta muted" style="font-size:13px">{e(h['tier'])}</span></div>
+<div><span class="walk">{e(walk_label(h))}</span> <span class="tier"><img src="{BASE}/assets/tier-{TIER_IC.get(h['tier'], 'mid')}.svg" alt="" width="16" height="16"><span>{e(h['tier'])}</span></span></div>
 <h3>{e(h['name'])}</h3><div class="meta muted" style="font-size:12.5px;margin-top:2px">{e(walk_from(h))}</div>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
 {('<p class="small muted" style="margin:0 0 8px">' + e(h['flag']) + '</p>') if h.get('flag') else ''}{btns}
@@ -1098,7 +1099,7 @@ def assets():
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
-    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg", "thailand-map-en.webp", "thailand-map-en.jpg", "thailand-map-fr.webp", "thailand-map-fr.jpg"]:
+    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg", "thailand-map-en.webp", "thailand-map-en.jpg", "thailand-map-fr.webp", "thailand-map-fr.jpg", "tier-budget.svg", "tier-mid.svg", "tier-luxury.svg"]:
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
