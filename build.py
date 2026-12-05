@@ -14,6 +14,8 @@ URL = CFG["base_url"].rstrip("/")
 AFF = CFG["affiliate"]
 UPD = CFG["updated"]
 UPD_HE = "{}.{}.{}".format(*reversed(UPD.split("-")))
+import hashlib
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/app.js", "src/guide.js", "data/places.json", "data/destinations.json"])).hexdigest()[:8]
 
 def ltr(t):
     return re.sub(r"(\+?\d[\d ]{7,}\d)", r'<bdi dir="ltr">\1</bdi>', t)
@@ -205,7 +207,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <link rel="icon" href="{BASE}/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{BASE}/assets/style.css?v={UPD}">
+<link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="{BASE}/llms.txt">
 {extra_head}{ld}</head>
 <body>
@@ -229,8 +231,8 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/no-cert/">ללא תעודה</a><a href="{BASE}/about/">אודות וגילוי נאות</a></div>
 </div></footer>
 <nav class="bnav no-print" aria-label="ניווט תחתון">{bnav}</nav>
-<script src="{BASE}/assets/data.js?v={UPD}"></script>
-<script src="{BASE}/assets/app.js?v={UPD}"></script>
+<script src="{BASE}/assets/data.js?v={ASSET_V}"></script>
+<script src="{BASE}/assets/app.js?v={ASSET_V}"></script>
 {scripts}</body>
 </html>"""
 
@@ -704,7 +706,7 @@ def guide():
     scripts = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>\n'
                '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>\n'
                '<script src="%s/assets/guide.js?v=%s"></script>\n'
-               '<script>(function(){var q=new URLSearchParams(location.search).get("d");if(q){var c=document.querySelector(\'input[name=dest][value="\'+q+\'"]\');if(c)c.checked=true}})();</script>\n') % (BASE, UPD)
+               '<script>(function(){var q=new URLSearchParams(location.search).get("d");if(q){var c=document.querySelector(\'input[name=dest][value="\'+q+\'"]\');if(c)c.checked=true}})();</script>\n') % (BASE, ASSET_V)
     write("my-guide", page("my-guide/", "המדריך שלי: חוברת PDF אישית לטיול כשר בתאילנד", "בוחרים יעדים ותאריכים ומקבלים חוברת PDF עם זמני שבת, בתי חב״ד, מסעדות כשרות וקודי QR למלונות.", body, active="guide", scripts=scripts))
 
 def join():
