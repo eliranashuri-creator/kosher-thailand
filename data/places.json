@@ -584,7 +584,9 @@
    "booking_slug": "kimpton-kitalay-samui-an-ihg",
    "agoda_id": 28756435,
    "lat": 9.573683732166613,
-   "lon": 100.07941206903381
+   "lon": 100.07941206903381,
+   "area": "choengmon",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -596,7 +598,9 @@
    "booking_slug": "grand-beach-resort-samui",
    "agoda_id": 24092433,
    "lat": 9.519023321252737,
-   "lon": 100.05774736404419
+   "lon": 100.05774736404419,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -608,7 +612,9 @@
    "booking_slug": "avani-chaweng-samui-resort",
    "agoda_id": 32914289,
    "lat": 9.52193,
-   "lon": 100.058361
+   "lon": 100.058361,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -620,7 +626,9 @@
    "booking_slug": "buri-rasa-koh-samui",
    "agoda_id": 64179,
    "lat": 9.524300608113618,
-   "lon": 100.0586485862732
+   "lon": 100.0586485862732,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -632,7 +640,9 @@
    "booking_slug": "banana-fan-sea-resort",
    "agoda_id": 200602,
    "lat": 9.523221350064462,
-   "lon": 100.05840584635735
+   "lon": 100.05840584635735,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -644,7 +654,9 @@
    "booking_slug": "mercure-samui-chaweng-tana",
    "agoda_id": 241442,
    "lat": 9.517798555805202,
-   "lon": 100.0561273097992
+   "lon": 100.0561273097992,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -656,7 +668,9 @@
    "booking_slug": "the-library",
    "agoda_id": 84278,
    "lat": 9.527115127763604,
-   "lon": 100.06102502346084
+   "lon": 100.06102502346084,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -668,7 +682,9 @@
    "booking_slug": "bedtime-samui",
    "agoda_id": 49382018,
    "lat": 9.522549981497225,
-   "lon": 100.05734415399348
+   "lon": 100.05734415399348,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "koh-samui",
@@ -680,7 +696,9 @@
    "booking_slug": "samui-green",
    "agoda_id": 1158754,
    "lat": 9.521544922250916,
-   "lon": 100.05784928798676
+   "lon": 100.05784928798676,
+   "area": "chaweng",
+   "photo": null
   },
   {
    "dest": "phuket",
@@ -692,7 +710,9 @@
    "booking_slug": "movenpick-myth-phuket-patong-resort",
    "agoda_id": 6412692,
    "lat": 7.902878315620802,
-   "lon": 98.30086556287381
+   "lon": 98.30086556287381,
+   "area": "patong",
+   "photo": null
   },
   {
    "dest": "phuket",
@@ -704,7 +724,9 @@
    "booking_slug": null,
    "agoda_id": 5905473,
    "lat": 7.9051178,
-   "lon": 98.3002535
+   "lon": 98.3002535,
+   "area": "patong",
+   "photo": null
   },
   {
    "dest": "phuket",
@@ -716,7 +738,9 @@
    "booking_slug": "four-points-by-sheraton-phuket-patong-beach-resort",
    "agoda_id": 13597901,
    "lat": 7.904633838965687,
-   "lon": 98.29732563806343
+   "lon": 98.29732563806343,
+   "area": "patong",
+   "photo": null
   },
   {
    "dest": "phuket",
@@ -728,7 +752,9 @@
    "booking_slug": "phuket-graceland-resort-and-spa",
    "agoda_id": 52156,
    "lat": 7.90239252984752,
-   "lon": 98.29815119504929
+   "lon": 98.29815119504929,
+   "area": "patong",
+   "photo": null
   },
   {
    "dest": "phuket",
@@ -740,7 +766,9 @@
    "booking_slug": "ibis-patong-phuket",
    "agoda_id": 99000,
    "lat": 7.902089661602683,
-   "lon": 98.29975247383118
+   "lon": 98.29975247383118,
+   "area": "patong",
+   "photo": null
   },
   {
    "dest": "bangkok",
@@ -752,7 +780,9 @@
    "booking_slug": "chillax-heritage",
    "agoda_id": 5442747,
    "lat": 13.76189419954499,
-   "lon": 100.4934867038479
+   "lon": 100.4934867038479,
+   "area": "khaosan",
+   "photo": null
   },
   {
    "dest": "bangkok",
@@ -764,7 +794,9 @@
    "booking_slug": "riva-surya-bangkok",
    "agoda_id": 304327,
    "lat": 13.762004602248467,
-   "lon": 100.49311012029648
+   "lon": 100.49311012029648,
+   "area": "khaosan",
+   "photo": null
   },
   {
    "dest": "bangkok",
@@ -776,7 +808,9 @@
    "booking_slug": "new-siam-riverside",
    "agoda_id": 926061,
    "lat": 13.7618300531921,
-   "lon": 100.492959916592
+   "lon": 100.492959916592,
+   "area": "khaosan",
+   "photo": null
   },
   {
    "dest": "bangkok",
@@ -788,7 +822,9 @@
    "booking_slug": "rambuttri-village-plaza",
    "agoda_id": 148694,
    "lat": 13.761587768465075,
-   "lon": 100.49631267786026
+   "lon": 100.49631267786026,
+   "area": "khaosan",
+   "photo": null
   },
   {
    "dest": "bangkok",
@@ -800,7 +836,9 @@
    "booking_slug": "hilton-garden-inn-bangkok-silom",
    "agoda_id": 230582,
    "lat": 13.722998772441311,
-   "lon": 100.51844358444214
+   "lon": 100.51844358444214,
+   "area": "silom",
+   "photo": null
   },
   {
    "dest": "bangkok",
@@ -812,7 +850,9 @@
    "booking_slug": "sheraton-grande-sukhumvit-a-luxury-collection",
    "agoda_id": 10697,
    "lat": 13.737543018505347,
-   "lon": 100.55909246206284
+   "lon": 100.55909246206284,
+   "area": "sukhumvit",
+   "photo": null
   },
   {
    "dest": "chiang-mai",
@@ -824,7 +864,9 @@
    "booking_slug": "shangri-la-chiang-mai",
    "agoda_id": 108182,
    "lat": 18.778306904952252,
-   "lon": 98.99986803531647
+   "lon": 98.99986803531647,
+   "area": "nightbazaar",
+   "photo": null
   },
   {
    "dest": "chiang-mai",
@@ -836,7 +878,9 @@
    "booking_slug": "the-empress-chiangmai",
    "agoda_id": 5103047,
    "lat": 18.77548810490179,
-   "lon": 99.00049030780792
+   "lon": 99.00049030780792,
+   "area": "nightbazaar",
+   "photo": null
   },
   {
    "dest": "chiang-mai",
@@ -848,7 +892,9 @@
    "booking_slug": "lanna-palace-2004",
    "agoda_id": 10749,
    "lat": 18.773415875877795,
-   "lon": 98.99869322776794
+   "lon": 98.99869322776794,
+   "area": "nightbazaar",
+   "photo": null
   },
   {
    "dest": "chiang-mai",
@@ -860,7 +906,9 @@
    "booking_slug": "yaang-come-village",
    "agoda_id": 65450,
    "lat": 18.78100376681059,
-   "lon": 99.00075316429138
+   "lon": 99.00075316429138,
+   "area": "nightbazaar",
+   "photo": null
   },
   {
    "dest": "pattaya",
@@ -872,7 +920,9 @@
    "booking_slug": "centra-by-centara-avenue-pattaya",
    "agoda_id": 781815,
    "lat": 12.929112960187853,
-   "lon": 100.88354092408986
+   "lon": 100.88354092408986,
+   "area": "pattaya",
+   "photo": null
   }
  ]
 }

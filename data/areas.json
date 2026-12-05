@@ -1,0 +1,58 @@
+{
+ "chaweng": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Chaweng_Beach%2C_Koh_Samui_%2848107305568%29.jpg/500px-Chaweng_Beach%2C_Koh_Samui_%2848107305568%29.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Chaweng_Beach,_Koh_Samui_(48107305568).jpg",
+  "lic": "CC BY 2.0",
+  "by": "Fabio Achilli",
+  "name": "חוף צ'אוונג"
+ },
+ "choengmon": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Choeng_Mon_Beach%2C_Koh_Samui_%2827451662213%29.jpg/500px-Choeng_Mon_Beach%2C_Koh_Samui_%2827451662213%29.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Choeng_Mon_Beach,_Koh_Samui_(27451662213).jpg",
+  "lic": "CC BY-SA 2.0",
+  "by": "Damian Moore",
+  "name": "חוף צ'ואנג מון"
+ },
+ "patong": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Patong_Beach_%281%29.jpg/500px-Patong_Beach_%281%29.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Patong_Beach_(1).jpg",
+  "lic": "CC BY-SA 4.0",
+  "by": "Wolfgang Holzem",
+  "name": "פטונג"
+ },
+ "khaosan": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%B7%E0%B8%99_%E0%B9%91_-_Khaosan_Road_at_night_1.jpg/500px-%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%B7%E0%B8%99_%E0%B9%91_-_Khaosan_Road_at_night_1.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%B7%E0%B8%99_%E0%B9%91_-_Khaosan_Road_at_night_1.jpg",
+  "lic": "CC0",
+  "by": "Wikimedia Commons",
+  "name": "חאו סאן"
+ },
+ "nightbazaar": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/CHIANG_MAI_NIGHT_BAZAAR_THAILAND_FEB_2012_%286869571256%29.jpg/500px-CHIANG_MAI_NIGHT_BAZAAR_THAILAND_FEB_2012_%286869571256%29.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:CHIANG_MAI_NIGHT_BAZAAR_THAILAND_FEB_2012_(6869571256).jpg",
+  "lic": "CC BY-SA 2.0",
+  "by": "calflier001",
+  "name": "הבזאר הלילי"
+ },
+ "pattaya": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Beach_Road_%28Pattaya%29_03.JPG/500px-Beach_Road_%28Pattaya%29_03.JPG",
+  "src": "https://commons.wikimedia.org/wiki/File:Beach_Road_(Pattaya)_03.JPG",
+  "lic": "CC BY-SA 4.0",
+  "by": "Ruslik0",
+  "name": "מרכז פטאיה"
+ },
+ "silom": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Silom%2C_Bangkok_%285828872259%29.jpg/500px-Silom%2C_Bangkok_%285828872259%29.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Silom,_Bangkok_(5828872259).jpg",
+  "lic": "CC BY 2.0",
+  "by": "nakhon100",
+  "name": "סילום"
+ },
+ "sukhumvit": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Bangkok%2C_Thailand%2C_Sukhumvit_Road%2C_2024.jpg/500px-Bangkok%2C_Thailand%2C_Sukhumvit_Road%2C_2024.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Bangkok,_Thailand,_Sukhumvit_Road,_2024.jpg",
+  "lic": "CC BY-SA 4.0",
+  "by": "OPK-Photography",
+  "name": "סוקומוויט"
+ }
+}

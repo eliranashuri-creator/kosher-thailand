@@ -8,6 +8,7 @@ OUT = os.path.join(ROOT, "docs")
 CFG = json.load(open(os.path.join(ROOT, "data/config.json"), encoding="utf-8"))
 DESTS = json.load(open(os.path.join(ROOT, "data/destinations.json"), encoding="utf-8"))
 P = json.load(open(os.path.join(ROOT, "data/places.json"), encoding="utf-8"))
+AREAS = json.load(open(os.path.join(ROOT, "data/areas.json"), encoding="utf-8"))
 BASE = CFG["base_path"].rstrip("/")
 URL = CFG["base_url"].rstrip("/")
 AFF = CFG["affiliate"]
@@ -324,7 +325,15 @@ def hotel_card(h, dest):
     btns = ""
     if h.get("booking_slug"): btns += '<a class="btn pri" href="%s" %s>Booking</a>' % (booking_hotel(h["booking_slug"]), SP)
     if h.get("agoda_id"): btns += '<a class="btn sec2" href="%s" %s>Agoda</a>' % (agoda_hotel(h["agoda_id"]), SP)
-    return f"""<article class="hcard">
+    ar = AREAS.get(h.get("area") or "")
+    if h.get("photo"):
+        ph = '<div class="hph"><img src="%s" alt="%s" loading="lazy"></div>' % (e(h["photo"]), e(h["name"]))
+    elif ar:
+        ph = ('<div class="hph"><img src="%s" alt="%s" loading="lazy"><span class="area">הסביבה: %s</span>'
+              '<a class="credit" href="%s" %s>%s · %s</a></div>') % (e(ar["u"]), e("הסביבה של המלון - " + ar["name"]), e(ar["name"]), e(ar["src"]), EXT, e(ar["by"]), e(ar["lic"]))
+    else:
+        ph = ""
+    return f"""<article class="hcard">{ph}
 <div><span class="walk">{e(walk_label(h))}</span> <span class="meta muted" style="font-size:13px">{e(h['tier'])}</span></div>
 <h3>{e(h['name'])}</h3><div class="meta muted" style="font-size:12.5px;margin-top:2px">{e(walk_from(h))}</div>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
@@ -682,7 +691,7 @@ def join():
     write("join", page("join/", "הוספת מקום כשר בתאילנד", "בתי חב״ד, מסעדות בתעודה ומלונות - הרישום במדריך תאילנד כשרה חינם.", body, active=""))
 
 def about():
-    imgs = [HERO] + [d["img"] for d in DESTS]
+    imgs = [HERO] + [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()]
     cred = "".join('<li><a href="%s" %s>%s</a> · %s · %s</li>' % (e(i["src"]), EXT, e(i["alt"]), e(i["by"]), e(i["lic"])) for i in imgs)
     body = f"""<div class="wrap prose">
 <div class="eyebrow" style="margin-top:10px">אודות</div><h1 style="font-size:40px">מי אנחנו</h1>
