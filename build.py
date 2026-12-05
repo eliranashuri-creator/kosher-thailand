@@ -778,6 +778,7 @@ def ill(name, alt, cls="ill"):
 def info():
     content = open(os.path.join(ROOT, "content/info.html"), encoding="utf-8").read()
     content = re.sub(r"\{ILL:([a-z]+):([^}]+)\}", lambda m: ill(m.group(1), m.group(2)), content)
+    content = re.sub(r"\{KLOOK:([^}]+)\}", lambda m: e(tp("klook", "https://www.klook.com/en-US/search/result/?query=" + quote_plus(m.group(1)))), content)
     content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{YESIM}", e(YESIM)).replace("{FLY_TLV}", fly_attr("TLV-BKK-r")).replace("{FLY_HKT}", fly_attr("BKK-HKT")).replace("{KIWI_BKK}", e(kiwitaxi("bangkok"))).replace("{BIKES_HKT}", e(bikes("phuket"))).replace("{TWELVEGO}", e(twelvego()))
     qs = [
         ("כמה זמן ישראלים יכולים לשהות בתאילנד בלי ויזה?", "מ-15 בספטמבר 2026: עד 30 יום בפטור מוויזה. בדרך כלל אפשר להאריך פעם אחת במשרד ההגירה, או להוציא ויזת תייר מראש באתר ה-e-Visa."),
