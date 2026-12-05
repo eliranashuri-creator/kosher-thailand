@@ -15,45 +15,122 @@
   (function(){var td=new Date().toISOString().slice(0,10),s=form.start,en=form.end;s.min=td;en.min=td;
     function fix(){if(s.value){en.min=s.value;if(!en.value||en.value<s.value){var t=new Date(s.value);t.setDate(t.getDate()+7);en.value=t.toISOString().slice(0,10)}}}
     s.addEventListener('change',fix);en.addEventListener('change',function(){if(s.value&&en.value&&en.value<s.value)en.value=s.value});})();
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var picked=[].slice.call(form.querySelectorAll('input[name=dest]:checked')).map(function(i){return i.value});
-    if(!picked.length){alert(T('בחרו לפחות יעד אחד','Choose at least one destination'));return}
-    var start=form.start.value,end=form.end.value,onlyMeh=form.meh.checked;
-    out.innerHTML='<div class="bk-page"><p>'+T('מכינים את המדריך...','Preparing your guide...')+'</p></div>';
-    var dests=D.dests.filter(function(d){return picked.indexOf(d.slug)>-1});
-    Promise.all(dests.map(function(d){
-      if(!start||!end)return Promise.resolve([]);
-      var u='https://www.hebcal.com/hebcal?v=1&cfg=json&geo=pos&maj=on&c=on&s=on&M=on&lg='+T('he-x-NoNikud','s')+'&tzid=Asia/Bangkok&latitude='+d.lat+'&longitude='+d.lon+'&start='+start+'&end='+end;
-      return fetch(u).then(function(r){return r.json()}).then(function(j){return j.items||[]}).catch(function(){return []});
-    })).then(function(cals){
-      var h='<div class="bk-page"><div class="eyebrow">KohSher · '+T('המדריך האישי','My Guide')+'</div><h2>'+T('הטיול שלי לתאילנד','My trip to Thailand')+'</h2>';
-      h+='<p>'+(start&&end?(T('מ-','From ')+esc(heDate(start))+T(' עד ',' to ')+esc(heDate(end))+' · '):'')+dests.map(function(d){return esc(d.name)}).join(' · ')+'</p>';
-      h+='<p class="muted" style="font-size:13px">'+T('מידע מעודכן ל-','Information updated ')+esc(D.updated)+T('. יש לוודא תעודת כשרות במקום. מספרי חירום: משטרת התיירים ','. Always check the kashrut certificate on site. Emergency: Tourist Police ')+lnk('tel:1155','1155')+T(' · אמבולנס ',' · Ambulance ')+lnk('tel:1669','1669')+T('. הקישורים בקובץ לחיצים.','. The links in this file are clickable.')+'</p></div>';
-      dests.forEach(function(d,i){
-        var food=D.food.filter(function(f){return f.dest===d.slug&&(!onlyMeh||f.level==='mehadrin')});
-        var ch=D.chabad.filter(function(c){return c.dest===d.slug});
-        var ht=D.hotels.filter(function(x){return x.dest===d.slug});
-        h+='<div class="bk-page"><div class="eyebrow">'+esc(d.regionName)+'</div><h2>'+esc(d.name)+'</h2><p style="margin:0;font-size:13px">'+lnk(d.url,T('כל המידע המעודכן על '+esc(d.name)+' באתר','All the latest on '+esc(d.name)+' on the site','Toutes les infos à jour sur '+esc(d.name)+' sur le site'))+'</p>'+'<p class="muted" style="font-size:12px">'+T('KohSher הוא אתר עצמאי וחינמי. הזמנה דרך הקישורים בחוברת מזכה אותנו בעמלה קטנה מהספק, והמחיר שלכם נשאר אותו מחיר. כך אנחנו ממשיכים לבדוק ולעדכן את המידע.','KohSher is an independent, free site. Booking through the links in this booklet earns us a small commission from the provider, and your price stays the same. That is how we keep the information checked and updated.','KohSher est un site indépendant et gratuit. Réserver via les liens de ce livret nous rapporte une petite commission du fournisseur, et votre prix reste le même. C\'est ainsi que nous continuons à vérifier et mettre à jour les informations.')+'</p>';
-        ch.forEach(function(c){h+='<h3 style="margin-top:14px">'+esc(c.name)+'</h3><p style="margin:2px 0">'+esc(c.rabbi||'')+(c.rabbi?' · ':'')+esc(c.addr)+' · '+lnk(nav(c.name+' '+c.addr+' '+d.en),T('ניווט','Directions'))+phoneLinks(c.phone)+'</p><p style="margin:2px 0;font-size:14px">'+c.services.map(esc).join(' · ')+'</p>'});
-        var items=cals[i].filter(function(x){return x.category==='candles'||x.category==='havdalah'||x.category==='holiday'||x.category==='parashat'});
-        if(items.length){h+='<h3 style="margin-top:14px">'+T('שבתות וחגים בזמן שלכם כאן','Shabbat and holidays during your stay')+'</h3><ul>';items.forEach(function(x){h+='<li>'+esc(heDate(x.date))+' - '+esc(EN?x.title:(x.hebrew||x.title))+(x.date.length>10?' '+x.date.slice(11,16):'')+'</li>'});h+='</ul>'}
-        if(food.length){h+='<h3 style="margin-top:14px">'+T('אוכל כשר','Kosher food')+'</h3><ul>';food.forEach(function(f){h+='<li><b>'+esc(f.name)+'</b> - '+esc(f.kind)+' · '+esc(LV[f.level]||'')+(f.hours?' · '+esc(f.hours):'')+' · '+lnk(nav(f.name+' '+(f.addr||'')+' Thailand'),T('ניווט','Directions'))+phoneLinks(f.phone)+'</li>'});h+='</ul>'}var shp=(D.shops||[]).filter(function(f){return f.dest===d.slug});if(shp.length){h+='<h3 style="margin-top:14px">'+T('חנויות וסופרים','Shops and supermarkets','Épiceries et supermarchés')+'</h3><ul>';shp.forEach(function(f){h+='<li><b>'+esc(f.name)+'</b> - '+esc(f.kind)+' · '+esc(f.addr||'')+' · '+lnk(nav(f.name+' '+(f.addr||'')+' Thailand'),T('ניווט','Directions'))+phoneLinks(f.phone)+'</li>'});h+='</ul>'}
-        if(ht.length){h+='<h3 style="margin-top:14px">'+T('מלונות ליד חב״ד - לחצו או סרקו להזמנה','Hotels near Chabad - tap or scan to book')+'</h3><div class="bk-qr">';ht.forEach(function(x,k){var bu=window.KT_withDates?KT_withDates(x.booking,{ci:start,co:end,ad:2}):x.booking;h+='<figure><a href="'+esc(bu)+'" target="_blank" rel="sponsored noopener"><div class="qr" data-url="'+esc(bu)+'"></div></a><figcaption><b>'+lnk(bu,esc(x.name))+'</b><br>'+esc(x.tier)+' · '+esc(x.walk)+'<br>'+lnk(bu,T('למחירים ולהזמנה','Prices and booking'))+'</figcaption></figure>'});h+='</div>'}var at=(D.attr||[]).filter(function(x){return x.dest===d.slug});if(at.length){var bk=at.filter(function(x){return x.bk}).slice(0,4);h+='<h3 style="margin-top:14px">'+T('אטרקציות - לחצו או סרקו להזמנה','Attractions - tap or scan to book','Attractions - touchez ou scannez pour réserver')+'</h3>';if(bk.length){h+='<div class="bk-qr">';bk.forEach(function(x){h+='<figure><a href="'+esc(x.url)+'" target="_blank" rel="sponsored noopener"><div class="qr" data-url="'+esc(x.url)+'"></div></a><figcaption><b>'+lnk(x.url,esc(x.name))+'</b>'+(x.time?'<br>'+esc(x.time):'')+'<br>'+lnk(x.url,T('לכרטיסים ולהזמנה','Tickets and booking','Billets et réservation'))+'</figcaption></figure>'});h+='</div>'}h+='<ul>';at.forEach(function(x){h+='<li><b>'+lnk(x.url,esc(x.name))+'</b>'+(x.tip?' - '+esc(x.tip):'')+'</li>'});h+='</ul>'}
-        var K=d.kit||{};if(K.fly){var ds=start||'',de=end||'';var dm=function(x){return x.slice(8,10)+x.slice(5,7)};var fu=K.tpl.replace('{url}',encodeURIComponent('https://www.aviasales.com/search/'+(ds?K.fly.split('-')[0]+dm(ds)+K.fly.split('-')[1]+(K.fly.split('-')[2]&&de?dm(de):'')+'2':'')));h+='<h3 style="margin-top:14px">'+T('להזמין את הדרך','Book the journey','Réserver le trajet')+'</h3><p style="font-size:14px">'+lnk(fu,T('טיסה','Flight','Vol'))+(K.transfer?' · '+lnk(K.transfer,T('הסעה מהשדה','Airport transfer','Transfert aéroport')):'')+(K.bikes?' · '+lnk(K.bikes,T('השכרת קטנוע','Scooter rental','Location de scooter')):'')+(K.esim?' · '+lnk(K.esim,'eSIM'):'')+'</p>'}
-        h+='</div>';
-      });
-      h+='<div class="bk-page"><h2>'+T('משפטים שימושיים','Useful phrases')+'</h2><p>'+T('להראות למוכר בשוק או בדוכן פירות:','Show this to a market or fruit vendor:')+'</p><p style="font-size:22px;line-height:1.7">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู<br><span style="font-size:15px">'+T('בלי בשר, בלי רוטב דגים, בלי חזיר','No meat, no fish sauce, no pork')+'</span></p><p class="muted" style="font-size:13px">'+T('פירות שלמים בקליפה לא צריכים השגחה. בפירות חתוכים בדוכן שואלים באיזו סכין חתכו, או מבקשים לחתוך מול העיניים. מוצרים ארוזים - לפי סמל כשרות מוכר או רשימת חב״ד תאילנד.','Whole, unpeeled fruit needs no supervision. For cut fruit at a stall, ask which knife was used, or ask them to cut it in front of you. Packaged products - by a recognized kosher symbol or the Chabad Thailand list.')+'</p><p style="font-size:13px">'+lnk(D.site+'/info/',T('המדריך המעשי לתאילנד','The practical Thailand guide'))+' · '+lnk(D.site+'/shabbat/',T('זמני שבת','Shabbat times'))+' · '+lnk(D.site+'/kashrut/',T('רמות כשרות','Kashrut levels'))+'</p></div>';
-      out.innerHTML=h;
-      out.querySelectorAll('.qr').forEach(function(el){try{new QRCode(el,{text:el.getAttribute('data-url'),width:110,height:110,correctLevel:QRCode.CorrectLevel.M})}catch(e){}});
-      actions.hidden=false;
-      out.scrollIntoView({behavior:'smooth'});
-    });
-  });
+  var ICO={pin:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',wa:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>',tel:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'};
+  function btn(u,t,cls,ic){return '<a class="gb '+(cls||'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+(ic?ICO[ic]:'')+'<span>'+t+'</span></a>'}
+  function fdate(iso){var d=new Date(iso.slice(0,10)+'T12:00:00');return d.toLocaleDateString(FRL?'fr-FR':EN?'en-GB':'he-IL',{day:'numeric',month:'numeric'})}
+  function lvcls(l){return l==='mehadrin'?'m':l==='igud'?'i':'v'}
+  var STATE=null;
 
+  function collect(){
+    var picked=[].slice.call(form.querySelectorAll('input[name=dest]:checked')).map(function(i){return i.value});
+    if(!picked.length){alert(T('בחרו לפחות יעד אחד','Choose at least one destination'));return null}
+    return {picked:picked,start:form.start.value,end:form.end.value,meh:form.meh.checked};
+  }
+  function load(st){
+    var dests=D.dests.filter(function(d){return st.picked.indexOf(d.slug)>-1});
+    return Promise.all(dests.map(function(d){
+      if(!st.start||!st.end)return Promise.resolve([]);
+      var u='https://www.hebcal.com/hebcal?v=1&cfg=json&geo=pos&maj=on&c=on&s=on&M=on&lg='+T('he-x-NoNikud','s','fr')+'&tzid=Asia/Bangkok&latitude='+d.lat+'&longitude='+d.lon+'&start='+st.start+'&end='+st.end;
+      return fetch(u).then(function(r){return r.json()}).then(function(j){return j.items||[]}).catch(function(){return []});
+    })).then(function(cals){return {dests:dests,cals:cals}});
+  }
+  function kitUrls(d,st){
+    var K=d.kit||{},r=[];if(K.fly){var p=K.fly.split('-'),ds=st.start;var fu=K.tpl.replace('{url}',encodeURIComponent('https://www.aviasales.com/search/'+(ds?p[0]+ds.slice(8,10)+ds.slice(5,7)+p[1]+(p[2]&&st.end?st.end.slice(8,10)+st.end.slice(5,7):'')+'2':'')));r.push([fu,T('טיסה','Flight','Vol')])}
+    if(K.transfer)r.push([K.transfer,T('הסעה מהשדה','Airport transfer','Transfert aéroport')]);
+    if(K.bikes)r.push([K.bikes,T('השכרת קטנוע','Scooter rental','Location de scooter')]);
+    if(K.esim)r.push([K.esim,'eSIM']);return r;
+  }
+  function printUrl(st){return location.origin+location.pathname+'?d='+st.picked.join(',')+(st.start?'&s='+st.start:'')+(st.end?'&e='+st.end:'')+(st.meh?'&m=1':'')+'&print=1'}
+  var SUP=T('KohSher הוא אתר עצמאי וחינמי. הזמנה דרך הקישורים בחוברת מזכה אותנו בעמלה קטנה מהספק, והמחיר שלכם נשאר אותו מחיר. כך אנחנו ממשיכים לבדוק ולעדכן את המידע.','KohSher is an independent, free site. Booking through the links in this booklet earns us a small commission from the provider, and your price stays the same. That is how we keep the information checked and updated.','KohSher est un site indépendant et gratuit. Réserver via les liens de ce livret nous rapporte une petite commission du fournisseur, et votre prix reste le même. C\'est ainsi que nous continuons à vérifier et mettre à jour les informations.');
+  function shabbatItems(cal){return cal.filter(function(x){return x.category==='candles'||x.category==='havdalah'||x.category==='holiday'||x.category==='parashat'})}
+  function evName(x){return EN?x.title:(x.hebrew||x.title)}
+
+  // ---------- גרסת מסך (נייד/מחשב) ----------
+  function renderScreen(st,R){
+    var first=R.dests[0];
+    var h='<div class="gv"><div class="gcover" style="background-image:linear-gradient(180deg,rgba(4,33,46,.15),rgba(4,33,46,.82)),url(\''+esc(first.img)+'\')"><div class="gk">KohSher · '+T('המדריך האישי','My Guide','Mon guide')+'</div><h2>'+T('הטיול שלי לתאילנד','My trip to Thailand','Mon voyage en Thaïlande')+'</h2>'
+      +(st.start&&st.end?'<p>'+esc(heDate(st.start))+' - '+esc(heDate(st.end))+'</p>':'')+'<div class="gchips">'+R.dests.map(function(d){return '<a href="#g-'+d.slug+'">'+esc(d.name)+'</a>'}).join('')+'</div></div>';
+    h+='<div class="gcard gnote"><b>'+T('מספרי חירום','Emergency numbers','Numéros d\'urgence')+'</b><div class="gbtns">'+btn('tel:1155',T('משטרת התיירים 1155','Tourist Police 1155','Police touristique 1155'),'',"tel")+btn('tel:1669',T('אמבולנס 1669','Ambulance 1669','Ambulance 1669'),'',"tel")+'</div><p>'+T('המידע מעודכן ל-','Information updated ','Informations mises à jour le ')+esc(D.updated)+T('. בכל מסעדה בודקים תעודת כשרות בתוקף.','. Always check for a valid kashrut certificate.','. Vérifiez toujours un certificat de cacherout valide.')+'</p><div class="gbtns">'+btn(printUrl(st),T('גרסה להדפסה עם קודי QR','Print version with QR codes','Version imprimable avec QR codes'),'alt')+'</div></div>';
+    R.dests.forEach(function(d,i){
+      var food=D.food.filter(function(f){return f.dest===d.slug&&(!st.meh||f.level==='mehadrin')});
+      var ch=D.chabad.filter(function(c){return c.dest===d.slug});
+      var ht=D.hotels.filter(function(x){return x.dest===d.slug});
+      var shp=(D.shops||[]).filter(function(f){return f.dest===d.slug});
+      var at=(D.attr||[]).filter(function(x){return x.dest===d.slug});
+      var items=shabbatItems(R.cals[i]);
+      h+='<section class="gdest" id="g-'+d.slug+'"><div class="ghero" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(4,33,46,.85)),url(\''+esc(d.img)+'\')"><span>'+esc(d.regionName)+'</span><h3>'+esc(d.name)+'</h3></div>';
+      ch.forEach(function(c){var w=wa(c.phone);
+        h+='<div class="gcard"><div class="gk">'+T('בית חב״ד ובית כנסת','Chabad and synagogue','Beth Habad et synagogue')+'</div><h4>'+esc(c.name)+'</h4><p class="gm">'+esc(c.rabbi||'')+(c.rabbi?' · ':'')+esc(c.addr)+'</p><div class="gtags">'+c.services.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div><div class="gbtns">'+btn(nav(c.name+' '+c.addr+' '+d.en),T('ניווט','Directions','Itinéraire'),'',"pin")+(w?btn(w,T('וואטסאפ','WhatsApp','WhatsApp'),'wa',"wa"):'')+(c.phone?btn('tel:'+digits(c.phone),c.phone,'',"tel"):'')+'</div></div>'});
+      if(items.length){h+='<div class="gcard"><div class="gk">'+T('שבתות וחגים בזמן שלכם כאן','Shabbat and holidays during your stay','Chabbat et fêtes pendant votre séjour')+'</div><ul class="gtl">'+items.map(function(x){return '<li><b>'+esc(fdate(x.date))+'</b><span>'+esc(evName(x))+(x.date.length>10?' · '+x.date.slice(11,16):'')+'</span></li>'}).join('')+'</ul></div>'}
+      if(ht.length){h+='<h4 class="gsh">'+T('מלונות ליד חב״ד','Hotels near Chabad','Hôtels près du Beth Habad')+'</h4><div class="grail">';ht.forEach(function(x){var bu=window.KT_withDates?KT_withDates(x.booking,{ci:st.start,co:st.end,ad:2}):x.booking;
+        h+='<div class="gcard gimg">'+(x.img?'<div class="gph" style="background-image:url(\''+esc(x.img)+'\')"></div>':'')+'<div class="gin"><h4>'+esc(x.name)+'</h4><p class="gm">'+esc(x.tier)+' · '+esc(x.walk)+'</p>'+(x.info?'<p class="gfit">'+esc(x.info)+'</p>':'')+'<div class="gbtns">'+btn(bu,T('מחירים והזמנה','Prices and booking','Prix et réservation'),'pri')+'</div></div></div>'});h+='</div>'}
+      if(food.length){h+='<h4 class="gsh">'+T('אוכל כשר','Kosher food','Nourriture casher')+'</h4><div class="ggrid">';food.forEach(function(f){var w=wa(f.phone);
+        h+='<div class="gcard gsm"><div class="grow"><h4>'+esc(f.name)+'</h4><span class="glv '+lvcls(f.level)+'">'+esc(LV[f.level]||'')+'</span></div><p class="gm">'+esc(f.kind)+(f.hours?' · '+esc(f.hours):'')+'</p><div class="gbtns">'+btn(nav(f.name+' '+(f.addr||'')+' Thailand'),T('ניווט','Directions','Itinéraire'),'sm',"pin")+(w?btn(w,'WhatsApp','sm wa',"wa"):(f.phone?btn('tel:'+digits(f.phone),f.phone,'sm',"tel"):''))+'</div></div>'});h+='</div>'}
+      if(shp.length){h+='<h4 class="gsh">'+T('חנויות וסופרים','Shops and supermarkets','Épiceries et supermarchés')+'</h4><div class="ggrid">';shp.forEach(function(f){h+='<div class="gcard gsm"><h4>'+esc(f.name)+'</h4><p class="gm">'+esc(f.kind)+' · '+esc(f.addr||'')+'</p><div class="gbtns">'+btn(nav(f.name+' '+(f.addr||'')+' Thailand'),T('ניווט','Directions','Itinéraire'),'sm',"pin")+'</div></div>'});h+='</div>'}
+      if(at.length){h+='<h4 class="gsh">'+T('אטרקציות','Attractions','Attractions')+'</h4><div class="grail">';at.forEach(function(x){
+        h+='<div class="gcard gimg">'+(x.img?'<div class="gph" style="background-image:url(\''+esc(x.img)+'\')"></div>':'')+'<div class="gin"><h4>'+esc(x.name)+'</h4>'+(x.time?'<p class="gm">'+esc(x.time)+'</p>':'')+(x.tip?'<p class="gfit">'+esc(x.tip)+'</p>':'')+'<div class="gbtns">'+btn(x.url,x.bk?T('כרטיסים והזמנה','Tickets and booking','Billets et réservation'):T('סיורים ב-Klook','Tours on Klook','Visites sur Klook'),x.bk?'pri':'')+'</div></div></div>'});h+='</div>'}
+      var ku=kitUrls(d,st);if(ku.length){h+='<div class="gcard"><div class="gk">'+T('להזמין את הדרך','Book the journey','Réserver le trajet')+'</div><div class="gbtns">'+ku.map(function(k){return btn(k[0],k[1])}).join('')+'</div></div>'}
+      h+='<p class="glink">'+btn(d.url,T('כל המידע המעודכן על '+d.name,'All the latest on '+d.name,'Toutes les infos sur '+d.name),'alt')+'</p></section>';
+    });
+    h+='<div class="gcard"><div class="gk">'+T('משפטים שימושיים','Useful phrases','Phrases utiles')+'</div><p>'+T('להראות למוכר בשוק או בדוכן:','Show this at a market or food stall:','À montrer au marché ou à un stand :')+'</p><p class="gthai">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู</p><p class="gm">'+T('בלי בשר, בלי רוטב דגים, בלי חזיר','No meat, no fish sauce, no pork','Sans viande, sans sauce de poisson, sans porc')+'</p></div>';
+    h+='<p class="gsup">'+SUP+'</p></div>';
+    return h;
+  }
+
+  // ---------- גרסת הדפסה (A4, קודי QR) ----------
+  function qr(u,cap){return '<figure class="pq"><div class="qr" data-url="'+esc(u)+'"></div><figcaption>'+cap+'</figcaption></figure>'}
+  function renderPrint(st,R){
+    var h='<div class="pv"><div class="pp pcover"><div class="pk">KohSher · '+T('המדריך האישי','My Guide','Mon guide')+'</div><h1>'+T('הטיול שלי לתאילנד','My trip to Thailand','Mon voyage en Thaïlande')+'</h1>'
+      +(st.start&&st.end?'<p class="pdates">'+esc(heDate(st.start))+' - '+esc(heDate(st.end))+'</p>':'')+'<p class="pdl">'+R.dests.map(function(d){return esc(d.name)}).join(' · ')+'</p>'
+      +'<table class="pt"><tr><th>'+T('משטרת התיירים','Tourist Police','Police touristique')+'</th><td>1155</td><th>'+T('אמבולנס','Ambulance','Ambulance')+'</th><td>1669</td></tr></table>'
+      +'<p class="pm">'+T('המידע מעודכן ל-','Information updated ','Informations mises à jour le ')+esc(D.updated)+T('. בכל מסעדה בודקים תעודת כשרות בתוקף. סורקים את קודי ה-QR בטלפון כדי להזמין.','. Always check for a valid kashrut certificate. Scan the QR codes with your phone to book.','. Vérifiez toujours un certificat de cacherout valide. Scannez les QR codes avec votre téléphone pour réserver.')+'</p>'
+      +'<p class="pm">'+T('מהדרין - חב״ד: חלב ישראל, בשר חלק. איגוד הרבנים: מקל בחלב נכרי.','Mehadrin - Chabad: chalav Yisrael, glatt meat. Igud HaRabanim: allows chalav akum.','Mehadrin - Habad : lait Israël, viande glatt. Igoud HaRabanim : accepte le lait non surveillé.')+'</p><p class="pm psup">'+SUP+'</p></div>';
+    R.dests.forEach(function(d,i){
+      var food=D.food.filter(function(f){return f.dest===d.slug&&(!st.meh||f.level==='mehadrin')});
+      var ch=D.chabad.filter(function(c){return c.dest===d.slug});
+      var ht=D.hotels.filter(function(x){return x.dest===d.slug}).slice(0,8);
+      var shp=(D.shops||[]).filter(function(f){return f.dest===d.slug});
+      var at=(D.attr||[]).filter(function(x){return x.dest===d.slug&&x.bk}).slice(0,4);
+      var items=shabbatItems(R.cals[i]);
+      h+='<div class="pp"><div class="phead"><span>'+esc(d.regionName)+'</span><h2>'+esc(d.name)+'</h2></div><div class="pcols"><div>';
+      ch.forEach(function(c){h+='<div class="pbox"><h3>'+esc(c.name)+'</h3><p>'+esc(c.rabbi||'')+'</p><p>'+esc(c.addr)+'</p>'+(c.phone?'<p class="pph" dir="ltr">'+esc(c.phone)+'</p>':'')+'<p class="pm">'+c.services.map(esc).join(' · ')+'</p></div>'});
+      h+='</div><div>';
+      if(items.length){h+='<div class="pbox"><h3>'+T('שבתות וחגים','Shabbat and holidays','Chabbat et fêtes')+'</h3><table class="pt">'+items.map(function(x){return '<tr><td>'+esc(fdate(x.date))+'</td><td>'+esc(evName(x))+'</td><td dir="ltr">'+(x.date.length>10?x.date.slice(11,16):'')+'</td></tr>'}).join('')+'</table></div>'}
+      var ku=kitUrls(d,st);if(ku.length){h+='<div class="pbox"><h3>'+T('להזמין את הדרך','Book the journey','Réserver le trajet')+'</h3><div class="pqs">'+ku.slice(0,4).map(function(k){return qr(k[0],k[1])}).join('')+'</div></div>'}
+      h+='</div></div>';
+      if(food.length){h+='<h3 class="ph3">'+T('אוכל כשר','Kosher food','Nourriture casher')+'</h3><table class="pt pfood"><tr><th>'+T('מקום','Place','Lieu')+'</th><th>'+T('סוג','Type','Type')+'</th><th>'+T('כשרות','Kashrut','Cacherout')+'</th><th>'+T('טלפון','Phone','Téléphone')+'</th></tr>'+food.map(function(f){return '<tr><td><b>'+esc(f.name)+'</b></td><td>'+esc(f.kind)+'</td><td>'+esc(LV[f.level]||'')+'</td><td dir="ltr">'+esc(f.phone||'')+'</td></tr>'}).join('')+'</table>'}
+      if(shp.length){h+='<p class="pm"><b>'+T('חנויות','Shops','Épiceries')+':</b> '+shp.map(function(f){return esc(f.name)}).join(' · ')+'</p>'}
+      if(ht.length){h+='<h3 class="ph3">'+T('מלונות ליד חב״ד - סורקים להזמנה','Hotels near Chabad - scan to book','Hôtels près du Beth Habad - scannez pour réserver')+'</h3><div class="pqs">'+ht.map(function(x){var bu=window.KT_withDates?KT_withDates(x.booking,{ci:st.start,co:st.end,ad:2}):x.booking;return qr(bu,'<b>'+esc(x.name)+'</b><br>'+esc(x.tier)+' · '+esc(x.walk))}).join('')+'</div>'}
+      if(at.length){h+='<h3 class="ph3">'+T('אטרקציות - סורקים להזמנה','Attractions - scan to book','Attractions - scannez pour réserver')+'</h3><div class="pqs">'+at.map(function(x){return qr(x.url,'<b>'+esc(x.name)+'</b>'+(x.time?'<br>'+esc(x.time):''))}).join('')+'</div>'}
+      h+='</div>';
+    });
+    h+='<div class="pp"><h2>'+T('משפטים שימושיים','Useful phrases','Phrases utiles')+'</h2><p class="pthai">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู</p><p>'+T('בלי בשר, בלי רוטב דגים, בלי חזיר','No meat, no fish sauce, no pork','Sans viande, sans sauce de poisson, sans porc')+'</p><p class="pm">'+T('פירות שלמים בקליפה לא צריכים השגחה. בפירות חתוכים שואלים באיזו סכין חתכו.','Whole, unpeeled fruit needs no supervision. For cut fruit, ask which knife was used.','Les fruits entiers non épluchés ne nécessitent pas de surveillance. Pour les fruits coupés, demandez quel couteau a servi.')+'</p><p class="pm">kohsher.com</p></div></div>';
+    return h;
+  }
+  function makeQR(root){root.querySelectorAll('.qr').forEach(function(el){if(el.childNodes.length)return;try{new QRCode(el,{text:el.getAttribute('data-url'),width:96,height:96,correctLevel:QRCode.CorrectLevel.L})}catch(e){}})}
+
+  function build(st,then){
+    STATE=st;out.innerHTML='<div class="gcard"><p>'+T('מכינים את המדריך...','Preparing your guide...','Préparation de votre guide...')+'</p></div>';
+    load(st).then(function(R){STATE.R=R;out.innerHTML=renderScreen(st,R);actions.hidden=false;if(then)then();else out.scrollIntoView({behavior:'smooth'})});
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var st=collect();if(st)build(st)});
+
+  function doPrint(){
+    if(!STATE||!STATE.R)return;var pv=document.getElementById('gprint');if(!pv){pv=document.createElement('div');pv.id='gprint';document.body.appendChild(pv)}
+    pv.innerHTML=renderPrint(STATE,STATE.R);makeQR(pv);document.body.classList.add('gp');
+    setTimeout(function(){window.print()},400);
+  }
+  window.addEventListener('afterprint',function(){document.body.classList.remove('gp')});
+  document.getElementById('pr').addEventListener('click',doPrint);
   document.getElementById('dl').addEventListener('click',function(){
-    if(window.html2pdf){html2pdf().set({margin:8,filename:T('KohSher-hamadrich-sheli.pdf','KohSher-my-guide.pdf'),enableLinks:true,html2canvas:{scale:2},jsPDF:{format:'a4'},pagebreak:{mode:['css'],after:'.bk-page'}}).from(out).save()}
+    var el=out.querySelector('.gv');if(!el)return;
+    if(window.html2pdf){html2pdf().set({margin:[4,4,4,4],filename:T('KohSher-hamadrich-sheli.pdf','KohSher-my-guide.pdf','KohSher-mon-guide.pdf'),enableLinks:true,image:{type:'jpeg',quality:0.9},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:[120,213]},pagebreak:{mode:['css','legacy'],avoid:['.gcard','.ghero','.gsh']}}).from(el).save()}
     else window.print();
   });
-  document.getElementById('pr').addEventListener('click',function(){window.print()});
+  // פתיחה מקישור (למשל "גרסה להדפסה" מתוך ה-PDF)
+  (function(){var q=new URLSearchParams(location.search),d=q.get('d');if(!d)return;
+    d.split(',').forEach(function(s){var c=form.querySelector('input[name=dest][value="'+s+'"]');if(c)c.checked=true});
+    if(q.get('s'))form.start.value=q.get('s');if(q.get('e'))form.end.value=q.get('e');if(q.get('m'))form.meh.checked=true;
+    if(q.get('print')){var st=collect();if(st)build(st,function(){var b=document.createElement('div');b.className='gcard gprintcta';b.innerHTML='<p>'+T('גרסת ההדפסה מוכנה.','The print version is ready.','La version imprimable est prête.')+'</p><button class="btn pri" type="button">'+T('להדפסה או לשמירה כ-PDF','Print or save as PDF','Imprimer ou enregistrer en PDF')+'</button>';out.insertBefore(b,out.firstChild);b.querySelector('button').addEventListener('click',doPrint);out.scrollIntoView();setTimeout(doPrint,900)})}
+  })();
 })();

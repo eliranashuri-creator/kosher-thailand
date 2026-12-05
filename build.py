@@ -173,6 +173,10 @@ def fly_search(frm="BKK", to="HKT"):
             + '<button class="btn pri" type="submit">' + L3("להשוואת מחירים", "Compare prices", "Comparer les prix") + '</button><p class="small muted">' + L3("משווים בין כל חברות התעופה, כולל לואו-קוסט. שימו לב לתוספת על מזוודה.", "Compare every airline, including low-cost. Watch out for baggage fees.", "Comparez toutes les compagnies, low-cost comprises. Attention aux frais de bagages.") + '</p></form>')
 def attr_url(x):
     return klook_activity(x["klook"]) if x.get("klook") else tp("klook", "https://www.klook.com/en-US/search/result/?query=" + quote_plus(x.get("q") or x["name"]))
+def hotel_img(h):
+    if h.get("photo"): return h["photo"]
+    ar = AREAS.get(h.get("area") or "")
+    return thumb(ar["u"], 500) if ar else ""
 def kit_data(slug):
     return {"fly": FLY[slug][0], "tpl": tp_tpl("aviasales"), "transfer": transfer_url(slug), "bikes": bikes(slug) if slug in BIKES else "", "esim": YESIM}
 KIT_IC = {"טיסות": "flight", "הסעה מהשדה": "transfer", "להתנייד בעצמכם": "scooter", "אינטרנט": "esim", "אוטובוס, רכבת ומעבורת": "ticket"}
@@ -1017,7 +1021,7 @@ def guide():
 <button class="btn pri block">להכין את החוברת</button>
 </form>
 </section>
-<div id="bk-actions" class="no-print two" hidden style="margin:16px 0"><button class="btn pri" id="dl">הורדת PDF</button><button class="btn sec2" id="pr">הדפסה</button></div>
+<div id="bk-actions" class="no-print two" hidden style="margin:16px 0"><button class="btn pri" id="dl">{e(L3("הורדה לנייד - PDF עם קישורים", "Download for phone - PDF with links", "Télécharger pour mobile - PDF avec liens"))}</button><button class="btn sec2" id="pr">{e(L3("גרסה להדפסה - עם קודי QR", "Print version - with QR codes", "Version imprimable - avec QR codes"))}</button></div>
 <section id="booklet" aria-live="polite"></section>
 </div>"""
     scripts = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>\n'
@@ -1270,13 +1274,13 @@ def assets():
     region_name = {r: REGIONS[r]["name"] for r in REGIONS}
     data = {
         "updated": UPD_HE,
-        "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "url": URL + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]], "kit": kit_data(d["slug"])} for d in DESTS],
+        "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "url": URL + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]], "img": thumb(d["img"]["u"], 960), "kit": kit_data(d["slug"])} for d in DESTS],
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "shops": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
-        "attr": [{"dest": x["dest"], "name": x["name"], "time": x.get("time"), "tip": x.get("tip"), "url": attr_url(x), "bk": bool(x.get("klook"))} for x in ATTR],
+        "attr": [{"dest": x["dest"], "name": x["name"], "time": x.get("time"), "tip": x.get("tip"), "url": attr_url(x), "bk": bool(x.get("klook")), "img": thumb((x.get("img") or {}).get("u", ""), 500) if x.get("img") else ""} for x in ATTR],
         "site": URL, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
-                    "booking": booking_hotel(h["booking_slug"])} for h in P["hotels"]],
+                    "booking": booking_hotel(h["booking_slug"]), "img": hotel_img(h), "info": h.get("fit") or ""} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
@@ -1518,13 +1522,13 @@ def make_en(L="en"):
     region_en = LC["regions"]
     data = {
         "updated": UPD_HE,
-        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]], "kit": {k: (partner_lang(v, L) if isinstance(v, str) else v) for k, v in kit_data(d["slug"]).items()}} for d in DESTS],
+        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]], "img": thumb(d["img"]["u"], 960), "kit": {k: (partner_lang(v, L) if isinstance(v, str) else v) for k, v in kit_data(d["slug"]).items()}} for d in DESTS],
         "food": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "shops": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [dict({k: tr_text(c.get(k)) if isinstance(c.get(k), str) else c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone"]}, services=[tr_text(x) for x in c["services"]]) for c in P["chabad"]],
-        "attr": [{"dest": x["dest"], "name": tr_text(x["name"]), "time": tr_text(x.get("time")), "tip": tr_text(x.get("tip")), "url": partner_lang(attr_url(x), L), "bk": bool(x.get("klook"))} for x in ATTR],
+        "attr": [{"dest": x["dest"], "name": tr_text(x["name"]), "time": tr_text(x.get("time")), "tip": tr_text(x.get("tip")), "url": partner_lang(attr_url(x), L), "bk": bool(x.get("klook")), "img": thumb((x.get("img") or {}).get("u", ""), 500) if x.get("img") else ""} for x in ATTR],
         "site": URL + "/" + L, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": tr_text(h["tier"]), "walk": tr_text(walk_label(h)),
-                    "booking": booking_hotel(h["booking_slug"]).replace(".he.html", LC["booking"])} for h in P["hotels"]],
+                    "booking": booking_hotel(h["booking_slug"]).replace(".he.html", LC["booking"]), "img": hotel_img(h), "info": tr_text(h.get("fit") or "")} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(OUT, "assets", "data.%s.js" % L), "w", encoding="utf-8").write(js)
