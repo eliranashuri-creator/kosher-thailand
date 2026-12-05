@@ -13,7 +13,8 @@
    "by": "Vyacheslav Argenberg",
    "lic": "CC BY 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Island_in_the_sea,_Thailand.jpg"
-  }
+  },
+  "klook": 4614
  },
  {
   "id": "samui-namuang",
@@ -55,7 +56,8 @@
    "by": "Isderion",
    "lic": "CC BY-SA 3.0 de",
    "src": "https://commons.wikimedia.org/wiki/File:Ko_Nang_Yuan_Panorama.JPG"
-  }
+  },
+  "klook": 321
  },
  {
   "id": "samui-hinta",
@@ -87,7 +89,8 @@
    "by": "Basile Morin",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew,_Temple_of_Emerald_Buddha,_Bangkok,_Thailand.jpg"
-  }
+  },
+  "klook": 6761
  },
  {
   "id": "bkk-watpho",
@@ -103,7 +106,8 @@
    "by": "Diego Delso",
    "lic": "CC BY-SA 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Wat_Pho,_Bangkok,_Tailandia,_2013-08-22,_DD_06.jpg"
-  }
+  },
+  "klook": 127367
  },
  {
   "id": "bkk-watarun",
@@ -119,7 +123,8 @@
    "by": "Diego Delso",
    "lic": "CC BY-SA 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_37.jpg"
-  }
+  },
+  "klook": 127367
  },
  {
   "id": "bkk-chatuchak",
@@ -151,7 +156,8 @@
    "by": "Akkharawin Khainbundit",
    "lic": "CC BY 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Chao_Phraya_Express_Boat_Yellow_Line.jpg"
-  }
+  },
+  "klook": 186146
  },
  {
   "id": "bkk-floating",
@@ -167,7 +173,8 @@
    "by": "No(0)GoodNamesLeft",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:(02g)_Damnoen_Saduak_Floating_Market_(NgnL)-07580.jpg"
-  }
+  },
+  "klook": 3020
  },
  {
   "id": "hkt-phangnga",
@@ -183,7 +190,8 @@
    "by": "Diego Delso",
    "lic": "CC BY-SA 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG"
-  }
+  },
+  "klook": 3089
  },
  {
   "id": "hkt-phiphi",
@@ -199,7 +207,8 @@
    "by": "Marcin Konsek",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Krabi,_Ko_Phi_Phi_Don,_Pla%C5%BCa_Loh_Moo_Dee,_%C5%81odzie_d%C5%82ugoogonowe_(01).jpg"
-  }
+  },
+  "klook": 6556
  },
  {
   "id": "hkt-oldtown",
@@ -279,7 +288,8 @@
    "by": "Wikimedia Commons",
    "lic": "CC BY 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Phra_That_Doi_Suthep_01.jpg"
-  }
+  },
+  "klook": 18012
  },
  {
   "id": "cnx-walking",
@@ -311,7 +321,8 @@
    "by": "Vyacheslav Argenberg",
    "lic": "CC BY 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Doi_Inthanon,_Royal_Chedi,_Thailand.jpg"
-  }
+  },
+  "klook": 17443
  },
  {
   "id": "cnx-elephant",
@@ -321,7 +332,8 @@
   "blurb": "מקלטים שמצילים פילים מתעשיית התיירות. מאכילים ורוחצים אותם ומסתובבים איתם, בלי רכיבה ובלי מופעים. כדאי לבחור מקום שמצהיר במפורש שאין בו רכיבה.",
   "time": "חצי יום-יום",
   "when": "כל השנה",
-  "tip": "הארוחה בסיור לא כשרה. קחו אוכל מהעיר."
+  "tip": "הארוחה בסיור לא כשרה. קחו אוכל מהעיר.",
+  "klook": 3631
  },
  {
   "id": "cnx-chediluang",
@@ -353,7 +365,8 @@
    "by": "chootrong",
    "lic": "CC BY 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_(1).jpg"
-  }
+  },
+  "klook": 96743
  },
  {
   "id": "kpg-thongnaipan",
@@ -523,7 +536,8 @@
    "by": "Jason Hutchens",
    "lic": "CC BY 2.0",
    "src": "https://commons.wikimedia.org/wiki/File:Koh_Poda_20041112.jpg"
-  }
+  },
+  "klook": 1433
  },
  {
   "id": "kbi-railay",
@@ -571,7 +585,8 @@
    "by": "Stefan Fussan",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Wat_Tham_Suea_SF0001.jpg"
-  }
+  },
+  "klook": 1454
  },
  {
   "id": "kbi-emerald",
@@ -587,7 +602,8 @@
    "by": "Maksym Kozlenko",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Emerald_Pool_(Sa_Morakot).jpg"
-  }
+  },
+  "klook": 1454
  },
  {
   "id": "kbi-hong",
@@ -603,7 +619,8 @@
    "by": "Wolfgang Holzem",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:16.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province,_Thailand.jpg"
-  }
+  },
+  "klook": 27756
  },
  {
   "id": "pty-truth",
@@ -619,7 +636,8 @@
    "by": "Rolf Heinrich",
    "lic": "CC BY 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Truth_2016-02-19-02.jpg"
-  }
+  },
+  "klook": 1109
  },
  {
   "id": "pty-larn",
@@ -635,7 +653,8 @@
    "by": "iMahesh",
    "lic": "CC BY-SA 4.0",
    "src": "https://commons.wikimedia.org/wiki/File:Panorama_of_Pattaya_city_from_Sunrise_Viewpoint_on_Ko_Lan_island.jpg"
-  }
+  },
+  "klook": 11424
  },
  {
   "id": "pty-floating",
@@ -667,7 +686,8 @@
    "by": "Wayne77",
    "lic": "CC BY-SA 3.0",
    "src": "https://commons.wikimedia.org/wiki/File:Nong_Nooch-01.JPG"
-  }
+  },
+  "klook": 335
  },
  {
   "id": "pty-buddha",

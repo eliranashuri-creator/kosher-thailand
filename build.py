@@ -68,6 +68,18 @@ def agoda(q):
 def klook(q):
     u = "https://www.klook.com/he/search/result/?query=" + quote_plus(q)
     return u + ("&aid=" + AFF["klook_aid"] if AFF["klook_aid"] else "")
+TP = CFG.get("travelpayouts", {})
+def tp(prog, u):
+    """קישור שותפים של Travelpayouts (tp.media) ליעד מדויק."""
+    pr = TP[prog]
+    return "https://tp.media/r?campaign_id=%d&marker=%s&p=%d&trs=%s&u=%s" % (pr["campaign_id"], TP["marker"], pr["p"], TP["trs"], quote_plus(u))
+def klook_activity(aid):
+    return tp("klook", "https://www.klook.com/en-US/activity/%d/" % aid)
+def klook_airport(code):
+    return tp("klook", "https://www.klook.com/en-US/airport-transfers/service/%s/" % code)
+YESIM = tp("yesim", "https://yesim.tech/country/thailand/") if TP else ""
+AIRPORT = {"bangkok": "bkk-suvarnabhumi-airport", "pattaya": "bkk-suvarnabhumi-airport", "phuket": "hkt-phuket-international-airport",
+           "koh-samui": "usm-samui-airport", "chiang-mai": "cnx-chiang-mai-international-airport", "krabi": "kbv-krabi-airport"}
 def gyg(q):
     u = "https://www.getyourguide.com/s/?q=" + quote_plus(q)
     return u + ("&partner_id=" + AFF["gyg_partner_id"] if AFF["gyg_partner_id"] else "")
@@ -373,7 +385,7 @@ def attractions(d):
 <div class="ameta"><span>משך: {e(x["time"])}</span><span>מתי: {e(x["when"])}</span></div>
 <p>{e(x['blurb'])}</p>
 <p class="atip"><b>טיפ:</b> {e(x['tip'])}</p>
-<div class="two"><a class="btn pri" href="{klook(x['q'])}" {SP}>Klook</a><a class="btn sec2" href="{gyg(x['q'])}" {SP}>GetYourGuide</a></div>
+{('<a class="btn pri block" href="' + e(klook_activity(x['klook'])) + '" ' + SP + '>לסיור ולכרטיסים ב-<bdi>Klook</bdi></a>') if x.get('klook') else ('<a class="btn sec2 block" href="' + e(gmaps(x['q'] + ' Thailand')) + '" ' + EXT + '>ניווט במפה</a>')}
 </article>"""
     return '<div class="rail">' + out + '</div>'
 
@@ -427,7 +439,8 @@ def dest_page(d):
     getting = f"""<p>{e(d['getting'])}</p>"""
     if frm != to:
         getting += f'<a class="btn sec2" href="{twelvego(frm, to)}" {SP}>כרטיסים מ{e(FROM_HE[frm])} ל{e(d["name"])} ב-<bdi>12Go</bdi></a>'
-    getting += f' <a class="btn sec2" href="{klook("airport transfer " + to)}" {SP} style="margin-top:8px">הסעה מהשדה ב-<bdi>Klook</bdi></a>'
+    if slug in AIRPORT:
+        getting += f' <a class="btn sec2" href="{e(klook_airport(AIRPORT[slug]))}" {SP} style="margin-top:8px">הסעה פרטית מהשדה ב-<bdi>Klook</bdi></a>'
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
@@ -659,7 +672,7 @@ def ill(name, alt, cls="ill"):
 def info():
     content = open(os.path.join(ROOT, "content/info.html"), encoding="utf-8").read()
     content = re.sub(r"\{ILL:([a-z]+):([^}]+)\}", lambda m: ill(m.group(1), m.group(2)), content)
-    content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{KLOOK_ESIM}", e(klook("Thailand eSIM")))
+    content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{YESIM}", e(YESIM))
     qs = [
         ("כמה זמן ישראלים יכולים לשהות בתאילנד בלי ויזה?", "מ-15 בספטמבר 2026: עד 30 יום בפטור מוויזה. בדרך כלל אפשר להאריך פעם אחת במשרד ההגירה, או להוציא ויזת תייר מראש באתר ה-e-Visa."),
         ("מה זה TDAC והאם הוא עולה כסף?", "כרטיס נחיתה דיגיטלי שחובה למלא מאז 1 במאי 2025, עד שלושה ימים לפני ההגעה. הוא חינם באתר הרשמי tdac.immigration.go.th. אתרים שגובים כסף הם מתווכים."),
@@ -788,7 +801,7 @@ def about():
 <h2>איך המידע נאסף</h2>
 <p>ממקורות פומביים: אתרי בתי חב״ד, רשימות גופי הכשרות, אתרי המסעדות והמלונות, וממטיילים ובעלי מקומות. ליד כל עמוד מופיע מתי נבדק לאחרונה. מצאתם טעות? <a href="{BASE}/join/#report">ספרו לנו</a>.</p>
 <h2>גילוי נאות</h2>
-<p>חלק מהקישורים למלונות, אטרקציות והסעות (Booking, Klook, GetYourGuide, 12Go) הם קישורי שותפים. אם תזמינו דרכם, נקבל עמלה קטנה, בלי תוספת מחיר עבורכם. העמלות לא משפיעות על הסימון של רמת הכשרות, ורישום המקומות באתר חינם.</p>
+<p>חלק מהקישורים למלונות, אטרקציות והסעות (Booking, Klook, Yesim, 12Go) הם קישורי שותפים. אם תזמינו דרכם, נקבל עמלה קטנה, בלי תוספת מחיר עבורכם. העמלות לא משפיעות על הסימון של רמת הכשרות, ורישום המקומות באתר חינם.</p>
 <h2>קרדיטים לתמונות</h2>
 <p>התמונות מוויקישיתוף (Wikimedia Commons), ברישיונות Creative Commons:</p>
 <ul style="font-size:14px">{cred}</ul>
@@ -821,7 +834,7 @@ def accessibility():
 <h2>מגבלות ידועות</h2>
 <ul>
 <li>מפת האזורים בעמוד הבית היא איור. כל היעדים שמופיעים בה זמינים גם כקישורי טקסט ברשימת היעדים ובתפריט.</li>
-<li>מפות OpenStreetMap משובצות, אתרי הזמנה (Booking, Klook, GetYourGuide, 12Go) וזמני שבת מ-Hebcal מגיעים מצדדים שלישיים, ורמת הנגישות שלהם באחריותם.</li>
+<li>מפות OpenStreetMap משובצות, אתרי הזמנה (Booking, Klook, Yesim, 12Go) וזמני שבת מ-Hebcal מגיעים מצדדים שלישיים, ורמת הנגישות שלהם באחריותם.</li>
 <li>קובץ ה-PDF של "המדריך שלי" נוצר אוטומטית בדפדפן, וייתכן שלא יהיה נגיש במלואו לקוראי מסך. כל התוכן שבו מופיע גם בעמודי האתר.</li>
 </ul>
 <h2>נתקלתם בבעיה?</h2>
@@ -847,7 +860,7 @@ def privacy():
 <h2>שירותים חיצוניים בעמודים</h2>
 <p>כדי להציג את האתר אנחנו טוענים תוכן משירותים חיצוניים, ולכן הדפדפן שלכם פונה אליהם ישירות ומעביר להם כתובת IP: Google Fonts (גופן), Wikimedia Commons (תמונות), OpenStreetMap (מפות), Hebcal (זמני שבת, לפי מיקום היעד ולא לפי המיקום שלכם) ו-cdnjs (ספריות להפקת ה-PDF). לכל אחד מהם מדיניות פרטיות משלו.</p>
 <h2>קישורי שותפים</h2>
-<p>חלק מהקישורים מובילים ל-Booking, Klook, GetYourGuide ו-12Go, ואנחנו עשויים לקבל עמלה על הזמנה. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות (cookies) כדי לשייך את ההזמנה אלינו. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.</p>
+<p>חלק מהקישורים מובילים ל-Booking, Klook, Yesim ו-12Go, ואנחנו עשויים לקבל עמלה על הזמנה. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות (cookies) כדי לשייך את ההזמנה אלינו. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.</p>
 <h2>הזכויות שלכם</h2>
 <p>לפי חוק הגנת הפרטיות, התשמ״א-1981, אתם יכולים לבקש לעיין במידע שנשמר עליכם אצלנו, לתקן אותו או למחוק אותו. כתבו לנו ל-{MAILA} ונטפל בבקשה.</p>
 <h2>אבטחה ושמירה</h2>

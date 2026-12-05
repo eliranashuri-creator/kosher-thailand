@@ -19,5 +19,18 @@
   },
   "tagline": "כל מה שכשר בתאילנד, במקום אחד",
   "contact_email": "contact@kohsher.com",
-  "operator": "צוות KohSher"
+  "operator": "צוות KohSher",
+  "travelpayouts": {
+    "marker": "815182",
+    "trs": "611489",
+    "_note": "trs 611489 is the LinoTrip project, temporary. Replace with a kohsher.com project trs.",
+    "klook": {
+      "campaign_id": 137,
+      "p": 4110
+    },
+    "yesim": {
+      "campaign_id": 224,
+      "p": 5998
+    }
+  }
 }
