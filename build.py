@@ -486,7 +486,7 @@ def dest_page(d):
 <p class="sub">כל מקום מסומן ברמת הכשרות שלו. <a href="{BASE}/kashrut/">מה ההבדל בין הרמות?</a></p>
 {food_html}
 <div class="panel" style="margin-top:14px"><h3 style="font-size:18px">אוכל כשר מעבר למסעדות</h3><p style="margin:6px 0 0">{e(G['food'])}</p></div>
-<p class="small" style="margin-top:12px"><a href="{BASE}/join/#report">ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
+<p class="small" style="margin-top:12px"><a href="{e(CFG['forms']['report'] + '&ref=' + slug) if CFG['forms']['report'] else BASE + '/join/#report'}" {EXT}>ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
 <section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
@@ -803,7 +803,7 @@ def join():
 <p>מקום נסגר, תעודה התחלפה, טלפון לא עונה. ספרו לנו ונעדכן.</p>{btn(rf, 'לדיווח על שינוי')}</section>
 <h2>תג "מופיע ב-KohSher"</h2>
 <p>בתי חב״ד ומקומות רשומים מוזמנים להציג באתר שלהם קישור לעמוד שלהם אצלנו:</p>
-<pre style="background:var(--card);border:1px solid var(--line);padding:12px;border-radius:var(--r);overflow-x:auto;direction:ltr;text-align:left;font-size:13px">&lt;a href="{URL}/"&gt;מופיע ב-KohSher - כל מה שכשר בתאילנד&lt;/a&gt;</pre>
+<pre style="background:var(--card);border:1px solid var(--line);padding:12px;border-radius:var(--r);overflow-x:auto;direction:ltr;text-align:left;font-size:13px">&lt;a href="{URL}/"&gt;<bdi dir="rtl">מופיע ב-KohSher - כל מה שכשר בתאילנד</bdi>&lt;/a&gt;</pre>
 </div>"""
     write("join", page("join/", "הוספת מקום כשר בתאילנד", "בתי חב״ד, מסעדות בתעודה ומלונות - הרישום ב-KohSher חינם.", body, active=""))
 
@@ -1146,6 +1146,11 @@ def make_en(L="en"):
     PHRASES = sorted({x[k] for x in P["food"] + P["chabad"] for k in ("name", "addr") if x.get(k) and HE.search(x[k])}, key=len, reverse=True)
     WA_EN = {WA_HELLO: LC["wa"][0], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ": LC["wa"][1]}
     def fix_href(h):
+        if "tally.so/r/" in h:
+            m = _re.search(r"tally\.so/r/(\w+)", h); fid = m.group(1)
+            nid = CFG["forms"].get("i18n", {}).get(fid, {}).get(L)
+            if nid: h = h.replace(fid, nid).replace("lang=he", "lang=" + L)
+            return h
         if h.startswith("https://wa.me/") and "text=" in h:
             base, q = h.split("?", 1); t = unquote_plus(parse_qs(q).get("text", [""])[0])
             return base + "?text=" + qp(WA_EN.get(t, tr_text(t)))
@@ -1177,6 +1182,8 @@ def make_en(L="en"):
         path = path.replace(os.sep, "/").lstrip("./") if path not in ("", ".") else ""
         translate_doc(soup, table, missing)
         soup.html["lang"] = L; soup.html["dir"] = "ltr"
+        for b in soup.find_all(attrs={"dir": "rtl"}):
+            if not HE.search(b.get_text()): b["dir"] = "ltr"
         for el in soup.find_all(href=True):
             if el.name == "link" and el.get("hreflang"): continue
             if el.name == "link" and el.get("rel") and "canonical" in el["rel"]: el["href"] = URL + "/" + L + "/" + path; continue

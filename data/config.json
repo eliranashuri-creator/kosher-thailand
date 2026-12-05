@@ -14,8 +14,18 @@
     "_note": "agoda_wrap: CJ deep link template with {url}, e.g. https://www.dpbolvw.net/click-PID-AID?url={url}. When set, Agoda links are wrapped and dates are applied to the inner URL."
   },
   "forms": {
-    "join": "",
-    "report": ""
+    "join": "https://tally.so/r/8NKooz?lang=he",
+    "report": "https://tally.so/r/db6qqd?lang=he",
+    "i18n": {
+      "8NKooz": {
+        "en": "DqN22N",
+        "fr": "layDDN"
+      },
+      "db6qqd": {
+        "en": "RW0KK4",
+        "fr": "o9y66O"
+      }
+    }
   },
   "tagline": "כל מה שכשר בתאילנד, במקום אחד",
   "contact_email": "contact@kohsher.com",
