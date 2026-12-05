@@ -5,17 +5,17 @@
 Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Thailand (chalav Yisrael); 'igud' = Igud HaRabanim, a private Israeli body that allows chalav akum; 'verify' = conflicting sources, check the certificate on site.
 
 ## Destinations
-- [Koh Samui / קוסמוי](https://eliranashuri-creator.github.io/kosher-thailand/d/koh-samui/): 23 certified food places, 1 Chabad/community, 9 hotels reviewed.
-- [Bangkok / בנגקוק](https://eliranashuri-creator.github.io/kosher-thailand/d/bangkok/): 4 certified food places, 3 Chabad/community, 6 hotels reviewed.
-- [Phuket / פוקט](https://eliranashuri-creator.github.io/kosher-thailand/d/phuket/): 8 certified food places, 1 Chabad/community, 5 hotels reviewed.
-- [Chiang Mai / צ'יאנג מאי](https://eliranashuri-creator.github.io/kosher-thailand/d/chiang-mai/): 1 certified food places, 1 Chabad/community, 4 hotels reviewed.
-- [Koh Phangan / קופנגן](https://eliranashuri-creator.github.io/kosher-thailand/d/koh-phangan/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.
-- [Pai / פאי](https://eliranashuri-creator.github.io/kosher-thailand/d/pai/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.
-- [Krabi / קראבי](https://eliranashuri-creator.github.io/kosher-thailand/d/krabi/): 2 certified food places, 1 Chabad/community, 0 hotels reviewed.
-- [Pattaya / פטאיה](https://eliranashuri-creator.github.io/kosher-thailand/d/pattaya/): 1 certified food places, 1 Chabad/community, 1 hotels reviewed.
+- [Koh Samui / קוסמוי](https://kohsher.com/d/koh-samui/): 23 certified food places, 1 Chabad/community, 9 hotels reviewed.
+- [Bangkok / בנגקוק](https://kohsher.com/d/bangkok/): 4 certified food places, 3 Chabad/community, 6 hotels reviewed.
+- [Phuket / פוקט](https://kohsher.com/d/phuket/): 8 certified food places, 1 Chabad/community, 5 hotels reviewed.
+- [Chiang Mai / צ'יאנג מאי](https://kohsher.com/d/chiang-mai/): 1 certified food places, 1 Chabad/community, 4 hotels reviewed.
+- [Koh Phangan / קופנגן](https://kohsher.com/d/koh-phangan/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.
+- [Pai / פאי](https://kohsher.com/d/pai/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.
+- [Krabi / קראבי](https://kohsher.com/d/krabi/): 2 certified food places, 1 Chabad/community, 0 hotels reviewed.
+- [Pattaya / פטאיה](https://kohsher.com/d/pattaya/): 1 certified food places, 1 Chabad/community, 1 hotels reviewed.
 
 ## Guides
-- [Kashrut levels in Thailand](https://eliranashuri-creator.github.io/kosher-thailand/kashrut/)
-- [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](https://eliranashuri-creator.github.io/kosher-thailand/info/)
-- [Shabbat times and Chabad Shabbat meals](https://eliranashuri-creator.github.io/kosher-thailand/shabbat/)
-- [Personal PDF guide builder](https://eliranashuri-creator.github.io/kosher-thailand/my-guide/)
+- [Kashrut levels in Thailand](https://kohsher.com/kashrut/)
+- [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](https://kohsher.com/info/)
+- [Shabbat times and Chabad Shabbat meals](https://kohsher.com/shabbat/)
+- [Personal PDF guide builder](https://kohsher.com/my-guide/)

@@ -873,6 +873,8 @@ def assets():
     if os.path.exists(os.path.join(ROOT, "src/brand/og.png")):
         shutil.copy(os.path.join(ROOT, "src/brand/og.png"), os.path.join(a, "og.png"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
+    if not CFG["base_path"]:
+        open(os.path.join(OUT, "CNAME"), "w").write(CFG["base_url"].split("://")[1] + "\n")
 
 def machine(pub=()):
     urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/"] + ["d/%s/" % d["slug"] for d in DESTS] + [post_url(p) for p in pub]

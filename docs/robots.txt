@@ -34,4 +34,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://eliranashuri-creator.github.io/kosher-thailand/sitemap.xml
+Sitemap: https://kohsher.com/sitemap.xml
