@@ -262,7 +262,7 @@ def YT(he):
     fr = _TBL["fr"].get(k, k).replace("Thaïlande", "Thaïlande %d" % YEAR, 1)
     L3(new + " | KohSher", en, fr)
     return new
-ARTICLE_PATHS = {"kashrut/", "info/", "shabbat/", "etiquette/", "no-cert/", "chanukah/", "pesach/", "rosh-hashana/"}
+ARTICLE_PATHS = {"kashrut/", "info/", "shabbat/", "etiquette/", "no-cert/", "chanukah/", "pesach/", "rosh-hashana/", "packing-list/"}
 def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scripts="", og_img=None):
     canon = URL + "/" + path
     full_title = "KohSher | " + CFG["tagline"] if title == CFG["site_name"] else "%s | KohSher" % title
@@ -1276,7 +1276,7 @@ def assets():
 INDEXNOW_KEY = "030c7e0f554cf7b5e22898add4a905c3"
 
 def machine(pub=()):
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
@@ -1539,11 +1539,56 @@ def home_index():
         if any(c.get("mikveh") for c in ch) or d.get("mikveh"): li += '<li><a href="%s/d/%s/#chabad">%s</a></li>' % (BASE, sl, L3("מקווה", "Mikveh", "Mikvé"))
         if hs: li += '<li><a href="%s/d/%s/#hotels">%s</a></li>' % (BASE, sl, L3(("מלון אחד ליד %s" % ("חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת")) if len(hs) == 1 else "%d מלונות ליד %s" % (len(hs), "חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת"), ("One hotel near %s" % ("Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue")) if len(hs) == 1 else "%d hotels near %s" % (len(hs), "Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue"), ("Un hôtel près %s" % ("du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")) if len(hs) == 1 else "%d hôtels près %s" % (len(hs), "du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")))
         cols += '<div class="ixcol"><h3><a href="%s/d/%s/">%s</a></h3><ul>%s</ul></div>' % (BASE, sl, e(L3("%s כשר" % d["name"], "Kosher %s" % d["en"], "%s casher" % d["en"])), li)
-    guides = [("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("chanukah/", L3("חנוכה בתאילנד", "Hanukkah in Thailand", "Hanoucca en Thaïlande")), ("pesach/", L3("פסח בתאילנד", "Passover in Thailand", "Pessa'h en Thaïlande")), ("rosh-hashana/", L3("ראש השנה בתאילנד", "Rosh Hashanah in Thailand", "Roch Hachana en Thaïlande")), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("no-cert/", L3("מסעדות ללא תעודה", "Restaurants without certification", "Restaurants sans certificat")), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
+    guides = [("packing-list/", L3("רשימת ציוד להורדה", "Downloadable packing list", "Liste de bagages à télécharger")), ("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("chanukah/", L3("חנוכה בתאילנד", "Hanukkah in Thailand", "Hanoucca en Thaïlande")), ("pesach/", L3("פסח בתאילנד", "Passover in Thailand", "Pessa'h en Thaïlande")), ("rosh-hashana/", L3("ראש השנה בתאילנד", "Rosh Hashanah in Thailand", "Roch Hachana en Thaïlande")), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("no-cert/", L3("מסעדות ללא תעודה", "Restaurants without certification", "Restaurants sans certificat")), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
     g = "".join('<li><a href="%s/%s">%s</a></li>' % (BASE, u, t) for u, t in guides)
     return ('<section class="sec" id="index"><h2>' + L3("כל תאילנד הכשרה במקום אחד", "All of kosher Thailand in one place", "Toute la Thaïlande casher en un seul endroit") + '</h2><p class="sub">'
             + L3("כל היעדים, בתי חב״ד, המסעדות, החנויות, המקוואות והמלונות הקרובים, וכל המדריכים.", "Every destination, Chabad house, restaurant, shop, mikveh and nearby hotel, plus all the guides.", "Toutes les destinations, Beth Habad, restaurants, épiceries, mikvés et hôtels proches, et tous les guides.")
             + '</p><div class="ixgrid">' + cols + '<div class="ixcol"><h3>' + L3("מדריכים", "Guides", "Guides") + '</h3><ul>' + g + '</ul></div></div></section>')
+
+# ---------- רשימת ציוד ----------
+from packing import PACK
+def packing_page():
+    ttl = L3("רשימת ציוד לתאילנד %d למטייל ששומר כשרות" % YEAR, "Thailand packing list %d for kosher travelers" % YEAR, "Liste de bagages Thaïlande %d pour voyageurs casher" % YEAR)
+    L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
+    desc = L3("רשימת ציוד מלאה לטיול כשר בתאילנד: מסמכים, אוכל כשר מהארץ, ציוד לשבת, ביגוד לפי אזור ועונה, בריאות, ומה אסור להכניס. אפשר לסמן ולהוריד כ-PDF.", "A complete packing list for a kosher trip to Thailand: documents, kosher food from home, Shabbat gear, clothing by region and season, health, and what you may not bring. Tick it off and download as PDF.", "Une liste complète pour un voyage casher en Thaïlande : documents, nourriture casher, matériel de Chabbat, vêtements selon la région et la saison, santé, et ce qui est interdit. À cocher et à télécharger en PDF.")
+    chips = '<div class="chips no-print" data-pk role="toolbar">' + "".join('<button class="chip" type="button" data-t="%s" aria-pressed="true">%s</button>' % (t, e(L3(*g))) for k, t, g, _ in PACK if t) + '</div>'
+    secs = ""; n = 0
+    for k, t, g, items in PACK:
+        li = ""
+        for it in items:
+            n += 1
+            nm = L3(it[0], it[1], it[2]); note = L3(it[3], it[4], it[5]) if it[3] else ""
+            if it[3]: REG(_nmask("<0/><1><2>%s</2><4>%s</4></1>" % (it[0], it[3]))[0], _nmask("<0/><1><2>%s</2><4>%s</4></1>" % (it[1], it[4]))[0], _nmask("<0/><1><2>%s</2><4>%s</4></1>" % (it[2], it[5]))[0])
+            else: REG("<0/><1><2>%s</2></1>" % it[0], "<0/><1><2>%s</2></1>" % it[1], "<0/><1><2>%s</2></1>" % it[2])
+            extra = ""
+            if "eSIM" in it[0] and YESIM: extra = f' <a class="ic ic-esim no-print" href="{e(YESIM)}" {SP}>' + L3("להזמנה", "Get it", "Commander") + '</a>'
+            if "תרופות הקבועות" in it[0]: extra = f' <a class="no-print" href="{BASE}/info/#meds">' + L3("מה מותר להכניס", "What's allowed", "Ce qui est autorisé") + '</a>'
+            li += f'<li class="pk{" warn" if it[6] else ""}"><label><input type="checkbox" data-id="{k}{n}"><span><b>{e(nm)}</b>{("<small>" + e(note) + "</small>") if note else ""}</span></label>{extra}</li>'
+        secs += f'<section class="pksec" data-t="{t or ""}"><h2>{e(L3(*g))}</h2><ul class="pklist">{li}</ul></section>'
+    qs = [(L3("מה לארוז לטיול בתאילנד?", "What should I pack for Thailand?", "Que mettre dans sa valise pour la Thaïlande ?"),
+           L3("בגדים קלים, לבוש צנוע למקדשים, סוודר דק למזגנים, קרם הגנה ודוחה יתושים, מתאם חשמל ותרופות קבועות עם מרשם. בצפון בחורף צריך גם פליז ללילות.", "Light clothes, modest wear for temples, a thin sweater for air conditioning, sunscreen and mosquito repellent, a plug adapter and regular medication with a prescription. In the north in winter, add a fleece for the nights.", "Des vêtements légers, une tenue couvrante pour les temples, un pull léger pour la climatisation, crème solaire et anti-moustiques, un adaptateur et vos médicaments avec ordonnance. Dans le nord en hiver, une polaire pour les nuits.")),
+          (L3("איזה אוכל כשר לקחת לתאילנד?", "What kosher food should I take to Thailand?", "Quelle nourriture casher emporter en Thaïlande ?"),
+           L3("חטיפים וקרקרים בהכשר, טונה, מנות חמות מוכנות ויין או מיץ ענבים לקידוש, לימים שאין בהם אוכל כשר בדרך. בשר לא מביאים, ואת רוב הארוחות אפשר לאכול בבתי חב״ד ובמסעדות בתעודה.", "Certified snacks and crackers, tuna, ready-to-eat hot meals and wine or grape juice for Kiddush, for days without kosher food on the way. Don't bring meat; most meals can be eaten at Chabad and certified restaurants.", "En-cas et crackers certifiés, thon, plats chauds prêts à manger et vin ou jus de raisin pour le Kiddouch, pour les jours sans nourriture casher. Pas de viande ; la plupart des repas se prennent au Beth Habad et dans les restaurants certifiés.")),
+          (L3("מה אסור להכניס לתאילנד?", "What can't you bring into Thailand?", "Qu'est-il interdit d'apporter en Thaïlande ?"),
+           L3("סיגריות אלקטרוניות, חלק מהתרופות בלי היתר, יותר מליטר אלכוהול בלי מכס, ורחפן בלי רישום.", "E-cigarettes, some medications without a permit, more than a liter of alcohol duty-free, and an unregistered drone.", "Les cigarettes électroniques, certains médicaments sans autorisation, plus d'un litre d'alcool en franchise, et un drone non enregistré."))]
+    body = f"""<div class="wrap prose packing">
+<div class="no-print">{ill("kosher", "מזוודה עם גביע קידוש, פמוטים, קרש חיתוך ופירות טרופיים", "ill hero-ill")}</div>
+<div class="eyebrow" style="margin-top:10px">{e(L3("בונוס להורדה", "Free download", "Bonus à télécharger"))}</div><h1 style="font-size:38px">{e(ttl)}</h1>
+<p style="font-size:19px">{e(desc)}</p>
+<div class="bkbar no-print"><button class="btn pri" type="button" onclick="window.print()">{e(L3("להורדה כ-PDF / הדפסה", "Download as PDF / print", "Télécharger en PDF / imprimer"))}</button><button class="btn sec2" type="button" data-pkreset>{e(L3("לנקות סימונים", "Clear ticks", "Effacer les coches"))}</button></div>
+<p class="small muted no-print">{e(L3("מה שתסמנו נשמר בדפדפן שלכם. בחלון ההדפסה בוחרים 'שמירה כ-PDF'. מסננים לפי סוג הטיול:", "Your ticks are saved in your browser. In the print window choose 'Save as PDF'. Filter by trip type:", "Vos coches sont enregistrées dans votre navigateur. Dans la fenêtre d'impression, choisissez « Enregistrer en PDF ». Filtrez selon votre voyage :"))}</p>
+{chips}
+<p class="small">{REG("<0>!</0> מסומן באדום: אזהרה או משהו שכדאי לשים לב אליו במיוחד.", "<0>!</0> Marked in red: a warning or something to watch out for.", "<0>!</0> En rouge : un avertissement ou un point d'attention.") or ""}<span class="pkwarn">!</span> {e(L3("מסומן באדום: אזהרה או משהו שכדאי לשים לב אליו במיוחד.", "Marked in red: a warning or something to watch out for.", "En rouge : un avertissement ou un point d'attention."))}</p>
+{secs}
+<h2>{e(L3("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(qs)}
+<p class="no-print"><a href="{BASE}/info/">{e(L3("כל המידע לפני הטיסה", "Everything before you fly", "Tout avant le départ"))}</a> · <a href="{BASE}/my-guide/">{e(L3("המדריך האישי עם זמני שבת", "Your personal guide with Shabbat times", "Votre guide personnel avec les horaires de Chabbat"))}</a></p>
+<p class="small muted">KohSher.com · {UPD_HE}</p>
+</div>
+<script>(function(){{var K='kt_pack';var s={{}};try{{s=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
+document.querySelectorAll('.pk input').forEach(function(c){{c.checked=!!s[c.dataset.id];c.addEventListener('change',function(){{s[c.dataset.id]=c.checked;try{{localStorage.setItem(K,JSON.stringify(s))}}catch(e){{}}}})}});
+var r=document.querySelector('[data-pkreset]');r&&r.addEventListener('click',function(){{s={{}};try{{localStorage.removeItem(K)}}catch(e){{}}document.querySelectorAll('.pk input').forEach(function(c){{c.checked=false}})}});
+document.querySelectorAll('[data-pk] .chip').forEach(function(b){{b.addEventListener('click',function(){{var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelectorAll('.pksec[data-t="'+b.dataset.t+'"]').forEach(function(x){{x.hidden=!on}})}})}});}})();</script>"""
+    write("packing-list", page("packing-list/", ttl, desc, body, active="", jsonld=[faq_ld(qs)]))
 
 # ---------- עמודי חגים ----------
 HOLI = {
@@ -1683,6 +1728,7 @@ if __name__ == "__main__":
     for d in DESTS: dest_page(d)
     for c in P["chabad"]: chabad_page(c)
     for k in HOLI: holiday_page(k)
+    packing_page()
     kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     for L in LANGS: make_en(L)
     n = sum(len(f) for _, _, f in os.walk(OUT))
