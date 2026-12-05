@@ -595,6 +595,7 @@ def home():
 {shabbat_card(next(d for d in DESTS if d['slug']=='bangkok'))}
 <div class="stack">
 <a class="card linkcard" href="{BASE}/info/"><span class="eyebrow">לפני שטסים</span><h3>ויזה: 30 יום, לא 60</h3><p>מ-15 בספטמבר 2026 ישראלים מקבלים בכניסה 30 יום בלי ויזה, ו-TDAC חובה לפני הטיסה.</p><span class="more">כל מה שצריך לדעת ←</span></a>
+<a class="card linkcard" href="{BASE}/etiquette/">{ill("wai", "", "ill card-ill")}<span class="eyebrow">להיות אורחים טובים</span><h3>כללי התנהגות בתאילנד</h3><p>מקדשים, בית המלוכה, ראש ורגליים, מיקוח וטבע. מה מקובל ומה פוגע, בלי הטפות.</p><span class="more">לכללים ←</span></a>
 <a class="card linkcard" href="{BASE}/join/"><span class="eyebrow">לבעלי מקומות ולשלוחים</span><h3>הרישום באתר חינם</h3><p>מסעדה בתעודה, בית חב״ד או מלון קרוב? הוסיפו או עדכנו פרטים. כל פנייה נבדקת לפני פרסום.</p><span class="more">להוספת מקום ←</span></a>
 </div>
 </section>
