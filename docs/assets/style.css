@@ -124,13 +124,22 @@ h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;font-weight:700}
 .item .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:14px;font-weight:600}
 .item .links a{text-decoration:none}
 #foodlist,.sec>.item:first-of-type{background:var(--card);border-radius:var(--r);padding:0 18px;box-shadow:var(--sh)}
-#todo .item{background:var(--card);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px;border:0;box-shadow:var(--sh)}
+
 .lvl{flex:none;font-size:11.5px;font-weight:600;border-radius:10px;padding:3px 10px;white-space:nowrap}
 .lvl.mehadrin{background:#E3F3EB;color:var(--mehadrin)}.lvl.igud{background:#E6ECFB;color:var(--igud)}.lvl.verify{background:#FBF0DC;color:#8A5A0F}.lvl.none{background:#FBE5E5;color:#A33}
 .svc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .svc span{font-size:13px;font-weight:500;border-radius:10px;padding:5px 10px;background:var(--pril);color:var(--pri)}
 #chabad .panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
 #chabad .panel .eyebrow{color:var(--pri)!important}
+
+/* attractions */
+.acard{flex:none;width:280px;scroll-snap-align:start;background:var(--card);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.acard h3{font-size:17px}
+.acard p{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.acard .atip{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:13px;margin:10px 0 12px;flex:1}
+.ameta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ameta span{font-size:12px;font-weight:600;background:var(--pril);color:var(--pri);border-radius:9px;padding:3px 8px}
+#todo .rail .acard{margin:0}
 
 /* date bar */
 .datebar{margin:4px 0 14px;padding:16px}

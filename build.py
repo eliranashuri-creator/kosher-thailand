@@ -354,15 +354,20 @@ def shabbat_card(d):
 <p class="small">זמנים מ-Hebcal לפי מיקום היעד. תאילנד קרובה לקו המשווה, ולכן השבת נכנסת ויוצאת בשעה כמעט קבועה כל השנה.</p>
 </div>"""
 
+ATTR = json.load(open(os.path.join(ROOT, "data/attractions.json"), encoding="utf-8"))
+
 def attractions(d):
     out = ""
-    for a in d["israelis"]:
-        head = a.split(" - ")[0]
-        q = head + " " + d["en"]
-        rest = a[len(head) + 3:] if " - " in a else ""
-        out += f"""<article class="item"><h3>{e(head)}</h3>{('<p>' + e(rest) + '</p>') if rest else ''}
-<div class="links"><a href="{klook(q)}" {SP}>סיורים ב-Klook</a><a href="{gyg(q)}" {SP}>GetYourGuide</a></div></article>"""
-    return out
+    for x in [a for a in ATTR if a["dest"] == d["slug"]]:
+        im = x.get("img") or {"u": thumb(d["img"]["u"], 500), "by": d["img"]["by"], "lic": d["img"]["lic"], "src": d["img"]["src"]}
+        out += f"""<article class="acard"><div class="hph"><img src="{e(im['u'])}" alt="{e(x['name'])}" loading="lazy"><a class="credit" href="{e(im['src'])}" {EXT}>{e(im['by'])} · {e(im['lic'])}</a></div>
+<h3>{e(x['name'])}</h3>
+<div class="ameta"><span>משך: {e(x["time"])}</span><span>מתי: {e(x["when"])}</span></div>
+<p>{e(x['blurb'])}</p>
+<p class="atip"><b>טיפ:</b> {e(x['tip'])}</p>
+<div class="two"><a class="btn pri" href="{klook(x['q'])}" {SP}>Klook</a><a class="btn sec2" href="{gyg(x['q'])}" {SP}>GetYourGuide</a></div>
+</article>"""
+    return '<div class="rail">' + out + '</div>'
 
 FROM = {"bangkok": "Bangkok", "koh-samui": "Bangkok", "phuket": "Bangkok", "chiang-mai": "Bangkok",
         "koh-phangan": "Koh Samui", "pai": "Chiang Mai", "krabi": "Phuket", "pattaya": "Bangkok"}
@@ -437,7 +442,7 @@ def dest_page(d):
 <p style="font-size:14px;margin-top:12px"><a href="{BASE}/join/#report">ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
 <section class="sec">{shabbat_card(d)}{mik}</section>
 <section class="sec" id="hotels"><h2>איפה לישון</h2><p class="muted" style="margin:6px 0 12px">מלונות לפי המרחק מבית חב״ד ומהאוכל הכשר. הסיכום שלנו, הדירוג באתר ההזמנה.</p>{DATEBAR}{hotels_html}</section>
-<section class="sec" id="todo"><h2>מה ישראלים אוהבים לעשות כאן</h2>{israelis}</section>
+<section class="sec" id="todo"><h2>אטרקציות ומה ישראלים אוהבים לעשות כאן</h2><p class="muted" style="margin:6px 0 12px">הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה. בכל אטרקציה יש טיפ איך להסתדר.</p>{israelis}</section>
 <section class="sec" id="getting"><h2>איך מגיעים</h2>{getting}</section>
 <section class="sec accent"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">{e(d['name'])} בתוך PDF אחד</h2><p>בוחרים יעדים ותאריכים ומקבלים חוברת: זמני שבת לתאריכים שלכם, כל המקומות הכשרים, וקודי QR להזמנה.</p><a class="btn pri" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></section>
 <p class="muted" style="font-size:13px;margin-top:20px">נבדק לאחרונה: {UPD_HE}</p>
@@ -691,7 +696,7 @@ def join():
     write("join", page("join/", "הוספת מקום כשר בתאילנד", "בתי חב״ד, מסעדות בתעודה ומלונות - הרישום במדריך תאילנד כשרה חינם.", body, active=""))
 
 def about():
-    imgs = [HERO] + [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()]
+    imgs = [HERO] + [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()] + [dict(x["img"], alt=x["name"]) for x in ATTR if x.get("img")]
     cred = "".join('<li><a href="%s" %s>%s</a> · %s · %s</li>' % (e(i["src"]), EXT, e(i["alt"]), e(i["by"]), e(i["lic"])) for i in imgs)
     body = f"""<div class="wrap prose">
 <div class="eyebrow" style="margin-top:10px">אודות</div><h1 style="font-size:40px">מי אנחנו</h1>

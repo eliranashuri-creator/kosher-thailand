@@ -1,0 +1,688 @@
+[
+ {
+  "id": "samui-angthong",
+  "dest": "koh-samui",
+  "name": "הפארק הימי אנג תונג",
+  "q": "Ang Thong Marine Park tour",
+  "blurb": "ארכיפלג של כ-40 איים מכוסי ג'ונגל ממערב לקוסמוי. השייט עוצר לשנורקלינג, לקיאקים ולטיפוס קצר לתצפית שממנה רואים את הלגונה הירוקה ואת כל המפרץ.",
+  "time": "יום שלם",
+  "when": "נובמבר-אפריל, כשהים רגוע",
+  "tip": "הארוחה בסיור לא כשרה. קחו כריכים מהמאפייה של חב״ד מהערב הקודם.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Mu_Ko_Ang_Thong%2C_Island_in_the_sea%2C_Thailand.jpg/500px-Mu_Ko_Ang_Thong%2C_Island_in_the_sea%2C_Thailand.jpg",
+   "by": "Vyacheslav Argenberg",
+   "lic": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Island_in_the_sea,_Thailand.jpg"
+  }
+ },
+ {
+  "id": "samui-namuang",
+  "dest": "koh-samui",
+  "name": "מפלי נה מואנג",
+  "q": "Na Muang Waterfall",
+  "blurb": "שני מפלים בג'ונגל שבמרכז האי. נה מואנג 1 נגיש ליד הכביש ויש בו בריכה לשחייה, ולנה מואנג 2 הגבוה מגיעים בהליכה של כחצי שעה בעלייה.",
+  "time": "חצי יום",
+  "when": "אחרי עונת הגשמים, כשיש הרבה מים",
+  "tip": "נעליים סגורות וזהירות על הסלעים הרטובים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Namuang_waterfall_2.jpg/500px-Namuang_waterfall_2.jpg",
+   "by": "Koudkeu",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Namuang_waterfall_2.jpg"
+  }
+ },
+ {
+  "id": "samui-fisherman",
+  "dest": "koh-samui",
+  "name": "כפר הדייגים בבופוט",
+  "q": "Bophut Fisherman's Village",
+  "blurb": "טיילת עם בתי עץ ישנים, גלריות ומסעדות מול המים. בימי שישי בערב מתקיים בה שוק לילה גדול, ולכן מי ששומר שבת יבקר בה ביום חול.",
+  "time": "ערב",
+  "when": "ערב חול",
+  "tip": "בבופוט יש כמה מסעדות כשרות. אפשר לשלב ארוחת ערב עם הטיול."
+ },
+ {
+  "id": "samui-kotao",
+  "dest": "koh-samui",
+  "name": "קו טאו וקו נאנג יואן",
+  "q": "Koh Tao Koh Nang Yuan day trip",
+  "blurb": "קו טאו הוא מקום מוכר לצלילה ולשנורקלינג. קו נאנג יואן הם שלושה איים קטנים שמחוברים בלשון חול, ומהתצפית שעליהם יוצאת התמונה הכי מצולמת באזור.",
+  "time": "יום שלם",
+  "when": "מרץ-ספטמבר",
+  "tip": "יוצאים מוקדם בבוקר בסירה מהירה. כדאי להביא אוכל כשר לכל היום.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Ko_Nang_Yuan_Panorama.JPG/500px-Ko_Nang_Yuan_Panorama.JPG",
+   "by": "Isderion",
+   "lic": "CC BY-SA 3.0 de",
+   "src": "https://commons.wikimedia.org/wiki/File:Ko_Nang_Yuan_Panorama.JPG"
+  }
+ },
+ {
+  "id": "samui-hinta",
+  "dest": "koh-samui",
+  "name": "חוף למאי וסלעי הין טא הין יאי",
+  "q": "Lamai Beach Koh Samui",
+  "blurb": "למאי רגוע יותר מצ'אוונג, עם חוף ארוך ומים צלולים. בקצה הדרומי שלו נמצאים סלעי הין טא והין יאי, עצירה קצרה שכל מטייל באי עושה.",
+  "time": "כמה שעות",
+  "when": "אחר הצהריים ושקיעה",
+  "tip": "15 דקות נסיעה מצ'אוונג. מתאים ליום מנוחה.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TH-ko-samui-hin-ta-hin-yai-03.jpg/500px-TH-ko-samui-hin-ta-hin-yai-03.jpg",
+   "by": "Balou46",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:TH-ko-samui-hin-ta-hin-yai-03.jpg"
+  }
+ },
+ {
+  "id": "bkk-palace",
+  "dest": "bangkok",
+  "name": "הארמון הגדול ומקדש הבודהה הירוק",
+  "q": "Grand Palace Bangkok",
+  "blurb": "מתחם הארמון המלכותי ומקדש וואט פרה קאו, המקום הכי מרשים בבנגקוק. יש קוד לבוש מחמיר: מכנסיים ארוכים ושרוולים, וגם לגברים.",
+  "time": "חצי יום",
+  "when": "בפתיחה בבוקר, לפני החום וההמונים",
+  "tip": "מחאו סאן ובית חב״ד מגיעים ברגל או בטוק-טוק קצר.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew%2C_Temple_of_Emerald_Buddha%2C_Bangkok%2C_Thailand.jpg/500px-thumbnail.jpg",
+   "by": "Basile Morin",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew,_Temple_of_Emerald_Buddha,_Bangkok,_Thailand.jpg"
+  }
+ },
+ {
+  "id": "bkk-watpho",
+  "dest": "bangkok",
+  "name": "וואט פו והבודהה השוכב",
+  "q": "Wat Pho Bangkok",
+  "blurb": "מקדש הבודהה השוכב באורך 46 מטר, מכוסה עלי זהב. במתחם פועל גם בית הספר המסורתי לעיסוי תאילנדי.",
+  "time": "שעה-שעתיים",
+  "when": "בבוקר, מיד אחרי הארמון",
+  "tip": "נמצא דקות הליכה מהארמון הגדול, ואפשר לשלב את שניהם.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Wat_Pho%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_06.jpg/500px-Wat_Pho%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_06.jpg",
+   "by": "Diego Delso",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wat_Pho,_Bangkok,_Tailandia,_2013-08-22,_DD_06.jpg"
+  }
+ },
+ {
+  "id": "bkk-watarun",
+  "dest": "bangkok",
+  "name": "וואט ארון, מקדש השחר",
+  "q": "Wat Arun Bangkok",
+  "blurb": "המקדש שעל גדת הנהר, מעוטר בחרסינה צבעונית. חוצים אליו במעבורת קצרה מול וואט פו, והוא יפה במיוחד בשקיעה ובערב מהגדה שממול.",
+  "time": "שעה",
+  "when": "שקיעה",
+  "tip": "המעבורת חוצה את הנהר בכמה דקות ועולה כמה באטים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_37.jpg/500px-Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_37.jpg",
+   "by": "Diego Delso",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_37.jpg"
+  }
+ },
+ {
+  "id": "bkk-chatuchak",
+  "dest": "bangkok",
+  "name": "שוק צ'אטוצ'אק",
+  "q": "Chatuchak Weekend Market",
+  "blurb": "אחד משווקי סוף השבוע הגדולים בעולם, עם אלפי דוכנים של בגדים, עיצוב, צמחים ואוכל. פתוח בשבת וראשון, ולכן לשומרי שבת הוא מתאים ביום ראשון.",
+  "time": "חצי יום",
+  "when": "יום ראשון בבוקר",
+  "tip": "האוכל בשוק לא כשר. אכלו לפני כן, וקחו מים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Toy_car_parking_lot-_rows_of_colorful_model_cars_for_sale_at_Chatuchak_Weekend_Market%2C_Bangkok.jpg/500px-Toy_car_parking_lot-_rows_of_colorful_model_cars_for_sale_at_Chatuchak_Weekend_Market%2C_Bangkok.jpg",
+   "by": "Mussi Katz",
+   "lic": "CC0",
+   "src": "https://commons.wikimedia.org/wiki/File:Toy_car_parking_lot-_rows_of_colorful_model_cars_for_sale_at_Chatuchak_Weekend_Market,_Bangkok.jpg"
+  }
+ },
+ {
+  "id": "bkk-boat",
+  "dest": "bangkok",
+  "name": "שייט בנהר ובתעלות",
+  "q": "Chao Phraya river cruise Bangkok",
+  "blurb": "סירות האקספרס בנהר צ'או פראיה הן תחבורה זולה שמחברת בין רוב האתרים. סיור בסירת זנב ארוך בתעלות (קלונג) מראה את בנגקוק הישנה, עם בתים על כלונסאות.",
+  "time": "שעתיים",
+  "when": "אחר הצהריים",
+  "tip": "בשייט ארוחת ערב כולל אוכל לא כשר. העדיפו שייט בלי ארוחה.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Chao_Phraya_Express_Boat_Yellow_Line.jpg/500px-Chao_Phraya_Express_Boat_Yellow_Line.jpg",
+   "by": "Akkharawin Khainbundit",
+   "lic": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Chao_Phraya_Express_Boat_Yellow_Line.jpg"
+  }
+ },
+ {
+  "id": "bkk-floating",
+  "dest": "bangkok",
+  "name": "השוק הצף דמנואן סדואק",
+  "q": "Damnoen Saduak Floating Market",
+  "blurb": "השוק הצף המפורסם, כשעה וחצי מהעיר. סירות עמוסות פירות ומזכרות בתעלות צרות, ובדרך כלל משלבים אותו עם שוק הרכבת מאקלונג.",
+  "time": "חצי יום",
+  "when": "יוצאים מוקדם, השוק פעיל בבוקר",
+  "tip": "פירות שלמים בקליפה הם חטיף טוב לדרך.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/%2802g%29_Damnoen_Saduak_Floating_Market_%28NgnL%29-07580.jpg/500px-%2802g%29_Damnoen_Saduak_Floating_Market_%28NgnL%29-07580.jpg",
+   "by": "No(0)GoodNamesLeft",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:(02g)_Damnoen_Saduak_Floating_Market_(NgnL)-07580.jpg"
+  }
+ },
+ {
+  "id": "hkt-phangnga",
+  "dest": "phuket",
+  "name": "מפרץ פאנג נגה ואי ג'יימס בונד",
+  "q": "Phang Nga Bay tour",
+  "blurb": "מאות צוקי גיר שיוצאים מהמים, מערות ולגונות נסתרות שנכנסים אליהן בקיאק. בין התחנות נמצא אי ג'יימס בונד וכפר הדייגים המוסלמי שבנוי על כלונסאות.",
+  "time": "יום שלם",
+  "when": "נובמבר-אפריל",
+  "tip": "הסיורים כוללים ארוחה לא כשרה. בקשו מבית חב״ד בפוקט ארוחה לדרך.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Isla_Tapu%2C_Phuket%2C_Tailandia%2C_2013-08-20%2C_DD_36.JPG/500px-Isla_Tapu%2C_Phuket%2C_Tailandia%2C_2013-08-20%2C_DD_36.JPG",
+   "by": "Diego Delso",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG"
+  }
+ },
+ {
+  "id": "hkt-phiphi",
+  "dest": "phuket",
+  "name": "איי פי פי",
+  "q": "Phi Phi Islands tour from Phuket",
+  "blurb": "האיים המפורסמים של ים אנדמן: מפרץ מאיה, לגונות טורקיז ושנורקלינג. מפוקט יוצאים לטיול יום בסירה מהירה, או לינה של לילה באי פי פי דון.",
+  "time": "יום שלם",
+  "when": "נובמבר-אפריל",
+  "tip": "מפרץ מאיה נסגר לפעמים לשיקום. בדקו לפני שמזמינים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/2016_Prowincja_Krabi%2C_Ko_Phi_Phi_Don%2C_Pla%C5%BCa_Loh_Moo_Dee%2C_%C5%81odzie_d%C5%82ugoogonowe_%2801%29.jpg/500px-2016_Prowincja_Krabi%2C_Ko_Phi_Phi_Don%2C_Pla%C5%BCa_Loh_Moo_Dee%2C_%C5%81odzie_d%C5%82ugoogonowe_%2801%29.jpg",
+   "by": "Marcin Konsek",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Krabi,_Ko_Phi_Phi_Don,_Pla%C5%BCa_Loh_Moo_Dee,_%C5%81odzie_d%C5%82ugoogonowe_(01).jpg"
+  }
+ },
+ {
+  "id": "hkt-oldtown",
+  "dest": "phuket",
+  "name": "העיר העתיקה של פוקט",
+  "q": "Phuket Old Town",
+  "blurb": "רחובות של בתים סינו-פורטוגזיים צבעוניים, בתי קפה וגלריות, מקום שונה לגמרי מהחופים. ביום ראשון בערב מתקיים ברחוב תלאנג שוק רחוב.",
+  "time": "חצי יום",
+  "when": "בוקר או ערב יום ראשון",
+  "tip": "כחצי שעה נסיעה מפטונג.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Thalang_Road%2C_Old_Phuket_Town.jpg/500px-Thalang_Road%2C_Old_Phuket_Town.jpg",
+   "by": "Christophe95",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Thalang_Road,_Old_Phuket_Town.jpg"
+  }
+ },
+ {
+  "id": "hkt-bigbuddha",
+  "dest": "phuket",
+  "name": "הבודהה הגדול של פוקט",
+  "q": "Big Buddha Phuket",
+  "blurb": "פסל לבן בגובה 45 מטר על פסגת הר, עם תצפית על חלונג, קטה ומפרץ פוקט. קוד לבוש צנוע.",
+  "time": "שעה-שעתיים",
+  "when": "שעות אחר הצהריים",
+  "tip": "משלבים בקלות עם קטה ועם תצפית פרומטפ.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/The_Big_Buddha%2C_Phuket.jpg/500px-The_Big_Buddha%2C_Phuket.jpg",
+   "by": "Subhrajyoti07",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg"
+  }
+ },
+ {
+  "id": "hkt-kata",
+  "dest": "phuket",
+  "name": "חופי קטה וקרון",
+  "q": "Kata Beach Phuket",
+  "blurb": "חופים רחבים ושקטים יותר מפטונג, עם מים נוחים לשחייה בעונה היבשה וגלים לגולשים בעונת המונסון.",
+  "time": "יום חוף",
+  "when": "נובמבר-אפריל לשחייה",
+  "tip": "בעונת המונסון (מאי-אוקטובר) שימו לב לדגלים האדומים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Phuket_-_Kata_Beach_001.jpg/500px-Phuket_-_Kata_Beach_001.jpg",
+   "by": "ADwarf",
+   "lic": "Public domain",
+   "src": "https://commons.wikimedia.org/wiki/File:Phuket_-_Kata_Beach_001.jpg"
+  }
+ },
+ {
+  "id": "hkt-promthep",
+  "dest": "phuket",
+  "name": "כף פרומטפ",
+  "q": "Promthep Cape",
+  "blurb": "הקצה הדרומי של פוקט ונקודת השקיעה המפורסמת באי. מגיעים מוקדם כדי למצוא מקום טוב.",
+  "time": "שעה",
+  "when": "שקיעה",
+  "tip": "בשבת זה רחוק מדי ללכת. זו פעילות ליום חול.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Beautiful_Sunset_on_Promthep_Cape%2C_Phuket_island%2C_Thailand.jpg/500px-Beautiful_Sunset_on_Promthep_Cape%2C_Phuket_island%2C_Thailand.jpg",
+   "by": "Phuket@photographer.net",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Beautiful_Sunset_on_Promthep_Cape,_Phuket_island,_Thailand.jpg"
+  }
+ },
+ {
+  "id": "cnx-suthep",
+  "dest": "chiang-mai",
+  "name": "מקדש דוי סוטפ",
+  "q": "Doi Suthep Chiang Mai",
+  "blurb": "מקדש הזהב על ההר שמעל צ'יאנג מאי, עם תצפית על כל העיר. עולים אליו במדרגות הדרקון, או ברכבל.",
+  "time": "חצי יום",
+  "when": "בוקר צלול",
+  "tip": "אפשר להמשיך לארמון בפינג ולכפרי ההר שבאזור.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Phra_That_Doi_Suthep_01.jpg/500px-Phra_That_Doi_Suthep_01.jpg",
+   "by": "Wikimedia Commons",
+   "lic": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Phra_That_Doi_Suthep_01.jpg"
+  }
+ },
+ {
+  "id": "cnx-walking",
+  "dest": "chiang-mai",
+  "name": "שוק יום ראשון והבזאר הלילי",
+  "q": "Chiang Mai Sunday Walking Street",
+  "blurb": "בכל יום ראשון בערב נסגר הרחוב הראשי של העיר העתיקה לשוק אומנים ענק. הבזאר הלילי ליד בית חב״ד פתוח כל ערב.",
+  "time": "ערב",
+  "when": "ראשון בערב לשוק הגדול",
+  "tip": "הבזאר הלילי נמצא דקות הליכה מבית חב״ד.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Chiang_Mai_sunday_evening_walking_street.jpg/500px-Chiang_Mai_sunday_evening_walking_street.jpg",
+   "by": "Takeaway",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_sunday_evening_walking_street.jpg"
+  }
+ },
+ {
+  "id": "cnx-inthanon",
+  "dest": "chiang-mai",
+  "name": "דוי אינתנון",
+  "q": "Doi Inthanon National Park",
+  "blurb": "ההר הגבוה בתאילנד (2,565 מ'), עם שני פגודות מלכותיות, מפלים ושבילי טבע. בפסגה קר, במיוחד בבוקר.",
+  "time": "יום שלם",
+  "when": "נובמבר-פברואר",
+  "tip": "קחו שכבה חמה ואוכל לכל היום.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Doi_Inthanon%2C_Royal_Chedi%2C_Thailand.jpg/500px-Doi_Inthanon%2C_Royal_Chedi%2C_Thailand.jpg",
+   "by": "Vyacheslav Argenberg",
+   "lic": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Doi_Inthanon,_Royal_Chedi,_Thailand.jpg"
+  }
+ },
+ {
+  "id": "cnx-elephant",
+  "dest": "chiang-mai",
+  "name": "מקלט פילים אתי",
+  "q": "ethical elephant sanctuary Chiang Mai",
+  "blurb": "מקלטים שמצילים פילים מתעשיית התיירות. מאכילים ורוחצים אותם ומסתובבים איתם, בלי רכיבה ובלי מופעים. כדאי לבחור מקום שמצהיר במפורש שאין בו רכיבה.",
+  "time": "חצי יום-יום",
+  "when": "כל השנה",
+  "tip": "הארוחה בסיור לא כשרה. קחו אוכל מהעיר."
+ },
+ {
+  "id": "cnx-chediluang",
+  "dest": "chiang-mai",
+  "name": "וואט צ'די לואנג והעיר העתיקה",
+  "q": "Wat Chedi Luang",
+  "blurb": "שרידי פגודה עתיקה וענקית בלב העיר העתיקה, מוקפת חומות ותעלה. מסתובבים בין המקדשים ברגל או באופניים.",
+  "time": "חצי יום",
+  "when": "בוקר או לקראת ערב",
+  "tip": "במקדשים: כתפיים וברכיים מכוסות.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Wat_Chedi_Luang%2C_Stupa%2C_Chiang_Mai%2C_Thailand.jpg/500px-Wat_Chedi_Luang%2C_Stupa%2C_Chiang_Mai%2C_Thailand.jpg",
+   "by": "Vyacheslav Argenberg",
+   "lic": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang,_Stupa,_Chiang_Mai,_Thailand.jpg"
+  }
+ },
+ {
+  "id": "cnx-sticky",
+  "dest": "chiang-mai",
+  "name": "המפל הדביק בואה טונג",
+  "q": "Bua Thong Sticky Waterfall",
+  "blurb": "מפל של סלעי גיר מחוספסים, שאפשר לטפס עליהם נגד הזרם בלי להחליק. אחת החוויות הכי כיפיות באזור.",
+  "time": "חצי יום",
+  "when": "כל השנה",
+  "tip": "כשעה נסיעה מהעיר. בגדים שמותר להירטב בהם.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%281%29.jpg/500px-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%281%29.jpg",
+   "by": "chootrong",
+   "lic": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_(1).jpg"
+  }
+ },
+ {
+  "id": "kpg-thongnaipan",
+  "dest": "koh-phangan",
+  "name": "תונג נאי פאן",
+  "q": "Thong Nai Pan Koh Phangan",
+  "blurb": "שני מפרצים בצפון-מזרח האי, מהיפים בקופנגן, עם חול רך ומים רגועים. הדרך אליהם הררית ומפותלת.",
+  "time": "יום חוף",
+  "when": "ינואר-ספטמבר",
+  "tip": "בדרכים התלולות של האי עדיף מונית על פני קטנוע.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg/500px-%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg",
+   "by": "Mmarkin",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2_Thong_Nai_Pan.jpg"
+  }
+ },
+ {
+  "id": "kpg-thansadet",
+  "dest": "koh-phangan",
+  "name": "מפלי תן סאדט",
+  "q": "Than Sadet Waterfall",
+  "blurb": "מפל ונחל בפארק לאומי, שמלכי תאילנד ביקרו בו וחרטו את שמותיהם בסלע. מסלול הליכה קצר מוביל עד חוף תן סאדט.",
+  "time": "חצי יום",
+  "when": "אחרי גשמים",
+  "tip": "משלבים עם תונג נאי פאן באותו יום.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Than_Sadet_Waterfall_National_Park%2C_May%2C_2018-6.jpg/500px-Than_Sadet_Waterfall_National_Park%2C_May%2C_2018-6.jpg",
+   "by": "Alexey Komarov",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Than_Sadet_Waterfall_National_Park,_May,_2018-6.jpg"
+  }
+ },
+ {
+  "id": "kpg-koma",
+  "dest": "koh-phangan",
+  "name": "קו מא ושנורקלינג",
+  "q": "Koh Ma Koh Phangan snorkeling",
+  "blurb": "אי קטן שמחובר בלשון חול לחוף מה האד בצפון-מערב האי. שונית שמורה במים רדודים, ושנורקלינג מהטובים בקופנגן.",
+  "time": "חצי יום",
+  "when": "בגאות נמוכה אפשר ללכת לאי",
+  "tip": "הביאו ציוד שנורקלינג משלכם או שכרו בחוף.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Ko_Ma_2.jpg/500px-Ko_Ma_2.jpg",
+   "by": "Christophe95",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ko_Ma_2.jpg"
+  }
+ },
+ {
+  "id": "kpg-haadrin",
+  "dest": "koh-phangan",
+  "name": "האד רין",
+  "q": "Haad Rin Koh Phangan",
+  "blurb": "החוף שבו מתקיימת מסיבת הירח המלא, מהמסיבות המפורסמות בעולם. בימים הרגילים זה חוף נחמד עם שקיעות. מי שמגיע למסיבה צריך לדעת שהיא מסוכנת: סמים ואלכוהול זול, והענישה על סמים בתאילנד חמורה מאוד.",
+  "time": "ערב",
+  "when": "תאריכי הירח המלא",
+  "tip": "חלק מהמסיבות נופלות בשבת. בדקו את התאריך מול לוח השבתות.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Hat_Rin_from_above.jpg/500px-Hat_Rin_from_above.jpg",
+   "by": "zhaffsky (Flickr)",
+   "lic": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Hat_Rin_from_above.jpg"
+  }
+ },
+ {
+  "id": "kpg-viewpoint",
+  "dest": "koh-phangan",
+  "name": "תצפיות האי",
+  "q": "Koh Phangan viewpoint",
+  "blurb": "בפנים האי יש כמה תצפיות על שני החופים. בחלקן מטפסים ברגל דרך הג'ונגל ובחלקן מגיעים ברכב.",
+  "time": "שעה-שעתיים",
+  "when": "שקיעה",
+  "tip": "חלק מהתצפיות בשטח פרטי עם כניסה בתשלום קטן.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Phasawan_viewpoint_Ko_Pha_Ngan_1.jpg/500px-Phasawan_viewpoint_Ko_Pha_Ngan_1.jpg",
+   "by": "kallerna",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Phasawan_viewpoint_Ko_Pha_Ngan_1.jpg"
+  }
+ },
+ {
+  "id": "pai-canyon",
+  "dest": "pai",
+  "name": "קניון פאי",
+  "q": "Pai Canyon",
+  "blurb": "רכסי חול ואדמה צרים עם נוף פתוח לעמק, נקודת השקיעה הכי מפורסמת באזור. השבילים צרים ובלי מעקות.",
+  "time": "שעה-שעתיים",
+  "when": "שקיעה",
+  "tip": "נעליים טובות, וזהירות בשבילים הצרים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Pai_canyon_1.jpg/500px-Pai_canyon_1.jpg",
+   "by": "Sgroey",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pai_canyon_1.jpg"
+  }
+ },
+ {
+  "id": "pai-hotsprings",
+  "dest": "pai",
+  "name": "המעיינות החמים",
+  "q": "Tha Pai Hot Springs",
+  "blurb": "בריכות מים חמים טבעיים בתוך יער, כ-20 דקות מהעיירה. נעים במיוחד בבוקר קריר של חורף.",
+  "time": "שעתיים",
+  "when": "בוקר",
+  "tip": "יש דמי כניסה לפארק הלאומי."
+ },
+ {
+  "id": "pai-mopaeng",
+  "dest": "pai",
+  "name": "מפל מו פאנג",
+  "q": "Mo Paeng Waterfall",
+  "blurb": "מפל מדרגות עם בריכות טבעיות, ומי שאמיץ מחליק בו על הסלעים. זה אחד המקומות האהובים על ישראלים בפאי.",
+  "time": "חצי יום",
+  "when": "אחרי עונת הגשמים",
+  "tip": "הסלעים חלקים. בזהירות.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Mo_Paeng_Waterfall_1.jpg/500px-Mo_Paeng_Waterfall_1.jpg",
+   "by": "Christophe95",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Mo_Paeng_Waterfall_1.jpg"
+  }
+ },
+ {
+  "id": "pai-walking",
+  "dest": "pai",
+  "name": "שוק הלילה של פאי",
+  "q": "Pai Walking Street",
+  "blurb": "הרחוב הראשי של העיירה הופך כל ערב לשוק אוכל, מלאכת יד ומוזיקה. זה מרכז החיים של פאי.",
+  "time": "ערב",
+  "when": "כל ערב",
+  "tip": "בית חב״ד נמצא קרוב למרכז העיירה.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Pai_Walking_Street_4.jpg/500px-Pai_Walking_Street_4.jpg",
+   "by": "Christophe95",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pai_Walking_Street_4.jpg"
+  }
+ },
+ {
+  "id": "pai-bamboo",
+  "dest": "pai",
+  "name": "גשר הבמבוק",
+  "q": "Boon Ko Ku So bamboo bridge Pai",
+  "blurb": "גשר במבוק באורך כ-800 מטר שעובר מעל שדות אורז, בין כפר למקדש. ירוק במיוחד בעונת הגשמים.",
+  "time": "שעה-שעתיים",
+  "when": "ספטמבר-נובמבר, כשהאורז ירוק",
+  "tip": "משלבים עם קניון פאי באותו יום.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Rice_paddy_in_Thailand_%28Boon_Kho_Ku_Sui_Bridge%29.jpg/500px-Rice_paddy_in_Thailand_%28Boon_Kho_Ku_Sui_Bridge%29.jpg",
+   "by": "Eerin25",
+   "lic": "CC0",
+   "src": "https://commons.wikimedia.org/wiki/File:Rice_paddy_in_Thailand_(Boon_Kho_Ku_Sui_Bridge).jpg"
+  }
+ },
+ {
+  "id": "kbi-poda",
+  "dest": "krabi",
+  "name": "טיול ארבעת האיים",
+  "q": "Krabi 4 islands tour",
+  "blurb": "שייט בסירת לונגטייל או בסירה מהירה בין קו פודה, צ'יקן איילנד, טאב ומערת פרה נאנג. השיא הוא לשון החול שנחשפת בשפל ומחברת בין שלושה איים.",
+  "time": "חצי יום-יום",
+  "when": "בוקר, בעונה היבשה",
+  "tip": "הארוחה בסיור לא כשרה. קחו אוכל מראש.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Koh_Poda_20041112.jpg/500px-Koh_Poda_20041112.jpg",
+   "by": "Jason Hutchens",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Koh_Poda_20041112.jpg"
+  }
+ },
+ {
+  "id": "kbi-railay",
+  "dest": "krabi",
+  "name": "חוף ריילי",
+  "q": "Railay Beach",
+  "blurb": "חצי אי שמגיעים אליו רק בסירה, מוקף צוקי גיר. מטפסים, שוחים בחוף פרה נאנג, ומטפסים לתצפית ולגונה נסתרת.",
+  "time": "יום שלם",
+  "when": "נובמבר-אפריל",
+  "tip": "מאאו נאנג יוצאות סירות כל הזמן. הנסיעה כ-15 דקות.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/West_Rai_Leh_%2811%29.jpg/500px-West_Rai_Leh_%2811%29.jpg",
+   "by": "Krzysztof Golik",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:West_Rai_Leh_(11).jpg"
+  }
+ },
+ {
+  "id": "kbi-aonang",
+  "dest": "krabi",
+  "name": "אאו נאנג",
+  "q": "Ao Nang beach",
+  "blurb": "עיירת החוף של קראבי, ובסיס היציאה לכל האיים. בערבים יש שוק ומופעי אש על החוף.",
+  "time": "ערב",
+  "when": "שקיעה",
+  "tip": "בית הלל באאו נאנג נמצא במרחק הליכה מהחוף.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Ao_Nang_beach_panorama_3.jpg/500px-Ao_Nang_beach_panorama_3.jpg",
+   "by": "kallerna",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_panorama_3.jpg"
+  }
+ },
+ {
+  "id": "kbi-tiger",
+  "dest": "krabi",
+  "name": "מקדש מערת הנמר",
+  "q": "Tiger Cave Temple Krabi",
+  "blurb": "1,260 מדרגות עד מקדש בפסגת הר, עם אחת התצפיות היפות באזור. העלייה קשה ומומלץ לעלות בשעות הבוקר המוקדמות.",
+  "time": "חצי יום",
+  "when": "בוקר מוקדם",
+  "tip": "הרבה מים, וזהירות מהקופים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Wat_Tham_Suea_SF0001.jpg/500px-Wat_Tham_Suea_SF0001.jpg",
+   "by": "Stefan Fussan",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wat_Tham_Suea_SF0001.jpg"
+  }
+ },
+ {
+  "id": "kbi-emerald",
+  "dest": "krabi",
+  "name": "הבריכה האמרלד והמעיינות החמים",
+  "q": "Emerald Pool Krabi",
+  "blurb": "בריכה טבעית בצבע טורקיז בתוך יער גשם, ובקרבתה מפלים חמים. כשעה מאאו נאנג.",
+  "time": "יום",
+  "when": "בוקר מוקדם, לפני הקבוצות",
+  "tip": "משלבים בדרך כלל עם המעיינות החמים במסלול אחד.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Emerald_Pool_%28Sa_Morakot%29.jpg/500px-Emerald_Pool_%28Sa_Morakot%29.jpg",
+   "by": "Maksym Kozlenko",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Emerald_Pool_(Sa_Morakot).jpg"
+  }
+ },
+ {
+  "id": "kbi-hong",
+  "dest": "krabi",
+  "name": "איי הונג",
+  "q": "Hong Islands Krabi",
+  "blurb": "לגונה סגורה בין קירות גיר שנכנסים אליה בסירה או בקיאק, וחוף לבן. שקט יותר מטיול ארבעת האיים.",
+  "time": "יום",
+  "when": "נובמבר-אפריל",
+  "tip": "בדקו שהסיור יוצא בשעות שמתאימות לחזרה לפני שבת.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/16.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province%2C_Thailand.jpg/500px-16.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province%2C_Thailand.jpg",
+   "by": "Wolfgang Holzem",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:16.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province,_Thailand.jpg"
+  }
+ },
+ {
+  "id": "pty-truth",
+  "dest": "pattaya",
+  "name": "מקדש האמת",
+  "q": "Sanctuary of Truth Pattaya",
+  "blurb": "מבנה עץ ענק על שפת הים, מגולף כולו ביד ועדיין בבנייה. מרשים גם למי שלא מתעניין במקדשים.",
+  "time": "שעתיים",
+  "when": "בוקר",
+  "tip": "יש קוד לבוש וסיורים מודרכים.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Sanctuary_of_Truth_2016-02-19-02.jpg/500px-Sanctuary_of_Truth_2016-02-19-02.jpg",
+   "by": "Rolf Heinrich",
+   "lic": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Truth_2016-02-19-02.jpg"
+  }
+ },
+ {
+  "id": "pty-larn",
+  "dest": "pattaya",
+  "name": "האי קו לארן",
+  "q": "Koh Larn Pattaya",
+  "blurb": "אי קרוב עם חופים נקיים יותר מהעיר, כ-40 דקות במעבורת מנמל באלי היי. מתאים במיוחד למשפחות.",
+  "time": "יום",
+  "when": "כל השנה",
+  "tip": "המעבורת הציבורית זולה בהרבה מסירה פרטית.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Panorama_of_Pattaya_city_from_Sunrise_Viewpoint_on_Ko_Lan_island.jpg/500px-Panorama_of_Pattaya_city_from_Sunrise_Viewpoint_on_Ko_Lan_island.jpg",
+   "by": "iMahesh",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Panorama_of_Pattaya_city_from_Sunrise_Viewpoint_on_Ko_Lan_island.jpg"
+  }
+ },
+ {
+  "id": "pty-floating",
+  "dest": "pattaya",
+  "name": "השוק הצף של פטאיה",
+  "q": "Pattaya Floating Market",
+  "blurb": "שוק צף שנבנה במיוחד לתיירים, עם ארבעה אזורים של תאילנד, סירות ודוכני מלאכת יד. קל להגיע ונוח למשפחות.",
+  "time": "שעתיים-שלוש",
+  "when": "אחר הצהריים",
+  "tip": "האוכל בדוכנים לא כשר.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/202307_Pattaya_Floating_Market_09.jpg/500px-202307_Pattaya_Floating_Market_09.jpg",
+   "by": "Jonashtand",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:202307_Pattaya_Floating_Market_09.jpg"
+  }
+ },
+ {
+  "id": "pty-nongnooch",
+  "dest": "pattaya",
+  "name": "גני נונג נוץ'",
+  "q": "Nong Nooch Tropical Garden",
+  "blurb": "גן בוטני ענק עם גנים בסגנונות שונים, מופעי תרבות ושבילים לטיול רגלי או ברכבת.",
+  "time": "חצי יום",
+  "when": "בוקר",
+  "tip": "כחצי שעה דרומית לפטאיה.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Nong_Nooch-01.JPG/500px-Nong_Nooch-01.JPG",
+   "by": "Wayne77",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Nong_Nooch-01.JPG"
+  }
+ },
+ {
+  "id": "pty-buddha",
+  "dest": "pattaya",
+  "name": "גבעת הבודהה הגדול",
+  "q": "Wat Phra Yai Pattaya",
+  "blurb": "מקדש על גבעה בין פטאיה לג'ומטיין, עם פסל בודהה זהוב ותצפית על המפרץ.",
+  "time": "שעה",
+  "when": "שקיעה",
+  "tip": "קצר ונוח לשלב עם ערב בעיר.",
+  "img": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Wat_Khao_Phra_Yai_%28Pattaya%29_04.JPG/500px-Wat_Khao_Phra_Yai_%28Pattaya%29_04.JPG",
+   "by": "Ruslik0",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wat_Khao_Phra_Yai_(Pattaya)_04.JPG"
+  }
+ }
+]
