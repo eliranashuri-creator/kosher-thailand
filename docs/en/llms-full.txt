@@ -17,14 +17,14 @@ Kosher food beyond restaurants: The Chabad house runs a meat restaurant, a dairy
 - Chabad Koh Samui | 39/8 Moo 3, Bophut - Chaweng Beach | phone +66 80 009 5052 | services: Daily minyan, Mikveh, Meat restaurant, Dairy pizzeria, Bakery, Mini-market, Shabbat meals
 
 ### Certified kosher food
-- Sitra | Meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | 39/39 Chaweng Beach | phone +66 80 009 5052 | hours Sun-Thu 12:00-22:00 · Fri 12:00-15:00
-- Chabad dairy pizzeria | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | 39 Chaweng Beach Rd | phone +66 80 009 5052 | hours Sun-Thu 9:00-20:30 · Fri 9:00-15:00
-- The Chabad bakery | Bakery | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | Chabad house compound, Chaweng | phone +66 77 414 180 | hours Sun-Thu 9:00-20:30 · Fri 9:00-15:00
-- Japanico | Sushi and Asian (meat) | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | 888 Chaweng Beach Rd (Haven) | phone +66 94 608 1018 | hours Sun-Thu 12:00-00:00 · Fri 11:00-15:00
-- Baracha | Mediterranean meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | 43 Moo 1, Fisherman's Village | phone +66 96 975 0534 | hours Sun-Thu 13:00-23:00 · Fri 12:00-15:00
-- Machane Yehuda | Meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | 159 Ark Bar, Soi 72, Bo Put | phone +972 52 817 2905 | hours Sun-Thu 12:00-02:00 · Fri 12:00-16:00
-- Pomodoro | Italian dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | 210/211 Bo Put | phone +66 85 549 4353 | hours Sun-Thu 12:00-23:00 · Fri 12:00-16:00
-- Burekas Ramla | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Koh Samui emissary | 200 Bo Put (Al's Resort entrance) | phone +66 83 791 0728 | hours Sun-Thu 8:00-17:00 · Fri 8:00-15:00
+- Sitra | Meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | 39/39 Chaweng Beach | phone +66 80 009 5052 | hours Sun-Thu 12:00-22:00 · Fri 12:00-15:00
+- Chabad dairy pizzeria | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | 39 Chaweng Beach Rd | phone +66 80 009 5052 | hours Sun-Thu 9:00-20:30 · Fri 9:00-15:00
+- The Chabad bakery | Bakery | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | Chabad house compound, Chaweng | phone +66 77 414 180 | hours Sun-Thu 9:00-20:30 · Fri 9:00-15:00
+- Japanico | Sushi and Asian (meat) | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | 888 Chaweng Beach Rd (Haven) | phone +66 94 608 1018 | hours Sun-Thu 12:00-00:00 · Fri 11:00-15:00
+- Baracha | Mediterranean meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | 43 Moo 1, Fisherman's Village | phone +66 96 975 0534 | hours Sun-Thu 13:00-23:00 · Fri 12:00-15:00
+- Machane Yehuda | Meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | 159 Ark Bar, Soi 72, Bo Put | phone +972 52 817 2905 | hours Sun-Thu 12:00-02:00 · Fri 12:00-16:00
+- Pomodoro | Italian dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | 210/211 Bo Put | phone +66 85 549 4353 | hours Sun-Thu 12:00-23:00 · Fri 12:00-16:00
+- Burekas Ramla | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Koh Samui | 200 Bo Put (Al's Resort entrance) | phone +66 83 791 0728 | hours Sun-Thu 8:00-17:00 · Fri 8:00-15:00
 - Shipudei Babi | Meat - grill | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Products under Rabbi Kantor's supervision | 200/17 Moo 2, Bo Put | phone +66 65 628 8705 | hours Sun-Thu 12:00-23:00 · Fri 12:00-16:00
 - Zohara | Israeli-Thai meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Rabbi Yosef Chaim Kantor | 194/21 Bo Put (Shalom Center) | phone +66 96 651 9657 | hours -
 - Tom Yam | Asian | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Thailand Kashrut Committee | 194 Chaweng Beach Rd (Shalom Center) | phone +66 96 651 9657 | hours -
@@ -40,6 +40,9 @@ Kosher food beyond restaurants: The Chabad house runs a meat restaurant, a dairy
 - Oriya Sweets | Desserts | Regular - Igud HaRabanim | supervision: Igud HaRabanim | Banana Market, Chaweng | phone +66 83 463 4928 | hours Sun-Thu 13:00-01:00 · Fri 10:00-17:00
 - Oriya Falafel | Meat - snack bar | Regular - Igud HaRabanim | supervision: Igud HaRabanim | Banana Market, Bo Put | phone - | hours Sun-Thu 12:00-00:00 · Fri 11:00-16:00
 - Chipsamui | Meat - late-night snack bar | Regular - Igud HaRabanim | supervision: Igud HaRabanim | Chaweng | phone +66 64 758 8421 | hours Sun-Thu 20:00-05:00
+
+### Kosher shops and supermarkets
+- Chabad mini market | Kosher mini market | Mehadrin - Chabad Thailand (Thai Kashrut Services) | Chabad emissary, Koh Samui | Chabad house compound, Chaweng | phone +66 80 009 5052
 
 ### Hotels near Chabad (sorted by estimated walking distance)
 - BedTime Samui | Budget | 1-minute walk | Regular key and staff who know Shabbat. Ages 12 and up.
@@ -91,6 +94,11 @@ Kosher food beyond restaurants: Chabad Or Menachem has a meat restaurant, a dair
 - J Cafe + kosher shop | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Thailand Kashrut Committee | Mille Malle, floor 3, Sukhumvit Soi 20 | phone +66 65 953 2671 | hours Sun-Thu 9:00-20:30 · Fri 9:00-15:00
 - J Deli | Meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Thailand Kashrut Committee | Mille Malle, floor 3, Sukhumvit Soi 20 | phone +66 81 753 5071 | hours Sun-Thu 13:30-21:30
 
+### Kosher shops and supermarkets
+- Chabad kosher mini market | Kosher mini market | Mehadrin - Chabad Thailand (Thai Kashrut Services) | Chabad Or Menachem | 18 Phra Sumen Rd, Khao San | phone +66 2 629 2755 | Packaged goods and Shabbat products, online ordering available
+- JCafe Kosher Shoppe | Kosher shop and café | Mehadrin - Chabad Thailand (Thai Kashrut Services) | Kosher - products from Israel, check the hechsher on each item | Mille Malle, floor 3, unit 302, 66/4 Sukhumvit Soi 20 | phone - | Large range of products from Israel. Landmark: Wine Connection on the ground floor
+- Villa Market | Supermarket chain | Packaged products with a recognized hechsher - check each item | Packaged products with a recognized hechsher | Sukhumvit Soi 33/1, plus more branches in town | phone - | The chain has expanded its range of imported kosher products. Check the kosher symbol on each item.
+
 ### Hotels near Chabad (sorted by estimated walking distance)
 - Hilton Garden Inn Bangkok Silom | Mid-range | Same building | The Sephardi Even Chen synagogue is inside the hotel.
 - New Siam Riverside | Budget | 1-minute walk | Simple and clean, with a pool. The staff help on Shabbat.
@@ -131,14 +139,18 @@ Kosher food beyond restaurants: The Chabad house runs a meat restaurant, a dairy
 - Chabad Phuket | 9/6 Rat-U-Thit 200 Pee Rd, Patong | phone +66 81 848 6680 | services: Daily minyan, Mikveh, Meat restaurant, Dairy café, Grocery, Shabbat meals
 
 ### Certified kosher food
-- The Kosher Place | Meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Phuket emissary | 9/7 Rat Uthit 200 Pee Rd, Patong | phone +66 76 602 816 | hours Sun-Thu 12:00-21:30 · Fri 10:30-14:30
-- J Cafe Phuket | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Phuket emissary | 9/7 Rat Uthit 200 Pee Rd, Patong | phone +66 76 602 816 | hours Sun-Thu 9:00-22:30 · Fri 10:00-14:30
+- The Kosher Place | Meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Phuket | 9/7 Rat Uthit 200 Pee Rd, Patong | phone +66 76 602 816 | hours Sun-Thu 12:00-21:30 · Fri 10:30-14:30
+- J Cafe Phuket | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad emissary, Phuket | 9/7 Rat Uthit 200 Pee Rd, Patong | phone +66 76 602 816 | hours Sun-Thu 9:00-22:30 · Fri 10:00-14:30
 - Setai Grill Bar | Meat - grill | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Phuket | 52/7 Rat Uthit 200 Pee Rd | phone +66 96 776 6054 | hours Sun-Thu 12:00-24:00 · Fri 11:00-17:00
 - Japanico Phuket | Asian and sushi | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Phuket | 162/7 Thaweewong Rd | phone +66 62 973 0267 | hours Sun-Thu 12:00-24:00 · Fri 12:00-15:30
 - Pistuk's House | Mediterranean meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Phuket | 9 Rat Uthit 200 Pee Rd | phone +66 98 247 8555 | hours Sun-Thu 11:00-23:45 · Fri 10:00-16:00
 - Za'atar | Dairy | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Chabad Phuket | 18/3 Rat Uthit 200 Pee Rd | phone +66 93 278 2378 | hours Sun-Thu 12:00-24:00 · Fri 9:00-16:00
 - Shipudei Babi Phuket | Meat - grill | To verify | supervision: Conflicting sources | 5/35 Patong | phone +66 94 457 5713 | hours Sun-Thu 12:00-24:00
 - Hallelujah | Israeli and pizza | Regular - Igud HaRabanim | supervision: Igud HaRabanim | 11 Rat Uthit 200 Pee Rd | phone +66 83 508 0200 | hours Sun-Thu 10:00-23:00 · Fri 9:00-18:00
+
+### Kosher shops and supermarkets
+- Chabad kosher grocery | Kosher grocery | Mehadrin - Chabad Thailand (Thai Kashrut Services) | Chabad emissary, Phuket | 9/6 Rat-U-Thit 200 Pee Rd, Patong | phone +66 81 848 6680
+- Villa Market | Supermarket chain | Packaged products with a recognized hechsher - check each item | Packaged products with a recognized hechsher | 61/9 Moo 10, Chalong | phone +66 76 381 888 | Also at Boat Lagoon and Boat Avenue. The chain has expanded its range of imported kosher products. Check the kosher symbol on each item.
 
 ### Hotels near Chabad (sorted by estimated walking distance)
 - Movenpick Myth Patong | Luxury | 3-min walk | The staff help on Shabbat with doors and disabling sensors. Spa and pool.
@@ -178,6 +190,9 @@ Kosher food beyond restaurants: The Chabad house has an Israeli-Thai meat restau
 ### Certified kosher food
 - Chabad house restaurant | Israeli-Thai meat | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Rabbi Yosef Chaim Kantor | 189/15 Chang Klan Rd | phone +66 53 279 015 | hours Sun-Thu 13:00-21:00 · Fri 10:00-14:00
 
+### Kosher shops and supermarkets
+- Rimping Supermarket | Supermarket chain | Packaged products with a recognized hechsher - check each item | Packaged products with a recognized hechsher | Maya Mall, floor B1, Huay Kaew Rd, plus more branches in town | phone +66 88 055 5562 | Large selection of imported products, known among kosher-keeping travelers. Check the kosher symbol on each item.
+
 ### Hotels near Chabad (sorted by estimated walking distance)
 - Shangri-La Chiang Mai | Luxury | 3-min walk | On the same street as the Chabad house.
 - The Empress Chiang Mai | Mid-range | 3-min walk | A large, central hotel.
@@ -215,6 +230,9 @@ Kosher food beyond restaurants: The Chabad house has a meat restaurant and a kos
 
 ### Certified kosher food
 - The Israeli House - Chabad | Meat and grocery | Mehadrin - Chabad Thailand (Thai Kashrut Services) | supervision: Thailand Kashrut Committee | 143/2 Haad Rin | phone +66 61 585 4786 | hours -
+
+### Kosher shops and supermarkets
+- Chabad house grocery | Kosher grocery | Mehadrin - Chabad Thailand (Thai Kashrut Services) | Chabad Koh Phangan | Chabad house compound | phone +66 61 585 4786 | Same compound as the Chabad restaurant
 
 ### Where to stay
 - Around the Chabad house: The island's Chabad house. Before booking a hotel for Shabbat, check the current location and the distance with them.

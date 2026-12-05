@@ -951,5 +951,92 @@
    "photo": null,
    "agoda_path": "/he-il/centra-by-centara-avenue-hotel-pattaya/hotel/pattaya-th.html"
   }
+ ],
+ "shops": [
+  {
+   "dest": "bangkok",
+   "name": "המינימרקט הכשר של בית חב״ד",
+   "kind": "מינימרקט כשר",
+   "level": "mehadrin",
+   "sup": "בית חב״ד אור מנחם",
+   "addr": "18 Phra Sumen Rd, Khao San",
+   "phone": "+66 2 629 2755",
+   "note": "מוצרים ארוזים ומוצרים לשבת, אפשר גם להזמין אונליין",
+   "src": "https://jewishthailand.com/templates/articlecco_cdo/aid/4376348/jewish/Kosher-Food-in-Bangkok.htm"
+  },
+  {
+   "dest": "bangkok",
+   "name": "JCafe Kosher Shoppe",
+   "kind": "חנות כשרה ובית קפה",
+   "level": "mehadrin",
+   "sup": "כשר - מוצרים מישראל, בודקים הכשר על כל מוצר",
+   "addr": "Mille Malle, קומה 3, יחידה 302, 66/4 Sukhumvit Soi 20",
+   "note": "מגוון גדול של מוצרים מישראל. סימן היכר: Wine Connection בקומת הקרקע",
+   "src": "https://www.jewishthailand.com/3202590"
+  },
+  {
+   "dest": "bangkok",
+   "name": "Villa Market",
+   "kind": "רשת סופרמרקטים",
+   "level": "products",
+   "sup": "מוצרים ארוזים בהכשר מוכר",
+   "addr": "Sukhumvit Soi 33/1, ועוד סניפים בעיר",
+   "note": "ברשת הורחב מגוון המוצרים הכשרים המיובאים. בודקים סמל כשרות על כל מוצר.",
+   "src": "https://www.jewishthailand.com/3202590"
+  },
+  {
+   "dest": "koh-samui",
+   "name": "המינימרקט של בית חב״ד",
+   "kind": "מינימרקט כשר",
+   "level": "mehadrin",
+   "sup": "שליח חב״ד קוסמוי",
+   "addr": "מתחם בית חב״ד, Chaweng",
+   "phone": "+66 80 009 5052",
+   "src": "https://www.jewishthailand.com/3202590"
+  },
+  {
+   "dest": "phuket",
+   "name": "המכולת של בית חב״ד",
+   "kind": "מכולת כשרה",
+   "level": "mehadrin",
+   "sup": "שליח חב״ד פוקט",
+   "addr": "9/6 Rat-U-Thit 200 Pee Rd, Patong",
+   "phone": "+66 81 848 6680",
+   "src": "https://www.jewishthailand.com/3202590"
+  },
+  {
+   "dest": "phuket",
+   "name": "Villa Market",
+   "kind": "רשת סופרמרקטים",
+   "level": "products",
+   "sup": "מוצרים ארוזים בהכשר מוכר",
+   "addr": "61/9 Moo 10, Chalong",
+   "phone": "+66 76 381 888",
+   "hours": "כל יום 8:00-22:00",
+   "note": "סניפים נוספים ב-Boat Lagoon וב-Boat Avenue. ברשת הורחב מגוון המוצרים הכשרים המיובאים. בודקים סמל כשרות על כל מוצר.",
+   "src": "https://phuket101.net/villa-market-phuket"
+  },
+  {
+   "dest": "chiang-mai",
+   "name": "Rimping Supermarket",
+   "kind": "רשת סופרמרקטים",
+   "level": "products",
+   "sup": "מוצרים ארוזים בהכשר מוכר",
+   "addr": "Maya Mall, קומה B1, Huay Kaew Rd, ועוד סניפים בעיר",
+   "phone": "+66 88 055 5562",
+   "note": "סופר עם מבחר גדול של מוצרים מיובאים, מוכר למטיילים ששומרים כשרות. בודקים סמל כשרות על כל מוצר.",
+   "src": "https://www.timeout.com/chiang-mai/shopping/rimping-supermarket"
+  },
+  {
+   "dest": "koh-phangan",
+   "name": "המכולת של הבית הישראלי",
+   "kind": "מכולת כשרה",
+   "level": "mehadrin",
+   "sup": "בית חב״ד קופנגן",
+   "addr": "מתחם בית חב״ד",
+   "phone": "+66 61 585 4786",
+   "note": "באותו מתחם עם המסעדה של בית חב״ד",
+   "src": "https://www.jewishthailand.com/3202590"
+  }
  ]
 }

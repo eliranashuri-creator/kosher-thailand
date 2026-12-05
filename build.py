@@ -43,6 +43,7 @@ LV = {
     "mehadrin": ("מהדרין - חב״ד", "mehadrin"),
     "igud": ("רגילה - איגוד הרבנים", "igud"),
     "verify": ("לאימות", "verify"),
+    "products": ("מוצרים בהכשר", "igud"),
 }
 HERO = {
     "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Railay%2C_Krabi%2C_Boat%2C_Thailand.jpg/1920px-Railay%2C_Krabi%2C_Boat%2C_Thailand.jpg",
@@ -282,7 +283,7 @@ def food_item(f, show_dest=False):
     return f"""<article class="fitem" data-tags="{food_tags(f)}">
 <div class="row"><h3>{e(f['name'])}</h3>{lvl_badge(f['level'])}</div>
 <div class="fkind">{e(f['kind'])}{note}</div>
-<dl class="fdl"><div><dt>כתובת</dt><dd>{e(f['addr'])}</dd></div>{('<div><dt>שעות</dt><dd>' + hours + '</dd></div>') if hours else ''}<div><dt>השגחה</dt><dd>{e(f.get('sup') or '-')}</dd></div></dl>
+<dl class="fdl"><div><dt>כתובת</dt><dd>{e(f['addr']) if re.search('[\u0590-\u05FF]', f['addr']) else '<bdi dir="ltr">' + e(f['addr']) + '</bdi>'}</dd></div>{('<div><dt>שעות</dt><dd>' + hours + '</dd></div>') if hours else ''}<div><dt>השגחה</dt><dd>{e(f.get('sup') or '-')}</dd></div></dl>
 <div class="links">{links}</div>
 </article>"""
 
@@ -407,6 +408,7 @@ def dest_page(d):
     areas_html = "".join('<div class="area"><b>%s</b><p>%s</p></div>' % (e(a), e(b)) for a, b in G["stay"])
     ch = by_dest("chabad", slug)
     food = by_dest("food", slug)
+    shops = by_dest("shops", slug)
     hotels = sorted(by_dest("hotels", slug), key=lambda h: (nearest(h) or (9e9,))[0])
     nm = sum(1 for f in food if f["level"] == "mehadrin")
     anchor = ch[0]["addr"] if ch else d["en"]
@@ -437,6 +439,10 @@ def dest_page(d):
     else:
         food_html = '<p class="note">עדיין אין כאן מסעדה בתעודה מחוץ לבית חב״ד. האוכל הכשר ביעד הזה עובר דרך בית חב״ד.</p>'
 
+    if shops:
+        shops_html = '<div class="fgrid2">' + "".join(food_item(f) for f in shops) + "</div>"
+    else:
+        shops_html = '<p class="note">לא מצאנו כאן חנות כשרה או סופר עם מחלקה כשרה. מוצרים ארוזים בהכשר מוכר אפשר למצוא לפעמים בסופרים הגדולים, אבל ההיצע משתנה. כדאי להצטייד בבנגקוק או לשאול את %s.</p>' % JW
     if hotels:
         hotels_html = '<div class="rail">' + "".join(hotel_card(h, d) for h in hotels) + "</div>"
     else:
@@ -474,7 +480,7 @@ def dest_page(d):
 {credit(d['img'])}
 </section>
 <nav class="tabs" aria-label="בעמוד הזה">
-<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">{JS}</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a><a class="chip" href="#faq">שאלות</a>
+<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">{JS}</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shops">חנויות</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a><a class="chip" href="#faq">שאלות</a>
 </nav>
 <div class="dlayout">
 <div class="dmain">
@@ -487,6 +493,9 @@ def dest_page(d):
 {food_html}
 <div class="panel" style="margin-top:14px"><h3 style="font-size:18px">אוכל כשר מעבר למסעדות</h3><p style="margin:6px 0 0">{e(G['food'])}</p></div>
 <p class="small" style="margin-top:12px"><a href="{e(CFG['forms']['report'] + '&ref=' + slug) if CFG['forms']['report'] else BASE + '/join/#report'}" {EXT}>ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
+<section class="sec" id="shops"><h2>חנויות וסופרים ב{e(d['name'])}</h2>
+<p class="sub">איפה קונים מוצרים כשרים לבישול, לטיולים ולשבת. במכולות של חב״ד הכול כשר, בסופרים הרגילים בודקים סמל כשרות מוכר על כל מוצר. <a href="https://www.thaikashrut.com/" {EXT}>רשימת המוצרים הכשרים של ועד הכשרות בתאילנד</a></p>
+{shops_html}</section>
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
 <section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
@@ -517,7 +526,11 @@ def dest_page(d):
         + [{"@type": "ListItem", "position": len(food) + i + 1, "item": {
             "@type": "PlaceOfWorship", "name": c["name"], **({"geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}} if c.get("lat") else {}),
             "address": {"@type": "PostalAddress", "streetAddress": c["addr"], "addressLocality": d["en"], "addressCountry": "TH"},
-            **({"telephone": c["phone"]} if c.get("phone") else {})}} for i, c in enumerate(ch)],
+            **({"telephone": c["phone"]} if c.get("phone") else {})}} for i, c in enumerate(ch)]
+        + [{"@type": "ListItem", "position": len(food) + len(ch) + i + 1, "item": {
+            "@type": "GroceryStore", "name": f["name"], "description": f["kind"],
+            "address": {"@type": "PostalAddress", "streetAddress": f["addr"], "addressLocality": d["en"], "addressCountry": "TH"},
+            **({"telephone": f["phone"]} if f.get("phone") else {})}} for i, f in enumerate(shops)],
     }, {
         "@context": "https://schema.org", "@type": "ItemList", "name": "מלונות ליד " + JW + " ב" + d["name"],
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
@@ -1032,6 +1045,7 @@ def assets():
         "updated": UPD_HE,
         "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "url": URL + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]]} for d in DESTS],
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
+        "shops": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
         "site": URL, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
                     "booking": booking_hotel(h["booking_slug"])} for h in P["hotels"]],
@@ -1094,7 +1108,7 @@ def machine(pub=()):
               "", "Contact: %s" % CFG.get("contact_email", ""), ""]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines))
     # llms-full.txt: כל הנתונים במבנה טקסט שמודלי שפה יכולים לצטט
-    LVN = {"mehadrin": "Mehadrin - Chabad Thailand (Thai Kashrut Services)", "igud": "Regular - Igud HaRabanim", "verify": "To verify"}
+    LVN = {"mehadrin": "Mehadrin - Chabad Thailand (Thai Kashrut Services)", "igud": "Regular - Igud HaRabanim", "verify": "To verify", "products": "Packaged products with a recognized hechsher - check each item"}
     F = ["# KohSher - full data (Kosher Thailand)", "",
          "Source: %s - independent guide (Hebrew, English, French) for kosher-keeping travelers in Thailand. Data verified %s. Always check a valid kashrut certificate on site." % (URL, UPD), ""]
     for d in DESTS:
@@ -1109,6 +1123,11 @@ def machine(pub=()):
             F += ["", "### Certified kosher food"]
             for f in fd:
                 F.append("- %s | %s | %s | supervision: %s | %s | phone %s | hours %s" % (f["name"], f["kind"], LVN[f["level"]], f.get("sup") or "-", f["addr"], f.get("phone") or "-", f.get("hours") or "-"))
+        sh = by_dest("shops", d["slug"])
+        if sh:
+            F += ["", "### Kosher shops and supermarkets"]
+            for f in sh:
+                F.append("- %s | %s | %s | %s | %s | phone %s%s" % (f["name"], f["kind"], LVN[f["level"]], f.get("sup") or "-", f["addr"], f.get("phone") or "-", (" | " + f["note"]) if f.get("note") else ""))
         hs = sorted(by_dest("hotels", d["slug"]), key=lambda h: (nearest(h) or (9e9,))[0])
         if hs:
             F += ["", "### Hotels near Chabad (sorted by estimated walking distance)"]
@@ -1143,7 +1162,7 @@ def make_en(L="en"):
         k, nums = nmask(t.strip())
         if k in table: return nunmask(table[k], nums)
         return _re.sub(r"\s+", " ", HE.sub("", t)).strip() if HE.search(t) else t
-    PHRASES = sorted({x[k] for x in P["food"] + P["chabad"] for k in ("name", "addr") if x.get(k) and HE.search(x[k])}, key=len, reverse=True)
+    PHRASES = sorted({x[k] for x in P["food"] + P["chabad"] + P["shops"] for k in ("name", "addr") if x.get(k) and HE.search(x[k])}, key=len, reverse=True)
     WA_EN = {WA_HELLO: LC["wa"][0], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ": LC["wa"][1]}
     def fix_href(h):
         if "tally.so/r/" in h:
@@ -1265,6 +1284,7 @@ def make_en(L="en"):
         "updated": UPD_HE,
         "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]]} for d in DESTS],
         "food": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
+        "shops": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [dict({k: tr_text(c.get(k)) if isinstance(c.get(k), str) else c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone"]}, services=[tr_text(x) for x in c["services"]]) for c in P["chabad"]],
         "site": URL + "/" + L, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": tr_text(h["tier"]), "walk": tr_text(walk_label(h)),
                     "booking": booking_hotel(h["booking_slug"]).replace(".he.html", LC["booking"])} for h in P["hotels"]],
