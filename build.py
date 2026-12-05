@@ -86,14 +86,20 @@ def wa(p):
     return None
 
 # ---------- SVG ----------
-LOGO = ('<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#8E3B2E" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>'
-        '<circle cx="20" cy="20" r="13.5" fill="none" stroke="#8E3B2E" stroke-width="2"/><path d="M13.5 20.5l4.5 4.5 8.5-9" fill="none" stroke="#8E3B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+LOGO = ('<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#5B5BD6" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>'
+        '<circle cx="20" cy="20" r="13.5" fill="none" stroke="#5B5BD6" stroke-width="2"/><path d="M13.5 20.5l4.5 4.5 8.5-9" fill="none" stroke="#5B5BD6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 ICON = {
     "home": '<path d="M3 9.5L10 4l7 5.5V17H12v-5H8v5H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     "map": '<path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2z M7 3v12 M13 5v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     "candle": '<path d="M10 2c1.6 2 1.6 3.4 0 4.6-1.6-1.2-1.6-2.6 0-4.6z M7.5 8h5v10h-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     "book": '<path d="M3 4h5a2 2 0 012 2v11a2 2 0 00-2-2H3z M17 4h-5a2 2 0 00-2 2v11a2 2 0 012-2h5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     "menu": '<path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    "back": '<path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    "heart": '<path d="M10 16.5s-6-3.7-6-8A3.3 3.3 0 0110 6.6a3.3 3.3 0 016 1.9c0 4.3-6 8-6 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+    "filter": '<path d="M4 6h12M6.5 10h7M9 14h2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    "pin": '<path d="M10 17s5-4.6 5-8.5a5 5 0 00-10 0C5 12.4 10 17 10 17z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="8.5" r="1.8" fill="currentColor"/>',
+    "star": '<path d="M10 3l2.1 4.4 4.8.6-3.5 3.3.9 4.7L10 13.8 5.7 16l.9-4.7L3.1 8l4.8-.6z" fill="currentColor"/>',
+    "arrow": '<path d="M15 10H5m4-4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     "search": '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 }
 def icon(n, s=20):
@@ -113,21 +119,21 @@ def map_block():
     col = {"north": "#2E5B4A", "central": "#8A5410", "gulf": "#1F6F78", "andaman": "#8E3B2E"}
     svg = ['<defs><clipPath id="thclip"><path d="%s"/></clipPath>'
            '<filter id="wc" x="-50%%" y="-50%%" width="200%%" height="200%%"><feGaussianBlur stdDeviation="14"/></filter>'
-           '<pattern id="waves" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 6q3.5-4 7 0t7 0" fill="none" stroke="#B9D3CC" stroke-width=".8"/></pattern></defs>' % th,
-           '<rect width="360" height="600" fill="#E3EEE8"/><rect width="360" height="600" fill="url(#waves)" opacity=".7"/>']
+           '<pattern id="waves" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 6q3.5-4 7 0t7 0" fill="none" stroke="#C9DAE8" stroke-width=".8"/></pattern></defs>' % th,
+           '<rect width="360" height="600" fill="#EAF1F7"/><rect width="360" height="600" fill="url(#waves)" opacity=".7"/>']
     for n in ["Myanmar", "Laos", "Cambodia", "Vietnam", "Malaysia"]:
-        svg.append('<path d="%s" fill="#EFE7D6" stroke="#D3C4A6" stroke-width=".8"/>' % GEO[n])
+        svg.append('<path d="%s" fill="#F1F2F7" stroke="#DADDE8" stroke-width=".8"/>' % GEO[n])
     # הילות ים סביב האיים
     svg.append('<g filter="url(#wc)" opacity=".75"><circle cx="%.0f" cy="%.0f" r="34" fill="%s"/><circle cx="%.0f" cy="%.0f" r="30" fill="%s"/></g>'
                % (pts["koh-samui"][0], pts["koh-samui"][1] - 4, REGION_FILL["gulf"], pts["phuket"][0] + 6, pts["phuket"][1], REGION_FILL["andaman"]))
-    svg.append('<path d="%s" fill="#F6EEDC"/>' % th)
+    svg.append('<path d="%s" fill="#FFFFFF"/>' % th)
     blobs = {"north": [(85, 95, 70), (110, 150, 45)], "central": [(140, 270, 55), (115, 215, 40), (155, 315, 30)],
              "gulf": [(125, 470, 38)], "andaman": [(80, 490, 34)]}
     svg.append('<g clip-path="url(#thclip)"><g filter="url(#wc)">')
     for r in REGION_ORDER:
         for x, y, rad in blobs[r]:
             svg.append('<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (x, y, rad, REGION_FILL[r]))
-    svg.append('</g></g><path d="%s" fill="none" stroke="#3A2E22" stroke-width="1.1" stroke-linejoin="round"/>' % th)
+    svg.append('</g></g><path d="%s" fill="none" stroke="#3B3F52" stroke-width="1" stroke-linejoin="round"/>' % th)
     for x, y, t in [(30, 40, "מיאנמר"), (245, 70, "לאוס"), (300, 350, "קמבודיה"), (200, 590, "מלזיה")]:
         svg.append('<text x="%d" y="%d" class="nb" text-anchor="middle">%s</text>' % (x, y, t))
     for x, y, r, cls, t in [(108, 140, "north", "rg", "הצפון"), (112, 232, "central", "rg", "המרכז"),
@@ -139,11 +145,11 @@ def map_block():
         side, dy = LABEL[d["slug"]]
         tx = x + 9 if side == "r" else x - 9
         anchor = "end" if side == "r" else "start"  # RTL: end = צד שמאל של הטקסט
-        svg.append('<a href="%s/d/%s/" aria-label="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="#FFFDF8" stroke="#8E3B2E" stroke-width="1.2" stroke-dasharray="2 1.5"/>'
-                   '<circle cx="%.1f" cy="%.1f" r="3.2" fill="#8E3B2E"/><text x="%.1f" y="%.1f" class="pl" text-anchor="%s">%s</text></a>'
+        svg.append('<a href="%s/d/%s/" aria-label="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.4"/>'
+                   '<circle cx="%.1f" cy="%.1f" r="3.4" fill="#5B5BD6"/><text x="%.1f" y="%.1f" class="pl" text-anchor="%s">%s</text></a>'
                    % (BASE, d["slug"], e(d["name"]), x, y, x, y, tx, y + dy, anchor, e(d["name"])))
     # שושנת רוחות
-    svg.append('<g transform="translate(325 40)"><circle r="16" fill="#FFFDF8" stroke="#8E3B2E" stroke-width=".8"/><path d="M0-13L4 0 0 13-4 0Z" fill="#8E3B2E"/><path d="M0-13L4 0H-4Z" fill="#3A2E22"/><text y="-19" text-anchor="middle" class="cp">N</text></g>')
+    svg.append('<g transform="translate(325 40)"><circle r="16" fill="#FFFFFF" stroke="#DADDE8"/><path d="M0-13L4 0 0 13-4 0Z" fill="#C9CCDA"/><path d="M0-13L4 0H-4Z" fill="#5B5BD6"/><text y="-19" text-anchor="middle" class="cp">N</text></g>')
     return '<div class="mapbox"><svg viewBox="0 3 360 594" role="img" aria-label="מפה של תאילנד: ארבעה אזורים ושמונה יעדים">%s</svg></div>' % "".join(svg)
 
 # ---------- layout ----------
@@ -169,7 +175,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canon)}">
-<meta name="theme-color" content="#F5EFE4">
+<meta name="theme-color" content="#F4F5FA">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="{e(CFG['site_name'])}">
@@ -180,7 +186,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={UPD}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="{BASE}/llms.txt">
 {extra_head}{ld}</head>
@@ -253,9 +259,9 @@ def chabad_block(c, dest):
         links += '<a dir="ltr" href="%s">%s</a>' % (tel(c["phone"]), e(c["phone"]))
         w = wa(c["phone"])
         if w:
-            btns = '<a class="btn gold" href="%s?text=%s" %s>הרשמה לסעודת שבת בוואטסאפ</a>' % (w, quote_plus("שלום, אשמח להירשם לסעודת שבת. מספר סועדים: "), EXT)
+            btns = '<a class="btn pri" href="%s?text=%s" %s>הרשמה לסעודת שבת בוואטסאפ</a>' % (w, quote_plus("שלום, אשמח להירשם לסעודת שבת. מספר סועדים: "), EXT)
         else:
-            btns = '<a class="btn gold" href="%s">התקשרו להרשמה לשבת</a>' % tel(c["phone"])
+            btns = '<a class="btn pri" href="%s">התקשרו להרשמה לשבת</a>' % tel(c["phone"])
     note = '<p class="note" style="margin-top:12px">%s</p>' % e(c["note"]) if c.get("note") else ""
     return f"""<div class="panel" style="margin-top:12px">
 <div class="eyebrow" style="color:var(--stamp)">העוגן היהודי</div>
@@ -279,21 +285,21 @@ def hotel_card(h, dest):
 <div><span class="walk">{e(walk_label(h['walk']))}</span> <span class="meta muted" style="font-size:13px">{e(h['tier'])}</span></div>
 <h3>{e(h['name'])}</h3>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
-<div class="two"><a class="btn ink" href="{booking(q)}" {SP}>Booking</a><a class="btn line" href="{agoda(q)}" {SP}>Agoda</a></div>
+<div class="two"><a class="btn pri" href="{booking(q)}" {SP}>Booking</a><a class="btn sec2" href="{agoda(q)}" {SP}>Agoda</a></div>
 <small class="muted" style="display:block;margin-top:8px;font-size:12px">הדירוג והביקורות המלאים מופיעים באתר ההזמנה</small>
 </article>"""
 
 def shabbat_card(d):
-    return f"""<div class="dark" data-shabbat="{d['lat']},{d['lon']}" id="shabbat">
+    return f"""<div class="accent" data-shabbat="{d['lat']},{d['lon']}" id="shabbat">
 <div class="eyebrow">השבת הקרובה ב{e(d['name'])}</div>
 <h3 style="font-size:24px;margin-top:6px" class="sh-par">טוען זמנים...</h3>
-<div class="facts" style="background:transparent;border-color:#4a3f33;margin-top:14px">
-<div style="border-color:#4a3f33"><b class="sh-in">--:--</b><span style="color:#D9CDB6">הדלקת נרות</span></div>
-<div style="border-color:#4a3f33"><b class="sh-out">--:--</b><span style="color:#D9CDB6">צאת השבת</span></div>
-<div><b>GMT+7</b><span style="color:#D9CDB6">שעון תאילנד</span></div>
+<div class="facts sb">
+<div><b class="sh-in">--:--</b><span>הדלקת נרות</span></div>
+<div><b class="sh-out">--:--</b><span>צאת השבת</span></div>
+<div><b>GMT+7</b><span>שעון תאילנד</span></div>
 </div>
 <p style="margin-top:14px">{e(d['shabbat'])}</p>
-<p style="font-size:13px;margin:0">זמנים מ-Hebcal לפי מיקום היעד. תאילנד קרובה לקו המשווה, ולכן השבת נכנסת ויוצאת בשעה כמעט קבועה כל השנה.</p>
+<p class="small">זמנים מ-Hebcal לפי מיקום היעד. תאילנד קרובה לקו המשווה, ולכן השבת נכנסת ויוצאת בשעה כמעט קבועה כל השנה.</p>
 </div>"""
 
 def attractions(d):
@@ -344,33 +350,32 @@ def dest_page(d):
     near_q = "%s, %s" % (anchor, d["en"])
     hotels_html += f"""<div class="panel" style="margin-top:12px"><h3 style="font-size:20px">כל המלונות במרחק הליכה מ{('בית חב״ד' if ch else 'המרכז')}</h3>
 <p style="margin:6px 0 12px">חיפוש מלונות סביב הכתובת של {('בית חב״ד' if ch else e(d['name']))}, לכל תקציב. בשבת, מרחק הליכה הוא מה שקובע.</p>
-<div class="two"><a class="btn ink" href="{booking(near_q)}" {SP}>Booking</a><a class="btn line" href="{agoda(near_q)}" {SP}>Agoda</a></div></div>"""
+<div class="two"><a class="btn pri" href="{booking(near_q)}" {SP}>Booking</a><a class="btn sec2" href="{agoda(near_q)}" {SP}>Agoda</a></div></div>"""
 
     frm = FROM[slug]
     to = d["en"]
     getting = f"""<p>{e(d['getting'])}</p>"""
     if frm != to:
-        getting += f'<a class="btn line" href="{twelvego(frm, to)}" {SP}>כרטיסים מ{e(FROM_HE[frm])} ל{e(d["name"])} ב-12Go</a>'
-    getting += f' <a class="btn line" href="{klook("airport transfer " + to)}" {SP} style="margin-top:8px">הסעה מהשדה ב-Klook</a>'
+        getting += f'<a class="btn sec2" href="{twelvego(frm, to)}" {SP}>כרטיסים מ{e(FROM_HE[frm])} ל{e(d["name"])} ב-12Go</a>'
+    getting += f' <a class="btn sec2" href="{klook("airport transfer " + to)}" {SP} style="margin-top:8px">הסעה מהשדה ב-Klook</a>'
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
     body = f"""<div class="wrap">
-<nav class="muted" aria-label="פירורי לחם" style="font-size:14px;margin-bottom:10px"><a href="{BASE}/">בית</a> / <a href="{BASE}/#r-{d['region']}">{reg['name']}</a> / {e(d['name'])}</nav>
-<section class="hero" style="min-height:400px">
-<img src="{e(d['img']['u'])}" alt="{e(d['img']['alt'])}" fetchpriority="high">
-{credit(d['img'])}
-<div class="cap"><div class="eyebrow">{reg['name']} · {e(d['en'])}</div><h1>{e(d['name'])}</h1><p>{e(d['tagline'])}</p></div>
-</section>
-<div class="facts">
-<div><b>{len(food)}</b><span>מקומות אוכל בתעודה</span></div>
-<div><b>{len(ch)}</b><span>{'בתי חב״ד וקהילות' if len(ch) != 1 else 'בית חב״ד / קהילה'}</span></div>
-<div><b>{len(hotels) or '-'}</b><span>מלונות שבדקנו</span></div>
+<div class="apphead"><a class="iconbtn" href="{BASE}/" aria-label="חזרה לדף הבית">{icon('back')}</a><span class="muted">{reg['name']}</span><a class="iconbtn" href="{BASE}/my-guide/?d={slug}" aria-label="הוספה למדריך שלי">{icon('heart')}</a></div>
+<p class="welcome">ברוכים הבאים ל</p>
+<h1 class="ptitle">{e(d['name'])} <span dir="ltr">{e(d['en'])}</span></h1>
+<p class="rating"><span class="star">{icon('star', 16)}</span><b>{len(food) + len(ch)}</b> מקומות כשרים · {e(d['tagline'])}</p>
+<figure class="pimg"><img src="{e(d['img']['u'])}" alt="{e(d['img']['alt'])}" fetchpriority="high">{credit(d['img'])}</figure>
+<div class="hl">
+<div><b>{len(food)}</b><span>אוכל בתעודה</span></div>
+<div><b>{len(ch)}</b><span>{'בתי חב״ד' if len(ch) != 1 else 'בית חב״ד'}</span></div>
+<div><b>{len(hotels) or '-'}</b><span>מלונות ליד</span></div>
 </div>
 <nav class="tabs" aria-label="בעמוד הזה">
 <a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">חב״ד</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">מה עושים</a><a class="chip" href="#getting">הגעה</a>
 </nav>
-<section class="sec prose" id="about"><p style="font-size:19px">{e(d['intro'])}</p></section>
+<section class="sec card" id="about"><h2>על המקום</h2><p class="loc">{icon('pin', 18)} {reg['name']}, תאילנד</p><p>{e(d['intro'])}</p></section>
 <section class="sec" id="chabad"><h2>חב״ד ובית כנסת</h2>{chabad_html}{osm}</section>
 <section class="sec" id="food"><h2>אוכל כשר ב{e(d['name'])}</h2>
 <p class="muted" style="margin:6px 0 0">כל מקום מסומן ברמת הכשרות שלו. <a href="{BASE}/kashrut/">מה ההבדל בין הרמות?</a></p>
@@ -380,7 +385,7 @@ def dest_page(d):
 <section class="sec" id="hotels"><h2>איפה לישון</h2><p class="muted" style="margin:6px 0 12px">מלונות לפי המרחק מבית חב״ד ומהאוכל הכשר. הסיכום שלנו, הדירוג באתר ההזמנה.</p>{hotels_html}</section>
 <section class="sec" id="todo"><h2>מה ישראלים אוהבים לעשות כאן</h2>{israelis}</section>
 <section class="sec" id="getting"><h2>איך מגיעים</h2>{getting}</section>
-<section class="sec dark"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">{e(d['name'])} בתוך PDF אחד</h2><p>בוחרים יעדים ותאריכים ומקבלים חוברת: זמני שבת לתאריכים שלכם, כל המקומות הכשרים, וקודי QR להזמנה.</p><a class="btn gold" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></section>
+<section class="sec accent"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">{e(d['name'])} בתוך PDF אחד</h2><p>בוחרים יעדים ותאריכים ומקבלים חוברת: זמני שבת לתאריכים שלכם, כל המקומות הכשרים, וקודי QR להזמנה.</p><a class="btn pri" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></section>
 <p class="muted" style="font-size:13px;margin-top:20px">נבדק לאחרונה: {UPD_HE}</p>
 </div>"""
 
@@ -414,50 +419,57 @@ def dcard(d):
     return f"""<a class="dcard" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="{e(d['img']['alt'])}" loading="lazy"><span class="badge">{n} מקומות כשרים</span></div>
 <small style="color:{reg['color']}">{reg['name']}</small><b>{e(d['name'])}</b></a>"""
 
+def pop(d):
+    return f"""<a class="popi" href="{BASE}/d/{d['slug']}/"><img src="{e(thumb(d['img']['u'], 250))}" alt="" loading="lazy"><span>{e(d['name'])}</span></a>"""
+
+def rec(d):
+    nf = len(by_dest("food", d["slug"])); nc = len(by_dest("chabad", d["slug"])); nh = len(by_dest("hotels", d["slug"]))
+    nm = sum(1 for f in by_dest("food", d["slug"]) if f["level"] == "mehadrin")
+    reg = REGIONS[d["region"]]
+    return f"""<a class="rcard" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="{e(d['img']['alt'])}" loading="lazy"><span class="hb">{icon('heart', 18)}</span></div>
+<b>{e(d['name'])}</b><small>{reg['name']} · {nc} חב״ד · {nh} מלונות ליד</small>
+<div class="rrow"><span>מקומות אוכל <strong>{nf}</strong></span><span class="rb">{icon('star', 12)} {nm} מהדרין</span></div></a>"""
+
 def home():
     regions = ""
     for r in REGION_ORDER:
         R = REGIONS[r]
         ds = [d for d in DESTS if d["region"] == r]
         links = "".join(f"""<a class="item" style="display:block;text-decoration:none;color:inherit" href="{BASE}/d/{d['slug']}/"><div class="row"><h3>{e(d['name'])}</h3><span class="muted" style="font-size:14px">{len(by_dest('food', d['slug']))} מקומות אוכל · {len(by_dest('chabad', d['slug']))} חב״ד ←</span></div><p>{e(d['tagline'])}</p></a>""" for d in ds)
-        regions += f"""<section class="panel" id="r-{r}" style="border-top:5px solid {R['color']};margin-top:14px">
+        regions += f"""<section class="card reg" id="r-{r}" style="--rc:{R['color']}">
 <div class="eyebrow" style="color:{R['color']}">אזור</div><h3 style="font-size:26px">{R['name']}</h3>
 <p style="margin:8px 0 0">{R['blurb']}</p><p class="muted" style="font-size:14px;margin:6px 0 0">{R['season']}</p>{links}</section>"""
 
     tot_food = len(P["food"]); tot_ch = len(P["chabad"]); tot_h = len(P["hotels"])
     body = f"""<div class="wrap">
-<section class="hero">
-<img src="{e(thumb(HERO['u'], 1920))}" alt="{e(HERO['alt'])}" fetchpriority="high">
-{credit(HERO)}
-<div class="cap"><div class="eyebrow">מדריך למטייל ששומר כשרות</div>
-<h1>תאילנד, כשרה.</h1>
-<p>כל בתי חב״ד, המסעדות בתעודה והמלונות שבמרחק הליכה מהם. בשמונה יעדים, עם רמת הכשרות של כל מקום.</p></div>
-</section>
-<form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן נוסעים? בנגקוק, קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn gold" style="min-height:42px;padding:0 18px">חיפוש</button></form>
+<div class="greet"><div><p class="muted">שלום, מטיילים</p><h1>לאן טסים בתאילנד?</h1></div><a class="iconbtn" href="{BASE}/shabbat/" aria-label="זמני שבת">{icon('candle')}</a></div>
+<form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="חפשו יעד: בנגקוק, קוסמוי, פאי..." autocomplete="off" list="destlist"><a class="fbtn" href="#map" aria-label="לפי אזור במפה">{icon('filter')}</a></form>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
-<div class="chips">{''.join('<a class="chip" href="#r-%s">%s</a>' % (r, REGIONS[r]['name']) for r in REGION_ORDER)}<a class="chip" href="{BASE}/shabbat/">זמני שבת</a><a class="chip" href="{BASE}/info/">ויזה</a></div>
 
-<section class="sec" id="destinations"><h2>היעדים</h2>
-<div class="rail" style="margin-top:12px">{''.join(dcard(d) for d in DESTS)}</div></section>
+<section class="card sec" id="destinations"><div class="sh"><h2>היעדים</h2><a href="#map">כל האזורים</a></div>
+<div class="pop">{''.join(pop(d) for d in DESTS)}</div></section>
+
+<section class="sec"><div class="sh"><h2>מומלץ למטייל הכשר</h2><a href="#map">הכול</a></div>
+<div class="rail">{''.join(rec(d) for d in DESTS if d['slug'] in ('koh-samui','bangkok','phuket','chiang-mai'))}</div></section>
 
 <section class="sec split" id="map">
-<div><div class="eyebrow">ארבעה אזורים, ארבעה טיולים</div><h2 style="margin-top:6px">תאילנד מחולקת לפי עונות</h2>
+<div><div class="card"><div class="eyebrow">ארבעה אזורים, ארבעה טיולים</div><h2 style="margin-top:6px">תאילנד מחולקת לפי עונות</h2>
 <p>הצפון ההררי, המרכז העירוני, איי המפרץ וחופי אנדמן. לכל אזור עונה אחרת, ולכן מסלול טוב מתחיל בשאלה מתי נוסעים. לחצו על יעד במפה כדי להיכנס אליו.</p>
-{map_block()}</div>
+{map_block()}</div></div>
 <div>{regions}</div>
 </section>
 
 <section class="sec">
-<div class="facts"><div><b>{tot_food}</b><span>מקומות אוכל בתעודה</span></div><div><b>{tot_ch}</b><span>בתי חב״ד וקהילות</span></div><div><b>{tot_h}</b><span>מלונות שבדקנו</span></div></div>
+<div class="hl"><div><b>{tot_food}</b><span>מקומות אוכל בתעודה</span></div><div><b>{tot_ch}</b><span>בתי חב״ד וקהילות</span></div><div><b>{tot_h}</b><span>מלונות שבדקנו</span></div></div>
 </section>
 
 <section class="sec split">
-<div><div class="eyebrow">איך לקרוא את הסימונים</div><h2 style="margin-top:6px">שתי רמות כשרות בתאילנד</h2>
+<div class="card"><div class="eyebrow">איך לקרוא את הסימונים</div><h2 style="margin-top:6px">שתי רמות כשרות בתאילנד</h2>
 <p>רוב המקומות בתאילנד מושגחים על ידי אחד משני גופים, והם לא אותו דבר. אנחנו מסמנים כל מקום, ואתם מחליטים.</p>
 <div class="item"><div class="row"><h3>ועד הכשרות של חב״ד</h3>{lvl_badge('mehadrin')}</div><p>הגוף של שלוחי חב״ד בתאילנד. חלב ישראל, בשר חלק.</p></div>
 <div class="item"><div class="row"><h3>איגוד הרבנים</h3>{lvl_badge('igud')}</div><p>גוף כשרות ישראלי פרטי. מקל בחלב נכרי.</p></div>
 <p><a href="{BASE}/kashrut/">ההסבר המלא על הרמות</a></p></div>
-<div class="dark"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">המסלול שלכם, בחוברת PDF</h2>
+<div class="accent"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">המסלול שלכם, בחוברת PDF</h2>
 <p>בוחרים יעדים ותאריכים. מקבלים חוברת מעוצבת עם זמני שבת וחגים לתאריכים שלכם, כל המקומות הכשרים בדרך, וקודי QR להזמנת המלונות.</p>
 <a class="btn gold block" href="{BASE}/my-guide/">להכין את המדריך שלי</a></div>
 </section>
@@ -571,7 +583,7 @@ def shabbat():
 {cards}
 <h2>חגים</h2>
 <p>בפסח, ראש השנה וסוכות בתי חב״ד בתאילנד מארחים סדרים וסעודות לאלפי מטיילים. ההרשמה נפתחת שבועות מראש, דרך בית חב״ד של היעד. במדריך האישי מופיעים החגים שנופלים בתאריכים שלכם.</p>
-<a class="btn gold" href="{BASE}/my-guide/">להכין מדריך עם זמני שבת לתאריכים שלי</a>
+<a class="btn pri" href="{BASE}/my-guide/">להכין מדריך עם זמני שבת לתאריכים שלי</a>
 </div>"""
     write("shabbat", page("shabbat/", "זמני שבת בתאילנד וסעודות בבתי חב״ד", "זמני כניסת ויציאת שבת בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, קופנגן, פאי, קראבי ופטאיה, והרשמה לסעודות שבת בבתי חב״ד.", body, active="shabbat"))
 
@@ -598,7 +610,7 @@ def guide():
 <button class="btn gold block">להכין את החוברת</button>
 </form>
 </section>
-<div id="bk-actions" class="no-print two" hidden style="margin:16px 0"><button class="btn ink" id="dl">הורדת PDF</button><button class="btn line" id="pr">הדפסה</button></div>
+<div id="bk-actions" class="no-print two" hidden style="margin:16px 0"><button class="btn pri" id="dl">הורדת PDF</button><button class="btn sec2" id="pr">הדפסה</button></div>
 <section id="booklet" aria-live="polite"></section>
 </div>"""
     scripts = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>\n'
@@ -610,7 +622,7 @@ def guide():
 def join():
     jf, rf = CFG["forms"]["join"], CFG["forms"]["report"]
     def btn(u, t):
-        return '<a class="btn gold" href="%s" %s>%s</a>' % (e(u), EXT, t) if u else '<span class="btn line" aria-disabled="true">הטופס ייפתח בקרוב</span>'
+        return '<a class="btn pri" href="%s" %s>%s</a>' % (e(u), EXT, t) if u else '<span class="btn sec2" aria-disabled="true">הטופס ייפתח בקרוב</span>'
     body = f"""<div class="wrap prose">
 <div class="eyebrow" style="margin-top:10px">הוספה ועדכון</div><h1 style="font-size:40px">יש לכם מקום כשר בתאילנד?</h1>
 <p style="font-size:19px">הרישום באתר חינם, לבתי חב״ד, למסעדות בתעודה ולמלונות שמגישים אוכל כשר או נמצאים במרחק הליכה מחב״ד.</p>
