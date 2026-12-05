@@ -339,7 +339,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <div class="topend">{EN_SW}
 <button class="iconbtn mbtn" aria-expanded="false" aria-controls="menu" aria-label="תפריט">{icon('menu')}</button></div>
 </header>
-<nav class="menu" id="menu" aria-label="תפריט נייד">{nav}<a href="{BASE}/no-cert/">ללא תעודה</a><a href="{BASE}/about/">אודות</a></nav>
+<nav class="menu" id="menu" aria-label="תפריט נייד">{nav}<a href="{BASE}/about/">אודות</a></nav>
 </div>
 <main id="main">
 {body}
@@ -349,7 +349,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
 <div><h4>יעדים</h4>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
 <div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
-<div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/no-cert/">ללא תעודה</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
+<div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
 </div>
 <div class="wrap legalbar"><a href="{BASE}/accessibility/">הצהרת נגישות</a><a href="{BASE}/privacy/">מדיניות פרטיות</a><a href="{BASE}/terms/">תנאי שימוש</a><span>© 2026 KohSher</span></div></footer>
 <nav class="bnav no-print" aria-label="ניווט תחתון">{bnav}</nav>
@@ -884,7 +884,7 @@ def kashrut():
 <h2>{lvl_badge('verify')} לאימות</h2>
 <p>מקומות שהמקורות עליהם סותרים, או שלא הצלחנו לאמת את התעודה העדכנית. כדאי לבקש לראות תעודה בתוקף לפני שמזמינים.</p>
 <h2><span class="lvl none">ללא תעודה</span> מסעדות ישראליות בלי השגחה</h2>
-<p>מסעדה עם תפריט בעברית ושקשוקה היא לא מסעדה כשרה. ריכזנו אותן בעמוד נפרד, עם אזהרה ברורה. <a href="{BASE}/no-cert/">לעמוד ללא תעודה</a></p>
+<p>מסעדה עם תפריט בעברית ושקשוקה היא לא מסעדה כשרה. לפני שמזמינים מבקשים לראות תעודה בתוקף, עם שם המקום ותאריך.</p>
 <h2>אוכל בלי מסעדה</h2>
 <ul>
 <li><b>פירות:</b> פירות טריים שלמים מותרים. פירות חתוכים בדוכן - לפי הנחיית חב״ד תאילנד, בהתאם לכלי החיתוך.</li>
@@ -1001,7 +1001,7 @@ def nocert():
 <p>הרשימה בבנייה. אנחנו מוסיפים אליה רק מקומות שבדקנו שאין להם תעודה, ומעדכנים כשמקום מקבל השגחה.</p>
 <p><a href="{BASE}/join/#report">מכירים מקום כזה? ספרו לנו</a> · <a href="{BASE}/kashrut/">איך לבדוק תעודה</a></p>
 </div>"""
-    write("no-cert", page("no-cert/", "מסעדות ישראליות בתאילנד ללא תעודת כשרות", "רשימת מסעדות ישראליות בתאילנד שאין להן תעודת כשרות, כדי לדעת בבירור מה כשר ומה לא.", body, active=""))
+    write("no-cert", page("no-cert/", "מסעדות ישראליות בתאילנד ללא תעודת כשרות", "רשימת מסעדות ישראליות בתאילנד שאין להן תעודת כשרות, כדי לדעת בבירור מה כשר ומה לא.", body, active="", extra_head='<meta name="robots" content="noindex,follow">\n'))
 
 def guide():
     checks = "".join('<label><input type="checkbox" name="dest" value="%s"> %s</label>' % (d["slug"], e(d["name"])) for d in DESTS)
@@ -1293,7 +1293,7 @@ def assets():
 INDEXNOW_KEY = "030c7e0f554cf7b5e22898add4a905c3"
 
 def machine(pub=()):
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
@@ -1557,7 +1557,7 @@ def home_index():
         if any(c.get("mikveh") for c in ch) or d.get("mikveh"): li += '<li><a href="%s/d/%s/#chabad">%s</a></li>' % (BASE, sl, L3("מקווה", "Mikveh", "Mikvé"))
         if hs: li += '<li><a href="%s/d/%s/#hotels">%s</a></li>' % (BASE, sl, L3(("מלון אחד ליד %s" % ("חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת")) if len(hs) == 1 else "%d מלונות ליד %s" % (len(hs), "חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת"), ("One hotel near %s" % ("Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue")) if len(hs) == 1 else "%d hotels near %s" % (len(hs), "Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue"), ("Un hôtel près %s" % ("du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")) if len(hs) == 1 else "%d hôtels près %s" % (len(hs), "du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")))
         cols += '<div class="ixcol"><h3><a href="%s/d/%s/">%s</a></h3><ul>%s</ul></div>' % (BASE, sl, e(L3("%s כשר" % d["name"], "Kosher %s" % d["en"], "%s casher" % d["en"])), li)
-    guides = [("packing-list/", L3("רשימת ציוד להורדה", "Downloadable packing list", "Liste de bagages à télécharger")), ("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("chanukah/", L3("חנוכה בתאילנד", "Hanukkah in Thailand", "Hanoucca en Thaïlande")), ("pesach/", L3("פסח בתאילנד", "Passover in Thailand", "Pessa'h en Thaïlande")), ("rosh-hashana/", L3("ראש השנה בתאילנד", "Rosh Hashanah in Thailand", "Roch Hachana en Thaïlande")), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("no-cert/", L3("מסעדות ללא תעודה", "Restaurants without certification", "Restaurants sans certificat")), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
+    guides = [("packing-list/", L3("רשימת ציוד להורדה", "Downloadable packing list", "Liste de bagages à télécharger")), ("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("chanukah/", L3("חנוכה בתאילנד", "Hanukkah in Thailand", "Hanoucca en Thaïlande")), ("pesach/", L3("פסח בתאילנד", "Passover in Thailand", "Pessa'h en Thaïlande")), ("rosh-hashana/", L3("ראש השנה בתאילנד", "Rosh Hashanah in Thailand", "Roch Hachana en Thaïlande")), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
     g = "".join('<li><a href="%s/%s">%s</a></li>' % (BASE, u, t) for u, t in guides)
     return ('<section class="sec" id="index"><h2>' + L3("כל תאילנד הכשרה במקום אחד", "All of kosher Thailand in one place", "Toute la Thaïlande casher en un seul endroit") + '</h2><p class="sub">'
             + L3("כל היעדים, בתי חב״ד, המסעדות, החנויות, המקוואות והמלונות הקרובים, וכל המדריכים.", "Every destination, Chabad house, restaurant, shop, mikveh and nearby hotel, plus all the guides.", "Toutes les destinations, Beth Habad, restaurants, épiceries, mikvés et hôtels proches, et tous les guides.")
