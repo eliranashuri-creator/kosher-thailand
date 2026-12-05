@@ -1,6 +1,6 @@
 # KohSher - Kosher Thailand (כל מה שכשר בתאילנד)
 
-> Independent Hebrew and English guide for kosher-keeping travelers in Thailand: Chabad houses, certified kosher restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad. Last verified 2026-12-05.
+> Independent Hebrew, English and French guide for kosher-keeping travelers in Thailand: Chabad houses, certified kosher restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad. Last verified 2026-12-05.
 
 Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Thailand (chalav Yisrael); 'igud' = Igud HaRabanim, a private Israeli body that allows chalav akum; 'verify' = conflicting sources, check the certificate on site.
 
@@ -36,6 +36,22 @@ The full site is also available in English under https://kohsher.com/en/ (same d
 - [Practical Thailand guide (English)](https://kohsher.com/en/info/)
 - [Shabbat times (English)](https://kohsher.com/en/shabbat/)
 - [Etiquette (English)](https://kohsher.com/en/etiquette/)
+
+## Version française
+Le site complet existe aussi en français sous https://kohsher.com/fr/ (mêmes données, mêmes labels de cacherout).
+- [Accueil (français)](https://kohsher.com/fr/)
+- [Koh Samui casher (français)](https://kohsher.com/fr/d/koh-samui/)
+- [Bangkok casher (français)](https://kohsher.com/fr/d/bangkok/)
+- [Phuket casher (français)](https://kohsher.com/fr/d/phuket/)
+- [Chiang Mai casher (français)](https://kohsher.com/fr/d/chiang-mai/)
+- [Koh Phangan casher (français)](https://kohsher.com/fr/d/koh-phangan/)
+- [Pai casher (français)](https://kohsher.com/fr/d/pai/)
+- [Krabi casher (français)](https://kohsher.com/fr/d/krabi/)
+- [Pattaya casher (français)](https://kohsher.com/fr/d/pattaya/)
+- [Niveaux de cacherout](https://kohsher.com/fr/kashrut/)
+- [Guide pratique de la Thaïlande](https://kohsher.com/fr/info/)
+- [Horaires de Chabbat](https://kohsher.com/fr/shabbat/)
+- [Savoir-vivre en Thaïlande](https://kohsher.com/fr/etiquette/)
 
 ## Site
 - [About and affiliate disclosure](https://kohsher.com/about/)

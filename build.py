@@ -189,8 +189,8 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
     img = og_img or HERO["u"]
     ROBOTS = "" if "noindex" in extra_head else ('<meta name="robots" content="noindex">' if path == "404.html" else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">')
     has_en = not (path.startswith("blog/") and path != "blog/")
-    EN_ALT = ('<link rel="alternate" hreflang="en" href="%s">' % e(URL + "/en/" + path)) if has_en else ""
-    EN_SW = ('<a class="langsw" href="%s/en/%s" hreflang="en" lang="en">EN</a>' % (BASE, path)) if has_en else ""
+    EN_ALT = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, e(URL + "/" + l + "/" + path)) for l in LANGS) if has_en else ""
+    EN_SW = "".join('<a class="langsw" href="%s/%s/%s" hreflang="%s" lang="%s">%s</a>' % (BASE, l, path, l, l, LANGS[l]["label"]) for l in LANGS) if has_en else ""
     return f"""<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -1055,19 +1055,20 @@ def machine(pub=()):
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
-        return ('<xhtml:link rel="alternate" hreflang="he" href="%s/%s"/><xhtml:link rel="alternate" hreflang="en" href="%s/en/%s"/>'
-                '<xhtml:link rel="alternate" hreflang="x-default" href="%s/%s"/>') % (URL, u, URL, u, URL, u)
+        return ('<xhtml:link rel="alternate" hreflang="he" href="%s/%s"/>' % (URL, u) + "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s/%s"/>' % (l, URL, l, u) for l in LANGS)
+                + '<xhtml:link rel="alternate" hreflang="x-default" href="%s/%s"/>' % (URL, u))
     for u in urls:
         bi = u not in lm
         sm += "<url><loc>%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, u, lm.get(u, UPD), alt(u) if bi else "")
-        if bi: sm += "<url><loc>%s/en/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, u, UPD, alt(u))
+        if bi:
+            for l in LANGS: sm += "<url><loc>%s/%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, l, u, UPD, alt(u))
     sm += "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
     rb = "".join("User-agent: %s\nAllow: /\n\n" % b for b in bots) + "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % URL
     open(os.path.join(OUT, "robots.txt"), "w").write(rb)
     lines = ["# KohSher - Kosher Thailand (כל מה שכשר בתאילנד)", "",
-             "> Independent Hebrew and English guide for kosher-keeping travelers in Thailand: Chabad houses, certified kosher restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad. Last verified %s." % UPD, "",
+             "> Independent Hebrew, English and French guide for kosher-keeping travelers in Thailand: Chabad houses, certified kosher restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad. Last verified %s." % UPD, "",
              "Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Thailand (chalav Yisrael); 'igud' = Igud HaRabanim, a private Israeli body that allows chalav akum; 'verify' = conflicting sources, check the certificate on site.", "",
              "## Destinations"]
     for d in DESTS:
@@ -1083,7 +1084,11 @@ def machine(pub=()):
     lines += ["## English version", "The full site is also available in English under %s/en/ (same data, same kashrut labels)." % URL,
               "- [Home (English)](%s/en/)" % URL] + ["- [Kosher %s (English)](%s/en/d/%s/)" % (d["en"], URL, d["slug"]) for d in DESTS] + [
               "- [Kashrut levels (English)](%s/en/kashrut/)" % URL, "- [Practical Thailand guide (English)](%s/en/info/)" % URL,
-              "- [Shabbat times (English)](%s/en/shabbat/)" % URL, "- [Etiquette (English)](%s/en/etiquette/)" % URL, ""]
+              "- [Shabbat times (English)](%s/en/shabbat/)" % URL, "- [Etiquette (English)](%s/en/etiquette/)" % URL, "",
+              "## Version française", "Le site complet existe aussi en français sous %s/fr/ (mêmes données, mêmes labels de cacherout)." % URL,
+              "- [Accueil (français)](%s/fr/)" % URL] + ["- [%s casher (français)](%s/fr/d/%s/)" % (d["en"], URL, d["slug"]) for d in DESTS] + [
+              "- [Niveaux de cacherout](%s/fr/kashrut/)" % URL, "- [Guide pratique de la Thaïlande](%s/fr/info/)" % URL,
+              "- [Horaires de Chabbat](%s/fr/shabbat/)" % URL, "- [Savoir-vivre en Thaïlande](%s/fr/etiquette/)" % URL, ""]
     lines += ["## Site", "- [About and affiliate disclosure](%s/about/)" % URL, "- [Accessibility statement](%s/accessibility/)" % URL,
               "- [Privacy policy](%s/privacy/)" % URL, "- [Terms of use](%s/terms/)" % URL, "- [Full data for LLMs](%s/llms-full.txt)" % URL,
               "", "Contact: %s" % CFG.get("contact_email", ""), ""]
@@ -1116,21 +1121,30 @@ def machine(pub=()):
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
 
 # ---------- English version (docs/en) ----------
-def make_en():
+LANGS = {
+    "en": {"file": "data/en.json", "og": "en_US", "booking": ".en-gb.html", "map": "thailand-map-en.", "label": "EN", "name": "English",
+           "wa": ("Hi, I found you through KohSher.com", "Hi, I found you through KohSher.com. I'd like to register for a Shabbat meal. Number of guests: "),
+           "regions": {"north": "The North", "central": "Central", "gulf": "Gulf of Thailand", "andaman": "Andaman Sea"}},
+    "fr": {"file": "data/fr.json", "og": "fr_FR", "booking": ".fr.html", "map": "thailand-map-en.", "label": "FR", "name": "Français",
+           "wa": ("Bonjour, je vous ai trouvés via KohSher.com", "Bonjour, je vous ai trouvés via KohSher.com. Je souhaite m'inscrire au repas de Chabbat. Nombre de personnes : "),
+           "regions": {"north": "Le Nord", "central": "Le Centre", "gulf": "Golfe de Thaïlande", "andaman": "Mer d'Andaman"}},
+}
+
+def make_en(L="en"):
+    LC = LANGS[L]
     import sys, re as _re
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from i18n import translate_doc, nmask, nunmask, HE
     from bs4 import BeautifulSoup
     from urllib.parse import urlsplit, parse_qs, quote_plus as qp, unquote_plus
-    table = json.load(open(os.path.join(ROOT, "data/en.json"), encoding="utf-8"))
+    table = json.load(open(os.path.join(ROOT, LC["file"]), encoding="utf-8"))
     def tr_text(t):
         if not t or not HE.search(t): return t
         k, nums = nmask(t.strip())
         if k in table: return nunmask(table[k], nums)
         return _re.sub(r"\s+", " ", HE.sub("", t)).strip() if HE.search(t) else t
     PHRASES = sorted({x[k] for x in P["food"] + P["chabad"] for k in ("name", "addr") if x.get(k) and HE.search(x[k])}, key=len, reverse=True)
-    WA_EN = {WA_HELLO: "Hi, I found you through KohSher.com",
-             WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ": "Hi, I found you through KohSher.com. I'd like to register for a Shabbat meal. Number of guests: "}
+    WA_EN = {WA_HELLO: LC["wa"][0], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ": LC["wa"][1]}
     def fix_href(h):
         if h.startswith("https://wa.me/") and "text=" in h:
             base, q = h.split("?", 1); t = unquote_plus(parse_qs(q).get("text", [""])[0])
@@ -1141,18 +1155,18 @@ def make_en():
                 if ph in q: q = q.replace(ph, tr_text(ph))
             return base + "query=" + qp(tr_text(q))
         if "booking.com/" in h:
-            return h.replace(".he.html", ".en-gb.html")
-        if h.startswith(URL + "/") and not h.startswith(URL + "/en/") and not h.startswith(URL + "/assets/") and "." not in h[len(URL):].split("/")[-1].split("#")[0]:
-            return URL + "/en" + h[len(URL):]
-        if h.startswith(BASE + "/") and not h.startswith(BASE + "/en/") and not h.startswith(BASE + "/assets/"):
+            return h.replace(".he.html", LC["booking"])
+        if h.startswith(URL + "/") and not any(h.startswith(URL + "/%s/" % x) for x in LANGS) and not h.startswith(URL + "/assets/") and "." not in h[len(URL):].split("/")[-1].split("#")[0]:
+            return URL + "/" + L + h[len(URL):]
+        if h.startswith(BASE + "/") and not any(h.startswith(BASE + "/%s/" % x) for x in LANGS) and not h.startswith(BASE + "/assets/"):
             last = h[len(BASE):].split("#")[0].split("?")[0].split("/")[-1]
-            if "." not in last: return BASE + "/en" + h[len(BASE):]
+            if "." not in last: return BASE + "/" + L + h[len(BASE):]
         return h
     missing = set(); n = 0
     pages = []
     for root, dirs, files in os.walk(OUT):
         rel = os.path.relpath(root, OUT)
-        if rel == "en" or rel.startswith("en" + os.sep) or rel.startswith("assets") or "draft-" in rel: continue
+        if rel.split(os.sep)[0] in LANGS or rel.startswith("assets") or "draft-" in rel: continue
         if rel.startswith("blog" + os.sep): continue  # כתבות הבלוג בעברית בלבד
         for f in files:
             if f.endswith(".html"): pages.append(os.path.join(rel, f))
@@ -1162,61 +1176,64 @@ def make_en():
         path = "" if relf == "index.html" else (relf[:-len("index.html")] if relf.endswith("index.html") else relf)
         path = path.replace(os.sep, "/").lstrip("./") if path not in ("", ".") else ""
         translate_doc(soup, table, missing)
-        soup.html["lang"] = "en"; soup.html["dir"] = "ltr"
+        soup.html["lang"] = L; soup.html["dir"] = "ltr"
         for el in soup.find_all(href=True):
             if el.name == "link" and el.get("hreflang"): continue
-            if el.name == "link" and el.get("rel") and "canonical" in el["rel"]: el["href"] = URL + "/en/" + path; continue
+            if el.name == "link" and el.get("rel") and "canonical" in el["rel"]: el["href"] = URL + "/" + L + "/" + path; continue
             el["href"] = fix_href(el["href"])
         for el in soup.find_all(attrs={"data-raw": True}): el["data-raw"] = fix_href(el["data-raw"])
-        for el in soup.find_all(attrs={"data-base": True}): el["data-base"] = BASE + "/en"
+        for el in soup.find_all(attrs={"data-base": True}): el["data-base"] = BASE + "/" + L
         for m in soup.find_all("meta"):
-            if m.get("property") == "og:url": m["content"] = URL + "/en/" + path
-            if m.get("property") == "og:locale": m["content"] = "en_US"
+            if m.get("property") == "og:url": m["content"] = URL + "/" + L + "/" + path
+            if m.get("property") == "og:locale": m["content"] = LC["og"]
         for el in soup.find_all(["img", "source"]):
             for at in ("src", "srcset"):
-                if el.get(at) and "/assets/thailand-map." in el[at]: el[at] = el[at].replace("/assets/thailand-map.", "/assets/thailand-map-en.")
+                if el.get(at) and "/assets/thailand-map." in el[at]: el[at] = el[at].replace("/assets/thailand-map.", "/assets/" + LC["map"])
         for sc in soup.find_all("script", src=True):
-            sc["src"] = sc["src"].replace("/assets/data.js", "/assets/data.en.js")
+            sc["src"] = sc["src"].replace("/assets/data.js", "/assets/data.%s.js" % L)
         for sc in soup.find_all("script", type="application/ld+json"):
             txt = sc.string
             txt = _re.sub(r'"(https://kohsher\.com)/(?!en/|assets/)([^"]*)"', lambda m: '"%s/en/%s"' % (m.group(1), m.group(2)) if "." not in m.group(2).split("/")[-1] else m.group(0), txt)
-            txt = txt.replace(".he.html", ".en-gb.html")
-            txt = txt.replace('"inLanguage": "he"', '"inLanguage": "en"').replace('"he-IL"', '"en"')
+            txt = txt.replace(".he.html", LC["booking"])
+            txt = txt.replace('"inLanguage": "he"', '"inLanguage": "%s"' % L).replace('"he-IL"', '"%s"' % L)
             sc.string = txt
         for sc in soup.find_all("script", src=False):
             if sc.string and "my-guide" in (sc.string or ""): pass
-        sw = soup.find("a", class_="langsw")
-        if sw:
-            sw["href"] = BASE + "/" + path; sw["hreflang"] = "he"; sw["lang"] = "he"; sw.string = "עברית"
+        sws = soup.find_all("a", class_="langsw")
+        for sw in sws:
+            tl = sw.get("hreflang")
+            if tl == L:
+                sw["href"] = BASE + "/" + path; sw["hreflang"] = "he"; sw["lang"] = "he"; sw.string = "עברית"
         if relf == "404.html":
             pass
-        outp = os.path.join(OUT, "en", relf)
+        outp = os.path.join(OUT, L, relf)
         os.makedirs(os.path.dirname(outp), exist_ok=True)
         open(outp, "w", encoding="utf-8").write("<!doctype html>\n" + str(soup.html))
         n += 1
     # data.en.js
-    region_en = {"north": "The North", "central": "Central", "gulf": "Gulf of Thailand", "andaman": "Andaman Sea"}
+    region_en = LC["regions"]
     data = {
         "updated": UPD_HE,
-        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/en/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]]} for d in DESTS],
+        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]]} for d in DESTS],
         "food": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "chabad": [dict({k: tr_text(c.get(k)) if isinstance(c.get(k), str) else c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone"]}, services=[tr_text(x) for x in c["services"]]) for c in P["chabad"]],
-        "site": URL + "/en", "hotels": [{"dest": h["dest"], "name": h["name"], "tier": tr_text(h["tier"]), "walk": tr_text(walk_label(h)),
-                    "booking": booking_hotel(h["booking_slug"]).replace(".he.html", ".en-gb.html")} for h in P["hotels"]],
+        "site": URL + "/" + L, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": tr_text(h["tier"]), "walk": tr_text(walk_label(h)),
+                    "booking": booking_hotel(h["booking_slug"]).replace(".he.html", LC["booking"])} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
-    open(os.path.join(OUT, "assets", "data.en.js"), "w", encoding="utf-8").write(js)
+    open(os.path.join(OUT, "assets", "data.%s.js" % L), "w", encoding="utf-8").write(js)
     leftover = [x for x in json.dumps(data, ensure_ascii=False).split('"') if HE.search(x)]
     if missing or leftover:
-        print("EN missing translations: %d" % len(missing))
-        open(os.path.join(ROOT, "en-missing.txt"), "w", encoding="utf-8").write("\n".join(sorted(missing)) + "\n--- data.en.js ---\n" + "\n".join(leftover))
-    print("EN pages:", n)
+        print("%s missing translations: %d" % (L, len(missing)))
+        open(os.path.join(ROOT, L + "-missing.txt"), "w", encoding="utf-8").write("\n".join(sorted(missing)) + "\n--- data.en.js ---\n" + "\n".join(leftover))
+    print(L, "pages:", n)
 
 if __name__ == "__main__":
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     assets(); home()
     for d in DESTS: dest_page(d)
-    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub); make_en()
+    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
+    for L in LANGS: make_en(L)
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)

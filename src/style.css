@@ -464,3 +464,8 @@ html.a-gray{filter:grayscale(1)}
 .langsw:hover{color:var(--pri)}
 [dir=ltr] .tagl,[dir=ltr] .prose{text-align:left}
 [dir=ltr] .apphead .iconbtn:first-child svg{transform:scaleX(-1)}
+.topnav a{white-space:nowrap}
+html[lang=fr] .topnav a{padding:8px 10px;font-size:14px}
+.top .brand{flex-shrink:0}
+@media(max-width:1100px){html[lang=fr] .topnav a,html[lang=en] .topnav a{padding:8px 7px;font-size:13px}}
+@media(max-width:1000px){html[lang=fr] .topnav a:last-child{display:none}}
