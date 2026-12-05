@@ -262,7 +262,7 @@ def YT(he):
     fr = _TBL["fr"].get(k, k).replace("Thaïlande", "Thaïlande %d" % YEAR, 1)
     L3(new + " | KohSher", en, fr)
     return new
-ARTICLE_PATHS = {"kashrut/", "info/", "shabbat/", "etiquette/", "no-cert/"}
+ARTICLE_PATHS = {"kashrut/", "info/", "shabbat/", "etiquette/", "no-cert/", "chanukah/", "pesach/", "rosh-hashana/"}
 def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scripts="", og_img=None):
     canon = URL + "/" + path
     full_title = "KohSher | " + CFG["tagline"] if title == CFG["site_name"] else "%s | KohSher" % title
@@ -777,7 +777,7 @@ def home():
         posts = []
     blog_sec = ""
     if posts:
-        blog_sec = f"""<section class="sec"><div class="sh"><h2>מהבלוג</h2><a href="{BASE}/blog/">לכל הכתבות</a></div><div class="plist">{''.join(post_card(p) for p in posts)}</div></section>"""
+        blog_sec = f"""<section class="sec he-only"><div class="sh"><h2>מהבלוג</h2><a href="{BASE}/blog/">לכל הכתבות</a></div><div class="plist">{''.join(post_card(p) for p in posts)}</div></section>"""
     HFAQ = [
         ("יש אוכל כשר בתאילנד?", "כן. יש בתי חב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, קופנגן ופאי, ומסעדות בתעודת כשרות בעיקר בבנגקוק, קוסמוי ופוקט. באתר מופיעים %d מקומות אוכל בתעודה, כל אחד עם רמת הכשרות שלו." % tot_food),
         ("מה ההבדל בין כשרות חב״ד לאיגוד הרבנים בתאילנד?", "ועד הכשרות של חב״ד תאילנד משגיח ברמת מהדרין, עם חלב ישראל ובשר חלק. איגוד הרבנים הוא גוף כשרות ישראלי פרטי שמקל בחלב נכרי. אנחנו מסמנים כל מקום, ואתם מחליטים."),
@@ -1226,8 +1226,9 @@ def blog():
 <div class="greet"><div><p class="muted">בלוג</p><h1>מהשטח</h1></div><a class="iconbtn" href="{BASE}/blog/feed.xml" aria-label="RSS">{icon('book')}</a></div>
 {ill("blog", "יומן מסע פתוח עם ציורים של סירת לונגטייל ומקדש, קפה קר ומצלמה", "ill hero-ill")}
 <p class="muted" style="margin:8px 0 0">כתבות מעשיות לטיול כשר בתאילנד: שבת, אוכל, יעדים ומה שחשוב לדעת לפני הטיסה. כל כתבה נבדקת מול מקורות לפני פרסום.</p>
-{chips}
-<div class="plist" id="plist">{listing or '<p class="note">הכתבה הראשונה בדרך.</p>'}</div>
+<p class="note xl-only">{e(L3("הכתבות בבלוג כתובות כרגע בעברית בלבד.", "Blog articles are currently in Hebrew only.", "Les articles du blog sont pour l'instant uniquement en hébreu."))} <a href="{URL}/blog/">{e(L3("לבלוג בעברית", "Open the Hebrew blog", "Ouvrir le blog en hébreu"))}</a></p>
+<div class="he-only">{chips}
+<div class="plist" id="plist">{listing or '<p class="note">הכתבה הראשונה בדרך.</p>'}</div></div>
 </div>"""
     write("blog", page("blog/", "בלוג: טיול כשר בתאילנד", "כתבות מעשיות על טיול כשר בתאילנד: שבת עם חב״ד, אוכל כשר, יעדים, ויזה ומה שחשוב לדעת לפני הטיסה.", body, active="",
                        extra_head='<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL))
@@ -1275,7 +1276,7 @@ def assets():
 INDEXNOW_KEY = "030c7e0f554cf7b5e22898add4a905c3"
 
 def machine(pub=()):
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
@@ -1414,6 +1415,7 @@ def make_en(L="en"):
     for relf in pages:
         src = os.path.join(OUT, relf)
         soup = BeautifulSoup(open(src, encoding="utf-8").read(), "lxml")
+        for _x in soup.select(".he-only"): _x.decompose()
         path = "" if relf == "index.html" else (relf[:-len("index.html")] if relf.endswith("index.html") else relf)
         path = path.replace(os.sep, "/").lstrip("./") if path not in ("", ".") else ""
         translate_doc(soup, table, missing)
@@ -1537,11 +1539,74 @@ def home_index():
         if any(c.get("mikveh") for c in ch) or d.get("mikveh"): li += '<li><a href="%s/d/%s/#chabad">%s</a></li>' % (BASE, sl, L3("מקווה", "Mikveh", "Mikvé"))
         if hs: li += '<li><a href="%s/d/%s/#hotels">%s</a></li>' % (BASE, sl, L3(("מלון אחד ליד %s" % ("חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת")) if len(hs) == 1 else "%d מלונות ליד %s" % (len(hs), "חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת"), ("One hotel near %s" % ("Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue")) if len(hs) == 1 else "%d hotels near %s" % (len(hs), "Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue"), ("Un hôtel près %s" % ("du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")) if len(hs) == 1 else "%d hôtels près %s" % (len(hs), "du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")))
         cols += '<div class="ixcol"><h3><a href="%s/d/%s/">%s</a></h3><ul>%s</ul></div>' % (BASE, sl, e(L3("%s כשר" % d["name"], "Kosher %s" % d["en"], "%s casher" % d["en"])), li)
-    guides = [("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("no-cert/", L3("מסעדות ללא תעודה", "Restaurants without certification", "Restaurants sans certificat")), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
+    guides = [("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("chanukah/", L3("חנוכה בתאילנד", "Hanukkah in Thailand", "Hanoucca en Thaïlande")), ("pesach/", L3("פסח בתאילנד", "Passover in Thailand", "Pessa'h en Thaïlande")), ("rosh-hashana/", L3("ראש השנה בתאילנד", "Rosh Hashanah in Thailand", "Roch Hachana en Thaïlande")), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("no-cert/", L3("מסעדות ללא תעודה", "Restaurants without certification", "Restaurants sans certificat")), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
     g = "".join('<li><a href="%s/%s">%s</a></li>' % (BASE, u, t) for u, t in guides)
     return ('<section class="sec" id="index"><h2>' + L3("כל תאילנד הכשרה במקום אחד", "All of kosher Thailand in one place", "Toute la Thaïlande casher en un seul endroit") + '</h2><p class="sub">'
             + L3("כל היעדים, בתי חב״ד, המסעדות, החנויות, המקוואות והמלונות הקרובים, וכל המדריכים.", "Every destination, Chabad house, restaurant, shop, mikveh and nearby hotel, plus all the guides.", "Toutes les destinations, Beth Habad, restaurants, épiceries, mikvés et hôtels proches, et tous les guides.")
             + '</p><div class="ixgrid">' + cols + '<div class="ixcol"><h3>' + L3("מדריכים", "Guides", "Guides") + '</h3><ul>' + g + '</ul></div></div></section>')
+
+# ---------- עמודי חגים ----------
+HOLI = {
+ "chanukah": dict(he="חנוכה", en="Hanukkah", fr="Hanoucca",
+   title=("חנוכה בתאילנד: הדלקות נרות בבתי חב״ד ומלונות קרובים", "Hanukkah in Thailand: candle lightings at Chabad and nearby hotels", "Hanoucca en Thaïlande : allumages au Beth Habad et hôtels proches"),
+   dates=("חנוכה 2026: הנר הראשון ב-4 בדצמבר 2026, הנר האחרון ב-11 בדצמבר. חנוכה 2027: הנר הראשון ב-24 בדצמבר 2027.", "Hanukkah 2026: first candle on December 4, 2026, last candle on December 11. Hanukkah 2027: first candle on December 24, 2027.", "Hanoucca 2026 : première bougie le 4 décembre 2026, dernière le 11 décembre. Hanoucca 2027 : première bougie le 24 décembre 2027."),
+   lead=("חנוכה נופל על העונה העמוסה בתאילנד. בתי חב״ד מארגנים הדלקות נרות ומסיבות חנוכה למטיילים, עם סופגניות ולביבות. את המועד והמקום בכל יעד בודקים מול בית חב״ד.", "Hanukkah falls in Thailand's peak season. Chabad houses hold candle lightings and Hanukkah parties for travelers, with sufganiyot and latkes. Check the time and place in each destination with the Chabad house.", "Hanoucca tombe en pleine haute saison en Thaïlande. Les Beth Habad organisent des allumages et des fêtes de Hanoucca pour les voyageurs, avec beignets et latkes. Vérifiez l'heure et le lieu de chaque destination auprès du Beth Habad."),
+   tips=[("להדליק בחדר במלון", "Lighting in a hotel room", "Allumer dans une chambre d'hôtel", "ברוב המלונות אסור להדליק אש בחדר. מבקשים מהקבלה מקום בטוח, או מדליקים בבית חב״ד. יש חנוכיות חשמליות למי שאין ברירה, אבל בהן לא מברכים.", "Most hotels don't allow open flames in rooms. Ask reception for a safe spot, or light at the Chabad house. Electric menorahs are an option when there's no choice, but no blessing is said over them.", "La plupart des hôtels interdisent les flammes dans les chambres. Demandez un endroit sûr à la réception, ou allumez au Beth Habad. Les hanoukiot électriques sont une solution de dernier recours, mais sans bénédiction."),
+         ("נרות ושמן", "Candles and oil", "Bougies et huile", "נרות חנוכה ושמן זית אפשר לקבל או לקנות בבתי חב״ד. ביעדים הקטנים כדאי להביא מהארץ.", "Hanukkah candles and olive oil are available at the Chabad houses. For smaller destinations, bring them from home.", "Bougies de Hanoucca et huile d'olive sont disponibles au Beth Habad. Pour les petites destinations, apportez-les de chez vous.")]),
+ "pesach": dict(he="פסח", en="Passover", fr="Pessa'h",
+   title=("פסח בתאילנד %d: סדר בבתי חב״ד ומלונות קרובים" % YEAR, "Passover in Thailand %d: Chabad seders and nearby hotels" % YEAR, "Pessa'h en Thaïlande %d : sedarim au Beth Habad et hôtels proches" % YEAR),
+   dates=("ליל הסדר %d: 21 באפריל %d." % (YEAR, YEAR), "Seder night %d: April 21, %d." % (YEAR, YEAR), "Soir du Seder %d : 21 avril %d." % (YEAR, YEAR)) if YEAR == 2027 else ("", "", ""),
+   lead=("הסדרים של חב״ד בתאילנד הם מהגדולים בעולם, עם אלפי מטיילים ישראלים, ובקוסמוי במיוחד. ההרשמה נפתחת שבועות מראש ונסגרת כשהמקומות נגמרים, והמלונות הקרובים לבית חב״ד מתמלאים.", "Chabad's seders in Thailand are among the largest in the world, with thousands of Israeli travelers, especially on Koh Samui. Registration opens weeks ahead and closes when places run out, and hotels near the Chabad house fill up.", "Les sedarim du Beth Habad en Thaïlande comptent parmi les plus grands du monde, avec des milliers de voyageurs israéliens, surtout à Koh Samui. Les inscriptions ouvrent des semaines à l'avance et ferment quand les places sont prises, et les hôtels proches se remplissent."),
+   tips=[("אוכל כשר לפסח", "Kosher for Passover food", "Nourriture casher pour Pessa'h", "בפסח רוב המסעדות הכשרות סגורות או עובדות אחרת. את הארוחות של כל החג מזמינים מראש מבית חב״ד, ומוצרים כשרים לפסח קונים במכולות של חב״ד.", "During Passover most kosher restaurants close or work differently. Order meals for the whole holiday from the Chabad house in advance, and buy kosher-for-Passover products at the Chabad shops.", "Pendant Pessa'h, la plupart des restaurants casher ferment ou changent de fonctionnement. Commandez à l'avance les repas de toute la fête au Beth Habad, et achetez les produits casher pour Pessa'h dans les épiceries du Habad."),
+         ("להזמין מוקדם", "Book early", "Réserver tôt", "פסח הוא שיא עונה לישראלים בתאילנד. מזמינים מלון במרחק הליכה ונרשמים לסדר עוד לפני שסוגרים טיסות.", "Passover is peak season for Israelis in Thailand. Book a hotel within walking distance and sign up for the seder before you book flights.", "Pessa'h est la haute saison des Israéliens en Thaïlande. Réservez un hôtel à distance de marche et inscrivez-vous au Seder avant même de prendre vos vols.")]),
+ "rosh-hashana": dict(he="ראש השנה", en="Rosh Hashanah", fr="Roch Hachana",
+   title=("ראש השנה בתאילנד %d: תפילות וסעודות בבתי חב״ד" % YEAR, "Rosh Hashanah in Thailand %d: Chabad services and meals" % YEAR, "Roch Hachana en Thaïlande %d : offices et repas au Beth Habad" % YEAR),
+   dates=("ערב ראש השנה %d: 1 באוקטובר %d. יום כיפור: 11 באוקטובר." % (YEAR, YEAR), "Rosh Hashanah eve %d: October 1, %d. Yom Kippur: October 11." % (YEAR, YEAR), "Veille de Roch Hachana %d : 1er octobre %d. Yom Kippour : 11 octobre." % (YEAR, YEAR)) if YEAR == 2027 else ("", "", ""),
+   lead=("בראש השנה ובחגי תשרי בתי חב״ד בתאילנד מקיימים תפילות, תקיעת שופר וסעודות חג למטיילים. ראש השנה שנופל סמוך לשבת יוצר שלושה ימי חג רצופים, ולכן כדאי לישון במרחק הליכה.", "On Rosh Hashanah and the Tishrei holidays, Chabad houses in Thailand hold services, shofar blowing and holiday meals for travelers. When Rosh Hashanah runs into Shabbat there are three holy days in a row, so stay within walking distance.", "Pour Roch Hachana et les fêtes de Tichri, les Beth Habad de Thaïlande organisent offices, sonnerie du chofar et repas de fête pour les voyageurs. Quand Roch Hachana touche au Chabbat, cela fait trois jours de fête d'affilée : dormez à distance de marche."),
+   tips=[("שופר ותשליך", "Shofar and Tashlich", "Chofar et Tachlikh", "את תקיעת השופר שומעים בבית חב״ד. בערים על החוף נוהגים לעשות תשליך בים, בתיאום עם בית חב״ד.", "Hear the shofar at the Chabad house. In beach towns, Tashlich is often held by the sea, coordinated with Chabad.", "On entend le chofar au Beth Habad. Dans les villes balnéaires, le Tachlikh se fait souvent au bord de la mer, avec le Beth Habad."),
+         ("יום כיפור", "Yom Kippur", "Yom Kippour", "בבתי חב״ד הגדולים יש תפילות כל היום וסעודה מפסקת ושבירת צום. נרשמים מראש לסעודות.", "The larger Chabad houses hold all-day services and pre- and post-fast meals. Sign up for the meals in advance.", "Les grands Beth Habad organisent des offices toute la journée et des repas avant et après le jeûne. Inscrivez-vous à l'avance aux repas.")]),
+}
+def holiday_page(key):
+    H = HOLI[key]
+    ttl = L3(*H["title"]); L3(ttl + " | KohSher", H["title"][1] + " | KohSher", H["title"][2] + " | KohSher")
+    lead = L3(*H["lead"])
+    dates = L3(*H["dates"]) if H["dates"][0] else ""
+    kh = next(c for c in P["chabad"] if c["slug"] == "koh-samui" if key == "pesach") if key == "pesach" else next(c for c in P["chabad"] if c["slug"] == "bangkok-khao-san")
+    bar = '<div class="bkbar">' + f'<a class="btn pri" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + L3("מלונות ליד חב״ד ב%s" % dname(kh["dest"])["name"], "Hotels near Chabad in %s" % dname(kh["dest"])["en"], "Hôtels près du Beth Habad à %s" % dname(kh["dest"])["en"]) + '</a>'
+    bar += f'<a class="btn sec2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + L3("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok") + '</a>'
+    if YESIM: bar += f'<a class="btn sec2 ic ic-esim" href="{e(YESIM)}" {SP}>eSIM</a>'
+    bar += '</div>'
+    wtxt = L3(WA_HELLO + ". אשמח להירשם ל%s. מספר משתתפים: " % H["he"], "Hi, I found you through KohSher.com. I'd like to register for %s. Number of people: " % H["en"], "Bonjour, je vous ai trouvés via KohSher.com. Je souhaite m'inscrire pour %s. Nombre de personnes : " % H["fr"])
+    rows = ""
+    for c in P["chabad"]:
+        if not any("סעודות" in sv or "מניין" in sv or "בית כנסת" in sv or "תפילות" in sv for sv in c["services"]): continue
+        d = dname(c["dest"])
+        b = (f'<a class="btn sec2 wabtn" href="{wa_link(c["phone"], wtxt)}" {EXT}>{WA_ICON} ' + L3("הרשמה בוואטסאפ", "Sign up on WhatsApp", "S'inscrire sur WhatsApp") + '</a>') if c.get("phone") and wa(c["phone"]) else (('<a class="btn sec2" dir="ltr" href="%s">%s</a>' % (tel(c["phone"]), e(c["phone"]))) if c.get("phone") else "")
+        rows += f'<div class="hrow"><div><h3><a href="{BASE}/chabad/{c["slug"]}/">{e(c["name"])}</a></h3><p class="small muted">{e(L3("%s · %s" % (d["name"], c["addr"]), "%s · %s" % (d["en"], TRL(c["addr"], "en")), "%s · %s" % (d["en"], TRL(c["addr"], "fr"))))}</p></div>{b}</div>'
+    hot = ""
+    for sl in ("bangkok", "koh-samui", "phuket", "chiang-mai"):
+        hs = sorted(by_dest("hotels", sl), key=lambda h: (nearest(h) or (9e9,))[0])[:3]
+        if hs: hot += '<h3 style="margin-top:16px">' + e(dname(sl)["name"]) + '</h3><div class="rail">' + "".join(hotel_card(h, dname(sl)) for h in hs) + '</div>'
+    tips = "".join('<h3>%s</h3><p>%s</p>' % (e(L3(t[0], t[1], t[2])), e(L3(t[3], t[4], t[5]))) for t in H["tips"])
+    qs = [(L3("איפה חוגגים %s בתאילנד?" % H["he"], "Where to celebrate %s in Thailand?" % H["en"], "Où fêter %s en Thaïlande ?" % H["fr"]),
+           L3("בבתי חב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, פאי וקופנגן, ובבית הלל בקראבי. נרשמים מראש בוואטסאפ לבית של היעד.", "At the Chabad houses in Bangkok, Koh Samui, Phuket, Chiang Mai, Pai and Koh Phangan, and at Hillel House in Krabi. Sign up in advance on WhatsApp with the local house.", "Dans les Beth Habad de Bangkok, Koh Samui, Phuket, Chiang Mai, Pai et Koh Phangan, et à la Maison Hillel de Krabi. Inscrivez-vous à l'avance sur WhatsApp auprès de la maison locale.")),
+          (L3("מתי נרשמים?", "When should I sign up?", "Quand s'inscrire ?"),
+           L3("כמה שיותר מוקדם. בחגים המקומות נגמרים, וההרשמה נסגרת בדרך כלל כמה ימים לפני החג.", "As early as possible. Places run out over the holidays, and registration usually closes a few days before.", "Le plus tôt possible. Les places partent vite pendant les fêtes, et les inscriptions ferment généralement quelques jours avant.")),
+          (L3("איפה לישון בחג?", "Where should I stay over the holiday?", "Où dormir pendant la fête ?"),
+           L3("במרחק הליכה מבית חב״ד, כמו בשבת. ברשימה למטה המלונות הקרובים ביותר בכל יעד.", "Within walking distance of the Chabad house, as on Shabbat. Below are the closest hotels in each destination.", "À distance de marche du Beth Habad, comme pour Chabbat. Ci-dessous, les hôtels les plus proches de chaque destination."))]
+    body = f"""<div class="wrap prose">
+<div class="eyebrow" style="margin-top:10px">{e(L3("חגים בתאילנד", "Holidays in Thailand", "Fêtes en Thaïlande"))}</div><h1 style="font-size:38px">{e(ttl)}</h1>
+<p style="font-size:19px">{e(lead)}</p>{('<p class="note">' + e(dates) + '</p>') if dates else ''}
+{bar}
+<h2>{e(L3("איפה נרשמים לפי יעד", "Where to sign up, by destination", "Où s'inscrire, par destination"))}</h2>
+<div class="hlist">{rows}</div>
+<h2>{e(L3("מלונות קרובים לבית חב״ד", "Hotels close to the Chabad house", "Hôtels proches du Beth Habad"))}</h2>
+{DATEBAR}{hot}
+<h2>{e(L3("טיפים לחג", "Holiday tips", "Conseils pour la fête"))}</h2>{tips}
+<h2>{e(L3("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(qs)}
+<p><a href="{BASE}/shabbat/">{e(L3("זמני שבת בכל יעד", "Shabbat times in every destination", "Horaires de Chabbat dans chaque destination"))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p>
+</div>"""
+    write(key, page(key + "/", ttl, lead, body, active="", jsonld=[faq_ld(qs)]))
 
 # ---------- עמוד לכל בית חב״ד / בית כנסת ----------
 def chabad_page(c):
@@ -1617,6 +1682,7 @@ if __name__ == "__main__":
     assets(); home()
     for d in DESTS: dest_page(d)
     for c in P["chabad"]: chabad_page(c)
+    for k in HOLI: holiday_page(k)
     kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     for L in LANGS: make_en(L)
     n = sum(len(f) for _, _, f in os.walk(OUT))
