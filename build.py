@@ -290,6 +290,11 @@ def chabad_block(c, dest):
 <div style="margin-top:14px">{btns}</div>
 </div>"""
 
+DATEBAR = ('<div class="datebar card" data-dates><div class="dhead">מתי אתם מגיעים?</div>'
+           '<div class="dgrid"><label>הגעה<input type="date" name="ci"></label><label>עזיבה<input type="date" name="co"></label>'
+           '<label>מבוגרים<select name="ad">' + "".join('<option%s>%d</option>' % (" selected" if i == 2 else "", i) for i in range(1, 7)) + '</select></label></div>'
+           '<p class="dmsg"></p></div>')
+
 def nearest(h):
     """בית הכנסת/חב״ד הקרוב למלון: (מרחק הליכה משוער במטרים, שם)."""
     best = None
@@ -422,7 +427,7 @@ def dest_page(d):
 {food_html}
 <p style="font-size:14px;margin-top:12px"><a href="{BASE}/join/#report">ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
 <section class="sec">{shabbat_card(d)}{mik}</section>
-<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="muted" style="margin:6px 0 12px">מלונות לפי המרחק מבית חב״ד ומהאוכל הכשר. הסיכום שלנו, הדירוג באתר ההזמנה.</p>{hotels_html}</section>
+<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="muted" style="margin:6px 0 12px">מלונות לפי המרחק מבית חב״ד ומהאוכל הכשר. הסיכום שלנו, הדירוג באתר ההזמנה.</p>{DATEBAR}{hotels_html}</section>
 <section class="sec" id="todo"><h2>מה ישראלים אוהבים לעשות כאן</h2>{israelis}</section>
 <section class="sec" id="getting"><h2>איך מגיעים</h2>{getting}</section>
 <section class="sec accent"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">{e(d['name'])} בתוך PDF אחד</h2><p>בוחרים יעדים ותאריכים ומקבלים חוברת: זמני שבת לתאריכים שלכם, כל המקומות הכשרים, וקודי QR להזמנה.</p><a class="btn pri" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></section>

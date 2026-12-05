@@ -29,7 +29,7 @@
         var items=cals[i].filter(function(x){return x.category==='candles'||x.category==='havdalah'||x.category==='holiday'||x.category==='parashat'});
         if(items.length){h+='<h3 style="margin-top:14px">שבתות וחגים בזמן שלכם כאן</h3><ul>';items.forEach(function(x){h+='<li>'+esc(heDate(x.date))+' - '+esc(x.hebrew||x.title)+(x.date.length>10?' '+x.date.slice(11,16):'')+'</li>'});h+='</ul>'}
         if(food.length){h+='<h3 style="margin-top:14px">אוכל כשר</h3><ul>';food.forEach(function(f){h+='<li><b>'+esc(f.name)+'</b> - '+esc(f.kind)+' · '+esc(LV[f.level]||'')+(f.hours?' · '+esc(f.hours):'')+(f.phone?' · '+esc(f.phone):'')+'</li>'});h+='</ul>'}
-        if(ht.length){h+='<h3 style="margin-top:14px">מלונות ליד חב״ד - סרקו להזמנה</h3><div class="bk-qr">';ht.forEach(function(x,k){h+='<figure><div class="qr" data-url="'+esc(x.booking)+'"></div><figcaption><b>'+esc(x.name)+'</b><br>'+esc(x.tier)+' · '+esc(x.walk)+'</figcaption></figure>'});h+='</div>'}
+        if(ht.length){h+='<h3 style="margin-top:14px">מלונות ליד חב״ד - סרקו להזמנה</h3><div class="bk-qr">';ht.forEach(function(x,k){h+='<figure><div class="qr" data-url="'+esc(window.KT_withDates?KT_withDates(x.booking,{ci:start,co:end,ad:2}):x.booking)+'"></div><figcaption><b>'+esc(x.name)+'</b><br>'+esc(x.tier)+' · '+esc(x.walk)+'</figcaption></figure>'});h+='</div>'}
         h+='</div>';
       });
       h+='<div class="bk-page"><h2>משפטים שימושיים</h2><p>להראות למוכר בשוק או בדוכן פירות:</p><p style="font-size:22px;line-height:1.7">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู<br><span style="font-size:15px">בלי בשר, בלי רוטב דגים, בלי חזיר</span></p><p class="muted" style="font-size:13px">פירות חתוכים טריים מותרים לפי חב״ד תאילנד. מוצרים ארוזים - לפי סמל כשרות או רשימת Thai Kashrut.</p></div>';

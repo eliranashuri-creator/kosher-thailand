@@ -132,6 +132,18 @@ h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;font-weight:700}
 #chabad .panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
 #chabad .panel .eyebrow{color:var(--pri)!important}
 
+/* date bar */
+.datebar{margin:4px 0 14px;padding:16px}
+.datebar .dhead{font-weight:700;font-size:16px;margin-bottom:10px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dgrid label:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+.dgrid label:last-child select{width:96px}
+.dgrid label{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.dgrid input,.dgrid select{height:48px;border:0;border-radius:14px;background:var(--soft);padding:0 10px;font:inherit;font-size:15px;color:var(--ink);width:100%;min-width:0;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.datebar .dmsg{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.datebar.set{outline:2px solid var(--pri);outline-offset:-2px}
+.datebar.set .dmsg{color:var(--pri);font-weight:600}
+
 /* hotels */
 .hcard{flex:none;width:280px;scroll-snap-align:start;background:var(--card);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;box-shadow:var(--sh)}
 .hcard .walk{display:inline-block;background:var(--pril);color:var(--pri);border-radius:10px;padding:3px 10px;font-size:12.5px;font-weight:600}

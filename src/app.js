@@ -26,6 +26,44 @@
     else alert('לא מצאנו יעד בשם הזה. נסו: בנגקוק, קוסמוי, פוקט, צ\'יאנג מאי');
   });}
 
+  // תאריכים: נבחרים אצלנו ומוצמדים לכל קישור Booking / Agoda, כדי שנקודת החיפוש ליד חב"ד לא תאבד
+  var DK='kt_dates';
+  function getD(){try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(e){return null}}
+  function setD(v){try{localStorage.setItem(DK,JSON.stringify(v))}catch(e){}}
+  function nights(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+  window.KT_withDates=function(href,dd){
+    dd=dd||getD();if(!dd||!dd.ci||!dd.co||nights(dd.ci,dd.co)<1)return href;
+    var u;try{u=new URL(href)}catch(e){return href}
+    var ad=String(dd.ad||2);
+    if(/booking\.com$/.test(u.hostname)){
+      u.searchParams.set('checkin',dd.ci);u.searchParams.set('checkout',dd.co);
+      u.searchParams.set('group_adults',ad);u.searchParams.set('no_rooms','1');u.searchParams.set('group_children','0');
+    }else if(/agoda\.com$/.test(u.hostname)){
+      u.searchParams.set('checkIn',dd.ci);u.searchParams.set('los',String(nights(dd.ci,dd.co)));
+      u.searchParams.set('adults',ad);u.searchParams.set('rooms','1');
+    }else return href;
+    return u.toString();
+  };
+  var today=new Date().toISOString().slice(0,10);
+  document.querySelectorAll('[data-dates]').forEach(function(bar){
+    var ci=bar.querySelector('[name=ci]'),co=bar.querySelector('[name=co]'),ad=bar.querySelector('[name=ad]'),msg=bar.querySelector('.dmsg');
+    var d=getD();if(d){ci.value=d.ci||'';co.value=d.co||'';if(d.ad)ad.value=d.ad}
+    ci.min=today;co.min=ci.value||today;
+    function upd(){
+      co.min=ci.value||today;
+      if(ci.value&&(!co.value||co.value<=ci.value)){var t=new Date(ci.value);t.setDate(t.getDate()+3);co.value=t.toISOString().slice(0,10)}
+      var v={ci:ci.value,co:co.value,ad:ad.value};setD(v);
+      var n=v.ci&&v.co?nights(v.ci,v.co):0;
+      msg.textContent=n>0?('מעולה. כל כפתורי ההזמנה בעמוד ייפתחו על '+n+' לילות, '+v.ad+' מבוגרים, בלי לאבד את המיקום ליד חב"ד.'):'בוחרים כאן תאריכים, וכל כפתורי ההזמנה נפתחים ישר עליהם - בלי לשנות תאריכים באתר ההזמנה ולאבד את המיקום ליד חב"ד.';
+      bar.classList.toggle('set',n>0);
+    }
+    [ci,co,ad].forEach(function(el){el.addEventListener('change',upd)});upd();
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="booking.com"],a[href*="agoda.com"]');
+    if(a){a.href=window.KT_withDates(a.href)}
+  },true);
+
   // זמני שבת מ-Hebcal
   function fmt(iso){return iso.slice(11,16)}
   document.querySelectorAll('[data-shabbat]').forEach(function(el){
