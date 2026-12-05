@@ -104,8 +104,8 @@ def wa(p):
     return None
 
 # ---------- SVG ----------
-LOGO = ('<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#5B5BD6" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>'
-        '<circle cx="20" cy="20" r="13.5" fill="none" stroke="#5B5BD6" stroke-width="2"/><path d="M13.5 20.5l4.5 4.5 8.5-9" fill="none" stroke="#5B5BD6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+LOGO_SVG = open(os.path.join(ROOT, "src/brand/logo.svg"), encoding="utf-8").read()
+LOGO = LOGO_SVG.replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg width="44" height="44" aria-hidden="true" ', 1).replace(' role="img" aria-label="תאילנד כשרה - Kosher Thailand"', '')
 ICON = {
     "home": '<path d="M3 9.5L10 4l7 5.5V17H12v-5H8v5H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     "map": '<path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2z M7 3v12 M13 5v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -200,7 +200,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(canon)}">
-<meta property="og:image" content="{e(thumb(img, 1280))}">
+<meta property="og:image" content="{e(thumb(img, 1280) if og_img else URL + "/assets/og.png")}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -542,7 +542,7 @@ def home():
         "url": URL + "/", "inLanguage": "he",
         "description": "מדריך לאוכל כשר, בתי חב״ד, זמני שבת ומלונות ליד חב״ד בתאילנד",
     }, {
-        "@context": "https://schema.org", "@type": "Organization", "name": CFG["site_name"], "url": URL + "/", "logo": URL + "/favicon.svg"
+        "@context": "https://schema.org", "@type": "Organization", "name": CFG["site_name"], "url": URL + "/", "logo": URL + "/assets/logo.svg"
     }]
     write("", page("", CFG["site_name"], "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld))
 
@@ -783,7 +783,7 @@ def blog():
             "datePublished": p["date"], "dateModified": p.get("verified", p["date"]), "inLanguage": "he",
             "mainEntityOfPage": URL + "/" + post_url(p), "image": p.get("image"),
             "author": {"@type": "Organization", "name": CFG["site_name"], "url": URL + "/"},
-            "publisher": {"@type": "Organization", "name": CFG["site_name"], "logo": {"@type": "ImageObject", "url": URL + "/favicon.svg"}},
+            "publisher": {"@type": "Organization", "name": CFG["site_name"], "logo": {"@type": "ImageObject", "url": URL + "/assets/logo.svg"}},
         }, breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])]
         extra = '<meta name="robots" content="noindex,nofollow">\n' if draft else '<link rel="alternate" type="application/rss+xml" title="בלוג תאילנד כשרה" href="%s/blog/feed.xml">\n' % URL
         write(post_url(p).rstrip("/"), page(post_url(p), p["title"], p["description"], body, active="", jsonld=ld, extra_head=extra, og_img=p.get("image")))
@@ -829,7 +829,10 @@ def assets():
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
-    open(os.path.join(OUT, "favicon.svg"), "w").write(LOGO.replace('width="40" height="40" ', 'xmlns="http://www.w3.org/2000/svg" width="40" height="40" '))
+    shutil.copy(os.path.join(ROOT, "src/brand/favicon.svg"), os.path.join(OUT, "favicon.svg"))
+    shutil.copy(os.path.join(ROOT, "src/brand/logo.svg"), os.path.join(a, "logo.svg"))
+    if os.path.exists(os.path.join(ROOT, "src/brand/og.png")):
+        shutil.copy(os.path.join(ROOT, "src/brand/og.png"), os.path.join(a, "og.png"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
 def machine(pub=()):

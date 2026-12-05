@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;font-weight:700}
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand svg{width:34px;height:34px}
+.brand svg{width:46px;height:46px;flex:none}
 .brand b{display:block;font-size:18px;line-height:1.1;font-weight:700}
 .brand small{display:block;font-size:9.5px;letter-spacing:2px;color:var(--muted);font-weight:600}
 .topnav{display:none;gap:4px;background:var(--card);border-radius:var(--pill);padding:5px;box-shadow:var(--sh)}
