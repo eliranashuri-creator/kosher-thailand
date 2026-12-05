@@ -599,3 +599,15 @@ html[lang=he] .xl-only{display:none}
 .gbtns.glink{justify-content:center}
 .pcols .pqs{grid-template-columns:repeat(4,1fr);gap:4px}.pcols .pq{padding:4px}.pcols .pq canvas,.pcols .pq img{width:17mm!important;height:17mm!important}
 .pfin{break-inside:auto}.pfin .pthai{font-size:16pt;margin:4px 0}
+
+/* כפתורי הזמנה עם שורת סיבה */
+.bkbar{align-items:stretch}
+.btn.btn2{padding:8px 18px;min-height:56px;justify-content:flex-start;text-align:start}
+.btn.btn2::before{align-self:center;flex:none}
+.btn2 .bt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.btn2 .bn{white-space:nowrap}
+.btn2 .bsub{font-size:13px;font-weight:400;white-space:nowrap;opacity:.75}
+.btn.pri.btn2 .bsub{opacity:1;color:rgba(255,255,255,.85)}
+.homebar .btn2,.bkbar .btn2{flex:1 1 auto}
+@media(max-width:600px){.homebar .btn2{padding:8px 12px}.homebar .btn2 .bn{font-size:14.5px}}
+@media(max-width:600px){.homebar{grid-template-columns:minmax(0,1fr)}.homebar .btn.pri{grid-column:auto}.bkbar .btn2{width:100%}}

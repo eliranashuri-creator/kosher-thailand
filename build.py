@@ -1635,13 +1635,27 @@ def support():
     return '<p class="support">' + e(L3("KohSher הוא אתר עצמאי וחינמי למטיילים ששומרים כשרות. כשמזמינים מלון, טיסה או אטרקציה דרך הקישורים באתר, אנחנו מקבלים עמלה קטנה מהספק, והמחיר שלכם נשאר אותו מחיר. כך אנחנו ממשיכים לבדוק ולעדכן את המידע.",
         "KohSher is an independent, free site for kosher-keeping travelers. When you book a hotel, flight or attraction through our links, we receive a small commission from the provider, and your price stays the same. That's how we keep checking and updating the information.",
         "KohSher est un site indépendant et gratuit pour les voyageurs qui mangent casher. Quand vous réservez un hôtel, un vol ou une activité via nos liens, nous recevons une petite commission du fournisseur, et votre prix reste le même. C'est ainsi que nous continuons à vérifier et mettre à jour les informations.")) + '</p>'
+RS = {"hotel": ("שבת במרחק הליכה מחב״ד", "Walk to Chabad on Shabbat", "Chabbat à pied du Beth Habad"),
+      "hotel_syn": ("שבת במרחק הליכה מבית הכנסת", "Walk to shul on Shabbat", "Chabbat à pied de la synagogue"),
+      "hotel_hillel": ("שבת במרחק הליכה מבית הלל", "Walk to Hillel on Shabbat", "Chabbat à pied du Beth Hillel"),
+      "fly": ("נועלים תאריכים - והטיול ביומן", "Lock in your dates", "Bloquez vos dates"),
+      "transfer": ("נהג עם שלט מחכה ביציאה", "A driver waiting with your name", "Un chauffeur vous attend"),
+      "esim": ("מחוברים ברגע הנחיתה", "Online the moment you land", "Connecté dès l'atterrissage")}
+def bk(name, why):
+    """שם הכפתור + שורת סיבה מתחת. name = (he,en,fr). התיוג ב-t.js קורא רק את השם (bsub מוחרג)."""
+    r = RS[why]
+    REG("<0><1>%s</1><3>%s</3></0>" % (name[0], r[0]), "<0><1>%s</1><3>%s</3></0>" % (name[1], r[1]), "<0><1>%s</1><3>%s</3></0>" % (name[2], r[2]))
+    L3(*name); L3(*r)
+    return '<span class="bt"><span class="bn">%s</span><span class="bsub">%s</span></span>' % (e(name[0]), e(r[0]))
+def hotel_why(ch_name):
+    return "hotel" if "חב״ד" in ch_name else ("hotel_hillel" if "הלל" in ch_name else "hotel_syn")
 def home_bar():
     kh = next(c for c in P["chabad"] if c["slug"] == "bangkok-khao-san")
     b = '<div class="bkbar homebar">'
-    b += f'<a class="btn pri" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + L3("מלונות ליד חב״ד בבנגקוק", "Hotels near Chabad in Bangkok", "Hôtels près du Beth Habad à Bangkok") + '</a>'
-    b += f'<a class="btn sec2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + L3("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok") + '</a>'
-    b += f'<a class="btn sec2 ic ic-transfer" href="{e(kiwitaxi("bangkok"))}" {SP}>' + L3("הסעה מהשדה", "Airport transfer", "Transfert aéroport") + '</a>'
-    if YESIM: b += f'<a class="btn sec2 ic ic-esim" href="{e(YESIM)}" {SP}>' + L3("eSIM לתאילנד", "eSIM for Thailand", "eSIM pour la Thaïlande") + '</a>'
+    b += f'<a class="btn pri btn2" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + bk(("מלונות ליד חב״ד בבנגקוק", "Hotels near Chabad in Bangkok", "Hôtels près du Beth Habad à Bangkok"), "hotel") + '</a>'
+    b += f'<a class="btn sec2 btn2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + bk(("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok"), "fly") + '</a>'
+    b += f'<a class="btn sec2 btn2 ic ic-transfer" href="{e(kiwitaxi("bangkok"))}" {SP}>' + bk(("הסעה מהשדה", "Airport transfer", "Transfert aéroport"), "transfer") + '</a>'
+    if YESIM: b += f'<a class="btn sec2 btn2 ic ic-esim" href="{e(YESIM)}" {SP}>' + bk(("eSIM לתאילנד", "eSIM for Thailand", "eSIM pour la Thaïlande"), "esim") + '</a>'
     return b + '</div>' + support()
 def namelist(items):
     ns = [f["name"] for f in items]
@@ -1736,9 +1750,9 @@ def holiday_page(key):
     lead = L3(*H["lead"])
     dates = L3(*H["dates"]) if H["dates"][0] else ""
     kh = next(c for c in P["chabad"] if c["slug"] == "koh-samui" if key == "pesach") if key == "pesach" else next(c for c in P["chabad"] if c["slug"] == "bangkok-khao-san")
-    bar = '<div class="bkbar">' + f'<a class="btn pri" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + L3("מלונות ליד חב״ד ב%s" % dname(kh["dest"])["name"], "Hotels near Chabad in %s" % dname(kh["dest"])["en"], "Hôtels près du Beth Habad à %s" % dname(kh["dest"])["en"]) + '</a>'
-    bar += f'<a class="btn sec2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + L3("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok") + '</a>'
-    if YESIM: bar += f'<a class="btn sec2 ic ic-esim" href="{e(YESIM)}" {SP}>eSIM</a>'
+    bar = '<div class="bkbar">' + f'<a class="btn pri btn2" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + bk(("מלונות ליד חב״ד ב%s" % dname(kh["dest"])["name"], "Hotels near Chabad in %s" % dname(kh["dest"])["en"], "Hôtels près du Beth Habad à %s" % dname(kh["dest"])["en"]), "hotel") + '</a>'
+    bar += f'<a class="btn sec2 btn2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + bk(("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok"), "fly") + '</a>'
+    if YESIM: bar += f'<a class="btn sec2 btn2 ic ic-esim" href="{e(YESIM)}" {SP}>' + bk(("eSIM", "eSIM", "eSIM"), "esim") + '</a>'
     bar += '</div>'
     wtxt = L3(WA_HELLO + ". אשמח להירשם ל%s. מספר משתתפים: " % H["he"], "Hi, I found you through KohSher.com. I'd like to register for %s. Number of people: " % H["en"], "Bonjour, je vous ai trouvés via KohSher.com. Je souhaite m'inscrire pour %s. Nombre de personnes : " % H["fr"])
     rows = ""
@@ -1787,10 +1801,10 @@ def chabad_page(c):
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
     tu = transfer_url(d["slug"])
     bar = '<div class="bkbar">'
-    bar += f'<a class="btn pri" href="{booking_near(c["lat"], c["lon"])}" {SP}>' + L3("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche") + '</a>'
-    bar += f'<a class="btn sec2 ic ic-flight" {fly_attr(FLY[d["slug"]][0])} {SP}>' + L3("טיסה", "Flight", "Vol") + '</a>'
-    if tu: bar += f'<a class="btn sec2 ic ic-transfer" href="{e(tu)}" {SP}>' + L3("הסעה מהשדה", "Airport transfer", "Transfert aéroport") + '</a>'
-    if YESIM: bar += f'<a class="btn sec2 ic ic-esim" href="{e(YESIM)}" {SP}>eSIM</a>'
+    bar += f'<a class="btn pri btn2" href="{booking_near(c["lat"], c["lon"])}" {SP}>' + bk(("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"), hotel_why(c["name"])) + '</a>'
+    bar += f'<a class="btn sec2 btn2 ic ic-flight" {fly_attr(FLY[d["slug"]][0])} {SP}>' + bk(("טיסה", "Flight", "Vol"), "fly") + '</a>'
+    if tu: bar += f'<a class="btn sec2 btn2 ic ic-transfer" href="{e(tu)}" {SP}>' + bk(("הסעה מהשדה", "Airport transfer", "Transfert aéroport"), "transfer") + '</a>'
+    if YESIM: bar += f'<a class="btn sec2 btn2 ic ic-esim" href="{e(YESIM)}" {SP}>' + bk(("eSIM", "eSIM", "eSIM"), "esim") + '</a>'
     bar += '</div>'
     # שאלות ותשובות
     daily = any("מניין" in sv or "תפילות" in sv for sv in c["services"])
