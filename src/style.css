@@ -477,3 +477,6 @@ html[lang=fr] .topnav a{padding:8px 10px;font-size:14px}
 .btn:has(>bdi){display:inline-block;text-align:center;min-height:0;padding-top:14px;padding-bottom:14px;line-height:1.45}
 .btn.block:has(>bdi){display:block}
 .skit{margin:8px 0 0;padding:0;list-style:none;font-size:14px}.skit li{padding:7px 0;border-bottom:1px solid var(--line)}.skit li:last-child{border-bottom:0}.skit a{font-weight:600}
+.ic::before{content:"";display:inline-block;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;vertical-align:-.22em;margin-inline-end:.35em}
+.ic-flight{--ic:url(ic-flight.svg)}.ic-transfer{--ic:url(ic-transfer.svg)}.ic-scooter{--ic:url(ic-scooter.svg)}.ic-esim{--ic:url(ic-esim.svg)}.ic-ticket{--ic:url(ic-ticket.svg)}.ic-tours{--ic:url(ic-tours.svg)}
+.kit .eyebrow.ic::before{display:block;width:30px;height:30px;margin:0 0 10px;color:var(--pri)}

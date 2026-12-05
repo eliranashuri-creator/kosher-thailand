@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """בונה את האתר הסטטי 'KohSher' לתיקיית docs/ (GitHub Pages)."""
 import json, os, re, shutil, html
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, unquote_plus
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
@@ -78,12 +78,27 @@ def klook_activity(aid):
     return tp("klook", "https://www.klook.com/en-US/activity/%d/" % aid)
 def klook_airport(code):
     return tp("klook", "https://www.klook.com/en-US/airport-transfers/service/%s/" % code)
-YESIM = tp("yesim", "https://yesim.tech/country/thailand/") if TP else ""
+YESIM = tp("yesim", "https://yesim.tech/he/country/thailand/") if TP else ""
 AIRPORT = {"bangkok": "bkk-suvarnabhumi-airport", "pattaya": "bkk-suvarnabhumi-airport", "phuket": "hkt-phuket-international-airport",
            "koh-samui": "usm-samui-airport", "chiang-mai": "cnx-chiang-mai-international-airport", "krabi": "kbv-krabi-airport"}
 def gyg(q):
     u = "https://www.getyourguide.com/s/?q=" + quote_plus(q)
     return u + ("&partner_id=" + AFF["gyg_partner_id"] if AFF["gyg_partner_id"] else "")
+# שפת אתרי השותפים: עברית כשיש (Booking, Yesim), אחרת אנגלית; בדפי en/fr - בשפת הדף
+PARTNER_LANG = {
+    "en": [("yesim.tech/he/", "yesim.tech/")],
+    "fr": [("yesim.tech/he/", "yesim.tech/fr/"), ("klook.com/en-US/", "klook.com/fr/"), ("kiwitaxi.com/en/", "kiwitaxi.com/fr/"),
+           ("bikesbooking.com/en/", "bikesbooking.com/fr/"), ("12go.asia/en", "12go.asia/fr")],
+}
+def partner_lang(h, L):
+    if not h or L not in PARTNER_LANG: return h
+    def sw(u):
+        for a, b in PARTNER_LANG[L]: u = u.replace(a, b)
+        return u
+    if "tp.media/r?" in h and "&u=" in h:
+        base, u = h.split("&u=", 1)
+        return base + "&u=" + quote_plus(sw(unquote_plus(u)))
+    return sw(h)
 def twelvego(frm=None, to=None):
     """כל קישורי 12Go עוברים כאן. כשהתוכנית תאושר ב-Travelpayouts מוסיפים 'twelvego' ל-config וכולם עוברים אוטומטית."""
     slug = lambda s: s.lower().replace(" ", "-")
@@ -124,9 +139,10 @@ def fly_attr(route):
     return 'href="%s" data-fly="%s" data-tpl="%s"' % (e(flights(route)), route, e(tp_tpl("aviasales")))
 def kit_data(slug):
     return {"fly": FLY[slug][0], "tpl": tp_tpl("aviasales"), "transfer": transfer_url(slug), "bikes": bikes(slug) if slug in BIKES else "", "esim": YESIM}
+KIT_IC = {"טיסות": "flight", "הסעה מהשדה": "transfer", "להתנייד בעצמכם": "scooter", "אינטרנט": "esim", "אוטובוס, רכבת ומעבורת": "ticket"}
 def kit(eyebrow, title, text, href, brand, fly=None):
     extra = (' data-fly="%s" data-tpl="%s"' % (fly, e(tp_tpl("aviasales")))) if fly else ""
-    return f'<a class="card linkcard kit" href="{e(href)}" {SP}{extra}><span class="eyebrow">{eyebrow}</span><h3>{title}</h3><p>{text}</p><span class="more">ל-<bdi>{brand}</bdi> ←</span></a>'
+    return f'<a class="card linkcard kit" href="{e(href)}" {SP}{extra}><span class="eyebrow ic ic-{KIT_IC.get(eyebrow, "tours")}">{eyebrow}</span><h3>{title}</h3><p>{text}</p><span class="more">ל-<bdi>{brand}</bdi> ←</span></a>'
 
 def booking_hotel(slug):
     u = "https://www.booking.com/hotel/th/%s.he.html" % slug
@@ -156,7 +172,7 @@ def dist_m(a, b, c, d):
     return 2 * R * math.asin(math.sqrt(x))
 
 def gmaps(q):
-    return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(q)
+    return "https://www.google.com/maps/search/?api=1&hl=iw&query=" + quote_plus(q)
 SP = 'target="_blank" rel="sponsored nofollow noopener"'
 EXT = 'target="_blank" rel="noopener"'
 
@@ -433,7 +449,7 @@ def attractions(d):
 <div class="ameta"><span>משך: {e(x["time"])}</span><span>מתי: {e(x["when"])}</span></div>
 <p>{e(x['blurb'])}</p>
 <p class="atip"><b>טיפ:</b> {e(x['tip'])}</p>
-{('<a class="btn pri block" href="' + e(klook_activity(x['klook'])) + '" ' + SP + '>לסיור ולכרטיסים ב-<bdi>Klook</bdi></a>') if x.get('klook') else ('<a class="btn sec2 block" href="' + e(gmaps(x['q'] + ' Thailand')) + '" ' + EXT + '>ניווט במפה</a>')}
+{('<a class="btn pri block ic ic-tours" href="' + e(klook_activity(x['klook'])) + '" ' + SP + '>לסיור ולכרטיסים ב-<bdi>Klook</bdi></a>') if x.get('klook') else ('<a class="btn sec2 block" href="' + e(gmaps(x['q'] + ' Thailand')) + '" ' + EXT + '>ניווט במפה</a>')}
 </article>"""
     return '<div class="rail">' + out + '</div>'
 
@@ -514,12 +530,12 @@ def dest_page(d):
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
-    israelis += f'<p class="small" style="margin-top:14px">רוצים עוד רעיונות? <a href="{e(klook_city(d["en"]))}" {SP}>כל הסיורים והפעילויות ב{e(d["name"])} ב-<bdi>Klook</bdi></a>. לפני שמזמינים בודקים אם הארוחה כלולה, ומבקשים להחליף אותה או מביאים אוכל כשר.</p>'
+    israelis += f'<p class="small" style="margin-top:14px">רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d["en"]))}" {SP}>כל הסיורים והפעילויות ב{e(d["name"])} ב-<bdi>Klook</bdi></a>. לפני שמזמינים בודקים אם הארוחה כלולה, ומבקשים להחליף אותה או מביאים אוכל כשר.</p>'
     tu = transfer_url(slug)
     side_kit = '<div class="card qfacts"><h3>להזמין את הדרך</h3><ul class="skit">'
-    side_kit += f'<li><a {fly_attr(FLY[slug][0])} {SP}>{e(FLY[slug][1])}</a></li>'
-    if tu: side_kit += f'<li><a href="{e(tu)}" {SP}>הסעה מהשדה למלון</a></li>'
-    if YESIM: side_kit += f'<li><a href="{e(YESIM)}" {SP}>eSIM לתאילנד</a></li>'
+    side_kit += f'<li><a class="ic ic-flight" {fly_attr(FLY[slug][0])} {SP}>{e(FLY[slug][1])}</a></li>'
+    if tu: side_kit += f'<li><a class="ic ic-transfer" href="{e(tu)}" {SP}>הסעה מהשדה למלון</a></li>'
+    if YESIM: side_kit += f'<li><a class="ic ic-esim" href="{e(YESIM)}" {SP}>eSIM לתאילנד</a></li>'
     side_kit += '</ul></div>'
     guide_cta = f"""<div class="accent gcta"><span class="eyebrow">המדריך שלי</span><h2>{e(d['name'])} בחוברת PDF</h2><p>זמני שבת לתאריכים שלכם, כל המקומות הכשרים וקודי QR להזמנה.</p><a class="btn pri" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></div>"""
     facts = f"""<div class="card qfacts"><h3>בקצרה</h3><dl>
@@ -1114,7 +1130,7 @@ def assets():
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
-    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg", "thailand-map-en.webp", "thailand-map-en.jpg", "thailand-map-fr.webp", "thailand-map-fr.jpg", "tier-budget.svg", "tier-mid.svg", "tier-luxury.svg"]:
+    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg", "thailand-map-en.webp", "thailand-map-en.jpg", "thailand-map-fr.webp", "thailand-map-fr.jpg", "tier-budget.svg", "tier-mid.svg", "tier-luxury.svg"] + ["ic-%s.svg" % x for x in ("flight", "transfer", "scooter", "esim", "ticket", "tours")]:
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
@@ -1236,12 +1252,14 @@ def make_en(L="en"):
             base, q = h.split("?", 1); t = unquote_plus(parse_qs(q).get("text", [""])[0])
             return base + "?text=" + qp(WA_EN.get(t, tr_text(t)))
         if h.startswith("https://www.google.com/maps/search/") and "query=" in h:
-            base, q = h.split("query=", 1); q = unquote_plus(q)
+            base, q = h.split("query=", 1); q = unquote_plus(q); base = base.replace("hl=iw", "hl=" + L)
             for ph in PHRASES:
                 if ph in q: q = q.replace(ph, tr_text(ph))
             return base + "query=" + qp(tr_text(q))
         if "booking.com/" in h:
             return h.replace(".he.html", LC["booking"])
+        if "tp.media/r?" in h or "12go.asia/" in h:
+            return partner_lang(h, L)
         if h.startswith(URL + "/") and not any(h.startswith(URL + "/%s/" % x) for x in LANGS) and not h.startswith(URL + "/assets/") and "." not in h[len(URL):].split("/")[-1].split("#")[0]:
             return URL + "/" + L + h[len(URL):]
         if h.startswith(BASE + "/") and not any(h.startswith(BASE + "/%s/" % x) for x in LANGS) and not h.startswith(BASE + "/assets/"):
@@ -1344,7 +1362,7 @@ def make_en(L="en"):
     region_en = LC["regions"]
     data = {
         "updated": UPD_HE,
-        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]], "kit": kit_data(d["slug"])} for d in DESTS],
+        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]], "kit": {k: (partner_lang(v, L) if isinstance(v, str) else v) for k, v in kit_data(d["slug"]).items()}} for d in DESTS],
         "food": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "shops": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [dict({k: tr_text(c.get(k)) if isinstance(c.get(k), str) else c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone"]}, services=[tr_text(x) for x in c["services"]]) for c in P["chabad"]],
