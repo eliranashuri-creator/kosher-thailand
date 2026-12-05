@@ -87,3 +87,22 @@
     }).catch(function(){el.querySelector('.sh-par').textContent='לא הצלחנו לטעון את הזמנים כרגע'});
   });
 })();
+// תפריט נגישות
+(function(){
+  var K='kt_a11y',opts=[['a-big','הגדלת טקסט'],['a-contrast','ניגודיות גבוהה'],['a-links','הדגשת קישורים'],['a-font','גופן קריא'],['a-gray','גווני אפור']];
+  function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
+  function set(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+  var on=get();on.forEach(function(c){document.documentElement.classList.add(c)});
+  var b=document.createElement('button');b.className='a11y-btn no-print';b.setAttribute('aria-label','תפריט נגישות');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','a11ypan');
+  b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5m0 0l-3 6m3-6l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var p=document.createElement('div');p.className='a11y-pan no-print';p.id='a11ypan';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','הגדרות נגישות');
+  var h='<h2>נגישות</h2>';opts.forEach(function(o){h+='<button type="button" data-a="'+o[0]+'" aria-pressed="'+(on.indexOf(o[0])>-1)+'">'+o[1]+'</button>'});
+  h+='<button type="button" data-a="reset">איפוס</button><a href="/accessibility/">הצהרת נגישות</a>';p.innerHTML=h;
+  document.body.appendChild(b);document.body.appendChild(p);
+  b.addEventListener('click',function(){p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.querySelector('button').focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
+  p.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var a=t.getAttribute('data-a');
+    if(a==='reset'){opts.forEach(function(o){document.documentElement.classList.remove(o[0])});on=[];p.querySelectorAll('[data-a]').forEach(function(x){if(x.getAttribute('data-a')!=='reset')x.setAttribute('aria-pressed','false')})}
+    else{var i=on.indexOf(a);if(i>-1){on.splice(i,1);document.documentElement.classList.remove(a)}else{on.push(a);document.documentElement.classList.add(a)}t.setAttribute('aria-pressed',String(i<0))}
+    set(on)});
+})();

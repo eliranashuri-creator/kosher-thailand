@@ -19,3 +19,12 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 - [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](https://kohsher.com/info/)
 - [Shabbat times and Chabad Shabbat meals](https://kohsher.com/shabbat/)
 - [Personal PDF guide builder](https://kohsher.com/my-guide/)
+
+## Site
+- [About and affiliate disclosure](https://kohsher.com/about/)
+- [Accessibility statement](https://kohsher.com/accessibility/)
+- [Privacy policy](https://kohsher.com/privacy/)
+- [Terms of use](https://kohsher.com/terms/)
+- [Full data for LLMs](https://kohsher.com/llms-full.txt)
+
+Contact: contact@kohsher.com

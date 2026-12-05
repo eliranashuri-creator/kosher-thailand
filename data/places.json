@@ -586,7 +586,8 @@
    "lat": 9.573683732166613,
    "lon": 100.07941206903381,
    "area": "choengmon",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/kimpton-kitalay-samui/hotel/koh-samui-th.html"
   },
   {
    "dest": "koh-samui",
@@ -600,7 +601,8 @@
    "lat": 9.519023321252737,
    "lon": 100.05774736404419,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/centara-reserve-samui/hotel/koh-samui-th.html"
   },
   {
    "dest": "koh-samui",
@@ -614,7 +616,9 @@
    "lat": 9.52193,
    "lon": 100.058361,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/avani-chaweng-samui-hotel-beach-club/hotel/koh-samui-th.html",
+   "flag": "למבוגרים בלבד - לא מתאים למשפחות עם ילדים"
   },
   {
    "dest": "koh-samui",
@@ -628,7 +632,9 @@
    "lat": 9.524300608113618,
    "lon": 100.0586485862732,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/buri-rasa-village-samui/hotel/koh-samui-th.html",
+   "flag": "למבוגרים בלבד - לא מתאים למשפחות עם ילדים"
   },
   {
    "dest": "koh-samui",
@@ -642,7 +648,8 @@
    "lat": 9.523221350064462,
    "lon": 100.05840584635735,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/banana-fan-sea-resort/hotel/koh-samui-th.html"
   },
   {
    "dest": "koh-samui",
@@ -656,7 +663,8 @@
    "lat": 9.517798555805202,
    "lon": 100.0561273097992,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/mercure-samui-chaweng-tana-hotel/hotel/koh-samui-th.html"
   },
   {
    "dest": "koh-samui",
@@ -670,7 +678,8 @@
    "lat": 9.527115127763604,
    "lon": 100.06102502346084,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/the-library-hotel/hotel/koh-samui-th.html"
   },
   {
    "dest": "koh-samui",
@@ -684,7 +693,8 @@
    "lat": 9.522549981497225,
    "lon": 100.05734415399348,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/bedtime-hotel-samui/hotel/koh-samui-th.html"
   },
   {
    "dest": "koh-samui",
@@ -698,7 +708,8 @@
    "lat": 9.521544922250916,
    "lon": 100.05784928798676,
    "area": "chaweng",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/samui-green-hotel/hotel/koh-samui-th.html"
   },
   {
    "dest": "phuket",
@@ -712,7 +723,8 @@
    "lat": 7.902878315620802,
    "lon": 98.30086556287381,
    "area": "patong",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/movenpick-myth-hotel-patong-phuket/hotel/phuket-th.html"
   },
   {
    "dest": "phuket",
@@ -726,7 +738,8 @@
    "lat": 7.9051178,
    "lon": 98.3002535,
    "area": "patong",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/zenseana-resort-spa/hotel/phuket-th.html"
   },
   {
    "dest": "phuket",
@@ -740,7 +753,8 @@
    "lat": 7.904633838965687,
    "lon": 98.29732563806343,
    "area": "patong",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/four-points-by-sheraton-phuket-patong-beach-resort/hotel/phuket-th.html"
   },
   {
    "dest": "phuket",
@@ -754,7 +768,8 @@
    "lat": 7.90239252984752,
    "lon": 98.29815119504929,
    "area": "patong",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/phuket-graceland-resort-spa/hotel/phuket-th.html"
   },
   {
    "dest": "phuket",
@@ -768,7 +783,8 @@
    "lat": 7.902089661602683,
    "lon": 98.29975247383118,
    "area": "patong",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/ibis-phuket-patong-hotel/hotel/phuket-th.html"
   },
   {
    "dest": "bangkok",
@@ -782,7 +798,8 @@
    "lat": 13.76189419954499,
    "lon": 100.4934867038479,
    "area": "khaosan",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/chillax-heritage/hotel/bangkok-th.html"
   },
   {
    "dest": "bangkok",
@@ -796,7 +813,8 @@
    "lat": 13.762004602248467,
    "lon": 100.49311012029648,
    "area": "khaosan",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/riva-surya-bangkok-hotel/hotel/bangkok-th.html"
   },
   {
    "dest": "bangkok",
@@ -810,7 +828,8 @@
    "lat": 13.7618300531921,
    "lon": 100.492959916592,
    "area": "khaosan",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/new-siam-riverside/hotel/bangkok-th.html"
   },
   {
    "dest": "bangkok",
@@ -824,7 +843,8 @@
    "lat": 13.761587768465075,
    "lon": 100.49631267786026,
    "area": "khaosan",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/rambuttri-village-hotel/hotel/bangkok-th.html"
   },
   {
    "dest": "bangkok",
@@ -838,7 +858,8 @@
    "lat": 13.722998772441311,
    "lon": 100.51844358444214,
    "area": "silom",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/novotel-bangkok-fenix-silom_2/hotel/bangkok-th.html"
   },
   {
    "dest": "bangkok",
@@ -852,7 +873,8 @@
    "lat": 13.737543018505347,
    "lon": 100.55909246206284,
    "area": "sukhumvit",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/sheraton-grande-sukhumvit-a-luxury-collection-hotel-bangkok/hotel/bangkok-th.html"
   },
   {
    "dest": "chiang-mai",
@@ -866,7 +888,8 @@
    "lat": 18.778306904952252,
    "lon": 98.99986803531647,
    "area": "nightbazaar",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/shangri-la-hotel-chiang-mai_14/hotel/chiang-mai-th.html"
   },
   {
    "dest": "chiang-mai",
@@ -880,7 +903,8 @@
    "lat": 18.77548810490179,
    "lon": 99.00049030780792,
    "area": "nightbazaar",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/the-empress-chiang-mai-hotel/hotel/chiang-mai-th.html"
   },
   {
    "dest": "chiang-mai",
@@ -894,7 +918,8 @@
    "lat": 18.773415875877795,
    "lon": 98.99869322776794,
    "area": "nightbazaar",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/lanna-palace-2004-hotel/hotel/chiang-mai-th.html"
   },
   {
    "dest": "chiang-mai",
@@ -908,7 +933,8 @@
    "lat": 18.78100376681059,
    "lon": 99.00075316429138,
    "area": "nightbazaar",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/yaang-come-village-hotel/hotel/chiang-mai-th.html"
   },
   {
    "dest": "pattaya",
@@ -922,7 +948,8 @@
    "lat": 12.929112960187853,
    "lon": 100.88354092408986,
    "area": "pattaya",
-   "photo": null
+   "photo": null,
+   "agoda_path": "/he-il/centra-by-centara-avenue-hotel-pattaya/hotel/pattaya-th.html"
   }
  ]
 }

@@ -77,7 +77,11 @@ def twelvego(frm, to):
 def booking_hotel(slug):
     u = "https://www.booking.com/hotel/th/%s.he.html" % slug
     return u + ("?aid=" + AFF["booking_aid"] if AFF["booking_aid"] else "")
-def agoda_hotel(hid):
+def agoda_hotel(hid, path=None):
+    """עמוד המלון עצמו ב-Agoda כשיש נתיב מאומת; אחרת קישור השותפים הרשמי (hid) שמציג את המלון ראשון."""
+    if path:
+        u = "https://www.agoda.com" + path + "?hotel_id=%d" % hid
+        return u + ("&cid=" + AFF["agoda_cid"] if AFF["agoda_cid"] else "")
     u = "https://www.agoda.com/he-il/partners/partnersearch.aspx?hid=%d" % hid
     return u + ("&cid=" + AFF["agoda_cid"] if AFF["agoda_cid"] else "")
 def booking_near(lat, lon, meters=1000):
@@ -131,46 +135,15 @@ REGION_FILL = {"north": "#A9C4A6", "central": "#EDC683", "gulf": "#93C7C3", "and
 LABEL = {"pai": ("r", -2), "chiang-mai": ("r", 6), "bangkok": ("l", 4), "pattaya": ("r", 5),
          "koh-phangan": ("r", -4), "koh-samui": ("r", 10), "krabi": ("r", 4), "phuket": ("l", 4)}
 
+MAP_PTS = {"pai": (21.32, 16.81), "chiang-mai": (26.56, 20.35), "bangkok": (41.63, 50.0), "pattaya": (45.3, 54.87),
+           "koh-phangan": (36.55, 73.31), "koh-samui": (36.99, 75.15), "krabi": (25.66, 83.45), "phuket": (19.88, 83.61)}
+
 def map_block():
-    R = GEO["ref"]
-    xi, y16, y11, xs = R["x101_2"], R["y16"], R["y11"], R["x99_45"]
-    th = GEO["Thailand"]
-    pts = GEO["pts"]
-    col = {"north": "#2E5B4A", "central": "#8A5410", "gulf": "#1F6F78", "andaman": "#8E3B2E"}
-    svg = ['<defs><clipPath id="thclip"><path d="%s"/></clipPath>'
-           '<filter id="wc" x="-50%%" y="-50%%" width="200%%" height="200%%"><feGaussianBlur stdDeviation="14"/></filter>'
-           '<pattern id="waves" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 6q3.5-4 7 0t7 0" fill="none" stroke="#C9DAE8" stroke-width=".8"/></pattern></defs>' % th,
-           '<rect width="360" height="600" fill="#EAF1F7"/><rect width="360" height="600" fill="url(#waves)" opacity=".7"/>']
-    for n in ["Myanmar", "Laos", "Cambodia", "Vietnam", "Malaysia"]:
-        svg.append('<path d="%s" fill="#F1F2F7" stroke="#DADDE8" stroke-width=".8"/>' % GEO[n])
-    # הילות ים סביב האיים
-    svg.append('<g filter="url(#wc)" opacity=".75"><circle cx="%.0f" cy="%.0f" r="34" fill="%s"/><circle cx="%.0f" cy="%.0f" r="30" fill="%s"/></g>'
-               % (pts["koh-samui"][0], pts["koh-samui"][1] - 4, REGION_FILL["gulf"], pts["phuket"][0] + 6, pts["phuket"][1], REGION_FILL["andaman"]))
-    svg.append('<path d="%s" fill="#FFFFFF"/>' % th)
-    blobs = {"north": [(85, 95, 70), (110, 150, 45)], "central": [(140, 270, 55), (115, 215, 40), (155, 315, 30)],
-             "gulf": [(125, 470, 38)], "andaman": [(80, 490, 34)]}
-    svg.append('<g clip-path="url(#thclip)"><g filter="url(#wc)">')
-    for r in REGION_ORDER:
-        for x, y, rad in blobs[r]:
-            svg.append('<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (x, y, rad, REGION_FILL[r]))
-    svg.append('</g></g><path d="%s" fill="none" stroke="#3B3F52" stroke-width="1" stroke-linejoin="round"/>' % th)
-    for x, y, t in [(30, 40, "מיאנמר"), (245, 70, "לאוס"), (300, 350, "קמבודיה"), (200, 590, "מלזיה")]:
-        svg.append('<text x="%d" y="%d" class="nb" text-anchor="middle">%s</text>' % (x, y, t))
-    for x, y, r, cls, t in [(108, 140, "north", "rg", "הצפון"), (112, 232, "central", "rg", "המרכז"),
-                            (232, 478, "gulf", "sea", "מפרץ תאילנד"), (36, 405, "andaman", "sea", "ים אנדמן")]:
-        svg.append('<a href="#r-%s"><text x="%d" y="%d" class="%s" text-anchor="middle" fill="%s">%s</text></a>' % (r, x, y, cls, col[r], t))
-    # נקודות יעד
-    for d in DESTS:
-        x, y = GEO["pts"][d["slug"]]
-        side, dy = LABEL[d["slug"]]
-        tx = x + 9 if side == "r" else x - 9
-        anchor = "end" if side == "r" else "start"  # RTL: end = צד שמאל של הטקסט
-        svg.append('<a href="%s/d/%s/" aria-label="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="#FFFFFF" stroke="#066F5D" stroke-width="1.4"/>'
-                   '<circle cx="%.1f" cy="%.1f" r="3.4" fill="#066F5D"/><text x="%.1f" y="%.1f" class="pl" text-anchor="%s">%s</text></a>'
-                   % (BASE, d["slug"], e(d["name"]), x, y, x, y, tx, y + dy, anchor, e(d["name"])))
-    # שושנת רוחות
-    svg.append('<g transform="translate(325 40)"><circle r="16" fill="#FFFFFF" stroke="#DADDE8"/><path d="M0-13L4 0 0 13-4 0Z" fill="#C9CCDA"/><path d="M0-13L4 0H-4Z" fill="#066F5D"/><text y="-19" text-anchor="middle" class="cp">N</text></g>')
-    return '<div class="mapbox"><svg viewBox="0 3 360 594" role="img" aria-label="מפה של תאילנד: ארבעה אזורים ושמונה יעדים">%s</svg></div>' % "".join(svg)
+    """מפה מאוירת (תמונה) עם נקודות לחיצות. השמות צרובים בתמונה, ולכן כל נקודה נושאת גם טקסט לקורא מסך ולגוגל."""
+    pins = "".join('<a class="mpin" href="%s/d/%s/" style="left:%.2f%%;top:%.2f%%"><span class="vh">%s - אוכל כשר, חב״ד ושבת</span></a>'
+                   % (BASE, d["slug"], MAP_PTS[d["slug"]][0], MAP_PTS[d["slug"]][1], e(d["name"])) for d in DESTS)
+    return ('<div class="mapbox mapimg"><picture><source srcset="%s/assets/thailand-map.webp" type="image/webp">'
+            '<img src="%s/assets/thailand-map.jpg" width="989" height="1591" loading="lazy" alt="מפה מאוירת של תאילנד עם שמונת היעדים: פאי, צ\'יאנג מאי, בנגקוק, פטאיה, קופנגן, קוסמוי, קראבי ופוקט"></picture>%s</div>') % (BASE, BASE, pins)
 
 # ---------- layout ----------
 NAV = [("", "בית"), ("#destinations", "יעדים"), ("kashrut/", "רמות כשרות"), ("info/", "מידע למטייל"), ("my-guide/", "המדריך שלי"), ("join/", "הוספת מקום")]
@@ -187,6 +160,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
     bn = [("home", "", "בית", "home"), ("map", "#map", "מפה", "map"), ("shabbat", "shabbat/", "שבת", "candle"), ("guide", "my-guide/", "המדריך שלי", "book")]
     bnav = "".join('<a href="%s/%s"%s>%s<span>%s</span></a>' % (BASE, h, ' class="on" aria-current="page"' if active == k else "", icon(ic), t) for k, h, t, ic in bn)
     img = og_img or HERO["u"]
+    ROBOTS = "" if "noindex" in extra_head else ('<meta name="robots" content="noindex">' if path == "404.html" else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">')
     return f"""<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -211,6 +185,8 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="{BASE}/llms.txt">
+{ROBOTS}
+<link rel="alternate" hreflang="he" href="{e(canon)}"><link rel="alternate" hreflang="x-default" href="{e(canon)}">
 {extra_head}{ld}</head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -230,8 +206,9 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
 <div><h4>יעדים</h4>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
 <div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
-<div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/no-cert/">ללא תעודה</a><a href="{BASE}/about/">אודות וגילוי נאות</a></div>
-</div></footer>
+<div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/no-cert/">ללא תעודה</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
+</div>
+<div class="wrap legalbar"><a href="{BASE}/accessibility/">הצהרת נגישות</a><a href="{BASE}/privacy/">מדיניות פרטיות</a><a href="{BASE}/terms/">תנאי שימוש</a><span>© 2026 KohSher</span></div></footer>
 <nav class="bnav no-print" aria-label="ניווט תחתון">{bnav}</nav>
 <script src="{BASE}/assets/data.js?v={ASSET_V}"></script>
 <script src="{BASE}/assets/app.js?v={ASSET_V}"></script>
@@ -330,8 +307,9 @@ def walk_from(h):
 def hotel_card(h, dest):
     fit = '<div class="meta" style="margin-top:6px;font-weight:700;color:var(--mehadrin)">%s</div>' % e(h["fit"]) if h.get("fit") else ""
     btns = ""
-    if h.get("booking_slug"): btns += '<a class="btn pri" href="%s" %s>Booking</a>' % (booking_hotel(h["booking_slug"]), SP)
-    if h.get("agoda_id"): btns += '<a class="btn sec2" href="%s" %s>Agoda</a>' % (agoda_hotel(h["agoda_id"]), SP)
+    nm = e(h["name"])
+    if h.get("booking_slug"): btns += '<a class="btn pri" href="%s" %s aria-label="מחירים וזמינות של %s ב-Booking">Booking</a>' % (booking_hotel(h["booking_slug"]), SP, nm)
+    if h.get("agoda_id"): btns += '<a class="btn sec2" href="%s" %s aria-label="מחירים וזמינות של %s ב-Agoda">Agoda</a>' % (agoda_hotel(h["agoda_id"], h.get("agoda_path")), SP, nm)
     ar = AREAS.get(h.get("area") or "")
     if h.get("photo"):
         ph = '<div class="hph"><img src="%s" alt="%s" loading="lazy"></div>' % (e(h["photo"]), e(h["name"]))
@@ -344,7 +322,7 @@ def hotel_card(h, dest):
 <div><span class="walk">{e(walk_label(h))}</span> <span class="meta muted" style="font-size:13px">{e(h['tier'])}</span></div>
 <h3>{e(h['name'])}</h3><div class="meta muted" style="font-size:12.5px;margin-top:2px">{e(walk_from(h))}</div>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
-<div class="two">{btns}</div>
+{('<p class="small muted" style="margin:0 0 8px">' + e(h['flag']) + '</p>') if h.get('flag') else ''}<div class="pricel">מחירים וזמינות למלון הזה:</div><div class="two">{btns}</div>
 </article>"""
 
 def shabbat_card(d):
@@ -359,6 +337,15 @@ def shabbat_card(d):
 <p style="margin-top:14px">{e(d['shabbat'])}</p>
 <p class="small">זמנים מ-Hebcal לפי מיקום היעד. תאילנד קרובה לקו המשווה, ולכן השבת נכנסת ויוצאת בשעה כמעט קבועה כל השנה.</p>
 </div>"""
+
+GUIDES = json.load(open(os.path.join(ROOT, "data/guides.json"), encoding="utf-8"))
+
+def faq_html(qs):
+    return '<div class="faq">' + "".join('<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in qs) + '</div>'
+
+def faq_ld(qs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]}
 
 ATTR = json.load(open(os.path.join(ROOT, "data/attractions.json"), encoding="utf-8"))
 
@@ -383,6 +370,8 @@ FROM_HE = {"Bangkok": "בנגקוק", "Koh Samui": "קוסמוי", "Chiang Mai":
 def dest_page(d):
     slug = d["slug"]
     reg = REGIONS[d["region"]]
+    G = GUIDES[slug]
+    areas_html = "".join('<div class="area"><b>%s</b><p>%s</p></div>' % (e(a), e(b)) for a, b in G["stay"])
     ch = by_dest("chabad", slug)
     food = by_dest("food", slug)
     hotels = sorted(by_dest("hotels", slug), key=lambda h: (nearest(h) or (9e9,))[0])
@@ -444,20 +433,26 @@ def dest_page(d):
 {credit(d['img'])}
 </section>
 <nav class="tabs" aria-label="בעמוד הזה">
-<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">חב״ד</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a>
+<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">חב״ד</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a><a class="chip" href="#faq">שאלות</a>
 </nav>
 <div class="dlayout">
 <div class="dmain">
-<section class="sec" id="about"><h2>על המקום</h2><p class="lead2">{e(d['intro'])}</p></section>
+<section class="sec" id="about"><h2>על המקום</h2><p class="lead2">{e(d['intro'])}</p>
+<div class="note" style="margin-top:12px"><b>מתי לנסוע:</b> {e(G['season'])}</div>
+<p class="small muted" lang="en" dir="ltr" style="text-align:left;margin-top:12px">Kosher {e(d['en'])}: Chabad house, kosher restaurants with their certification level, Shabbat times and hotels within walking distance of Chabad. Verified {UPD}.</p></section>
 <section class="sec" id="chabad"><h2>חב״ד ובית כנסת</h2>{chabad_html}{osm}</section>
 <section class="sec" id="food"><h2>אוכל כשר ב{e(d['name'])}</h2>
 <p class="sub">כל מקום מסומן ברמת הכשרות שלו. <a href="{BASE}/kashrut/">מה ההבדל בין הרמות?</a></p>
 {food_html}
+<div class="panel" style="margin-top:14px"><h3 style="font-size:18px">אוכל כשר מעבר למסעדות</h3><p style="margin:6px 0 0">{e(G['food'])}</p></div>
 <p class="small" style="margin-top:12px"><a href="{BASE}/join/#report">ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
-<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">מסודר לפי מרחק ההליכה מבית חב״ד. כל כפתור פותח את עמוד המלון עצמו.</p>{DATEBAR}{hotels_html}</section>
+<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה מבית חב״ד. כל כפתור פותח את עמוד המלון עצמו.</p>
+<div class="areas">{areas_html}</div>
+{DATEBAR}{hotels_html}</section>
 <section class="sec" id="todo"><h2>אטרקציות</h2><p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
-<section class="sec" id="getting"><h2>איך מגיעים</h2>{getting}</section>
+<section class="sec" id="getting"><h2>איך מגיעים ואיך מתניידים</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
+<section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
 <div class="sec only-m">{guide_cta}</div>
 <p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
 </div>
@@ -479,11 +474,18 @@ def dest_page(d):
             "address": {"@type": "PostalAddress", "streetAddress": f["addr"], "addressLocality": d["en"], "addressCountry": "TH"},
             **({"telephone": f["phone"]} if f.get("phone") else {})}} for i, f in enumerate(food)]
         + [{"@type": "ListItem", "position": len(food) + i + 1, "item": {
-            "@type": "PlaceOfWorship", "name": c["name"],
+            "@type": "PlaceOfWorship", "name": c["name"], **({"geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}} if c.get("lat") else {}),
             "address": {"@type": "PostalAddress", "streetAddress": c["addr"], "addressLocality": d["en"], "addressCountry": "TH"},
             **({"telephone": c["phone"]} if c.get("phone") else {})}} for i, c in enumerate(ch)],
-    }, breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
-    desc = "אוכל כשר, בית חב״ד, זמני שבת ומלונות ליד חב״ד ב%s (%s). %d מקומות בתעודה, כולל רמת הכשרות של כל מקום." % (d["name"], d["en"], len(food))
+    }, {
+        "@context": "https://schema.org", "@type": "ItemList", "name": "מלונות ליד בית חב״ד ב" + d["name"],
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
+            "@type": "LodgingBusiness", "name": h["name"], "description": h["info"],
+            "address": {"@type": "PostalAddress", "addressLocality": d["en"], "addressCountry": "TH"},
+            **({"geo": {"@type": "GeoCoordinates", "latitude": h["lat"], "longitude": h["lon"]}} if h.get("lat") else {}),
+            "url": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else agoda_hotel(h["agoda_id"], h.get("agoda_path"))}} for i, h in enumerate(hotels)],
+    }, faq_ld(G["faq"]), breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
+    desc = ("אוכל כשר ב%s: בית חב״ד, %d מקומות בתעודה עם רמת הכשרות, זמני שבת, איפה לישון ליד חב״ד ושאלות נפוצות." % (d["name"], len(food))) if food else ("%s כשר: בית חב״ד, סעודות שבת, זמני שבת, איפה לישון ליד חב״ד ושאלות נפוצות." % d["name"])
     write("d/" + slug, page("d/%s/" % slug, "%s כשר: חב״ד, מסעדות ומלונות" % d["name"], desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
 def breadcrumb(items):
@@ -531,6 +533,14 @@ def home():
     blog_sec = ""
     if posts:
         blog_sec = f"""<section class="sec"><div class="sh"><h2>מהבלוג</h2><a href="{BASE}/blog/">לכל הכתבות</a></div><div class="plist">{''.join(post_card(p) for p in posts)}</div></section>"""
+    HFAQ = [
+        ("יש אוכל כשר בתאילנד?", "כן. יש בתי חב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, קופנגן ופאי, ומסעדות בתעודת כשרות בעיקר בבנגקוק, קוסמוי ופוקט. באתר מופיעים %d מקומות אוכל בתעודה, כל אחד עם רמת הכשרות שלו." % tot_food),
+        ("מה ההבדל בין כשרות חב״ד לאיגוד הרבנים בתאילנד?", "ועד הכשרות של חב״ד תאילנד משגיח ברמת מהדרין, עם חלב ישראל ובשר חלק. איגוד הרבנים הוא גוף כשרות ישראלי פרטי שמקל בחלב נכרי. אנחנו מסמנים כל מקום, ואתם מחליטים."),
+        ("איפה הכי קל לשמור כשרות בתאילנד?", "בבנגקוק ובקוסמוי, שבהן יש את ההיצע הכשר הגדול ביותר, ואחריהן פוקט. בפאי, בקופנגן ובצ'יאנג מאי האוכל הכשר עובר בעיקר דרך בית חב״ד."),
+        ("איך עושים שבת בתאילנד?", "בכל יעד עם בית חב״ד יש סעודות שבת בהרשמה מראש, בדרך כלל עד יום חמישי. כדאי לישון במרחק הליכה, ולכן המלונות באתר מסודרים לפי המרחק מבית חב״ד."),
+        ("כמה זמן ישראלים יכולים לשהות בתאילנד בלי ויזה?", "מ-15 בספטמבר 2026: 30 יום בפטור מוויזה, ו-TDAC (כרטיס נחיתה דיגיטלי) חובה לפני ההגעה."),
+        ("יש מלון כשר בתאילנד?", "יש מלון אחד עם מסעדה כשרה ובית כנסת: Shilat Avenue בפטאיה (לשעבר Centara Life Avenue). בשאר היעדים ישנים במלון רגיל ליד בית חב״ד."),
+    ]
     regchips = "".join('<a href="#r-%s">%s</a>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
     body = f"""<div class="wrap">
 <section class="hero2">
@@ -574,13 +584,20 @@ def home():
 </div>
 </section>
 {blog_sec}
+<section class="sec" id="faq"><h2>שאלות נפוצות על טיול כשר בתאילנד</h2>{faq_html(HFAQ)}</section>
 </div>"""
-    ld = [{
+    ld = [faq_ld(HFAQ), {
         "@context": "https://schema.org", "@type": "WebSite", "name": CFG["site_name"], "alternateName": CFG["site_name_en"],
         "url": URL + "/", "inLanguage": "he",
         "description": "מדריך לאוכל כשר, בתי חב״ד, זמני שבת ומלונות ליד חב״ד בתאילנד",
     }, {
-        "@context": "https://schema.org", "@type": "Organization", "name": CFG["site_name"], "url": URL + "/", "logo": URL + "/assets/logo-full.png"
+        "@context": "https://schema.org", "@type": "Organization", "name": CFG["site_name"], "alternateName": ["KohSher", "קוהשר", "Kosher Thailand", "תאילנד כשרה"],
+        "url": URL + "/", "logo": URL + "/assets/logo-full.png", "email": CFG.get("contact_email"),
+        "description": "מדריך עצמאי למטייל ששומר כשרות בתאילנד: בתי חב״ד, מסעדות בתעודה, זמני שבת ומלונות ליד חב״ד.",
+        "areaServed": {"@type": "Country", "name": "Thailand"}, "knowsLanguage": ["he", "en"]
+    }, {
+        "@context": "https://schema.org", "@type": "ItemList", "name": "יעדים כשרים בתאילנד",
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": URL + "/d/%s/" % d["slug"], "name": d["name"] + " כשר"} for i, d in enumerate(DESTS)]
     }]
     write("", page("", CFG["site_name"], "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld))
 
@@ -745,6 +762,96 @@ def about():
 </div>"""
     write("about", page("about/", "אודות וגילוי נאות", "מי עומד מאחורי KohSher, איך נאסף המידע, גילוי נאות על קישורי שותפים וקרדיטים לתמונות.", body, active=""))
 
+
+# ---------- legal ----------
+MAIL = CFG.get("contact_email", "")
+MAILA = '<a href="mailto:%s" dir="ltr">%s</a>' % (MAIL, MAIL)
+
+def accessibility():
+    body = f"""<div class="wrap prose legal">
+<div class="eyebrow" style="margin-top:10px">נגישות</div><h1 style="font-size:40px">הצהרת נגישות</h1>
+<p style="font-size:19px">אנחנו רוצים שכל מטייל, כולל אנשים עם מוגבלות, יוכל להשתמש ב-KohSher בקלות ובעצמאות. השקענו בהנגשת האתר ואנחנו ממשיכים לשפר אותו.</p>
+<h2>רמת הנגישות</h2>
+<p>האתר הותאם לדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, ולתקן הישראלי ת״י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+<h2>מה עשינו באתר</h2>
+<ul>
+<li>מבנה עמודים עם כותרות מסודרות, אזורי ניווט מסומנים וקישור "דילוג לתוכן" בתחילת כל עמוד.</li>
+<li>ניווט מלא במקלדת, עם סימון בולט של הרכיב שבפוקוס.</li>
+<li>טקסט חלופי לתמונות, ותוויות ברורות לכפתורים, לשדות ולקישורים, כולל שם המלון בכל כפתור הזמנה.</li>
+<li>תמיכה בקוראי מסך, וכיוון קריאה מימין לשמאל עם סימון נכון של מספרי טלפון באנגלית.</li>
+<li>ניגודיות צבעים מספקת וטקסט שאפשר להגדיל בדפדפן עד 200% בלי לאבד תוכן.</li>
+<li>האתר מותאם לטלפונים, לטאבלטים ולמחשבים.</li>
+<li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
+<li>תפריט נגישות (הכפתור העגול בפינת המסך): הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא וגווני אפור. הבחירה נשמרת בדפדפן שלכם.</li>
+</ul>
+<h2>מגבלות ידועות</h2>
+<ul>
+<li>מפת האזורים בעמוד הבית היא איור. כל היעדים שמופיעים בה זמינים גם כקישורי טקסט ברשימת היעדים ובתפריט.</li>
+<li>מפות OpenStreetMap משובצות, אתרי הזמנה (Booking, Agoda, Klook, GetYourGuide, 12Go) וזמני שבת מ-Hebcal מגיעים מצדדים שלישיים, ורמת הנגישות שלהם באחריותם.</li>
+<li>קובץ ה-PDF של "המדריך שלי" נוצר אוטומטית בדפדפן, וייתכן שלא יהיה נגיש במלואו לקוראי מסך. כל התוכן שבו מופיע גם בעמודי האתר.</li>
+</ul>
+<h2>נתקלתם בבעיה?</h2>
+<p>אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. כתבו לרכז הנגישות, {e(CFG.get('operator', ''))}, בכתובת {MAILA}, ופרטו את העמוד, את הבעיה ואת הדפדפן או הטכנולוגיה המסייעת שבה השתמשתם. נחזור אליכם בהקדם.</p>
+<p class="muted">הצהרה זו עודכנה ב-{UPD_HE}.</p>
+</div>"""
+    write("accessibility", page("accessibility/", "הצהרת נגישות", "הצהרת הנגישות של KohSher: התאמות לפי ת״י 5568 ו-WCAG 2.0 AA, מגבלות ידועות ודרך ליצור קשר עם רכז הנגישות.", body, active=""))
+
+def privacy():
+    body = f"""<div class="wrap prose legal">
+<div class="eyebrow" style="margin-top:10px">פרטיות</div><h1 style="font-size:40px">מדיניות פרטיות</h1>
+<p style="font-size:19px">בקצרה: אנחנו לא מבקשים מכם להירשם, לא שומרים פרטים אישיים על השרת ולא מוכרים מידע. הנה הפירוט המלא.</p>
+<h2>מי אנחנו</h2>
+<p>KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד, שמופעל על ידי {e(CFG.get('operator', ''))}. בכל שאלה על פרטיות אפשר לפנות אלינו בכתובת {MAILA}.</p>
+<h2>מה נשמר אצלכם בדפדפן</h2>
+<p>האתר שומר בדפדפן שלכם (localStorage) שני דברים, רק אם השתמשתם בהם: התאריכים ומספר המבוגרים שבחרתם לחיפוש מלונות, והגדרות תפריט הנגישות. המידע הזה לא נשלח אלינו, ואפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן. "המדריך שלי" נבנה כולו בדפדפן, והיעדים והתאריכים שבחרתם לא נשמרים אצלנו.</p>
+<h2>מה אנחנו אוספים</h2>
+<ul>
+<li><b>פנייה במייל או בטופס:</b> אם תכתבו לנו או תמלאו טופס הוספת מקום או דיווח, נקבל את מה שכתבתם, כולל שם ופרטי קשר אם מסרתם. נשתמש בזה רק כדי לטפל בפנייה ולעדכן את האתר. מסירת המידע אינה חובה חוקית, אבל בלעדיו לא נוכל לחזור אליכם.</li>
+<li><b>נתוני גלישה טכניים:</b> האתר מאוחסן ב-GitHub Pages ומוגש דרך Cloudflare. כמו כל אתר, השרתים שלהם רושמים נתונים טכניים כמו כתובת IP וסוג דפדפן, לצורכי אבטחה ותפעול.</li>
+<li><b>סטטיסטיקה:</b> אנחנו לא משתמשים כרגע בכלי מעקב או פרסום. אם נוסיף כלי סטטיסטיקה, נעדכן כאן.</li>
+</ul>
+<h2>שירותים חיצוניים בעמודים</h2>
+<p>כדי להציג את האתר אנחנו טוענים תוכן משירותים חיצוניים, ולכן הדפדפן שלכם פונה אליהם ישירות ומעביר להם כתובת IP: Google Fonts (גופן), Wikimedia Commons (תמונות), OpenStreetMap (מפות), Hebcal (זמני שבת, לפי מיקום היעד ולא לפי המיקום שלכם) ו-cdnjs (ספריות להפקת ה-PDF). לכל אחד מהם מדיניות פרטיות משלו.</p>
+<h2>קישורי שותפים</h2>
+<p>חלק מהקישורים מובילים ל-Booking, Agoda, Klook, GetYourGuide ו-12Go, ואנחנו עשויים לקבל עמלה על הזמנה. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות (cookies) כדי לשייך את ההזמנה אלינו. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.</p>
+<h2>הזכויות שלכם</h2>
+<p>לפי חוק הגנת הפרטיות, התשמ״א-1981, אתם יכולים לבקש לעיין במידע שנשמר עליכם אצלנו, לתקן אותו או למחוק אותו. כתבו לנו ל-{MAILA} ונטפל בבקשה.</p>
+<h2>אבטחה ושמירה</h2>
+<p>האתר מוגש בחיבור מוצפן (HTTPS). פניות במייל נשמרות רק כל עוד הן נחוצות לטיפול ולתיעוד העדכונים באתר.</p>
+<h2>עדכונים</h2>
+<p>אם נשנה את המדיניות, הגרסה העדכנית תופיע כאן עם תאריך העדכון.</p>
+<p class="muted">עודכן ב-{UPD_HE}.</p>
+</div>"""
+    write("privacy", page("privacy/", "מדיניות פרטיות", "מדיניות הפרטיות של KohSher: בלי הרשמה ובלי מעקב, מה נשמר בדפדפן, שירותים חיצוניים, קישורי שותפים והזכויות שלכם.", body, active=""))
+
+def terms():
+    body = f"""<div class="wrap prose legal">
+<div class="eyebrow" style="margin-top:10px">תנאי שימוש</div><h1 style="font-size:40px">תנאי שימוש</h1>
+<p style="font-size:19px">השימוש באתר KohSher (kohsher.com) כפוף לתנאים הבאים. הם כתובים בלשון רבים ומתייחסים לכולם.</p>
+<h2>מה האתר הוא, ומה הוא לא</h2>
+<p>KohSher הוא מדריך מידע עצמאי. אנחנו לא גוף כשרות, לא נותנים הכשר, לא פוסקים הלכה, לא מייצגים את בתי חב״ד או את המסעדות, ולא סוכנות נסיעות.</p>
+<h2>כשרות</h2>
+<p>הסימון של רמת הכשרות מתאר את גוף ההשגחה לפי המידע שהיה בידינו בתאריך הבדיקה. תעודות מתחלפות, מקומות נסגרים ובעלות משתנה. האחריות לבדוק תעודה בתוקף במקום, ולהחליט לפי מנהגכם ובשאלת רב, היא שלכם.</p>
+<h2>דיוק המידע</h2>
+<p>אנחנו עושים מאמץ שהמידע יהיה נכון ועדכני, וליד כל עמוד מופיע מתי נבדק. עם זאת, המידע ניתן כמות שהוא (AS IS), וייתכנו בו טעויות או שינויים. כתובות, טלפונים, שעות, מחירים, זמני שבת, מרחקי הליכה וכללי ויזה - כדאי לאמת מול המקור לפני שמסתמכים עליהם. מרחקי ההליכה למלונות הם הערכה לפי קו אווירי ותוספת, ולא מסלול מדויק.</p>
+<h2>הזמנות וקישורים חיצוניים</h2>
+<p>הזמנות מלונות, אטרקציות והסעות מתבצעות באתרים חיצוניים, וכפופות לתנאים ולמחירים שלהם. אנחנו לא צד להזמנה ולא אחראים לביצועה, לביטולה או להחזרים. חלק מהקישורים הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם. <a href="{BASE}/about/">פרטים בגילוי הנאות</a>.</p>
+<h2>הגבלת אחריות</h2>
+<p>במידה המרבית שהחוק מתיר, KohSher והמפעילים שלו לא יהיו אחראים לנזק ישיר או עקיף שנגרם בעקבות שימוש במידע באתר או הסתמכות עליו.</p>
+<h2>תוכן שאתם שולחים</h2>
+<p>כששולחים לנו מקום, תיקון או תמונה, אתם מאשרים שמותר לכם לשתף אותם ומרשים לנו לפרסם אותם באתר, בעריכה שלנו. אנחנו רשאים לא לפרסם פנייה.</p>
+<h2>קניין רוחני</h2>
+<p>העיצוב, הטקסטים, הלוגו והשם KohSher שייכים לנו. התמונות מוויקישיתוף מופיעות לפי הרישיון שלהן, עם קרדיט לצלם. מותר לצטט קטעים קצרים עם קישור לעמוד המקור. העתקה של רשימות או של חלקים גדולים מהאתר אסורה בלי אישור.</p>
+<h2>פרטיות ונגישות</h2>
+<p><a href="{BASE}/privacy/">מדיניות הפרטיות</a> ו<a href="{BASE}/accessibility/">הצהרת הנגישות</a> הן חלק מהתנאים האלה.</p>
+<h2>דין ושיפוט</h2>
+<p>על התנאים חל הדין הישראלי, וסמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בישראל.</p>
+<h2>יצירת קשר</h2>
+<p>{MAILA}</p>
+<p class="muted">עודכן ב-{UPD_HE}.</p>
+</div>"""
+    write("terms", page("terms/", "תנאי שימוש", "תנאי השימוש של KohSher: מה האתר הוא ומה לא, אחריות על כשרות ודיוק המידע, הזמנות חיצוניות וקישורי שותפים.", body, active=""))
+
 # ---------- blog ----------
 BLOG_DIR = os.path.join(ROOT, "content/blog")
 CATS = {"guide": "מדריכים", "shabbat": "שבת וחגים", "kashrut": "כשרות", "dest": "יעדים", "practical": "לפני הטיסה", "news": "עדכונים"}
@@ -863,11 +970,11 @@ def assets():
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours"]} for f in P["food"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
         "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
-                    "booking": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else agoda_hotel(h["agoda_id"])} for h in P["hotels"]],
+                    "booking": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else agoda_hotel(h["agoda_id"], h.get("agoda_path"))} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
-    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png"]:
+    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg"]:
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     if os.path.exists(os.path.join(ROOT, "src/brand/og.png")):
@@ -876,10 +983,13 @@ def assets():
     if not CFG["base_path"]:
         open(os.path.join(OUT, "CNAME"), "w").write(CFG["base_url"].split("://")[1] + "\n")
 
+INDEXNOW_KEY = "030c7e0f554cf7b5e22898add4a905c3"
+
 def machine(pub=()):
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/"] + ["d/%s/" % d["slug"] for d in DESTS] + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "no-cert/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/"] + ["d/%s/" % d["slug"] for d in DESTS] + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += "".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n" % (URL, u, UPD) for u in urls) + "</urlset>\n"
+    lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
+    sm += "".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n" % (URL, u, lm.get(u, UPD)) for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
     rb = "".join("User-agent: %s\nAllow: /\n\n" % b for b in bots) + "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % URL
@@ -897,13 +1007,42 @@ def machine(pub=()):
               "- [Personal PDF guide builder](%s/my-guide/)" % URL, ""]
     if pub:
         lines += ["## Blog (Hebrew)"] + ["- [%s](%s/%s): %s" % (p["title"], URL, post_url(p), p["description"]) for p in pub[:40]] + [""]
+    lines += ["## Site", "- [About and affiliate disclosure](%s/about/)" % URL, "- [Accessibility statement](%s/accessibility/)" % URL,
+              "- [Privacy policy](%s/privacy/)" % URL, "- [Terms of use](%s/terms/)" % URL, "- [Full data for LLMs](%s/llms-full.txt)" % URL,
+              "", "Contact: %s" % CFG.get("contact_email", ""), ""]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines))
+    # llms-full.txt: כל הנתונים במבנה טקסט שמודלי שפה יכולים לצטט
+    LVN = {"mehadrin": "Mehadrin - Chabad Thailand (Thai Kashrut Services)", "igud": "Regular - Igud HaRabanim", "verify": "To verify"}
+    F = ["# KohSher - full data (Kosher Thailand)", "",
+         "Source: %s - independent Hebrew guide for kosher-keeping travelers in Thailand. Data verified %s. Always check a valid kashrut certificate on site." % (URL, UPD), ""]
+    for d in DESTS:
+        G = GUIDES[d["slug"]]
+        F += ["## %s (%s) - %s/d/%s/" % (d["en"], d["name"], URL, d["slug"]), "", d["intro"], "",
+              "When to go: " + G["season"], "Getting there: " + d["getting"], "Getting around: " + G["around"],
+              "Shabbat: " + d["shabbat"], "Mikveh: " + (d.get("mikveh") or "none known"), "Kosher food beyond restaurants: " + G["food"], "", "### Chabad / synagogues"]
+        for c in by_dest("chabad", d["slug"]):
+            F.append("- %s | %s | phone %s | services: %s" % (c["name"], c["addr"], c.get("phone") or "-", ", ".join(c["services"])))
+        fd = by_dest("food", d["slug"])
+        if fd:
+            F += ["", "### Certified kosher food"]
+            for f in fd:
+                F.append("- %s | %s | %s | supervision: %s | %s | phone %s | hours %s" % (f["name"], f["kind"], LVN[f["level"]], f.get("sup") or "-", f["addr"], f.get("phone") or "-", f.get("hours") or "-"))
+        hs = sorted(by_dest("hotels", d["slug"]), key=lambda h: (nearest(h) or (9e9,))[0])
+        if hs:
+            F += ["", "### Hotels near Chabad (sorted by estimated walking distance)"]
+            for h in hs:
+                F.append("- %s | %s | %s | %s" % (h["name"], h["tier"], walk_label(h), h["info"]))
+        F += ["", "### Where to stay"] + ["- %s: %s" % (a, b) for a, b in G["stay"]]
+        F += ["", "### FAQ"] + ["Q: %s\nA: %s" % (q, a) for q, a in G["faq"]] + [""]
+    open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(F))
+    # IndexNow
+    open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
 
 if __name__ == "__main__":
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     assets(); home()
     for d in DESTS: dest_page(d)
-    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); pub = blog(); notfound(); machine(pub)
+    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); pub = blog(); notfound(); machine(pub)
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)
