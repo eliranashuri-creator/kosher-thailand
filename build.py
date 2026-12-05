@@ -888,7 +888,7 @@ def kashrut():
 <h2>אוכל בלי מסעדה</h2>
 <ul>
 <li><b>פירות:</b> פירות טריים שלמים מותרים. פירות חתוכים בדוכן - לפי הנחיית חב״ד תאילנד, בהתאם לכלי החיתוך.</li>
-<li><b>מוצרים ארוזים:</b> ברשתות הסופר יש מוצרים עם סמל כשרות בינלאומי. חב״ד תאילנד מפרסם רשימת מוצרים מקומיים מאושרים.</li>
+<li><b>מוצרים ארוזים:</b> ברשתות הסופר יש מוצרים עם סמל כשרות בינלאומי. ועד הכשרות של חב״ד תאילנד מפרסם <a href="https://www.thaikashrut.com/category/kosher-product-list.html" target="_blank" rel="noopener">רשימת מוצרים כשרים בתאילנד</a>, מחולקת לקטגוריות.</li>
 <li><b>טיסות פנימיות:</b> אפשר לבקש ארוחה כשרה מראש ברוב החברות, לפחות 48 שעות לפני.</li>
 <li><b>משלוחים:</b> בבנגקוק, קוסמוי ופוקט בתי חב״ד ומסעדות בתעודה שולחים למלון.</li>
 </ul>
@@ -1582,7 +1582,8 @@ def packing_page():
             if "eSIM" in it[0] and YESIM: extra = f' <a class="ic ic-esim no-print" href="{e(YESIM)}" {SP}>' + L3("להזמנה", "Get it", "Commander") + '</a>'
             if "תרופות הקבועות" in it[0]: extra = f' <a class="no-print" href="{BASE}/info/#meds">' + L3("מה מותר להכניס", "What's allowed", "Ce qui est autorisé") + '</a>'
             li += f'<li class="pk{" warn" if it[6] else ""}"><label><input type="checkbox" data-id="{k}{n}"><span><b>{e(nm)}</b>{("<small>" + e(note) + "</small>") if note else ""}</span></label>{extra}</li>'
-        secs += f'<section class="pksec" data-t="{t or ""}"><h2>{e(L3(*g))}</h2><ul class="pklist">{li}</ul></section>'
+        more = ('<p class="note">' + e(L3("מוצרים ארוזים קונים גם במקום:", "You can also buy packaged products locally:", "On trouve aussi des produits emballés sur place :")) + ' <a href="%s" target="_blank" rel="noopener">' % "https://www.thaikashrut.com/category/kosher-product-list.html" + e(L3("רשימת המוצרים הכשרים בתאילנד של ועד הכשרות", "Thai Kashrut Services kosher product list", "Liste des produits casher de Thai Kashrut Services")) + '</a></p>') if k == "kosher" else ""
+        secs += f'<section class="pksec" data-t="{t or ""}"><h2>{e(L3(*g))}</h2><ul class="pklist">{li}</ul>{more}</section>'
     qs = [(L3("מה לארוז לטיול בתאילנד?", "What should I pack for Thailand?", "Que mettre dans sa valise pour la Thaïlande ?"),
            L3("בגדים קלים, לבוש צנוע למקדשים, סוודר דק למזגנים, קרם הגנה ודוחה יתושים, מתאם חשמל ותרופות קבועות עם מרשם. בצפון בחורף צריך גם פליז ללילות.", "Light clothes, modest wear for temples, a thin sweater for air conditioning, sunscreen and mosquito repellent, a plug adapter and regular medication with a prescription. In the north in winter, add a fleece for the nights.", "Des vêtements légers, une tenue couvrante pour les temples, un pull léger pour la climatisation, crème solaire et anti-moustiques, un adaptateur et vos médicaments avec ordonnance. Dans le nord en hiver, une polaire pour les nuits.")),
           (L3("איזה אוכל כשר לקחת לתאילנד?", "What kosher food should I take to Thailand?", "Quelle nourriture casher emporter en Thaïlande ?"),
