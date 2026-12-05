@@ -698,7 +698,7 @@ def dest_page(d):
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
 <section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>{e(q_hot)}</h2>{qa(e(a_hot), btn_near) if a_hot else ''}<p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
-{DATEBAR}{hotels_html}</section>
+{DATEBAR}{hotels_html}{support()}</section>
 <section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 {cont_html}
@@ -1535,6 +1535,10 @@ def make_en(L="en"):
     print(L, "pages:", n)
 
 # ---------- עמוד הבית כעמוד-על ----------
+def support():
+    return '<p class="support">' + e(L3("KohSher הוא אתר עצמאי וחינמי למטיילים ששומרים כשרות. כשמזמינים מלון, טיסה או אטרקציה דרך הקישורים באתר, אנחנו מקבלים עמלה קטנה מהספק, והמחיר שלכם נשאר אותו מחיר. כך אנחנו ממשיכים לבדוק ולעדכן את המידע.",
+        "KohSher is an independent, free site for kosher-keeping travelers. When you book a hotel, flight or attraction through our links, we receive a small commission from the provider, and your price stays the same. That's how we keep checking and updating the information.",
+        "KohSher est un site indépendant et gratuit pour les voyageurs qui mangent casher. Quand vous réservez un hôtel, un vol ou une activité via nos liens, nous recevons une petite commission du fournisseur, et votre prix reste le même. C'est ainsi que nous continuons à vérifier et mettre à jour les informations.")) + '</p>'
 def home_bar():
     kh = next(c for c in P["chabad"] if c["slug"] == "bangkok-khao-san")
     b = '<div class="bkbar homebar">'
@@ -1542,7 +1546,7 @@ def home_bar():
     b += f'<a class="btn sec2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + L3("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok") + '</a>'
     b += f'<a class="btn sec2 ic ic-transfer" href="{e(kiwitaxi("bangkok"))}" {SP}>' + L3("הסעה מהשדה", "Airport transfer", "Transfert aéroport") + '</a>'
     if YESIM: b += f'<a class="btn sec2 ic ic-esim" href="{e(YESIM)}" {SP}>' + L3("eSIM לתאילנד", "eSIM for Thailand", "eSIM pour la Thaïlande") + '</a>'
-    return b + '</div>'
+    return b + '</div>' + support()
 def namelist(items):
     ns = [f["name"] for f in items]
     return L3(": " + ", ".join(ns), ": " + ", ".join(TRL(n, "en") for n in ns), ": " + ", ".join(TRL(n, "fr") for n in ns))
@@ -1665,7 +1669,7 @@ def holiday_page(key):
 <h2>{e(L3("איפה נרשמים לפי יעד", "Where to sign up, by destination", "Où s'inscrire, par destination"))}</h2>
 <div class="hlist">{rows}</div>
 <h2>{e(L3("מלונות קרובים לבית חב״ד", "Hotels close to the Chabad house", "Hôtels proches du Beth Habad"))}</h2>
-{DATEBAR}{hot}
+{DATEBAR}{hot}{support()}
 <h2>{e(L3("טיפים לחג", "Holiday tips", "Conseils pour la fête"))}</h2>{tips}
 <h2>{e(L3("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(qs)}
 <p><a href="{BASE}/shabbat/">{e(L3("זמני שבת בכל יעד", "Shabbat times in every destination", "Horaires de Chabbat dans chaque destination"))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p>
@@ -1729,7 +1733,7 @@ def chabad_page(c):
 <section class="sec">{chabad_block(c, d)}{osm}</section>
 <section class="sec">{qa_html}</section>
 <section class="sec">{shabbat_card(d)}</section>
-<section class="sec" id="hotels"><h2>{e(qs[3][0])}</h2>{qa(e(qs[3][1]), '<a class="btn pri" href="%s" %s>%s</a>' % (booking_near(c["lat"], c["lon"]), SP, L3("כל המלונות עד ק״מ ב-Booking", "All hotels within 1 km on Booking", "Tous les hôtels à moins d'1 km sur Booking")))}{DATEBAR}{hotels_html}</section>
+<section class="sec" id="hotels"><h2>{e(qs[3][0])}</h2>{qa(e(qs[3][1]), '<a class="btn pri" href="%s" %s>%s</a>' % (booking_near(c["lat"], c["lon"]), SP, L3("כל המלונות עד ק״מ ב-Booking", "All hotels within 1 km on Booking", "Tous les hôtels à moins d'1 km sur Booking")))}{DATEBAR}{hotels_html}{support()}</section>
 <section class="sec"><h2>{e(L3("אוכל כשר ב%s" % X, "Kosher food in %s" % XE, "Nourriture casher à %s" % XE))}</h2><p>{e(food_line)}</p><a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
 <section class="sec">{oth}<p><a href="{BASE}/d/{d['slug']}/">{e(L3("המדריך המלא ל%s הכשרה" % X, "The full guide to kosher %s" % XE, "Le guide complet de %s casher" % XE))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p></section>
 <p class="small muted">{e(L3("נבדק לאחרונה", "Last checked", "Dernière vérification"))}: {UPD_HE}</p>
