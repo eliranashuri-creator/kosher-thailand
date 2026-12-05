@@ -17,7 +17,7 @@
       var u='https://www.hebcal.com/hebcal?v=1&cfg=json&geo=pos&maj=on&c=on&s=on&M=on&lg=he-x-NoNikud&tzid=Asia/Bangkok&latitude='+d.lat+'&longitude='+d.lon+'&start='+start+'&end='+end;
       return fetch(u).then(function(r){return r.json()}).then(function(j){return j.items||[]}).catch(function(){return []});
     })).then(function(cals){
-      var h='<div class="bk-page"><div class="eyebrow">תאילנד כשרה · המדריך האישי</div><h2>הטיול שלי לתאילנד</h2>';
+      var h='<div class="bk-page"><div class="eyebrow">KohSher · המדריך האישי</div><h2>הטיול שלי לתאילנד</h2>';
       h+='<p>'+(start&&end?('מ-'+esc(heDate(start))+' עד '+esc(heDate(end))+' · '):'')+dests.map(function(d){return esc(d.name)}).join(' · ')+'</p>';
       h+='<p class="muted" style="font-size:13px">מידע מעודכן ל-'+esc(D.updated)+'. יש לוודא תעודת כשרות במקום. מספרי חירום: משטרת התיירים 1155.</p></div>';
       dests.forEach(function(d,i){

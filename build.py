@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""בונה את האתר הסטטי 'תאילנד כשרה' לתיקיית docs/ (GitHub Pages)."""
+"""בונה את האתר הסטטי 'KohSher' לתיקיית docs/ (GitHub Pages)."""
 import json, os, re, shutil, html
 from urllib.parse import quote_plus
 
@@ -165,11 +165,11 @@ def map_block():
         side, dy = LABEL[d["slug"]]
         tx = x + 9 if side == "r" else x - 9
         anchor = "end" if side == "r" else "start"  # RTL: end = צד שמאל של הטקסט
-        svg.append('<a href="%s/d/%s/" aria-label="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.4"/>'
-                   '<circle cx="%.1f" cy="%.1f" r="3.4" fill="#5B5BD6"/><text x="%.1f" y="%.1f" class="pl" text-anchor="%s">%s</text></a>'
+        svg.append('<a href="%s/d/%s/" aria-label="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="#FFFFFF" stroke="#066F5D" stroke-width="1.4"/>'
+                   '<circle cx="%.1f" cy="%.1f" r="3.4" fill="#066F5D"/><text x="%.1f" y="%.1f" class="pl" text-anchor="%s">%s</text></a>'
                    % (BASE, d["slug"], e(d["name"]), x, y, x, y, tx, y + dy, anchor, e(d["name"])))
     # שושנת רוחות
-    svg.append('<g transform="translate(325 40)"><circle r="16" fill="#FFFFFF" stroke="#DADDE8"/><path d="M0-13L4 0 0 13-4 0Z" fill="#C9CCDA"/><path d="M0-13L4 0H-4Z" fill="#5B5BD6"/><text y="-19" text-anchor="middle" class="cp">N</text></g>')
+    svg.append('<g transform="translate(325 40)"><circle r="16" fill="#FFFFFF" stroke="#DADDE8"/><path d="M0-13L4 0 0 13-4 0Z" fill="#C9CCDA"/><path d="M0-13L4 0H-4Z" fill="#066F5D"/><text y="-19" text-anchor="middle" class="cp">N</text></g>')
     return '<div class="mapbox"><svg viewBox="0 3 360 594" role="img" aria-label="מפה של תאילנד: ארבעה אזורים ושמונה יעדים">%s</svg></div>' % "".join(svg)
 
 # ---------- layout ----------
@@ -177,7 +177,7 @@ NAV = [("", "בית"), ("#destinations", "יעדים"), ("kashrut/", "רמות �
 
 def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scripts="", og_img=None):
     canon = URL + "/" + path
-    full_title = title if title == CFG["site_name"] else "%s | %s" % (title, CFG["site_name"])
+    full_title = "KohSher | " + CFG["tagline"] if title == CFG["site_name"] else "%s | KohSher" % title
     ld = ""
     for obj in (jsonld or []):
         ld += '<script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False)
@@ -195,7 +195,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canon)}">
-<meta name="theme-color" content="#F4F5FA">
+<meta name="theme-color" content="#F5F7F6">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="{e(CFG['site_name'])}">
@@ -204,7 +204,9 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <meta property="og:url" content="{e(canon)}">
 <meta property="og:image" content="{e(thumb(img, 1280) if og_img else URL + "/assets/og.png")}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{BASE}/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{BASE}/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="{BASE}/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}">
@@ -214,7 +216,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <a class="skip" href="#main">דילוג לתוכן</a>
 <div class="wrap">
 <header class="top">
-<a class="brand" href="{BASE}/" aria-label="{e(CFG['site_name'])} - דף הבית">{LOGO}<span><b>{e(CFG['site_name'])}</b><small>KOSHER THAILAND</small></span></a>
+<a class="brand" href="{BASE}/" aria-label="KohSher - כל מה שכשר בתאילנד - דף הבית"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"></a>
 <nav class="topnav" aria-label="ראשי">{nav}</nav>
 <button class="iconbtn mbtn" aria-expanded="false" aria-controls="menu" aria-label="תפריט">{icon('menu')}</button>
 </header>
@@ -224,7 +226,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 {body}
 </main>
 <footer class="site"><div class="wrap fgrid">
-<div class="fbrand"><a class="brand" href="{BASE}/">{LOGO}<span><b>{e(CFG['site_name'])}</b><small>KOSHER THAILAND</small></span></a>
+<div class="fbrand"><a class="brand" href="{BASE}/"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"></a><p class="tagl">{e(CFG['tagline'])}</p>
 <p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
 <div><h4>יעדים</h4>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
 <div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
@@ -578,7 +580,7 @@ def home():
         "url": URL + "/", "inLanguage": "he",
         "description": "מדריך לאוכל כשר, בתי חב״ד, זמני שבת ומלונות ליד חב״ד בתאילנד",
     }, {
-        "@context": "https://schema.org", "@type": "Organization", "name": CFG["site_name"], "url": URL + "/", "logo": URL + "/assets/logo.svg"
+        "@context": "https://schema.org", "@type": "Organization", "name": CFG["site_name"], "url": URL + "/", "logo": URL + "/assets/logo-full.png"
     }]
     write("", page("", CFG["site_name"], "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld))
 
@@ -720,18 +722,18 @@ def join():
 <p>שם, כתובת, טלפון, שעות, וצילום של תעודת הכשרות בתוקף. כל פנייה נבדקת לפני פרסום.</p>{btn(jf, 'לטופס ההוספה')}</section>
 <section class="panel" id="report" style="margin-top:14px"><h2 style="margin-top:0">ראיתם שמשהו השתנה?</h2>
 <p>מקום נסגר, תעודה התחלפה, טלפון לא עונה. ספרו לנו ונעדכן.</p>{btn(rf, 'לדיווח על שינוי')}</section>
-<h2>תג "מופיע בתאילנד כשרה"</h2>
+<h2>תג "מופיע ב-KohSher"</h2>
 <p>בתי חב״ד ומקומות רשומים מוזמנים להציג באתר שלהם קישור לעמוד שלהם אצלנו:</p>
-<pre style="background:var(--card);border:1px solid var(--line);padding:12px;border-radius:var(--r);overflow-x:auto;direction:ltr;text-align:left;font-size:13px">&lt;a href="{URL}/"&gt;מופיע במדריך תאילנד כשרה&lt;/a&gt;</pre>
+<pre style="background:var(--card);border:1px solid var(--line);padding:12px;border-radius:var(--r);overflow-x:auto;direction:ltr;text-align:left;font-size:13px">&lt;a href="{URL}/"&gt;מופיע ב-KohSher - כל מה שכשר בתאילנד&lt;/a&gt;</pre>
 </div>"""
-    write("join", page("join/", "הוספת מקום כשר בתאילנד", "בתי חב״ד, מסעדות בתעודה ומלונות - הרישום במדריך תאילנד כשרה חינם.", body, active=""))
+    write("join", page("join/", "הוספת מקום כשר בתאילנד", "בתי חב״ד, מסעדות בתעודה ומלונות - הרישום ב-KohSher חינם.", body, active=""))
 
 def about():
     imgs = [HERO] + [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()] + [dict(x["img"], alt=x["name"]) for x in ATTR if x.get("img")]
     cred = "".join('<li><a href="%s" %s>%s</a> · %s · %s</li>' % (e(i["src"]), EXT, e(i["alt"]), e(i["by"]), e(i["lic"])) for i in imgs)
     body = f"""<div class="wrap prose">
 <div class="eyebrow" style="margin-top:10px">אודות</div><h1 style="font-size:40px">מי אנחנו</h1>
-<p style="font-size:19px">תאילנד כשרה הוא מדריך עצמאי למטיילים ששומרים כשרות. אנחנו לא גוף כשרות, לא בית חב״ד ולא סוכנות נסיעות. אספנו למקום אחד את מה שמטייל צריך: איפה אוכלים, איפה מתפללים, איפה עושים שבת ואיפה ישנים קרוב.</p>
+<p style="font-size:19px">KohSher הוא מדריך עצמאי למטיילים ששומרים כשרות. אנחנו לא גוף כשרות, לא בית חב״ד ולא סוכנות נסיעות. אספנו למקום אחד את מה שמטייל צריך: איפה אוכלים, איפה מתפללים, איפה עושים שבת ואיפה ישנים קרוב.</p>
 <h2>איך המידע נאסף</h2>
 <p>ממקורות פומביים: אתרי בתי חב״ד, רשימות גופי הכשרות, אתרי המסעדות והמלונות, וממטיילים ובעלי מקומות. ליד כל עמוד מופיע מתי נבדק לאחרונה. מצאתם טעות? <a href="{BASE}/join/#report">ספרו לנו</a>.</p>
 <h2>גילוי נאות</h2>
@@ -741,7 +743,7 @@ def about():
 <ul style="font-size:14px">{cred}</ul>
 <p>זמני שבת: <a href="https://www.hebcal.com" {EXT}>Hebcal</a> (CC BY 4.0). מפות: © OpenStreetMap contributors.</p>
 </div>"""
-    write("about", page("about/", "אודות וגילוי נאות", "מי עומד מאחורי תאילנד כשרה, איך נאסף המידע, גילוי נאות על קישורי שותפים וקרדיטים לתמונות.", body, active=""))
+    write("about", page("about/", "אודות וגילוי נאות", "מי עומד מאחורי KohSher, איך נאסף המידע, גילוי נאות על קישורי שותפים וקרדיטים לתמונות.", body, active=""))
 
 # ---------- blog ----------
 BLOG_DIR = os.path.join(ROOT, "content/blog")
@@ -819,9 +821,9 @@ def blog():
             "datePublished": p["date"], "dateModified": p.get("verified", p["date"]), "inLanguage": "he",
             "mainEntityOfPage": URL + "/" + post_url(p), "image": p.get("image"),
             "author": {"@type": "Organization", "name": CFG["site_name"], "url": URL + "/"},
-            "publisher": {"@type": "Organization", "name": CFG["site_name"], "logo": {"@type": "ImageObject", "url": URL + "/assets/logo.svg"}},
+            "publisher": {"@type": "Organization", "name": CFG["site_name"], "logo": {"@type": "ImageObject", "url": URL + "/assets/logo-full.png"}},
         }, breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])]
-        extra = '<meta name="robots" content="noindex,nofollow">\n' if draft else '<link rel="alternate" type="application/rss+xml" title="בלוג תאילנד כשרה" href="%s/blog/feed.xml">\n' % URL
+        extra = '<meta name="robots" content="noindex,nofollow">\n' if draft else '<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL
         write(post_url(p).rstrip("/"), page(post_url(p), p["title"], p["description"], body, active="", jsonld=ld, extra_head=extra, og_img=p.get("image")))
 
     cats = sorted({p.get("category") for p in pub if p.get("category")})
@@ -834,13 +836,13 @@ def blog():
 <div class="plist" id="plist">{listing or '<p class="note">הכתבה הראשונה בדרך.</p>'}</div>
 </div>"""
     write("blog", page("blog/", "בלוג: טיול כשר בתאילנד", "כתבות מעשיות על טיול כשר בתאילנד: שבת עם חב״ד, אוכל כשר, יעדים, ויזה ומה שחשוב לדעת לפני הטיסה.", body, active="",
-                       extra_head='<link rel="alternate" type="application/rss+xml" title="בלוג תאילנד כשרה" href="%s/blog/feed.xml">\n' % URL))
+                       extra_head='<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL))
     # RSS
     from email.utils import format_datetime
     from datetime import datetime, timezone
     items = "".join("<item><title>%s</title><link>%s/%s</link><guid>%s/%s</guid><pubDate>%s</pubDate><description>%s</description></item>\n" % (
         e(p["title"]), URL, post_url(p), URL, post_url(p), format_datetime(datetime.fromisoformat(p["date"]).replace(hour=7, tzinfo=timezone.utc)), e(p["description"])) for p in pub[:30])
-    rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>תאילנד כשרה - בלוג</title><link>%s/blog/</link><description>טיול כשר בתאילנד</description><language>he</language>\n%s</channel></rss>\n' % (URL, items)
+    rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>KohSher - הבלוג</title><link>%s/blog/</link><description>טיול כשר בתאילנד</description><language>he</language>\n%s</channel></rss>\n' % (URL, items)
     open(os.path.join(OUT, "blog", "feed.xml"), "w", encoding="utf-8").write(rss)
     return pub
 
@@ -865,8 +867,9 @@ def assets():
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
-    shutil.copy(os.path.join(ROOT, "src/brand/favicon.svg"), os.path.join(OUT, "favicon.svg"))
-    shutil.copy(os.path.join(ROOT, "src/brand/logo.svg"), os.path.join(a, "logo.svg"))
+    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png"]:
+        shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
+    shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     if os.path.exists(os.path.join(ROOT, "src/brand/og.png")):
         shutil.copy(os.path.join(ROOT, "src/brand/og.png"), os.path.join(a, "og.png"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
@@ -879,7 +882,7 @@ def machine(pub=()):
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
     rb = "".join("User-agent: %s\nAllow: /\n\n" % b for b in bots) + "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % URL
     open(os.path.join(OUT, "robots.txt"), "w").write(rb)
-    lines = ["# %s (%s)" % (CFG["site_name_en"], CFG["site_name"]), "",
+    lines = ["# KohSher - Kosher Thailand (כל מה שכשר בתאילנד)", "",
              "> Independent Hebrew guide for kosher-keeping travelers in Thailand: Chabad houses, certified kosher restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad. Last verified %s." % UPD, "",
              "Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Thailand (chalav Yisrael); 'igud' = Igud HaRabanim, a private Israeli body that allows chalav akum; 'verify' = conflicting sources, check the certificate on site.", "",
              "## Destinations"]
