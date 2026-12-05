@@ -71,6 +71,23 @@ def twelvego(frm, to):
     slug = lambda s: s.lower().replace(" ", "-")
     u = "https://12go.asia/en/travel/%s/%s" % (slug(frm), slug(to))
     return u + ("?z=" + AFF["twelvego_z"] if AFF["twelvego_z"] else "")
+def booking_hotel(slug):
+    u = "https://www.booking.com/hotel/th/%s.he.html" % slug
+    return u + ("?aid=" + AFF["booking_aid"] if AFF["booking_aid"] else "")
+def agoda_hotel(hid):
+    u = "https://www.agoda.com/he-il/partners/partnersearch.aspx?hid=%d" % hid
+    return u + ("&cid=" + AFF["agoda_cid"] if AFF["agoda_cid"] else "")
+def booking_near(lat, lon, meters=1000):
+    """חיפוש Booking סביב נקודה מדויקת, מסונן לרדיוס וממוין לפי מרחק."""
+    u = ("https://www.booking.com/searchresults.he.html?dest_type=latlong&latitude=%.6f&longitude=%.6f"
+         "&order=distance_from_search&nflt=distance%%3D%d" % (lat, lon, meters))
+    return u + ("&aid=" + AFF["booking_aid"] if AFF["booking_aid"] else "")
+def dist_m(a, b, c, d):
+    import math
+    R = 6371000; p1, p2 = math.radians(a), math.radians(c)
+    x = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(x))
+
 def gmaps(q):
     return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(q)
 SP = 'target="_blank" rel="sponsored nofollow noopener"'
@@ -273,20 +290,41 @@ def chabad_block(c, dest):
 <div style="margin-top:14px">{btns}</div>
 </div>"""
 
-WALK = {"0": "באותו מתחם", "צמוד": "צמוד", "ממול": "ממול", "נסיעה": "דרוש רכב", "לבדיקה": "מרחק לבדיקה", "דקות ספורות": "דקות ספורות"}
-def walk_label(w):
-    if w in WALK: return WALK[w]
-    return w.replace("דק'", "דק' הליכה")
+def nearest(h):
+    """בית הכנסת/חב״ד הקרוב למלון: (מרחק הליכה משוער במטרים, שם)."""
+    best = None
+    for c in P["chabad"]:
+        if c["dest"] != h["dest"] or h.get("lat") is None: continue
+        m = dist_m(h["lat"], h["lon"], c["lat"], c["lon"]) * 1.3  # תוספת לרחובות
+        if best is None or m < best[0]: best = (m, c["name"])
+    return best
+
+def walk_label(h):
+    n = nearest(h)
+    if not n: return "מרחק לבדיקה"
+    m = n[0]
+    if m < 25: return "באותו בניין"
+    if m < 120: return "דקה הליכה"
+    if m > 2500: return "%.1f ק״מ - צריך רכב" % (m / 1000)
+    return "%d דק' הליכה" % max(1, round(m / 80))
+
+def walk_from(h):
+    n = nearest(h)
+    if not n: return ""
+    src = n[1].replace("בית הכנסת ", "").split(" (")[0]
+    return "מ%s · כ-%s מ'" % (src if src.startswith("בית") else "בית הכנסת " + src, int(round(n[0] / 10.0) * 10)) if n[0] >= 25 else src
 
 def hotel_card(h, dest):
-    q = h["name"] + " " + dest["en"]
     fit = '<div class="meta" style="margin-top:6px;font-weight:700;color:var(--mehadrin)">%s</div>' % e(h["fit"]) if h.get("fit") else ""
+    btns = ""
+    if h.get("booking_slug"): btns += '<a class="btn pri" href="%s" %s>Booking</a>' % (booking_hotel(h["booking_slug"]), SP)
+    if h.get("agoda_id"): btns += '<a class="btn sec2" href="%s" %s>Agoda</a>' % (agoda_hotel(h["agoda_id"]), SP)
     return f"""<article class="hcard">
-<div><span class="walk">{e(walk_label(h['walk']))}</span> <span class="meta muted" style="font-size:13px">{e(h['tier'])}</span></div>
-<h3>{e(h['name'])}</h3>{fit}
+<div><span class="walk">{e(walk_label(h))}</span> <span class="meta muted" style="font-size:13px">{e(h['tier'])}</span></div>
+<h3>{e(h['name'])}</h3><div class="meta muted" style="font-size:12.5px;margin-top:2px">{e(walk_from(h))}</div>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
-<div class="two"><a class="btn pri" href="{booking(q)}" {SP}>Booking</a><a class="btn sec2" href="{agoda(q)}" {SP}>Agoda</a></div>
-<small class="muted" style="display:block;margin-top:8px;font-size:12px">הדירוג והביקורות המלאים מופיעים באתר ההזמנה</small>
+<div class="two">{btns}</div>
+<small class="muted" style="display:block;margin-top:8px;font-size:12px">הקישור פותח את עמוד המלון עצמו. מרחק ההליכה מחושב מקו אווירי ועשוי להשתנות מעט.</small>
 </article>"""
 
 def shabbat_card(d):
@@ -322,14 +360,15 @@ def dest_page(d):
     reg = REGIONS[d["region"]]
     ch = by_dest("chabad", slug)
     food = by_dest("food", slug)
-    hotels = by_dest("hotels", slug)
+    hotels = sorted(by_dest("hotels", slug), key=lambda h: (nearest(h) or (9e9,))[0])
     nm = sum(1 for f in food if f["level"] == "mehadrin")
     anchor = ch[0]["addr"] if ch else d["en"]
 
     chabad_html = "".join(chabad_block(c, d) for c in ch)
     osm = ""
     lat, lon = d["lat"], d["lon"]
-    bbox = "%f,%f,%f,%f" % (lon - .03, lat - .02, lon + .03, lat + .02)
+    if ch: lat, lon = ch[0]["lat"], ch[0]["lon"]
+    bbox = "%f,%f,%f,%f" % (lon - .008, lat - .005, lon + .008, lat + .005)
     osm = f'<iframe title="מפת {e(d["name"])}" loading="lazy" style="width:100%;height:260px;border:1px solid var(--line);border-radius:var(--r);margin-top:12px" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={lat},{lon}"></iframe>'
 
     if food:
@@ -347,10 +386,11 @@ def dest_page(d):
         hotels_html = '<div class="rail">' + "".join(hotel_card(h, d) for h in hotels) + "</div>"
     else:
         hotels_html = ""
-    near_q = "%s, %s" % (anchor, d["en"])
-    hotels_html += f"""<div class="panel" style="margin-top:12px"><h3 style="font-size:20px">כל המלונות במרחק הליכה מ{('בית חב״ד' if ch else 'המרכז')}</h3>
-<p style="margin:6px 0 12px">חיפוש מלונות סביב הכתובת של {('בית חב״ד' if ch else e(d['name']))}, לכל תקציב. בשבת, מרחק הליכה הוא מה שקובע.</p>
-<div class="two"><a class="btn pri" href="{booking(near_q)}" {SP}>Booking</a><a class="btn sec2" href="{agoda(near_q)}" {SP}>Agoda</a></div></div>"""
+    for c in ch:
+        short = c["name"].split(" (")[0]
+        hotels_html += f"""<div class="panel" style="margin-top:12px"><h3 style="font-size:18px">כל המלונות עד ק״מ מ{e(short)}</h3>
+<p style="margin:6px 0 12px">החיפוש נפתח בנקודה המדויקת של {e(short)}, מסונן לעד קילומטר הליכה וממוין מהקרוב לרחוק. בשבת, מרחק הליכה הוא מה שקובע.</p>
+<a class="btn pri block" href="{booking_near(c['lat'], c['lon'])}" {SP}>למלונות הקרובים ב-Booking</a></div>"""
 
     frm = FROM[slug]
     to = d["en"]
@@ -680,8 +720,8 @@ def assets():
         "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]]} for d in DESTS],
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours"]} for f in P["food"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
-        "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h["walk"]),
-                    "booking": booking(h["name"] + " " + next(d["en"] for d in DESTS if d["slug"] == h["dest"]))} for h in P["hotels"]],
+        "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
+                    "booking": booking_hotel(h["booking_slug"]) if h.get("booking_slug") else agoda_hotel(h["agoda_id"])} for h in P["hotels"]],
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
