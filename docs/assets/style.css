@@ -476,3 +476,4 @@ html[lang=fr] .topnav a{padding:8px 10px;font-size:14px}
 .hcard .walk{vertical-align:middle}.hcard .tier{vertical-align:middle}
 .btn:has(>bdi){display:inline-block;text-align:center;min-height:0;padding-top:14px;padding-bottom:14px;line-height:1.45}
 .btn.block:has(>bdi){display:block}
+.skit{margin:8px 0 0;padding:0;list-style:none;font-size:14px}.skit li{padding:7px 0;border-bottom:1px solid var(--line)}.skit li:last-child{border-bottom:0}.skit a{font-weight:600}

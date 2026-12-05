@@ -116,6 +116,14 @@ FLY = {"bangkok": ("TLV-BKK-r", "טיסות מישראל לבנגקוק", "יש�
        "chiang-mai": ("BKK-CNX", "טיסה מבנגקוק לצ'יאנג מאי", "כשעה ורבע טיסה. משווים מחירים בין כל החברות."),
        "pai": ("BKK-CNX", "טיסה מבנגקוק לצ'יאנג מאי", "אין שדה בפאי. טסים לצ'יאנג מאי וממשיכים במיניוואן."),
        }
+def klook_city(en):
+    return tp("klook", "https://www.klook.com/en-US/search/result/?query=" + quote_plus(en + " Thailand"))
+def transfer_url(slug):
+    return kiwitaxi(slug) if slug in KIWI else (klook_airport(AIRPORT[slug]) if slug in AIRPORT else "")
+def fly_attr(route):
+    return 'href="%s" data-fly="%s" data-tpl="%s"' % (e(flights(route)), route, e(tp_tpl("aviasales")))
+def kit_data(slug):
+    return {"fly": FLY[slug][0], "tpl": tp_tpl("aviasales"), "transfer": transfer_url(slug), "bikes": bikes(slug) if slug in BIKES else "", "esim": YESIM}
 def kit(eyebrow, title, text, href, brand, fly=None):
     extra = (' data-fly="%s" data-tpl="%s"' % (fly, e(tp_tpl("aviasales")))) if fly else ""
     return f'<a class="card linkcard kit" href="{e(href)}" {SP}{extra}><span class="eyebrow">{eyebrow}</span><h3>{title}</h3><p>{text}</p><span class="more">ל-<bdi>{brand}</bdi> ←</span></a>'
@@ -506,6 +514,13 @@ def dest_page(d):
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
+    israelis += f'<p class="small" style="margin-top:14px">רוצים עוד רעיונות? <a href="{e(klook_city(d["en"]))}" {SP}>כל הסיורים והפעילויות ב{e(d["name"])} ב-<bdi>Klook</bdi></a>. לפני שמזמינים בודקים אם הארוחה כלולה, ומבקשים להחליף אותה או מביאים אוכל כשר.</p>'
+    tu = transfer_url(slug)
+    side_kit = '<div class="card qfacts"><h3>להזמין את הדרך</h3><ul class="skit">'
+    side_kit += f'<li><a {fly_attr(FLY[slug][0])} {SP}>{e(FLY[slug][1])}</a></li>'
+    if tu: side_kit += f'<li><a href="{e(tu)}" {SP}>הסעה מהשדה למלון</a></li>'
+    if YESIM: side_kit += f'<li><a href="{e(YESIM)}" {SP}>eSIM לתאילנד</a></li>'
+    side_kit += '</ul></div>'
     guide_cta = f"""<div class="accent gcta"><span class="eyebrow">המדריך שלי</span><h2>{e(d['name'])} בחוברת PDF</h2><p>זמני שבת לתאריכים שלכם, כל המקומות הכשרים וקודי QR להזמנה.</p><a class="btn pri" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></div>"""
     facts = f"""<div class="card qfacts"><h3>בקצרה</h3><dl>
 <div><dt>אזור</dt><dd>{reg['name']}</dd></div>
@@ -550,7 +565,7 @@ def dest_page(d):
 <p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
 </div>
 <aside class="daside">
-<div class="sticky">{shabbat_card(d).replace('id="shabbat"', '')}{mik}{facts}{guide_cta}</div>
+<div class="sticky">{shabbat_card(d).replace('id="shabbat"', '')}{mik}{facts}{side_kit}{guide_cta}</div>
 </aside>
 </div>
 </div>"""
@@ -747,7 +762,7 @@ def ill(name, alt, cls="ill"):
 def info():
     content = open(os.path.join(ROOT, "content/info.html"), encoding="utf-8").read()
     content = re.sub(r"\{ILL:([a-z]+):([^}]+)\}", lambda m: ill(m.group(1), m.group(2)), content)
-    content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{YESIM}", e(YESIM))
+    content = content.replace("{UPD_HE}", UPD_HE).replace("{BASE}", BASE).replace("{YESIM}", e(YESIM)).replace("{FLY_TLV}", fly_attr("TLV-BKK-r")).replace("{FLY_HKT}", fly_attr("BKK-HKT")).replace("{KIWI_BKK}", e(kiwitaxi("bangkok"))).replace("{BIKES_HKT}", e(bikes("phuket"))).replace("{TWELVEGO}", e(twelvego()))
     qs = [
         ("כמה זמן ישראלים יכולים לשהות בתאילנד בלי ויזה?", "מ-15 בספטמבר 2026: עד 30 יום בפטור מוויזה. בדרך כלל אפשר להאריך פעם אחת במשרד ההגירה, או להוציא ויזת תייר מראש באתר ה-e-Visa."),
         ("מה זה TDAC והאם הוא עולה כסף?", "כרטיס נחיתה דיגיטלי שחובה למלא מאז 1 במאי 2025, עד שלושה ימים לפני ההגעה. הוא חינם באתר הרשמי tdac.immigration.go.th. אתרים שגובים כסף הם מתווכים."),
@@ -1090,7 +1105,7 @@ def assets():
     region_name = {r: REGIONS[r]["name"] for r in REGIONS}
     data = {
         "updated": UPD_HE,
-        "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "url": URL + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]]} for d in DESTS],
+        "dests": [{"slug": d["slug"], "name": d["name"], "en": d["en"], "url": URL + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_name[d["region"]], "kit": kit_data(d["slug"])} for d in DESTS],
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "shops": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
@@ -1329,7 +1344,7 @@ def make_en(L="en"):
     region_en = LC["regions"]
     data = {
         "updated": UPD_HE,
-        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]]} for d in DESTS],
+        "dests": [{"slug": d["slug"], "name": d["en"], "en": d["en"], "url": URL + "/" + L + "/d/%s/" % d["slug"], "lat": d["lat"], "lon": d["lon"], "regionName": region_en[d["region"]], "kit": kit_data(d["slug"])} for d in DESTS],
         "food": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "shops": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [dict({k: tr_text(c.get(k)) if isinstance(c.get(k), str) else c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone"]}, services=[tr_text(x) for x in c["services"]]) for c in P["chabad"]],
