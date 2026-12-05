@@ -254,11 +254,28 @@ def map_block():
 # ---------- layout ----------
 NAV = [("", "בית"), ("#destinations", "יעדים"), ("kashrut/", "רמות כשרות"), ("info/", "מידע למטייל"), ("my-guide/", "המדריך שלי"), ("join/", "הוספת מקום")]
 
+def YT(he):
+    """כותרת עם שנה: מוסיף את השנה אחרי 'בתאילנד' ורושם תרגום מהמילון הקיים."""
+    new = he.replace("בתאילנד", "בתאילנד %d" % YEAR, 1)
+    k = he + " | KohSher"
+    en = _TBL["en"].get(k, k).replace("Thailand", "Thailand %d" % YEAR, 1)
+    fr = _TBL["fr"].get(k, k).replace("Thaïlande", "Thaïlande %d" % YEAR, 1)
+    L3(new + " | KohSher", en, fr)
+    return new
+ARTICLE_PATHS = {"kashrut/", "info/", "shabbat/", "etiquette/", "no-cert/"}
 def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scripts="", og_img=None):
     canon = URL + "/" + path
     full_title = "KohSher | " + CFG["tagline"] if title == CFG["site_name"] else "%s | KohSher" % title
     ld = ""
-    for obj in (jsonld or []):
+    jsonld = list(jsonld or [])
+    if path not in ("", "404.html") and not any(isinstance(o, dict) and o.get("@type") == "BreadcrumbList" for o in jsonld):
+        jsonld.append(breadcrumb([("בית", ""), (title, path)]))
+    if (path in ARTICLE_PATHS or path.startswith("d/") or path.startswith("chabad/")) and not any(isinstance(o, dict) and o.get("@type") in ("Article", "BlogPosting") for o in jsonld):
+        jsonld.append({"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": "he",
+                       "dateModified": UPD, "datePublished": CFG.get("launched", "2026-11-01"), "mainEntityOfPage": URL + "/" + path,
+                       "image": og_img or URL + "/assets/og.png", "author": {"@type": "Organization", "name": "KohSher", "url": URL + "/"},
+                       "publisher": {"@type": "Organization", "name": "KohSher", "logo": {"@type": "ImageObject", "url": URL + "/assets/logo-full.png"}}})
+    for obj in jsonld:
         ld += '<script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False)
     nav = "".join('<a href="%s/%s">%s</a>' % (BASE, h if not h.startswith("#") else h if path == "" else h and ("" + h), t) for h, t in NAV)
     # קישור "יעדים" מעמודים פנימיים מוביל לעמוד הבית
@@ -775,7 +792,7 @@ def home():
 <img src="{e(thumb(HERO['u'], 1920))}" alt="{e(HERO['alt'])}" fetchpriority="high">
 <div class="hcap">
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
-<h1>תאילנד, בלי לחפש איפה לאכול.</h1>
+<h1>{e(L3("תאילנד כשר %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
 <p>בתי חב״ד, מסעדות בתעודה עם רמת הכשרות של כל אחת, זמני שבת ומלונות במרחק הליכה. שמונה יעדים, מידע שנבדק.</p>
 <form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן נוסעים? בנגקוק, קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn pri">חיפוש</button></form>
 <div class="quick">{regchips}</div>
@@ -784,6 +801,7 @@ def home():
 </section>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
 <div class="trust"><span><b>{tot_food}</b> מקומות אוכל בתעודה</span><span><b>{tot_ch}</b> בתי חב״ד וקהילות</span><span><b>{tot_h}</b> מלונות שנמדד מרחקם מחב״ד</span><span class="upd">עודכן {UPD_HE}</span></div>
+{home_bar()}
 
 <section class="sec" id="destinations"><div class="sh"><div><h2>לאן נוסעים</h2><p class="sub">כל יעד עם בית חב״ד, אוכל כשר, שבת ומלונות קרובים</p></div></div>
 <div class="tiles">{''.join(dest_tile(d) for d in DESTS)}</div></section>
@@ -817,6 +835,7 @@ def home():
 </div>
 </section>
 {blog_sec}
+{home_index()}
 <section class="sec" id="faq"><h2>שאלות נפוצות על טיול כשר בתאילנד</h2>{faq_html(HFAQ)}</section>
 </div>"""
     ld = [faq_ld(HFAQ), {
@@ -832,7 +851,9 @@ def home():
         "@context": "https://schema.org", "@type": "ItemList", "name": "יעדים כשרים בתאילנד",
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": URL + "/d/%s/" % d["slug"], "name": d["name"] + " כשר"} for i, d in enumerate(DESTS)]
     }]
-    write("", page("", CFG["site_name"], "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld))
+    _t = L3("תאילנד כשר %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher %d : Beth Habad, restaurants casher, Chabbat et hôtels" % YEAR)
+    L3(_t + " | KohSher", AUTO[_t][0] + " | KohSher", AUTO[_t][1] + " | KohSher")
+    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld))
 
 # ---------- static content pages ----------
 def kashrut():
@@ -865,7 +886,7 @@ def kashrut():
          "acceptedAnswer": {"@type": "Answer", "text": "ועד הכשרות של חב״ד תאילנד משגיח ברמת מהדרין עם חלב ישראל. איגוד הרבנים הוא גוף ישראלי פרטי שמקל בחלב נכרי."}},
         {"@type": "Question", "name": "האם מסעדה ישראלית בתאילנד היא מסעדה כשרה?",
          "acceptedAnswer": {"@type": "Answer", "text": "לא בהכרח. מסעדה ישראלית בלי תעודת כשרות בתוקף איננה כשרה. מבקשים לראות תעודה."}}]}
-    write("kashrut", page("kashrut/", "רמות כשרות בתאילנד: חב״ד, איגוד הרבנים ומה ביניהם", "ההבדל בין כשרות מהדרין של ועד הכשרות חב״ד תאילנד לבין איגוד הרבנים, מה המצב כרגע, ואיך מסתדרים עם אוכל בלי מסעדה.", body, active="", jsonld=[faq]))
+    write("kashrut", page("kashrut/", YT("רמות כשרות בתאילנד: חב״ד, איגוד הרבנים ומה ביניהם"), "ההבדל בין כשרות מהדרין של ועד הכשרות חב״ד תאילנד לבין איגוד הרבנים, מה המצב כרגע, ואיך מסתדרים עם אוכל בלי מסעדה.", body, active="", jsonld=[faq]))
 
 def ill(name, alt, cls="ill"):
     """איור בסגנון האתר (צבעי מים, רקע שקוף)."""
@@ -908,7 +929,7 @@ def info():
 <h2 id="faq">שאלות נפוצות</h2>{faq_html(qs)}
 <h2 id="sources">מקורות</h2><ul class="sources">{src}</ul>
 </div>"""
-    write("info", page("info/", "מידע למטייל בתאילנד: ויזה, TDAC, טיסות, כסף וחוקים", "המדריך המעשי לתאילנד לישראלים: פטור ויזה ל-30 יום, TDAC, טיסות ישירות, ביטחון, כסף ועמלות, תחבורה, בריאות, וייפ וקנאביס, ציוד כשר ושבת.", body, active="", jsonld=[faq_ld(qs)]))
+    write("info", page("info/", YT("מידע למטייל בתאילנד: ויזה, TDAC, טיסות, כסף וחוקים"), "המדריך המעשי לתאילנד לישראלים: פטור ויזה ל-30 יום, TDAC, טיסות ישירות, ביטחון, כסף ועמלות, תחבורה, בריאות, וייפ וקנאביס, ציוד כשר ושבת.", body, active="", jsonld=[faq_ld(qs)]))
 
 def etiquette():
     content = open(os.path.join(ROOT, "content/etiquette.html"), encoding="utf-8").read().replace("{BASE}", BASE)
@@ -924,9 +945,19 @@ def etiquette():
 {content}
 <h2 id="faq">שאלות נפוצות</h2>{faq_html(qs)}
 </div>"""
-    write("etiquette", page("etiquette/", "כללי התנהגות בתאילנד: להיות אורחים טובים", "מה מקובל בתאילנד ומה פוגע: מקדשים, בית המלוכה, ראש ורגליים, מיקוח, ים וטבע. מדריך קצר וידידותי למטייל הישראלי.", body, active="", jsonld=[faq_ld(qs)]))
+    write("etiquette", page("etiquette/", YT("כללי התנהגות בתאילנד: להיות אורחים טובים"), "מה מקובל בתאילנד ומה פוגע: מקדשים, בית המלוכה, ראש ורגליים, מיקוח, ים וטבע. מדריך קצר וידידותי למטייל הישראלי.", body, active="", jsonld=[faq_ld(qs)]))
 
+SFAQ = []
 def shabbat():
+    global SFAQ
+    SFAQ = [(L3("מתי נכנסת השבת בתאילנד?", "When does Shabbat start in Thailand?", "Quand commence le Chabbat en Thaïlande ?"),
+             L3("תאילנד קרובה לקו המשווה, ולכן השבת נכנסת בערך בין 17:40 ל-18:40 לאורך כל השנה, לפי היעד והעונה. הזמנים המדויקים מופיעים בעמוד לכל יעד.", "Thailand is close to the equator, so Shabbat starts roughly between 17:40 and 18:40 all year, depending on destination and season. Exact times are on this page for each destination.", "La Thaïlande est proche de l'équateur : le Chabbat commence environ entre 17h40 et 18h40 toute l'année, selon la destination et la saison. Les horaires exacts figurent sur cette page pour chaque destination.")),
+            (L3("איך נרשמים לסעודת שבת בבית חב״ד?", "How do you sign up for a Shabbat meal at Chabad?", "Comment s'inscrire au repas de Chabbat au Beth Habad ?"),
+             L3("שולחים הודעת וואטסאפ לבית חב״ד של היעד עד יום חמישי, עם מספר הסועדים. בחגים ובשבתות עמוסות ההרשמה נסגרת מוקדם יותר.", "Send a WhatsApp message to the local Chabad house by Thursday with the number of guests. For holidays and busy Shabbatot, registration closes earlier.", "Envoyez un message WhatsApp au Beth Habad local avant jeudi avec le nombre de personnes. Pour les fêtes et les Chabbats chargés, les inscriptions ferment plus tôt.")),
+            (L3("איפה לישון כדי ללכת ברגל לבית חב״ד בשבת?", "Where should I stay to walk to Chabad on Shabbat?", "Où dormir pour aller à pied au Beth Habad le Chabbat ?"),
+             L3("בעמוד של כל יעד יש רשימת מלונות שמדדנו את מרחק ההליכה שלהם מבית חב״ד, וכפתור לחיפוש כל המלונות עד קילומטר.", "Each destination page lists hotels with their measured walking distance from Chabad, plus a button to search every hotel within a kilometer.", "Chaque page de destination liste les hôtels avec leur distance à pied mesurée jusqu'au Beth Habad, et un bouton pour chercher tous les hôtels à moins d'un kilomètre.")),
+            (L3("יש מקווה בתאילנד?", "Is there a mikveh in Thailand?", "Y a-t-il un mikvé en Thaïlande ?"),
+             L3("כן. יש מקוואות בבתי חב״ד בבנגקוק, בקוסמוי, בפוקט ובצ'יאנג מאי, בתיאום מראש.", "Yes. There are mikvaot at the Chabad houses in Bangkok, Koh Samui, Phuket and Chiang Mai, by appointment.", "Oui. Il y a des mikvés dans les Beth Habad de Bangkok, Koh Samui, Phuket et Chiang Mai, sur rendez-vous."))]
     cards = ""
     for d in DESTS:
         ch = by_dest("chabad", d["slug"])
@@ -945,8 +976,9 @@ def shabbat():
 <h2>חגים</h2>
 <p>בפסח, ראש השנה וסוכות בתי חב״ד בתאילנד מארחים סדרים וסעודות לאלפי מטיילים. ההרשמה נפתחת שבועות מראש, דרך בית חב״ד של היעד. במדריך האישי מופיעים החגים שנופלים בתאריכים שלכם.</p>
 <a class="btn pri" href="{BASE}/my-guide/">להכין מדריך עם זמני שבת לתאריכים שלי</a>
+<h2>{e(L3("שאלות נפוצות על שבת בתאילנד", "Shabbat in Thailand: FAQ", "Chabbat en Thaïlande : questions fréquentes"))}</h2>{faq_html(SFAQ)}
 </div>"""
-    write("shabbat", page("shabbat/", "זמני שבת בתאילנד וסעודות בבתי חב״ד", "זמני כניסת ויציאת שבת בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, קופנגן, פאי, קראבי ופטאיה, והרשמה לסעודות שבת בבתי חב״ד.", body, active="shabbat"))
+    write("shabbat", page("shabbat/", YT("זמני שבת בתאילנד וסעודות בבתי חב״ד"), "זמני כניסת ויציאת שבת בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, קופנגן, פאי, קראבי ופטאיה, והרשמה לסעודות שבת בבתי חב״ד.", body, active="shabbat", jsonld=[faq_ld(SFAQ)]))
 
 def nocert():
     body = f"""<div class="wrap prose">
@@ -1341,6 +1373,8 @@ def make_en(L="en"):
     for _he, _tr in AUTO.items():
         _v = _tr[0] if L == "en" else _tr[1]
         table[_he if "{n0}" in _he else nmask(_he)[0]] = _v if "{n0}" in _v else nmask(_v)[0]
+    for _k in [k for k in table if k.endswith(" | KohSher")]:
+        table.setdefault(_k[:-10], table[_k][:-10] if table[_k].endswith(" | KohSher") else table[_k])
     def tr_text(t):
         if not t or not HE.search(t): return t
         k, nums = nmask(t.strip())
@@ -1482,6 +1516,35 @@ def make_en(L="en"):
         print("%s missing translations: %d" % (L, len(missing)))
         open(os.path.join(ROOT, L + "-missing.txt"), "w", encoding="utf-8").write("\n".join(sorted(missing)) + "\n--- data.en.js ---\n" + "\n".join(leftover))
     print(L, "pages:", n)
+
+# ---------- עמוד הבית כעמוד-על ----------
+def home_bar():
+    kh = next(c for c in P["chabad"] if c["slug"] == "bangkok-khao-san")
+    b = '<div class="bkbar homebar">'
+    b += f'<a class="btn pri" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + L3("מלונות ליד חב״ד בבנגקוק", "Hotels near Chabad in Bangkok", "Hôtels près du Beth Habad à Bangkok") + '</a>'
+    b += f'<a class="btn sec2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + L3("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok") + '</a>'
+    b += f'<a class="btn sec2 ic ic-transfer" href="{e(kiwitaxi("bangkok"))}" {SP}>' + L3("הסעה מהשדה", "Airport transfer", "Transfert aéroport") + '</a>'
+    if YESIM: b += f'<a class="btn sec2 ic ic-esim" href="{e(YESIM)}" {SP}>' + L3("eSIM לתאילנד", "eSIM for Thailand", "eSIM pour la Thaïlande") + '</a>'
+    return b + '</div>'
+def namelist(items):
+    ns = [f["name"] for f in items]
+    return L3(": " + ", ".join(ns), ": " + ", ".join(TRL(n, "en") for n in ns), ": " + ", ".join(TRL(n, "fr") for n in ns))
+def home_index():
+    cols = ""
+    for d in DESTS:
+        sl = d["slug"]
+        ch = by_dest("chabad", sl); fd = by_dest("food", sl); sh = by_dest("shops", sl); hs = by_dest("hotels", sl)
+        li = "".join('<li class="ix-ch"><a href="%s/chabad/%s/">%s</a></li>' % (BASE, c["slug"], e(c["name"])) for c in ch)
+        if fd: li += '<li class="ix-food"><a href="%s/d/%s/#food">%s</a>: %s</li>' % (BASE, sl, L3("אוכל כשר", "Kosher food", "Nourriture casher"), e(namelist(fd)[2:]))
+        if sh: li += '<li><a href="%s/d/%s/#shops">%s</a>: %s</li>' % (BASE, sl, L3("חנויות", "Shops", "Épiceries"), e(namelist(sh)[2:]))
+        if any(c.get("mikveh") for c in ch) or d.get("mikveh"): li += '<li><a href="%s/d/%s/#chabad">%s</a></li>' % (BASE, sl, L3("מקווה", "Mikveh", "Mikvé"))
+        if hs: li += '<li><a href="%s/d/%s/#hotels">%s</a></li>' % (BASE, sl, L3(("מלון אחד ליד %s" % ("חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת")) if len(hs) == 1 else "%d מלונות ליד %s" % (len(hs), "חב״ד" if any("חב״ד" in c["name"] for c in ch) else "בית הכנסת"), ("One hotel near %s" % ("Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue")) if len(hs) == 1 else "%d hotels near %s" % (len(hs), "Chabad" if any("חב״ד" in c["name"] for c in ch) else "the synagogue"), ("Un hôtel près %s" % ("du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")) if len(hs) == 1 else "%d hôtels près %s" % (len(hs), "du Beth Habad" if any("חב״ד" in c["name"] for c in ch) else "de la synagogue")))
+        cols += '<div class="ixcol"><h3><a href="%s/d/%s/">%s</a></h3><ul>%s</ul></div>' % (BASE, sl, e(L3("%s כשר" % d["name"], "Kosher %s" % d["en"], "%s casher" % d["en"])), li)
+    guides = [("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("no-cert/", L3("מסעדות ללא תעודה", "Restaurants without certification", "Restaurants sans certificat")), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
+    g = "".join('<li><a href="%s/%s">%s</a></li>' % (BASE, u, t) for u, t in guides)
+    return ('<section class="sec" id="index"><h2>' + L3("כל תאילנד הכשרה במקום אחד", "All of kosher Thailand in one place", "Toute la Thaïlande casher en un seul endroit") + '</h2><p class="sub">'
+            + L3("כל היעדים, בתי חב״ד, המסעדות, החנויות, המקוואות והמלונות הקרובים, וכל המדריכים.", "Every destination, Chabad house, restaurant, shop, mikveh and nearby hotel, plus all the guides.", "Toutes les destinations, Beth Habad, restaurants, épiceries, mikvés et hôtels proches, et tous les guides.")
+            + '</p><div class="ixgrid">' + cols + '<div class="ixcol"><h3>' + L3("מדריכים", "Guides", "Guides") + '</h3><ul>' + g + '</ul></div></div></section>')
 
 # ---------- עמוד לכל בית חב״ד / בית כנסת ----------
 def chabad_page(c):
