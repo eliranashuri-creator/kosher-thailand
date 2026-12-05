@@ -41,6 +41,8 @@
     if(K.esim)r.push([K.esim,'eSIM']);return r;
   }
   function printUrl(st){return location.origin+location.pathname+'?d='+st.picked.join(',')+(st.start?'&s='+st.start:'')+(st.end?'&e='+st.end:'')+(st.meh?'&m=1':'')+'&print=1'}
+  var SITE='https://kohsher.com/'+(LG==='he'?'':LG+'/'),LOGO=location.origin+'/assets/logo-mark.png';
+  function brand(){return '<div class="gbrand"><a href="'+SITE+'" target="_blank" rel="noopener"><img src="'+LOGO+'" alt="KohSher" width="178" height="40"></a><a class="gsite" href="'+SITE+'" target="_blank" rel="noopener">kohsher.com ←</a></div>'}
   var SUP=T('KohSher הוא אתר עצמאי וחינמי. הזמנה דרך הקישורים בחוברת מזכה אותנו בעמלה קטנה מהספק, והמחיר שלכם נשאר אותו מחיר. כך אנחנו ממשיכים לבדוק ולעדכן את המידע.','KohSher is an independent, free site. Booking through the links in this booklet earns us a small commission from the provider, and your price stays the same. That is how we keep the information checked and updated.','KohSher est un site indépendant et gratuit. Réserver via les liens de ce livret nous rapporte une petite commission du fournisseur, et votre prix reste le même. C\'est ainsi que nous continuons à vérifier et mettre à jour les informations.');
   function shabbatItems(cal){return cal.filter(function(x){return x.category==='candles'||x.category==='havdalah'||x.category==='holiday'||x.category==='parashat'})}
   function evName(x){return EN?x.title:(x.hebrew||x.title)}
@@ -48,7 +50,7 @@
   // ---------- גרסת מסך (נייד/מחשב) ----------
   function renderScreen(st,R){
     var first=R.dests[0];
-    var h='<div class="gv"><div class="gcover" style="background-image:linear-gradient(180deg,rgba(4,33,46,.15),rgba(4,33,46,.82)),url(\''+esc(first.img)+'\')"><div class="gk">KohSher · '+T('המדריך האישי','My Guide','Mon guide')+'</div><h2>'+T('הטיול שלי לתאילנד','My trip to Thailand','Mon voyage en Thaïlande')+'</h2>'
+    var h='<div class="gv">'+brand()+'<div class="gcover" style="background-image:linear-gradient(180deg,rgba(4,33,46,.15),rgba(4,33,46,.82)),url(\''+esc(first.img)+'\')"><div class="gk">KohSher · '+T('המדריך האישי','My Guide','Mon guide')+'</div><h2>'+T('הטיול שלי לתאילנד','My trip to Thailand','Mon voyage en Thaïlande')+'</h2>'
       +(st.start&&st.end?'<p>'+esc(heDate(st.start))+' - '+esc(heDate(st.end))+'</p>':'')+'<div class="gchips">'+R.dests.map(function(d){return '<a href="#g-'+d.slug+'">'+esc(d.name)+'</a>'}).join('')+'</div></div>';
     h+='<div class="gcard gnote"><b>'+T('מספרי חירום','Emergency numbers','Numéros d\'urgence')+'</b><div class="gbtns">'+btn('tel:1155',T('משטרת התיירים 1155','Tourist Police 1155','Police touristique 1155'),'',"tel")+btn('tel:1669',T('אמבולנס 1669','Ambulance 1669','Ambulance 1669'),'',"tel")+'</div><p>'+T('המידע מעודכן ל-','Information updated ','Informations mises à jour le ')+esc(D.updated)+T('. בכל מסעדה בודקים תעודת כשרות בתוקף.','. Always check for a valid kashrut certificate.','. Vérifiez toujours un certificat de cacherout valide.')+'</p><div class="gbtns">'+btn(printUrl(st),T('גרסה להדפסה עם קודי QR','Print version with QR codes','Version imprimable avec QR codes'),'alt')+'</div></div>';
     R.dests.forEach(function(d,i){
@@ -73,6 +75,7 @@
       h+='<p class="glink">'+btn(d.url,T('כל המידע המעודכן על '+d.name,'All the latest on '+d.name,'Toutes les infos sur '+d.name),'alt')+'</p></section>';
     });
     h+='<div class="gcard"><div class="gk">'+T('משפטים שימושיים','Useful phrases','Phrases utiles')+'</div><p>'+T('להראות למוכר בשוק או בדוכן:','Show this at a market or food stall:','À montrer au marché ou à un stand :')+'</p><p class="gthai">ไม่ใส่เนื้อสัตว์ ไม่ใส่น้ำปลา ไม่ใส่หมู</p><p class="gm">'+T('בלי בשר, בלי רוטב דגים, בלי חזיר','No meat, no fish sauce, no pork','Sans viande, sans sauce de poisson, sans porc')+'</p></div>';
+    h+='<div class="gcard gend"><img src="'+LOGO+'" alt="KohSher" width="214" height="48"><p>'+T('כל המידע מתעדכן באתר: מסעדות חדשות, זמני שבת, מלונות ליד חב״ד ועוד.','Everything is kept up to date on the site: new restaurants, Shabbat times, hotels near Chabad and more.','Tout est mis à jour sur le site : nouveaux restaurants, horaires de Chabbat, hôtels près du Beth Habad et plus.')+'</p><div class="gbtns">'+btn(SITE,T('חזרה לאתר KohSher','Back to KohSher','Retour sur KohSher'))+'</div></div>';
     h+='<p class="gsup">'+SUP+'</p></div>';
     return h;
   }
@@ -80,11 +83,11 @@
   // ---------- גרסת הדפסה (A4, קודי QR) ----------
   function qr(u,cap){return '<figure class="pq"><div class="qr" data-url="'+esc(u)+'"></div><figcaption>'+cap+'</figcaption></figure>'}
   function renderPrint(st,R){
-    var h='<div class="pv"><div class="pp pcover"><div class="pk">KohSher · '+T('המדריך האישי','My Guide','Mon guide')+'</div><h1>'+T('הטיול שלי לתאילנד','My trip to Thailand','Mon voyage en Thaïlande')+'</h1>'
+    var h='<div class="pv"><div class="pp pcover"><img class="plogo" src="'+LOGO+'" alt="KohSher" width="320" height="72"><div class="pk">KohSher · '+T('המדריך האישי','My Guide','Mon guide')+'</div><h1>'+T('הטיול שלי לתאילנד','My trip to Thailand','Mon voyage en Thaïlande')+'</h1>'
       +(st.start&&st.end?'<p class="pdates">'+esc(heDate(st.start))+' - '+esc(heDate(st.end))+'</p>':'')+'<p class="pdl">'+R.dests.map(function(d){return esc(d.name)}).join(' · ')+'</p>'
       +'<table class="pt"><tr><th>'+T('משטרת התיירים','Tourist Police','Police touristique')+'</th><td>1155</td><th>'+T('אמבולנס','Ambulance','Ambulance')+'</th><td>1669</td></tr></table>'
       +'<p class="pm">'+T('המידע מעודכן ל-','Information updated ','Informations mises à jour le ')+esc(D.updated)+T('. בכל מסעדה בודקים תעודת כשרות בתוקף. סורקים את קודי ה-QR בטלפון כדי להזמין.','. Always check for a valid kashrut certificate. Scan the QR codes with your phone to book.','. Vérifiez toujours un certificat de cacherout valide. Scannez les QR codes avec votre téléphone pour réserver.')+'</p>'
-      +'<p class="pm">'+T('מהדרין - חב״ד: חלב ישראל, בשר חלק. איגוד הרבנים: מקל בחלב נכרי.','Mehadrin - Chabad: chalav Yisrael, glatt meat. Igud HaRabanim: allows chalav akum.','Mehadrin - Habad : lait Israël, viande glatt. Igoud HaRabanim : accepte le lait non surveillé.')+'</p><p class="pm psup">'+SUP+'</p></div>';
+      +'<p class="pm">'+T('מהדרין - חב״ד: חלב ישראל, בשר חלק. איגוד הרבנים: מקל בחלב נכרי.','Mehadrin - Chabad: chalav Yisrael, glatt meat. Igud HaRabanim: allows chalav akum.','Mehadrin - Habad : lait Israël, viande glatt. Igoud HaRabanim : accepte le lait non surveillé.')+'</p><p class="pm psup">'+SUP+'</p>'+'<div class="psite">'+qr(SITE,'<b>kohsher.com</b><br>'+T('כל המידע המעודכן באתר','All the latest info on the site','Toutes les infos à jour sur le site'))+'</div></div>';
     R.dests.forEach(function(d,i){
       var food=D.food.filter(function(f){return f.dest===d.slug&&(!st.meh||f.level==='mehadrin')});
       var ch=D.chabad.filter(function(c){return c.dest===d.slug});
@@ -92,7 +95,7 @@
       var shp=(D.shops||[]).filter(function(f){return f.dest===d.slug});
       var at=(D.attr||[]).filter(function(x){return x.dest===d.slug&&x.bk}).slice(0,4);
       var items=shabbatItems(R.cals[i]);
-      h+='<div class="pp"><div class="phead"><span>'+esc(d.regionName)+'</span><h2>'+esc(d.name)+'</h2></div><div class="pcols"><div>';
+      h+='<div class="pp"><div class="phead"><img class="pmark" src="'+LOGO+'" alt="KohSher" width="107" height="24"><span>'+esc(d.regionName)+'</span><h2>'+esc(d.name)+'</h2></div><div class="pcols"><div>';
       ch.forEach(function(c){h+='<div class="pbox"><h3>'+esc(c.name)+'</h3><p>'+esc(c.rabbi||'')+'</p><p>'+esc(c.addr)+'</p>'+(c.phone?'<p class="pph" dir="ltr">'+esc(c.phone)+'</p>':'')+'<p class="pm">'+c.services.map(esc).join(' · ')+'</p></div>'});
       h+='</div><div>';
       if(items.length){h+='<div class="pbox"><h3>'+T('שבתות וחגים','Shabbat and holidays','Chabbat et fêtes')+'</h3><table class="pt">'+items.map(function(x){return '<tr><td>'+esc(fdate(x.date))+'</td><td>'+esc(evName(x))+'</td><td dir="ltr">'+(x.date.length>10?x.date.slice(11,16):'')+'</td></tr>'}).join('')+'</table></div>'}
