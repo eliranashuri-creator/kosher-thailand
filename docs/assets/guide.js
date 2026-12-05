@@ -6,7 +6,7 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function digits(p){return String(p||'').replace(/[^\d+]/g,'')}
   function wa(p){var d=String(p||'').replace(/\D/g,'');return (d.indexOf('66')===0&&d.length>=11&&'689'.indexOf(d[2])>-1)?'https://wa.me/'+d+'?text='+encodeURIComponent(T('היי, הגעתי אליכם דרך אתר KohSher.com','Hi, I found you through KohSher.com')):null}
-  function nav(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+  function nav(q){return 'https://www.google.com/maps/search/?api=1&hl='+(LG==='he'?'iw':LG)+'&query='+encodeURIComponent(q)}
   function lnk(u,t){return '<a class="bk-a" href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
   function phoneLinks(p){if(!p)return '';var w=wa(p);return ' · '+lnk('tel:'+digits(p),'<bdi dir="ltr">'+esc(p)+'</bdi>')+(w?' · '+lnk(w,'WhatsApp'):'')}
   function heDate(iso){var d=new Date(iso.slice(0,10)+'T12:00:00');return d.toLocaleDateString(FRL?'fr-FR':EN?'en-GB':'he-IL',{weekday:'long',day:'numeric',month:'long'})}
