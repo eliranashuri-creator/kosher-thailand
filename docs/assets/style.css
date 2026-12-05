@@ -482,3 +482,8 @@ html[lang=fr] .topnav a{padding:8px 10px;font-size:14px}
 .kit .eyebrow.ic::before{display:block;width:30px;height:30px;margin:0 0 10px;color:var(--pri)}
 .sec-ill{max-width:230px;margin:0 auto 6px}
 @media(min-width:860px){.sec-ill{float:inline-end;width:210px;margin:-6px 0 6px;margin-inline-start:22px}.sec .fgrid2,.sec .rail,.sec .kitgrid,.sec .areas,.sec .datebar,.sec .note,.sec h3,.sec .panel{clear:both}.sec::after{content:"";display:block;clear:both}}
+.qa{margin:6px 0 14px}.qa .lead2{margin:0 0 10px}.qa .btn{margin-top:2px}
+.expbox{margin-top:16px;padding:16px;border:1px dashed var(--line2);border-radius:var(--r2);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.expbox p{margin:0;flex:1 1 260px;font-size:15px}
+.updl{margin:8px 0 0;padding:0;list-style:none}.updl li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.updl time{font-weight:700;color:var(--pri);margin-inline-end:8px}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.ncard{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}.ncard .nimg img{width:100%;height:140px;object-fit:cover;display:block}.ncard>div{padding:14px}.ncard h3{font-size:19px;margin:0}.ncard h3 a{color:inherit;text-decoration:none}.ncard p{margin:4px 0 10px}.nbtn{display:flex;gap:8px;flex-wrap:wrap}.nbtn .btn{min-height:40px;padding:0 14px;font-size:14px}

@@ -15,6 +15,28 @@ URL = CFG["base_url"].rstrip("/")
 AFF = CFG["affiliate"]
 UPD = CFG["updated"]
 UPD_HE = "{}.{}.{}".format(*reversed(UPD.split("-")))
+# שנה בכותרות: מדצמבר כבר השנה הבאה (מתכננים קדימה)
+YEAR = int(UPD[:4]) + (1 if UPD[5:7] == "12" else 0)
+# תרגומים שנבנים יחד עם הטקסט: L3(עברית, אנגלית, צרפתית) מחזיר עברית ורושם את התרגום
+AUTO = {}
+def L3(he, en, fr):
+    AUTO[he] = (en, fr)
+    return he
+def L3J(parts, sep=" "):
+    """מחבר כמה מחרוזות L3 למשפט אחד ורושם גם את התרגום המחובר."""
+    parts = [p for p in parts if p]
+    return L3(sep.join(parts), sep.join(AUTO.get(p, (p, p))[0] for p in parts), sep.join(AUTO.get(p, (p, p))[1] for p in parts))
+def REG(key, en, fr):
+    AUTO[key] = (en, fr)
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "tools"))
+from i18n import nmask as _nmask, nunmask as _nunmask
+_TBL = {L: json.load(open(os.path.join(ROOT, "data/%s.json" % L), encoding="utf-8")) for L in ("en", "fr")}
+def TRL(x, L):
+    """תרגום מחרוזת קיימת (שמות, כתובות) מהמילון, לשימוש בתוך L3."""
+    if not x: return x
+    k, nums = _nmask(x.strip())
+    return _nunmask(_TBL[L][k], nums) if k in _TBL[L] else x
 import hashlib
 ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/app.js", "src/guide.js", "data/places.json", "data/destinations.json"] + sorted("src/illus/" + x for x in os.listdir(os.path.join(ROOT, "src/illus")) if not x.startswith(".")))).hexdigest()[:8]
 
@@ -457,6 +479,25 @@ FROM = {"bangkok": "Bangkok", "koh-samui": "Bangkok", "phuket": "Bangkok", "chia
         "koh-phangan": "Koh Samui", "pai": "Chiang Mai", "krabi": "Phuket", "pattaya": "Bangkok"}
 FROM_HE = {"Bangkok": "בנגקוק", "Koh Samui": "קוסמוי", "Chiang Mai": "צ'יאנג מאי", "Phuket": "פוקט"}
 
+NEAR = {"bangkok": ["pattaya", "chiang-mai", "phuket", "koh-samui"], "pattaya": ["bangkok"], "chiang-mai": ["pai", "bangkok"],
+        "pai": ["chiang-mai"], "phuket": ["krabi", "koh-samui", "bangkok"], "krabi": ["phuket", "koh-phangan"],
+        "koh-samui": ["koh-phangan", "bangkok"], "koh-phangan": ["koh-samui", "krabi"]}
+APT = {"bangkok": "BKK", "phuket": "HKT", "koh-samui": "USM", "chiang-mai": "CNX", "krabi": "KBV"}
+def dname(slug): return next(d for d in DESTS if d["slug"] == slug)
+def continue_block(d):
+    out = ""
+    for n in NEAR.get(d["slug"], []):
+        nd = dname(n)
+        btns = f'<a class="btn sec2 ic ic-ticket" href="{e(twelvego(d["en"], nd["en"]))}" {SP}>' + L3("כרטיסים ב-12Go", "Tickets on 12Go", "Billets sur 12Go") + '</a>'
+        if d["slug"] in APT and n in APT and "bangkok" in (d["slug"], n):
+            r = APT[d["slug"]] + "-" + APT[n]
+            btns += f' <a class="btn sec2 ic ic-flight" {fly_attr(r)} {SP}>' + L3("טיסה", "Flight", "Vol") + '</a>'
+        out += f'<div class="ncard"><a class="nimg" href="{BASE}/d/{n}/"><img src="{e(thumb(nd["img"]["u"], 500))}" alt="{e(nd["img"]["alt"])}" loading="lazy"></a><div><h3><a href="{BASE}/d/{n}/">{e(nd["name"])}</a></h3><p class="small">{e(nd["tagline"])}</p><div class="nbtn">{btns}</div></div></div>'
+    return out
+def qa(answer, btn=""):
+    return f'<div class="qa"><p class="lead2">{answer}</p>{btn}</div>'
+UPDATES = json.load(open(os.path.join(ROOT, "data/updates.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/updates.json")) else []
+
 # ---------- destination page ----------
 def dest_page(d):
     slug = d["slug"]
@@ -510,6 +551,57 @@ def dest_page(d):
 <p style="margin:6px 0 12px">החיפוש נפתח בנקודה המדויקת של {e(short)}, מסונן לעד קילומטר הליכה וממוין מהקרוב לרחוק. בשבת, מרחק הליכה הוא מה שקובע.</p>
 <a class="btn pri block" href="{booking_near(c['lat'], c['lon'])}" {SP}>למלונות הקרובים ב-<bdi>Booking</bdi></a></div>"""
 
+    # ---- כותרות-שאלה ותשובות קצרות (SEO) ----
+    X, XE = d["name"], d["en"]
+    JWE = {"בית חב״ד": ("the Chabad house", "le Beth Habad"), "בית הלל": ("Hillel House", "la Maison Hillel"), "בית הכנסת": ("the synagogue", "la synagogue")}[JW]
+    if isch:
+        q_ch = L3("איפה בית חב״ד ב%s, ויש מניין?" % X, "Where is the Chabad house in %s, and is there a minyan?" % XE, "Où est le Beth Habad à %s, et y a-t-il un minyan ?" % XE)
+    else:
+        q_ch = L3("איפה מתפללים ב%s?" % X, "Where can you pray in %s?" % XE, "Où prier à %s ?" % XE)
+    a_ch = []
+    if ch:
+        c0 = ch[0]
+        daily = any("מניין" in sv or "תפילות" in sv for c in ch for sv in c["services"])
+        a_ch = [L3("%s, %s." % (c0["name"], c0["addr"]), "%s, %s." % (TRL(c0["name"], "en"), TRL(c0["addr"], "en")), "%s, %s." % (TRL(c0["name"], "fr"), TRL(c0["addr"], "fr")))]
+        if len(ch) > 1:
+            a_ch.append(L3("יש ב%s עוד %d בתי כנסת, כולם בהמשך." % (X, len(ch) - 1), "%s has %d more synagogues, all listed below." % (XE, len(ch) - 1), "%s compte %d autres synagogues, toutes ci-dessous." % (XE, len(ch) - 1)))
+        a_ch.append((L3("יש מניין יומי.", "There is a daily minyan.", "Il y a un minyan quotidien.") if daily else L3("את זמני התפילות כדאי לבדוק מראש בוואטסאפ.", "Check prayer times in advance on WhatsApp.", "Vérifiez les horaires des offices à l'avance sur WhatsApp.")))
+        if any(c.get("mikveh") for c in ch):
+            a_ch.append(L3("יש גם מקווה, בתיאום מראש.", "There is also a mikveh, by appointment.", "Il y a aussi un mikvé, sur rendez-vous."))
+    a_ch = L3J(a_ch)
+    btn_near = f'<a class="btn pri" href="{booking_near(ch[0]["lat"], ch[0]["lon"])}" {SP}>' + L3("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche") + '</a>' if ch else ""
+    meals = any("סעודות שבת" in sv for c in ch for sv in c["services"])
+    q_sh = L3("איך נרשמים לסעודת שבת ב%s?" % X, "How do you sign up for a Shabbat meal in %s?" % XE, "Comment s'inscrire au repas de Chabbat à %s ?" % XE)
+    if meals:
+        a_sh = L3("שולחים הודעת וואטסאפ ל%s עד יום חמישי, עם מספר הסועדים. בשבתות עמוסות ובחגים נרשמים מוקדם יותר." % JW, "Send %s a WhatsApp message by Thursday with the number of guests. On busy Shabbatot and holidays, sign up earlier." % JWE[0], "Envoyez un message WhatsApp à %s avant jeudi avec le nombre de personnes. Pour les Chabbats chargés et les fêtes, inscrivez-vous plus tôt." % JWE[1])
+    else:
+        a_sh = L3("כדאי לברר מראש מול %s אם יש ארוחות שבת ומה המחיר." % JW, "Check in advance with %s whether there are Shabbat meals and what they cost." % JWE[0], "Renseignez-vous à l'avance auprès de %s sur les repas de Chabbat et leur prix." % JWE[1])
+    cw = next((c for c in ch if c.get("phone") and wa(c["phone"])), None)
+    REG("<0><1></1><3></3></0> הרשמה בוואטסאפ", "<0><1></1><3></3></0> Sign up on WhatsApp", "<0><1></1><3></3></0> S'inscrire sur WhatsApp")
+    btn_sh = (f'<a class="btn pri wabtn" href="{wa_link(cw["phone"], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ")}" {EXT}>{WA_ICON} ' + L3("הרשמה בוואטסאפ", "Sign up on WhatsApp", "S'inscrire sur WhatsApp") + '</a>') if cw else ""
+    q_food = L3("איפה אוכלים כשר ב%s?" % X, "Where can you eat kosher in %s?" % XE, "Où manger casher à %s ?" % XE)
+    if food:
+        a_food = L3("יש ב%s %d מקומות אוכל בתעודה" % (X, len(food)), "%s has %d certified kosher places to eat" % (XE, len(food)), "%s compte %d adresses certifiées casher" % (XE, len(food)))
+        a_food = L3J([a_food, L3(", %d מהם בהשגחת מהדרין" % nm, ", %d of them mehadrin" % nm, ", dont %d mehadrin" % nm) if nm else "", "."], "")
+    else:
+        a_food = L3("האוכל הכשר ב%s עובר דרך %s." % (X, JW), "Kosher food in %s goes through %s." % (XE, JWE[0]), "À %s, la nourriture casher passe par %s." % (XE, JWE[1]))
+    q_hot = L3("איפה לישון קרוב ל%s ב%s?" % (JW, X), "Where to stay near %s in %s?" % (JWE[0], XE), "Où dormir près de %s à %s ?" % (JWE[1], XE))
+    a_hot = ""
+    if hotels:
+        h0 = hotels[0]
+        a_hot = L3("בדקנו %d מלונות. הקרוב ביותר: %s (%s)." % (len(hotels), h0["name"], walk_label(h0)), "We checked %d hotels. The closest: %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "en")), "Nous avons vérifié %d hôtels. Le plus proche : %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "fr")))
+    q_todo = L3("מה עושים ב%s?" % X, "What to do in %s?" % XE, "Que faire à %s ?" % XE)
+    btn_todo = f'<a class="btn sec2 ic ic-tours" href="{e(klook_city(XE))}" {SP}>' + L3("סיורים ופעילויות ב-Klook", "Tours and activities on Klook", "Visites et activités sur Klook") + '</a>'
+    q_get = L3("איך מגיעים ל%s ואיך מתניידים?" % X, "How do you get to %s and get around?" % XE, "Comment aller à %s et s'y déplacer ?" % XE)
+    upd = [u for u in UPDATES if u.get("dest") == slug and u.get("approved")]
+    upd_html = ""
+    if upd:
+        upd_html = '<div class="panel" style="margin-top:14px"><h3 style="font-size:18px">' + L3("עדכונים מהשטח", "Updates from travelers", "Nouvelles du terrain") + '</h3><ul class="updl">' + "".join('<li><time datetime="%s">%s</time> %s</li>' % (u["date"], "{}.{}.{}".format(*reversed(u["date"].split("-"))), e(u["text"])) for u in sorted(upd, key=lambda u: u["date"], reverse=True)[:6]) + "</ul></div>"
+    exp_url = (CFG["forms"]["report"] + "&ref=" + slug) if CFG["forms"]["report"] else BASE + "/join/"
+    exp_btn = f'<div class="expbox"><p>' + L3("הייתם ב%s לאחרונה? ספרו לנו מה חוויתם, מה השתנה או מה חסר כאן. כל עדכון נבדק ומתפרסם עם תאריך." % X, "Been to %s lately? Tell us what you experienced, what changed or what's missing here. Every update is checked and published with a date." % XE, "Vous êtes allés à %s récemment ? Racontez-nous votre expérience, ce qui a changé ou ce qui manque ici. Chaque mise à jour est vérifiée et publiée avec sa date." % XE) + f'</p><a class="btn sec2" href="{e(exp_url)}" {EXT}>' + L3("ספרו לנו", "Tell us", "Racontez-nous") + '</a></div>'
+    cont = continue_block(d)
+    cont_html = ('<section class="sec" id="next"><h2>' + L3("ממשיכים מ%s?" % X, "Moving on from %s?" % XE, "Vous continuez après %s ?" % XE) + '</h2><div class="ngrid">' + cont + '</div></section>') if cont else ""
+
     frm = FROM[slug]
     to = d["en"]
     getting = f"""<p>{e(d['getting'])}</p>"""
@@ -549,7 +641,7 @@ def dest_page(d):
 <nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/#r-{d['region']}">{reg['name']}</a><span>/</span><b>{e(d['name'])}</b></nav>
 <section class="dhero">
 <img src="{e(d['img']['u'])}" alt="{e(d['img']['alt'])}" fetchpriority="high">
-<div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span><h1>{e(d['name'])} <span dir="ltr">{e(d['en'])}</span></h1><p>{e(d['tagline'])}</p>
+<div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span><h1>{e(d['name'])} כשר {YEAR} <span dir="ltr">{e(d['en'])}</span></h1><p>{e(d['tagline'])}</p>
 <div class="dstats"><span><b>{len(food)}</b> {'מקום אוכל בתעודה' if len(food) == 1 else 'מקומות אוכל בתעודה'}</span><span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else JL}</span>{('<span><b>%d</b> %s</span>' % (len(hotels), 'מלון ליד' if len(hotels) == 1 else 'מלונות ליד')) if hotels else ''}</div></div>
 {credit(d['img'])}
 </section>
@@ -561,21 +653,23 @@ def dest_page(d):
 <section class="sec" id="about"><h2>על המקום</h2><p class="lead2">{e(d['intro'])}</p>
 <div class="note" style="margin-top:12px"><b>מתי לנסוע:</b> {e(G['season'])}</div>
 <p class="small muted" lang="en" dir="ltr" style="text-align:left;margin-top:12px">Kosher {e(d['en'])}: {JE}, kosher restaurants with their certification level, Shabbat times and hotels within walking distance of {JE2}. Verified {UPD}.</p></section>
-<section class="sec" id="chabad"><h2>{'חב״ד ובית כנסת' if isch else ('בית הלל - מרכז יהודי' if slug == 'krabi' else 'בית כנסת')}</h2>{chabad_html}{osm}</section>
-<section class="sec" id="food"><h2>אוכל כשר ב{e(d['name'])}</h2>
+<section class="sec" id="chabad"><h2>{e(q_ch)}</h2>{qa(e(a_ch), btn_near)}{chabad_html}{osm}
+<h2 style="margin-top:26px">{e(q_sh)}</h2>{qa(e(a_sh), btn_sh)}</section>
+<section class="sec" id="food"><h2>{e(q_food)}</h2>{qa(e(a_food))}
 <p class="sub">כל מקום מסומן ברמת הכשרות שלו. <a href="{BASE}/kashrut/">מה ההבדל בין הרמות?</a></p>
 {food_html}
 <div class="panel" style="margin-top:14px"><h3 style="font-size:18px">אוכל כשר מעבר למסעדות</h3><p style="margin:6px 0 0">{e(G['food'])}</p></div>
-<p class="small" style="margin-top:12px"><a href="{e(CFG['forms']['report'] + '&ref=' + slug) if CFG['forms']['report'] else BASE + '/join/#report'}" {EXT}>ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
-<section class="sec" id="shops">{ill("shop", "פינת מכולת כשרה עם מדפים, חלה, יין ונרות שבת", "ill sec-ill")}<h2>חנויות וסופרים ב{e(d['name'])}</h2>
+{upd_html}{exp_btn}</section>
+<section class="sec" id="shops">{ill("shop", "פינת מכולת כשרה עם מדפים, חלה, יין ונרות שבת", "ill sec-ill")}<h2>{e(L3("איפה קונים מוצרים כשרים ב%s?" % X, "Where to buy kosher products in %s?" % XE, "Où acheter des produits casher à %s ?" % XE))}</h2>
 <p class="sub">איפה קונים מוצרים כשרים לבישול, לטיולים ולשבת. במכולות של חב״ד הכול כשר, בסופרים הרגילים בודקים סמל כשרות מוכר על כל מוצר. <a href="https://www.thaikashrut.com/" {EXT}>רשימת המוצרים הכשרים של ועד הכשרות בתאילנד</a></p>
 {shops_html}</section>
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
-<section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
+<section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>{e(q_hot)}</h2>{qa(e(a_hot), btn_near) if a_hot else ''}<p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
 {DATEBAR}{hotels_html}</section>
-<section class="sec" id="todo"><h2>אטרקציות</h2><p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
-<section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>איך מגיעים ואיך מתניידים</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
+<section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
+<section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
+{cont_html}
 <section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
 <div class="sec only-m">{guide_cta}</div>
 <p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
@@ -615,7 +709,11 @@ def dest_page(d):
     }, faq_ld(G["faq"]), breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
     nfood = ("מקום אחד בתעודה" if len(food) == 1 else "%d מקומות בתעודה" % len(food))
     desc = ("אוכל כשר ב%s: %s, %s עם רמת הכשרות, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, nfood, JW)) if food else ("%s כשר: %s, סעודות שבת, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, JW))
-    write("d/" + slug, page("d/%s/" % slug, "%s כשר: %s, מסעדות ומלונות" % (d["name"], JS), desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
+    _k = "%s <0>%s</0>" % (d["name"], d["en"])
+    REG("%s כשר {n0} <0>%s</0>" % (d["name"], d["en"]), *[(("Kosher " + _TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"]))) if L == "en" else (_TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"])).replace(" <0>", " casher <0>", 1))).replace(" <0>", " {n0} <0>", 1) for L in ("en", "fr")])
+    JSE = {"חב״ד": ("Chabad", "Beth Habad"), "בית הלל": ("Hillel House", "Maison Hillel"), "בית כנסת": ("synagogue", "synagogue")}[JS]
+    ttl = L3("%s כשר %d: %s, מסעדות ומלונות | KohSher" % (d["name"], YEAR, JS), "Kosher %s %d: %s, restaurants and hotels | KohSher" % (d["en"], YEAR, JSE[0]), "%s casher %d : %s, restaurants et hôtels | KohSher" % (d["en"], YEAR, JSE[1]))
+    write("d/" + slug, page("d/%s/" % slug, ttl[:-len(" | KohSher")], desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
 def breadcrumb(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -1240,6 +1338,9 @@ def make_en(L="en"):
     from bs4 import BeautifulSoup
     from urllib.parse import urlsplit, parse_qs, quote_plus as qp, unquote_plus
     table = json.load(open(os.path.join(ROOT, LC["file"]), encoding="utf-8"))
+    for _he, _tr in AUTO.items():
+        _v = _tr[0] if L == "en" else _tr[1]
+        table[_he if "{n0}" in _he else nmask(_he)[0]] = _v if "{n0}" in _v else nmask(_v)[0]
     def tr_text(t):
         if not t or not HE.search(t): return t
         k, nums = nmask(t.strip())
