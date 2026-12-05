@@ -167,8 +167,8 @@ MAP_PTS = {"pai": (21.32, 16.81), "chiang-mai": (26.56, 20.35), "bangkok": (41.6
 
 def map_block():
     """מפה מאוירת (תמונה) עם נקודות לחיצות. השמות צרובים בתמונה, ולכן כל נקודה נושאת גם טקסט לקורא מסך ולגוגל."""
-    pins = "".join('<a class="mpin" href="%s/d/%s/" style="left:%.2f%%;top:%.2f%%"><span class="vh">%s - אוכל כשר, חב״ד ושבת</span></a>'
-                   % (BASE, d["slug"], MAP_PTS[d["slug"]][0], MAP_PTS[d["slug"]][1], e(d["name"])) for d in DESTS)
+    pins = "".join('<a class="mpin" href="%s/d/%s/" style="left:%.2f%%;top:%.2f%%"><span class="vh">%s - אוכל כשר, %s ושבת</span></a>'
+                   % (BASE, d["slug"], MAP_PTS[d["slug"]][0], MAP_PTS[d["slug"]][1], e(d["name"]), "חב״ד" if any("חב״ד" in c["name"] for c in by_dest("chabad", d["slug"])) else "בית כנסת") for d in DESTS)
     return ('<div class="mapbox mapimg"><picture><source srcset="%s/assets/thailand-map.webp" type="image/webp">'
             '<img src="%s/assets/thailand-map.jpg" width="989" height="1591" loading="lazy" alt="מפה מאוירת של תאילנד עם שמונת היעדים: פאי, צ\'יאנג מאי, בנגקוק, פטאיה, קופנגן, קוסמוי, קראבי ופוקט"></picture>%s</div>') % (BASE, BASE, pins)
 
@@ -410,6 +410,13 @@ def dest_page(d):
     hotels = sorted(by_dest("hotels", slug), key=lambda h: (nearest(h) or (9e9,))[0])
     nm = sum(1 for f in food if f["level"] == "mehadrin")
     anchor = ch[0]["addr"] if ch else d["en"]
+    isch = any("חב״ד" in c["name"] for c in ch)
+    JW = "בית חב״ד" if isch else ("בית הלל" if slug == "krabi" else "בית הכנסת")   # עוגן יהודי בשם
+    JM = "מבית חב״ד" if isch else ("מבית הלל" if slug == "krabi" else "מבית הכנסת")
+    JS = "חב״ד" if isch else ("בית הלל" if slug == "krabi" else "בית כנסת")        # כותרת קצרה
+    JE = "Chabad house" if isch else ("Hillel House (Jewish center)" if slug == "krabi" else "Moshe ve-Yosef synagogue in the kosher hotel")
+    JE2 = "Chabad" if isch else ("Hillel House" if slug == "krabi" else "the synagogue")
+    JL = "בית חב״ד" if isch else ("מרכז יהודי" if slug == "krabi" else "בית כנסת")  # לסטטיסטיקה
 
     chabad_html = "".join(chabad_block(c, d) for c in ch)
     osm = ""
@@ -463,25 +470,25 @@ def dest_page(d):
 <section class="dhero">
 <img src="{e(d['img']['u'])}" alt="{e(d['img']['alt'])}" fetchpriority="high">
 <div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span><h1>{e(d['name'])} <span dir="ltr">{e(d['en'])}</span></h1><p>{e(d['tagline'])}</p>
-<div class="dstats"><span><b>{len(food)}</b> אוכל בתעודה</span><span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else 'בית חב״ד'}</span><span><b>{len(hotels) or '-'}</b> מלונות ליד</span></div></div>
+<div class="dstats"><span><b>{len(food)}</b> {'מקום אוכל בתעודה' if len(food) == 1 else 'מקומות אוכל בתעודה'}</span><span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else JL}</span>{('<span><b>%d</b> %s</span>' % (len(hotels), 'מלון ליד' if len(hotels) == 1 else 'מלונות ליד')) if hotels else ''}</div></div>
 {credit(d['img'])}
 </section>
 <nav class="tabs" aria-label="בעמוד הזה">
-<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">חב״ד</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a><a class="chip" href="#faq">שאלות</a>
+<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">{JS}</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a><a class="chip" href="#faq">שאלות</a>
 </nav>
 <div class="dlayout">
 <div class="dmain">
 <section class="sec" id="about"><h2>על המקום</h2><p class="lead2">{e(d['intro'])}</p>
 <div class="note" style="margin-top:12px"><b>מתי לנסוע:</b> {e(G['season'])}</div>
-<p class="small muted" lang="en" dir="ltr" style="text-align:left;margin-top:12px">Kosher {e(d['en'])}: Chabad house, kosher restaurants with their certification level, Shabbat times and hotels within walking distance of Chabad. Verified {UPD}.</p></section>
-<section class="sec" id="chabad"><h2>חב״ד ובית כנסת</h2>{chabad_html}{osm}</section>
+<p class="small muted" lang="en" dir="ltr" style="text-align:left;margin-top:12px">Kosher {e(d['en'])}: {JE}, kosher restaurants with their certification level, Shabbat times and hotels within walking distance of {JE2}. Verified {UPD}.</p></section>
+<section class="sec" id="chabad"><h2>{'חב״ד ובית כנסת' if isch else ('בית הלל - מרכז יהודי' if slug == 'krabi' else 'בית כנסת')}</h2>{chabad_html}{osm}</section>
 <section class="sec" id="food"><h2>אוכל כשר ב{e(d['name'])}</h2>
 <p class="sub">כל מקום מסומן ברמת הכשרות שלו. <a href="{BASE}/kashrut/">מה ההבדל בין הרמות?</a></p>
 {food_html}
 <div class="panel" style="margin-top:14px"><h3 style="font-size:18px">אוכל כשר מעבר למסעדות</h3><p style="margin:6px 0 0">{e(G['food'])}</p></div>
 <p class="small" style="margin-top:12px"><a href="{BASE}/join/#report">ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
-<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה מבית חב״ד. כל כפתור פותח את עמוד המלון עצמו.</p>
+<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
 {DATEBAR}{hotels_html}</section>
 <section class="sec" id="todo"><h2>אטרקציות</h2><p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
@@ -512,15 +519,16 @@ def dest_page(d):
             "address": {"@type": "PostalAddress", "streetAddress": c["addr"], "addressLocality": d["en"], "addressCountry": "TH"},
             **({"telephone": c["phone"]} if c.get("phone") else {})}} for i, c in enumerate(ch)],
     }, {
-        "@context": "https://schema.org", "@type": "ItemList", "name": "מלונות ליד בית חב״ד ב" + d["name"],
+        "@context": "https://schema.org", "@type": "ItemList", "name": "מלונות ליד " + JW + " ב" + d["name"],
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
             "@type": "LodgingBusiness", "name": h["name"], "description": h["info"],
             "address": {"@type": "PostalAddress", "addressLocality": d["en"], "addressCountry": "TH"},
             **({"geo": {"@type": "GeoCoordinates", "latitude": h["lat"], "longitude": h["lon"]}} if h.get("lat") else {}),
             "url": booking_hotel(h["booking_slug"])}} for i, h in enumerate(hotels)],
     }, faq_ld(G["faq"]), breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
-    desc = ("אוכל כשר ב%s: בית חב״ד, %d מקומות בתעודה עם רמת הכשרות, זמני שבת, איפה לישון ליד חב״ד ושאלות נפוצות." % (d["name"], len(food))) if food else ("%s כשר: בית חב״ד, סעודות שבת, זמני שבת, איפה לישון ליד חב״ד ושאלות נפוצות." % d["name"])
-    write("d/" + slug, page("d/%s/" % slug, "%s כשר: חב״ד, מסעדות ומלונות" % d["name"], desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
+    nfood = ("מקום אחד בתעודה" if len(food) == 1 else "%d מקומות בתעודה" % len(food))
+    desc = ("אוכל כשר ב%s: %s, %s עם רמת הכשרות, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, nfood, JW)) if food else ("%s כשר: %s, סעודות שבת, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, JW))
+    write("d/" + slug, page("d/%s/" % slug, "%s כשר: %s, מסעדות ומלונות" % (d["name"], JS), desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
 def breadcrumb(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -547,9 +555,10 @@ def rec(d):
 def dest_tile(d):
     nf = len(by_dest("food", d["slug"])); nc = len(by_dest("chabad", d["slug"])); nh = len(by_dest("hotels", d["slug"]))
     reg = REGIONS[d["region"]]
-    stats = '<span>%d מקומות אוכל</span>' % nf if nf else '<span>אוכל דרך חב״ד</span>'
-    stats += '<span>%s</span>' % ("בית חב״ד" if nc == 1 else "%d בתי כנסת" % nc)
-    if nh: stats += '<span>%d מלונות ליד</span>' % nh
+    stats = ('<span>%s</span>' % ("מקום אוכל אחד" if nf == 1 else "%d מקומות אוכל" % nf)) if nf else '<span>אוכל דרך חב״ד</span>'
+    _c = by_dest("chabad", d["slug"]); _isch = any("חב״ד" in c["name"] for c in _c)
+    stats += '<span>%s</span>' % (("בית חב״ד" if _isch else ("מרכז יהודי" if d["slug"] == "krabi" else "בית כנסת")) if nc == 1 else "%d בתי כנסת" % nc)
+    if nh: stats += '<span>%s</span>' % ("מלון אחד ליד" if nh == 1 else "%d מלונות ליד" % nh)
     return f"""<a class="tile" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="{e(d['img']['alt'])}" loading="lazy"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span></div>
 <div class="tb"><b>{e(d['name'])}</b><small>{e(d['tagline'])}</small><div class="ts">{stats}</div></div></a>"""
 
@@ -643,7 +652,7 @@ def kashrut():
 <div class="eyebrow" style="margin-top:10px">רמות כשרות</div><h1 style="font-size:40px">מה אומר כל סימון</h1>
 <p style="font-size:19px">בתאילנד פועלים כמה גופי כשרות, ולא כולם מחזיקים באותה רמה. אנחנו לא פוסקים ולא ממליצים על רמה. אנחנו מסמנים כל מקום לפי מי שמשגיח עליו, כדי שתוכלו להחליט בעצמכם.</p>
 <h2>{lvl_badge('mehadrin')} מהדרין - חב״ד</h2>
-<p>מקומות בהשגחת ועד הכשרות של חב״ד תאילנד (Thai Kashrut Services), בראשות הרב יוסף חיים כנטור, ובהשגחת שלוחי חב״ד המקומיים. חלב ישראל, בשר חלק, משגיח בשטח. זו הרמה שמקובלת על רוב שומרי הכשרות המחמירים.</p>
+<p>מקומות בהשגחת ועד הכשרות של חב״ד תאילנד (Thai Kashrut Services), בראשות הרב יוסף חיים קנטור, ובהשגחת שלוחי חב״ד המקומיים. חלב ישראל, בשר חלק, משגיח בשטח. זו הרמה שמקובלת על רוב שומרי הכשרות המחמירים.</p>
 <h2>{lvl_badge('igud')} רגילה - איגוד הרבנים</h2>
 <p>איגוד הרבנים הוא גוף כשרות ישראלי פרטי שמשגיח על חלק גדול מהמסעדות הישראליות בתאילנד. ההבדל המרכזי: האיגוד מקל בחלב נכרי (חלב ללא השגחה על החליבה). מי שמקפיד על חלב ישראל צריך לשים לב במיוחד במקומות חלביים.</p>
 <h2>{lvl_badge('verify')} לאימות</h2>
@@ -651,7 +660,7 @@ def kashrut():
 <h2><span class="lvl none">ללא תעודה</span> מסעדות ישראליות בלי השגחה</h2>
 <p>מסעדה עם תפריט בעברית ושקשוקה היא לא מסעדה כשרה. ריכזנו אותן בעמוד נפרד, עם אזהרה ברורה. <a href="{BASE}/no-cert/">לעמוד ללא תעודה</a></p>
 <h2>מצב הכשרות בתאילנד כרגע</h2>
-<div class="note"><p><b>נכון ל-{UPD_HE}:</b> בסוף אוקטובר 2026 דווח כי האזרחות התאילנדית של הרב כנטור נשללה. לפי חב״ד תאילנד, בתי חב״ד ומערך הכשרות ממשיכים לפעול כרגיל.</p>
+<div class="note"><p><b>נכון ל-{UPD_HE}:</b> בסוף אוקטובר 2026 דווח כי האזרחות התאילנדית של הרב קנטור נשללה. לפי חב״ד תאילנד, בתי חב״ד ומערך הכשרות ממשיכים לפעול כרגיל.</p>
 <p>במקביל, הרשויות בתאילנד פועלות נגד עסקים הרשומים על שם נאמנים תאילנדים, בעיקר בקופנגן, פוקט, קוסמוי, בנגקוק וקראבי. חלק מהמקומות עלולים להיסגר בהתראה קצרה. לכן אנחנו מציינים ליד כל יעד מתי נבדק לאחרונה, וממליצים להתקשר לפני שמגיעים.</p></div>
 <h2>אוכל בלי מסעדה</h2>
 <ul>
@@ -1029,7 +1038,7 @@ def assets():
     }
     js = "window.KT_DATA=%s;window.KT_DEST=KT_DATA.dests;" % json.dumps(data, ensure_ascii=False)
     open(os.path.join(a, "data.js"), "w", encoding="utf-8").write(js)
-    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg"]:
+    for f in ["logo-mark.png", "logo-full.png", "icon-512.png", "favicon-64.png", "favicon-32.png", "apple-touch-icon.png", "thailand-map.webp", "thailand-map.jpg", "thailand-map-en.webp", "thailand-map-en.jpg"]:
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
@@ -1163,6 +1172,9 @@ def make_en():
         for m in soup.find_all("meta"):
             if m.get("property") == "og:url": m["content"] = URL + "/en/" + path
             if m.get("property") == "og:locale": m["content"] = "en_US"
+        for el in soup.find_all(["img", "source"]):
+            for at in ("src", "srcset"):
+                if el.get(at) and "/assets/thailand-map." in el[at]: el[at] = el[at].replace("/assets/thailand-map.", "/assets/thailand-map-en.")
         for sc in soup.find_all("script", src=True):
             sc["src"] = sc["src"].replace("/assets/data.js", "/assets/data.en.js")
         for sc in soup.find_all("script", type="application/ld+json"):
