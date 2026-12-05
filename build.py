@@ -15,7 +15,7 @@ AFF = CFG["affiliate"]
 UPD = CFG["updated"]
 UPD_HE = "{}.{}.{}".format(*reversed(UPD.split("-")))
 import hashlib
-ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/app.js", "src/guide.js", "data/places.json", "data/destinations.json"])).hexdigest()[:8]
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/app.js", "src/guide.js", "data/places.json", "data/destinations.json"] + sorted("src/illus/" + x for x in os.listdir(os.path.join(ROOT, "src/illus")) if not x.startswith(".")))).hexdigest()[:8]
 
 def ltr(t):
     return re.sub(r"(\+?\d[\d ]{7,}\d)", r'<bdi dir="ltr">\1</bdi>', t)
