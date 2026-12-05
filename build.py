@@ -221,10 +221,12 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <main id="main">
 {body}
 </main>
-<footer class="site"><div class="wrap">
-<p><b style="font-family:var(--serif);font-size:18px;color:var(--ink)">{e(CFG['site_name'])}</b> · מדריך עצמאי למטייל הכשר בתאילנד. לא גוף כשרות ולא בית חב״ד.</p>
-<p>המידע עודכן לאחרונה ב-{UPD_HE}. מקומות נפתחים ונסגרים, ותעודות מתחלפות. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p>
-<p><a href="{BASE}/kashrut/">רמות כשרות</a> · <a href="{BASE}/info/">ויזה ומידע</a> · <a href="{BASE}/shabbat/">שבת וחגים</a> · <a href="{BASE}/no-cert/">ללא תעודה</a> · <a href="{BASE}/join/">הוספה ועדכון</a> · <a href="{BASE}/blog/">בלוג</a> · <a href="{BASE}/about/">אודות, גילוי נאות וקרדיטים</a></p>
+<footer class="site"><div class="wrap fgrid">
+<div class="fbrand"><a class="brand" href="{BASE}/">{LOGO}<span><b>{e(CFG['site_name'])}</b><small>KOSHER THAILAND</small></span></a>
+<p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
+<div><h4>יעדים</h4>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
+<div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
+<div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/no-cert/">ללא תעודה</a><a href="{BASE}/about/">אודות וגילוי נאות</a></div>
 </div></footer>
 <nav class="bnav no-print" aria-label="ניווט תחתון">{bnav}</nav>
 <script src="{BASE}/assets/data.js?v={UPD}"></script>
@@ -261,11 +263,12 @@ def food_item(f, show_dest=False):
         links += '<a dir="ltr" href="%s">%s</a>' % (tel(f["phone"]), e(f["phone"]))
         w = wa(f["phone"])
         if w: links += '<a href="%s" %s>וואטסאפ</a>' % (w, EXT)
-    meta = " · ".join(x for x in [e(f["kind"]), e(dname) if show_dest else "", "השגחה: " + e(f["sup"]) if f.get("sup") else "", e(f.get("hours"))] if x)
-    return f"""<article class="item" data-tags="{food_tags(f)}">
+    hours = e(f.get("hours") or "").replace(" · ", "<br>")
+    note = '<span class="fnote">%s</span>' % e(f["note"]) if f.get("note") else ""
+    return f"""<article class="fitem" data-tags="{food_tags(f)}">
 <div class="row"><h3>{e(f['name'])}</h3>{lvl_badge(f['level'])}</div>
-<div class="meta">{meta}</div>
-<p>{e(f['addr'])}{(' · ' + e(f['note'])) if f.get('note') else ''}</p>
+<div class="fkind">{e(f['kind'])}{note}</div>
+<dl class="fdl"><div><dt>כתובת</dt><dd>{e(f['addr'])}</dd></div>{('<div><dt>שעות</dt><dd>' + hours + '</dd></div>') if hours else ''}<div><dt>השגחה</dt><dd>{e(f.get('sup') or '-')}</dd></div></dl>
 <div class="links">{links}</div>
 </article>"""
 
@@ -338,7 +341,6 @@ def hotel_card(h, dest):
 <h3>{e(h['name'])}</h3><div class="meta muted" style="font-size:12.5px;margin-top:2px">{e(walk_from(h))}</div>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
 <div class="two">{btns}</div>
-<small class="muted" style="display:block;margin-top:8px;font-size:12px">הקישור פותח את עמוד המלון עצמו. מרחק ההליכה מחושב מקו אווירי ועשוי להשתנות מעט.</small>
 </article>"""
 
 def shabbat_card(d):
@@ -397,7 +399,8 @@ def dest_page(d):
         if any("meat" in food_tags(f) for f in food): chips += '<button class="chip" data-f="meat" aria-pressed="false">בשרי</button>'
         if any("dairy" in food_tags(f) for f in food): chips += '<button class="chip" data-f="dairy" aria-pressed="false">חלבי ומאפים</button>'
         chips += "</div>"
-        food_html = chips + '<div id="foodlist">' + "".join(food_item(f) for f in food) + "</div>"
+        more = '<button class="btn sec2 block fmore" type="button" data-more="#foodlist">להציג את כל %d המקומות</button>' % len(food) if len(food) > 6 else ""
+        food_html = chips + '<div id="foodlist" class="fgrid2%s">' % (" clamp" if len(food) > 6 else "") + "".join(food_item(f) for f in food) + "</div>" + more
     else:
         food_html = '<p class="note">עדיין אין כאן מסעדה בתעודה מחוץ לבית חב״ד. האוכל הכשר ביעד הזה עובר דרך בית חב״ד.</p>'
 
@@ -420,32 +423,44 @@ def dest_page(d):
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""
     israelis = attractions(d)
+    guide_cta = f"""<div class="accent gcta"><span class="eyebrow">המדריך שלי</span><h2>{e(d['name'])} בחוברת PDF</h2><p>זמני שבת לתאריכים שלכם, כל המקומות הכשרים וקודי QR להזמנה.</p><a class="btn pri" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></div>"""
+    facts = f"""<div class="card qfacts"><h3>בקצרה</h3><dl>
+<div><dt>אזור</dt><dd>{reg['name']}</dd></div>
+<div><dt>עונה מומלצת</dt><dd>{reg['season'].replace('עונה מומלצת: ', '')}</dd></div>
+<div><dt>אוכל בתעודה</dt><dd>{len(food) or 'דרך חב״ד'}{(' (' + str(nm) + ' מהדרין)') if nm else ''}</dd></div>
+<div><dt>מקווה</dt><dd>{'יש, בתיאום מראש' if d.get('mikveh') else 'אין ביעד'}</dd></div>
+</dl></div>"""
     body = f"""<div class="wrap">
 <div class="apphead"><a class="iconbtn" href="{BASE}/" aria-label="חזרה לדף הבית">{icon('back')}</a><span class="muted">{reg['name']}</span><a class="iconbtn" href="{BASE}/my-guide/?d={slug}" aria-label="הוספה למדריך שלי">{icon('heart')}</a></div>
-<p class="welcome">ברוכים הבאים ל</p>
-<h1 class="ptitle">{e(d['name'])} <span dir="ltr">{e(d['en'])}</span></h1>
-<p class="rating"><span class="star">{icon('star', 16)}</span><b>{len(food) + len(ch)}</b> מקומות כשרים · {e(d['tagline'])}</p>
-<figure class="pimg"><img src="{e(d['img']['u'])}" alt="{e(d['img']['alt'])}" fetchpriority="high">{credit(d['img'])}</figure>
-<div class="hl">
-<div><b>{len(food)}</b><span>אוכל בתעודה</span></div>
-<div><b>{len(ch)}</b><span>{'בתי חב״ד' if len(ch) != 1 else 'בית חב״ד'}</span></div>
-<div><b>{len(hotels) or '-'}</b><span>מלונות ליד</span></div>
-</div>
+<nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/#r-{d['region']}">{reg['name']}</a><span>/</span><b>{e(d['name'])}</b></nav>
+<section class="dhero">
+<img src="{e(d['img']['u'])}" alt="{e(d['img']['alt'])}" fetchpriority="high">
+<div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span><h1>{e(d['name'])} <span dir="ltr">{e(d['en'])}</span></h1><p>{e(d['tagline'])}</p>
+<div class="dstats"><span><b>{len(food)}</b> אוכל בתעודה</span><span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else 'בית חב״ד'}</span><span><b>{len(hotels) or '-'}</b> מלונות ליד</span></div></div>
+{credit(d['img'])}
+</section>
 <nav class="tabs" aria-label="בעמוד הזה">
-<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">חב״ד</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">מה עושים</a><a class="chip" href="#getting">הגעה</a>
+<a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">חב״ד</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a>
 </nav>
-<section class="sec card" id="about"><h2>על המקום</h2><p class="loc">{icon('pin', 18)} {reg['name']}, תאילנד</p><p>{e(d['intro'])}</p></section>
+<div class="dlayout">
+<div class="dmain">
+<section class="sec" id="about"><h2>על המקום</h2><p class="lead2">{e(d['intro'])}</p></section>
 <section class="sec" id="chabad"><h2>חב״ד ובית כנסת</h2>{chabad_html}{osm}</section>
 <section class="sec" id="food"><h2>אוכל כשר ב{e(d['name'])}</h2>
-<p class="muted" style="margin:6px 0 0">כל מקום מסומן ברמת הכשרות שלו. <a href="{BASE}/kashrut/">מה ההבדל בין הרמות?</a></p>
+<p class="sub">כל מקום מסומן ברמת הכשרות שלו. <a href="{BASE}/kashrut/">מה ההבדל בין הרמות?</a></p>
 {food_html}
-<p style="font-size:14px;margin-top:12px"><a href="{BASE}/join/#report">ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
-<section class="sec">{shabbat_card(d)}{mik}</section>
-<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="muted" style="margin:6px 0 12px">מלונות לפי המרחק מבית חב״ד ומהאוכל הכשר. הסיכום שלנו, הדירוג באתר ההזמנה.</p>{DATEBAR}{hotels_html}</section>
-<section class="sec" id="todo"><h2>אטרקציות ומה ישראלים אוהבים לעשות כאן</h2><p class="muted" style="margin:6px 0 12px">הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה. בכל אטרקציה יש טיפ איך להסתדר.</p>{israelis}</section>
+<p class="small" style="margin-top:12px"><a href="{BASE}/join/#report">ראיתם שמשהו השתנה? ספרו לנו</a></p></section>
+<section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
+<section class="sec" id="hotels"><h2>איפה לישון</h2><p class="sub">מסודר לפי מרחק ההליכה מבית חב״ד. כל כפתור פותח את עמוד המלון עצמו.</p>{DATEBAR}{hotels_html}</section>
+<section class="sec" id="todo"><h2>אטרקציות</h2><p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
 <section class="sec" id="getting"><h2>איך מגיעים</h2>{getting}</section>
-<section class="sec accent"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">{e(d['name'])} בתוך PDF אחד</h2><p>בוחרים יעדים ותאריכים ומקבלים חוברת: זמני שבת לתאריכים שלכם, כל המקומות הכשרים, וקודי QR להזמנה.</p><a class="btn pri" href="{BASE}/my-guide/?d={slug}">להכין את המדריך</a></section>
-<p class="muted" style="font-size:13px;margin-top:20px">נבדק לאחרונה: {UPD_HE}</p>
+<div class="sec only-m">{guide_cta}</div>
+<p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
+</div>
+<aside class="daside">
+<div class="sticky">{shabbat_card(d).replace('id="shabbat"', '')}{mik}{facts}{guide_cta}</div>
+</aside>
+</div>
 </div>"""
 
     ld = [{
@@ -489,58 +504,72 @@ def rec(d):
 <b>{e(d['name'])}</b><small>{reg['name']} · {nc} חב״ד · {nh} מלונות ליד</small>
 <div class="rrow"><span>מקומות אוכל <strong>{nf}</strong></span><span class="rb">{icon('star', 12)} {nm} מהדרין</span></div></a>"""
 
+def dest_tile(d):
+    nf = len(by_dest("food", d["slug"])); nc = len(by_dest("chabad", d["slug"])); nh = len(by_dest("hotels", d["slug"]))
+    reg = REGIONS[d["region"]]
+    stats = '<span>%d מקומות אוכל</span>' % nf if nf else '<span>אוכל דרך חב״ד</span>'
+    stats += '<span>%s</span>' % ("בית חב״ד" if nc == 1 else "%d בתי כנסת" % nc)
+    if nh: stats += '<span>%d מלונות ליד</span>' % nh
+    return f"""<a class="tile" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="{e(d['img']['alt'])}" loading="lazy"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span></div>
+<div class="tb"><b>{e(d['name'])}</b><small>{e(d['tagline'])}</small><div class="ts">{stats}</div></div></a>"""
+
 def home():
+    tot_food = len(P["food"]); tot_ch = len(P["chabad"]); tot_h = len(P["hotels"])
     regions = ""
     for r in REGION_ORDER:
         R = REGIONS[r]
-        ds = [d for d in DESTS if d["region"] == r]
-        links = "".join(f"""<a class="item" style="display:block;text-decoration:none;color:inherit" href="{BASE}/d/{d['slug']}/"><div class="row"><h3>{e(d['name'])}</h3><span class="muted" style="font-size:14px">{len(by_dest('food', d['slug']))} מקומות אוכל · {len(by_dest('chabad', d['slug']))} חב״ד ←</span></div><p>{e(d['tagline'])}</p></a>""" for d in ds)
-        regions += f"""<section class="card reg" id="r-{r}" style="--rc:{R['color']}">
-<div class="eyebrow" style="color:{R['color']}">אזור</div><h3 style="font-size:26px">{R['name']}</h3>
-<p style="margin:8px 0 0">{R['blurb']}</p><p class="muted" style="font-size:14px;margin:6px 0 0">{R['season']}</p>{links}</section>"""
-
-    tot_food = len(P["food"]); tot_ch = len(P["chabad"]); tot_h = len(P["hotels"])
+        pills = "".join('<a href="%s/d/%s/">%s</a>' % (BASE, d["slug"], e(d["name"])) for d in DESTS if d["region"] == r)
+        regions += f"""<div class="rcard2" id="r-{r}" style="--rc:{R['color']}"><h3>{R['name']}</h3><p>{R['blurb']}</p><p class="season">{R['season']}</p><div class="dpills">{pills}</div></div>"""
+    try:
+        posts = [p for p in load_posts() if p["status"] == "published"][:3]
+    except Exception:
+        posts = []
+    blog_sec = ""
+    if posts:
+        blog_sec = f"""<section class="sec"><div class="sh"><h2>מהבלוג</h2><a href="{BASE}/blog/">לכל הכתבות</a></div><div class="plist">{''.join(post_card(p) for p in posts)}</div></section>"""
+    regchips = "".join('<a href="#r-%s">%s</a>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
     body = f"""<div class="wrap">
-<div class="greet"><div><p class="muted">שלום, מטיילים</p><h1>לאן טסים בתאילנד?</h1></div><a class="iconbtn" href="{BASE}/shabbat/" aria-label="זמני שבת">{icon('candle')}</a></div>
-<form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="חפשו יעד: בנגקוק, קוסמוי, פאי..." autocomplete="off" list="destlist"><a class="fbtn" href="#map" aria-label="לפי אזור במפה">{icon('filter')}</a></form>
-<datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
-
-<section class="card sec" id="destinations"><div class="sh"><h2>היעדים</h2><a href="#map">כל האזורים</a></div>
-<div class="pop">{''.join(pop(d) for d in DESTS)}</div></section>
-
-<section class="sec"><div class="sh"><h2>מומלץ למטייל הכשר</h2><a href="#map">הכול</a></div>
-<div class="rail">{''.join(rec(d) for d in DESTS if d['slug'] in ('koh-samui','bangkok','phuket','chiang-mai'))}</div></section>
-
-<section class="sec split" id="map">
-<div><div class="card"><div class="eyebrow">ארבעה אזורים, ארבעה טיולים</div><h2 style="margin-top:6px">תאילנד מחולקת לפי עונות</h2>
-<p>הצפון ההררי, המרכז העירוני, איי המפרץ וחופי אנדמן. לכל אזור עונה אחרת, ולכן מסלול טוב מתחיל בשאלה מתי נוסעים. לחצו על יעד במפה כדי להיכנס אליו.</p>
-{map_block()}</div></div>
-<div>{regions}</div>
+<section class="hero2">
+<img src="{e(thumb(HERO['u'], 1920))}" alt="{e(HERO['alt'])}" fetchpriority="high">
+<div class="hcap">
+<span class="kicker">המדריך למטייל ששומר כשרות</span>
+<h1>תאילנד, בלי לחפש איפה לאכול.</h1>
+<p>בתי חב״ד, מסעדות בתעודה עם רמת הכשרות של כל אחת, זמני שבת ומלונות במרחק הליכה. שמונה יעדים, מידע שנבדק.</p>
+<form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן נוסעים? בנגקוק, קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn pri">חיפוש</button></form>
+<div class="quick">{regchips}</div>
+</div>
+{credit(HERO)}
 </section>
+<datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
+<div class="trust"><span><b>{tot_food}</b> מקומות אוכל בתעודה</span><span><b>{tot_ch}</b> בתי חב״ד וקהילות</span><span><b>{tot_h}</b> מלונות שנמדד מרחקם מחב״ד</span><span class="upd">עודכן {UPD_HE}</span></div>
 
-<section class="sec">
-<div class="hl"><div><b>{tot_food}</b><span>מקומות אוכל בתעודה</span></div><div><b>{tot_ch}</b><span>בתי חב״ד וקהילות</span></div><div><b>{tot_h}</b><span>מלונות שבדקנו</span></div></div>
+<section class="sec" id="destinations"><div class="sh"><div><h2>לאן נוסעים</h2><p class="sub">כל יעד עם בית חב״ד, אוכל כשר, שבת ומלונות קרובים</p></div></div>
+<div class="tiles">{''.join(dest_tile(d) for d in DESTS)}</div></section>
+
+<section class="sec mapsec" id="map">
+<div class="card mapcard"><div class="sh"><div><h2>ארבעה אזורים, ארבע עונות</h2><p class="sub">לכל אזור עונה אחרת. מסלול טוב מתחיל בשאלה מתי נוסעים.</p></div></div>{map_block()}</div>
+<div class="rgrid">{regions}</div>
 </section>
 
 <section class="sec split">
-<div class="card"><div class="eyebrow">איך לקרוא את הסימונים</div><h2 style="margin-top:6px">שתי רמות כשרות בתאילנד</h2>
-<p>רוב המקומות בתאילנד מושגחים על ידי אחד משני גופים, והם לא אותו דבר. אנחנו מסמנים כל מקום, ואתם מחליטים.</p>
+<div class="card"><span class="eyebrow">איך לקרוא את הסימונים</span><h2>שתי רמות כשרות בתאילנד</h2>
+<p class="sub">רוב המקומות מושגחים על ידי אחד משני גופים, והם לא אותו דבר. אנחנו מסמנים כל מקום, ואתם מחליטים.</p>
 <div class="item"><div class="row"><h3>ועד הכשרות של חב״ד</h3>{lvl_badge('mehadrin')}</div><p>הגוף של שלוחי חב״ד בתאילנד. חלב ישראל, בשר חלק.</p></div>
 <div class="item"><div class="row"><h3>איגוד הרבנים</h3>{lvl_badge('igud')}</div><p>גוף כשרות ישראלי פרטי. מקל בחלב נכרי.</p></div>
-<p><a href="{BASE}/kashrut/">ההסבר המלא על הרמות</a></p></div>
-<div class="accent"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">המסלול שלכם, בחוברת PDF</h2>
-<p>בוחרים יעדים ותאריכים. מקבלים חוברת מעוצבת עם זמני שבת וחגים לתאריכים שלכם, כל המקומות הכשרים בדרך, וקודי QR להזמנת המלונות.</p>
-<a class="btn gold block" href="{BASE}/my-guide/">להכין את המדריך שלי</a></div>
+<a class="more" href="{BASE}/kashrut/">ההסבר המלא על הרמות ←</a></div>
+<div class="accent gcta"><span class="eyebrow">המדריך שלי</span><h2>המסלול שלכם, בחוברת PDF אחת</h2>
+<p>בוחרים יעדים ותאריכים ומקבלים חוברת עם זמני שבת וחגים לימים שלכם, כל המקומות הכשרים בדרך, וקודי QR להזמנת המלונות.</p>
+<a class="btn pri" href="{BASE}/my-guide/">להכין את המדריך</a></div>
 </section>
-
-<section class="sec">{shabbat_card(next(d for d in DESTS if d['slug']=='bangkok'))}</section>
 
 <section class="sec split">
-<div class="panel"><div class="eyebrow">לפני שטסים</div><h3 style="font-size:24px;margin-top:4px">ויזה: 30 יום, לא 60</h3>
-<p>מ-15 בספטמבר 2026 ישראלים מקבלים בכניסה 30 יום ללא ויזה. כרטיס הנחיתה הדיגיטלי TDAC חובה לפני הטיסה.</p><a href="{BASE}/info/">כל מה שצריך לדעת לפני הטיסה</a></div>
-<div class="panel"><div class="eyebrow">לבעלי מקומות ולשלוחים</div><h3 style="font-size:24px;margin-top:4px">הרישום חינם</h3>
-<p>מסעדה בתעודה, בית חב״ד או מלון ליד? הוסיפו או עדכנו פרטים. אנחנו בודקים כל פנייה לפני פרסום.</p><a href="{BASE}/join/">להוספת מקום</a></div>
+{shabbat_card(next(d for d in DESTS if d['slug']=='bangkok'))}
+<div class="stack">
+<a class="card linkcard" href="{BASE}/info/"><span class="eyebrow">לפני שטסים</span><h3>ויזה: 30 יום, לא 60</h3><p>מ-15 בספטמבר 2026 ישראלים מקבלים בכניסה 30 יום בלי ויזה, ו-TDAC חובה לפני הטיסה.</p><span class="more">כל מה שצריך לדעת ←</span></a>
+<a class="card linkcard" href="{BASE}/join/"><span class="eyebrow">לבעלי מקומות ולשלוחים</span><h3>הרישום באתר חינם</h3><p>מסעדה בתעודה, בית חב״ד או מלון קרוב? הוסיפו או עדכנו פרטים. כל פנייה נבדקת לפני פרסום.</p><span class="more">להוספת מקום ←</span></a>
+</div>
 </section>
+{blog_sec}
 </div>"""
     ld = [{
         "@context": "https://schema.org", "@type": "WebSite", "name": CFG["site_name"], "alternateName": CFG["site_name_en"],
@@ -666,7 +695,7 @@ def guide():
 <fieldset><legend>לאן נוסעים?</legend><div class="checks">{checks}</div></fieldset>
 <fieldset><legend>מתי?</legend><div class="dates"><label>הגעה<input type="date" name="start"></label><label>חזרה<input type="date" name="end"></label></div></fieldset>
 <fieldset><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="meh" style="width:20px;height:20px;accent-color:var(--teak)"> רק מקומות בכשרות מהדרין - חב״ד</label></fieldset>
-<button class="btn gold block">להכין את החוברת</button>
+<button class="btn pri block">להכין את החוברת</button>
 </form>
 </section>
 <div id="bk-actions" class="no-print two" hidden style="margin:16px 0"><button class="btn pri" id="dl">הורדת PDF</button><button class="btn sec2" id="pr">הדפסה</button></div>

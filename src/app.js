@@ -17,6 +17,16 @@
     });
   });
 
+  // הצג עוד ברשימת האוכל; בחירת מסנן פותחת את כל הרשימה
+  document.querySelectorAll('[data-more]').forEach(function(b){
+    var t=document.querySelector(b.getAttribute('data-more'));
+    b.addEventListener('click',function(){t.classList.add('open');b.hidden=true});
+  });
+  document.querySelectorAll('[data-chips]').forEach(function(bar){
+    bar.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;var t=document.querySelector(bar.getAttribute('data-chips'));
+      if(c.getAttribute('data-f')!=='all'&&t){t.classList.add('open');var m=document.querySelector('[data-more="'+bar.getAttribute('data-chips')+'"]');if(m)m.hidden=true}});
+  });
+
   // חיפוש יעד בעמוד הבית
   var sf=document.getElementById('searchform');
   if(sf){sf.addEventListener('submit',function(e){
