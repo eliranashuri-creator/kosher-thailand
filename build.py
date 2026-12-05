@@ -171,6 +171,8 @@ def fly_search(frm="BKK", to="HKT"):
             + '<div class="fsgrid"><label>' + L3("מ-", "From", "De") + f'<select name="f">{opt(frm)}</select></label><label>' + L3("אל", "To", "Vers") + f'<select name="t">{opt(to)}</select></label>'
             + '<label>' + L3("תאריך", "Date", "Date") + '<input type="date" name="d"></label><label>' + L3("נוסעים", "Passengers", "Passagers") + '<select name="a">' + "".join('<option%s>%d</option>' % (" selected" if i == 2 else "", i) for i in range(1, 7)) + '</select></label></div>'
             + '<button class="btn pri" type="submit">' + L3("להשוואת מחירים", "Compare prices", "Comparer les prix") + '</button><p class="small muted">' + L3("משווים בין כל חברות התעופה, כולל לואו-קוסט. שימו לב לתוספת על מזוודה.", "Compare every airline, including low-cost. Watch out for baggage fees.", "Comparez toutes les compagnies, low-cost comprises. Attention aux frais de bagages.") + '</p></form>')
+def attr_url(x):
+    return klook_activity(x["klook"]) if x.get("klook") else tp("klook", "https://www.klook.com/en-US/search/result/?query=" + quote_plus(x.get("q") or x["name"]))
 def kit_data(slug):
     return {"fly": FLY[slug][0], "tpl": tp_tpl("aviasales"), "transfer": transfer_url(slug), "bikes": bikes(slug) if slug in BIKES else "", "esim": YESIM}
 KIT_IC = {"טיסות": "flight", "הסעה מהשדה": "transfer", "להתנייד בעצמכם": "scooter", "אינטרנט": "esim", "אוטובוס, רכבת ומעבורת": "ticket"}
@@ -1272,6 +1274,7 @@ def assets():
         "food": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "shops": [{k: f.get(k) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [{k: c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone", "services"]} for c in P["chabad"]],
+        "attr": [{"dest": x["dest"], "name": x["name"], "time": x.get("time"), "tip": x.get("tip"), "url": attr_url(x), "bk": bool(x.get("klook"))} for x in ATTR],
         "site": URL, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": h["tier"], "walk": walk_label(h),
                     "booking": booking_hotel(h["booking_slug"])} for h in P["hotels"]],
     }
@@ -1519,6 +1522,7 @@ def make_en(L="en"):
         "food": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["food"]],
         "shops": [{k: (tr_text(f.get(k)) if isinstance(f.get(k), str) else f.get(k)) for k in ["dest", "name", "kind", "level", "phone", "hours", "addr"]} for f in P["shops"]],
         "chabad": [dict({k: tr_text(c.get(k)) if isinstance(c.get(k), str) else c.get(k) for k in ["dest", "name", "rabbi", "addr", "phone"]}, services=[tr_text(x) for x in c["services"]]) for c in P["chabad"]],
+        "attr": [{"dest": x["dest"], "name": tr_text(x["name"]), "time": tr_text(x.get("time")), "tip": tr_text(x.get("tip")), "url": partner_lang(attr_url(x), L), "bk": bool(x.get("klook"))} for x in ATTR],
         "site": URL + "/" + L, "hotels": [{"dest": h["dest"], "name": h["name"], "tier": tr_text(h["tier"]), "walk": tr_text(walk_label(h)),
                     "booking": booking_hotel(h["booking_slug"]).replace(".he.html", LC["booking"])} for h in P["hotels"]],
     }
