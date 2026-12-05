@@ -59,5 +59,7 @@ Le site complet existe aussi en français sous https://kohsher.com/fr/ (mêmes d
 - [Privacy policy](https://kohsher.com/privacy/)
 - [Terms of use](https://kohsher.com/terms/)
 - [Full data for LLMs](https://kohsher.com/llms-full.txt)
+- [Full data for LLMs - English](https://kohsher.com/en/llms-full.txt)
+- [Données complètes pour LLM - français](https://kohsher.com/fr/llms-full.txt)
 
 Contact: contact@kohsher.com

@@ -202,7 +202,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <link rel="canonical" href="{e(canon)}">
 <meta name="theme-color" content="#F5F7F6">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="he_IL">
+<meta property="og:locale" content="he_IL"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:site_name" content="{e(CFG['site_name'])}">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -1090,13 +1090,13 @@ def machine(pub=()):
               "- [Niveaux de cacherout](%s/fr/kashrut/)" % URL, "- [Guide pratique de la Thaïlande](%s/fr/info/)" % URL,
               "- [Horaires de Chabbat](%s/fr/shabbat/)" % URL, "- [Savoir-vivre en Thaïlande](%s/fr/etiquette/)" % URL, ""]
     lines += ["## Site", "- [About and affiliate disclosure](%s/about/)" % URL, "- [Accessibility statement](%s/accessibility/)" % URL,
-              "- [Privacy policy](%s/privacy/)" % URL, "- [Terms of use](%s/terms/)" % URL, "- [Full data for LLMs](%s/llms-full.txt)" % URL,
+              "- [Privacy policy](%s/privacy/)" % URL, "- [Terms of use](%s/terms/)" % URL, "- [Full data for LLMs](%s/llms-full.txt)" % URL, "- [Full data for LLMs - English](%s/en/llms-full.txt)" % URL, "- [Données complètes pour LLM - français](%s/fr/llms-full.txt)" % URL,
               "", "Contact: %s" % CFG.get("contact_email", ""), ""]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines))
     # llms-full.txt: כל הנתונים במבנה טקסט שמודלי שפה יכולים לצטט
     LVN = {"mehadrin": "Mehadrin - Chabad Thailand (Thai Kashrut Services)", "igud": "Regular - Igud HaRabanim", "verify": "To verify"}
     F = ["# KohSher - full data (Kosher Thailand)", "",
-         "Source: %s - independent Hebrew guide for kosher-keeping travelers in Thailand. Data verified %s. Always check a valid kashrut certificate on site." % (URL, UPD), ""]
+         "Source: %s - independent guide (Hebrew, English, French) for kosher-keeping travelers in Thailand. Data verified %s. Always check a valid kashrut certificate on site." % (URL, UPD), ""]
     for d in DESTS:
         G = GUIDES[d["slug"]]
         F += ["## %s (%s) - %s/d/%s/" % (d["en"], d["name"], URL, d["slug"]), "", d["intro"], "",
@@ -1193,6 +1193,7 @@ def make_en(L="en"):
         for m in soup.find_all("meta"):
             if m.get("property") == "og:url": m["content"] = URL + "/" + L + "/" + path
             if m.get("property") == "og:locale": m["content"] = LC["og"]
+            if m.get("property") == "og:locale:alternate" and m.get("content") == LC["og"]: m["content"] = "he_IL"
         for el in soup.find_all(["img", "source"]):
             for at in ("src", "srcset"):
                 if el.get(at) and "/assets/thailand-map." in el[at]: el[at] = el[at].replace("/assets/thailand-map.", "/assets/" + LC["map"])
@@ -1217,6 +1218,47 @@ def make_en(L="en"):
         os.makedirs(os.path.dirname(outp), exist_ok=True)
         open(outp, "w", encoding="utf-8").write("<!doctype html>\n" + str(soup.html))
         n += 1
+    # llms-full בשפת היעד
+    def tr_part(x):
+        if not HE.search(x): return x
+        m = _re.match(r"^(\s*(?:[-#]+\s*)?)(.*?)(\s*)$", x, _re.S)
+        pre, core, post = m.group(1), m.group(2), m.group(3)
+        if core.startswith("Q: ") or core.startswith("A: "):
+            return pre + core[:3] + tr_part(core[3:]) + post
+        if core.startswith("hours "): return pre + "hours " + tr_loose(core[6:]) + post
+        if ": " in core and not HE.search(core.split(": ", 1)[0]):
+            k, v = core.split(": ", 1); return pre + k + ": " + tr_part(v) + post
+        if pre.strip() == "-" and ": " in core:
+            k, v = core.split(": ", 1)
+            if nmask(core)[0] not in table and TAGRE.sub("", "x") == "x":
+                return pre + tr_loose(k) + ": " + tr_loose(v) + post
+        return pre + tr_loose(core) + post
+    TAGRE = _re.compile(r"</?\d+/?>")
+    TL = {}
+    for k, v in table.items():
+        if "<" in k: TL.setdefault(TAGRE.sub("", k).strip(), TAGRE.sub("", v).strip())
+    DAYS = {"en": ("Sun-Thu", "Fri"), "fr": ("Dim-jeu", "Ven")}[L]
+    def tr_loose(core):
+        k, nums = nmask(core)
+        if k in table: return nunmask(table[k], nums)
+        for pre in ("", "מתי לנסוע: ", "מקווה: "):
+            kk = (pre + k).strip()
+            if kk in TL:
+                v = nunmask(TL[kk], nums)
+                return v.split(": ", 1)[1] if pre and ": " in v else v
+        if ", " in core and all(nmask(x)[0] in table for x in core.split(", ")):
+            return ", ".join(tr_text(x) for x in core.split(", "))
+        c2 = _re.sub(r"א-ה", DAYS[0], core); c2 = _re.sub(r"(^|· )ו ", lambda m: m.group(1) + DAYS[1] + " ", c2)
+        return tr_text(c2)
+    LF = []
+    for line in open(os.path.join(OUT, "llms-full.txt"), encoding="utf-8").read().split("\n"):
+        if line.startswith("## ") and "(" in line and HE.search(line):
+            line = _re.sub(r" \([^)]*[\u0590-\u05FF][^)]*\)", "", line).replace(URL + "/d/", URL + "/" + L + "/d/")
+        LF.append(" | ".join(tr_part(x) for x in line.split(" | ")) if HE.search(line) else line.replace(URL + "/d/", URL + "/" + L + "/d/"))
+    LF[0] = "# KohSher - full data (Kosher Thailand) - %s version" % LC["name"]
+    open(os.path.join(OUT, L, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(LF))
+    leftover_l = [l for l in LF if HE.search(l)]
+    if leftover_l: print("%s llms-full lines with Hebrew: %d" % (L, len(leftover_l)))
     # data.en.js
     region_en = LC["regions"]
     data = {
