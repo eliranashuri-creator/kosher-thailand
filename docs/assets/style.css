@@ -582,3 +582,8 @@ html[lang=he] .xl-only{display:none}
 .psite{display:flex;justify-content:center;margin-top:10mm}
 .pcover .pk{display:block;background:none;box-shadow:none;padding:0;margin:0;border:0}
 .phead{position:relative}.pmark{position:absolute;inset-inline-end:0;top:0;height:7mm;width:auto}
+
+.fr-only:empty{display:none}
+.frwel{margin:16px 0;border-inline-start:4px solid var(--pri)}.frwel h2{margin:4px 0 8px}
+.frcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.frcols h3{margin:0 0 4px;font-size:17px}.frcols ul{margin:0 0 10px;padding-inline-start:18px}
+@media(max-width:640px){.frcols{grid-template-columns:1fr}}

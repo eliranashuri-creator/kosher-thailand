@@ -858,7 +858,7 @@ def home():
 </section>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
 <div class="trust"><span><b>{tot_food}</b> מקומות אוכל בתעודה</span><span><b>{tot_ch}</b> בתי חב״ד וקהילות</span><span><b>{tot_h}</b> מלונות שנמדד מרחקם מחב״ד</span><span class="upd">עודכן {UPD_HE}</span><span class="thtime">{e(L3("השעה בתאילנד", "Time in Thailand", "Heure en Thaïlande"))} <b data-thclock>--:--</b></span></div>
-{home_bar()}
+{home_bar()}<div class="fr-only" data-fr="home"></div>
 
 <section class="sec" id="destinations"><div class="sh"><div><h2>לאן נוסעים</h2><p class="sub">כל יעד עם בית חב״ד, אוכל כשר, שבת ומלונות קרובים</p></div></div>
 <div class="tiles">{''.join(dest_tile(d) for d in DESTS)}</div></section>
@@ -1419,6 +1419,23 @@ LANGS = {
            "regions": {"north": "Le Nord", "central": "Le Centre", "gulf": "Golfe de Thaïlande", "andaman": "Mer d'Andaman"}},
 }
 
+# תוכן ייעודי לקהל הצרפתי (יהודי צרפת ועולים דוברי צרפתית). מוזרק רק לעמודי fr, אחרי התרגום.
+def FR_X():
+    fp, ft = fly_attr("PAR-BKK-r"), fly_attr("TLV-BKK-r")
+    return {
+    "home": f"""<div class="card frwel"><span class="eyebrow">Bienvenue</span><h2>Vous partez de France ou d'Israël ?</h2>
+<p>De Paris, Lyon, Marseille ou Nice, ou d'Israël après votre alya : KohSher est fait pour les voyageurs qui gardent la cacherout et le Chabbat, en famille comme entre amis. Les adresses casher, les Beth Habad et les hôtels à distance de marche, tout au même endroit.</p>
+<div class="frcols"><div><h3>Depuis la France</h3><ul><li>Vols directs Paris-CDG - Bangkok, environ 11 h</li><li>Passeport français : 30 jours sans visa</li><li>Décalage : +6 h en hiver, +5 h en été</li></ul><a class="btn pri ic ic-flight" {fp} {SP}>Vols Paris - Bangkok</a></div>
+<div><h3>Depuis Israël</h3><ul><li>Vols directs Tel-Aviv - Bangkok</li><li>Passeport israélien : 30 jours sans visa</li><li>Décalage : +5 h en hiver, +4 h en été</li></ul><a class="btn pri ic ic-flight" {ft} {SP}>Vols Tel-Aviv - Bangkok</a></div></div>
+<p class="small">Au Beth Habad, on parle surtout hébreu et anglais. Quelques mots d'hébreu aident, et l'accueil est chaleureux dans tous les cas. Repère cacherout : <b>Mehadrin Habad</b> = halav Israël et viande glatt, le niveau le plus strict sur place. <a href="{BASE}/kashrut/">Les niveaux expliqués</a></p></div>""",
+    "info": f"""<div class="card frwel"><h2>Voyageurs francophones : l'essentiel</h2><ul>
+<li><b>Passeport français :</b> depuis le 15 septembre 2026, 30 jours sans visa (au lieu de 60). Prolongation possible de 30 jours au bureau de l'immigration, pour environ 1 900 bahts.</li>
+<li><b>Franco-israéliens :</b> pour Israël, sortez et rentrez avec le passeport israélien. En Thaïlande, présentez le même passeport à l'entrée et à la sortie, et remplissez le TDAC avec ce passeport.</li>
+<li><b>Vols depuis Paris :</b> vols directs Paris-CDG - Bangkok, environ 11 h. Thai Airways propose deux vols par jour depuis le 1er décembre 2026. <a {fp} {SP}>Comparer les prix</a></li>
+<li><b>Repas casher à bord :</b> demandez le repas casher (code KSML) au moins 48 h avant le vol et reconfirmez-le à l'enregistrement.</li>
+<li>La suite de cette page est écrite d'abord pour les départs d'Israël : les règles de visa détaillées plus bas concernent le passeport israélien.</li></ul></div>""",
+    }
+
 def make_en(L="en"):
     LC = LANGS[L]
     import sys, re as _re
@@ -1478,6 +1495,11 @@ def make_en(L="en"):
         path = "" if relf == "index.html" else (relf[:-len("index.html")] if relf.endswith("index.html") else relf)
         path = path.replace(os.sep, "/").lstrip("./") if path not in ("", ".") else ""
         translate_doc(soup, table, missing)
+        _fx = FR_X() if L == "fr" else {}
+        for _x in soup.select(".fr-only"):
+            k = _x.get("data-fr")
+            if L == "fr" and k in _fx: _x.replace_with(BeautifulSoup(_fx[k].replace(" ?", "\u202f?").replace(" :", "\u00a0:"), "html.parser"))
+            else: _x.decompose()
         soup.html["lang"] = L; soup.html["dir"] = "ltr"
         for b in soup.find_all(attrs={"dir": "rtl"}):
             if not HE.search(b.get_text()): b["dir"] = "ltr"
