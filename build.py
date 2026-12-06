@@ -1706,14 +1706,15 @@ def packing_page():
            L3("סיגריות אלקטרוניות, חלק מהתרופות בלי היתר, יותר מליטר אלכוהול בלי מכס, ורחפן בלי רישום.", "E-cigarettes, some medications without a permit, more than a liter of alcohol duty-free, and an unregistered drone.", "Les cigarettes électroniques, certains médicaments sans autorisation, plus d'un litre d'alcool en franchise, et un drone non enregistré."))]
     body = f"""<div class="wrap prose packing">
 <div class="no-print">{ill("kosher", "מזוודה עם גביע קידוש, פמוטים, קרש חיתוך ופירות טרופיים", "ill hero-ill")}</div>
+<div class="pkhead print-only"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"><span>kohsher.com/packing-list</span></div>
 <div class="eyebrow" style="margin-top:10px">{e(L3("בונוס להורדה", "Free download", "Bonus à télécharger"))}</div><h1 style="font-size:38px">{e(ttl)}</h1>
 <p style="font-size:19px">{e(desc)}</p>
 <div class="bkbar no-print"><button class="btn pri" type="button" onclick="window.print()">{e(L3("להורדה כ-PDF / הדפסה", "Download as PDF / print", "Télécharger en PDF / imprimer"))}</button><button class="btn sec2" type="button" data-pkreset>{e(L3("לנקות סימונים", "Clear ticks", "Effacer les coches"))}</button></div>
 <p class="small muted no-print">{e(L3("מה שתסמנו נשמר בדפדפן שלכם. בחלון ההדפסה בוחרים 'שמירה כ-PDF'. מסננים לפי סוג הטיול:", "Your ticks are saved in your browser. In the print window choose 'Save as PDF'. Filter by trip type:", "Vos coches sont enregistrées dans votre navigateur. Dans la fenêtre d'impression, choisissez « Enregistrer en PDF ». Filtrez selon votre voyage :"))}</p>
 {chips}
 <p class="small">{REG("<0>!</0> מסומן באדום: אזהרה או משהו שכדאי לשים לב אליו במיוחד.", "<0>!</0> Marked in red: a warning or something to watch out for.", "<0>!</0> En rouge : un avertissement ou un point d'attention.") or ""}<span class="pkwarn">!</span> {e(L3("מסומן באדום: אזהרה או משהו שכדאי לשים לב אליו במיוחד.", "Marked in red: a warning or something to watch out for.", "En rouge : un avertissement ou un point d'attention."))}</p>
-{secs}
-<h2>{e(L3("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(qs)}
+<div class="pksecs">{secs}</div>
+<h2 class="no-print">{e(L3("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(qs)}
 <p class="no-print"><a href="{BASE}/info/">{e(L3("כל המידע לפני הטיסה", "Everything before you fly", "Tout avant le départ"))}</a> · <a href="{BASE}/my-guide/">{e(L3("המדריך האישי עם זמני שבת", "Your personal guide with Shabbat times", "Votre guide personnel avec les horaires de Chabbat"))}</a></p>
 <p class="small muted">KohSher.com · {UPD_HE}</p>
 </div>
