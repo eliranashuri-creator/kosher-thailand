@@ -60,34 +60,34 @@ draft_key: r5kq
 
 ## הרשימה המלאה לפי יעד
 
-לחיצה על שם המקום פותחת אותו במפות. הפרטים נבדקו ב-6 בדצמבר 2026, ובכל זאת מתקשרים לפני שמגיעים, בעיקר בשבת.
+בכל מקום יש קישורי ניווט ל-Waze ול-Google Maps, ולחיצה על השם פותחת אותו במפה. הפרטים נבדקו ב-6 בדצמבר 2026, ובכל זאת מתקשרים לפני שמגיעים, בעיקר בשבת.
 
 ### קוסמוי
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [סיטרה](https://www.google.com/maps/search/?api=1&query=9.52228,100.05718) | בשרי | מהדרין - חב״ד | 39/39 Chaweng Beach · [+66 80 009 5052](tel:+66800095052) · א-ה 12:00-22:00 · ו 12:00-15:00 · המסעדה של בית חב״ד, משלוחים |
-| [פיצרייה חלבית בית חב״ד](https://www.google.com/maps/search/?api=1&query=9.52228,100.05718) | חלבי | מהדרין - חב״ד | 39 Chaweng Beach Rd · [+66 80 009 5052](tel:+66800095052) · א-ה 9:00-20:30 · ו 9:00-15:00 |
-| [המאפייה של חב״ד](https://www.google.com/maps/search/?api=1&query=9.52221,100.05732) | מאפייה | מהדרין - חב״ד | מתחם בית חב״ד, Chaweng · [+66 77 414 180](tel:+6677414180) · א-ה 9:00-20:30 · ו 9:00-15:00 |
-| [ג'פאניקו](https://www.google.com/maps/search/?api=1&query=9.52362,100.0582) | סושי ואסייתי (בשרי) | מהדרין - חב״ד | 888 Chaweng Beach Rd (Haven) · [+66 94 608 1018](tel:+66946081018) · א-ה 12:00-00:00 · ו 11:00-15:00 |
-| [בארכה](https://www.google.com/maps/search/?api=1&query=9.55928,100.03142) | בשרי ים-תיכוני | מהדרין - חב״ד | 43 Moo 1, Fisherman's Village · [+66 96 975 0534](tel:+66969750534) · א-ה 13:00-23:00 · ו 12:00-15:00 |
-| [מחנה יהודה](https://www.google.com/maps/search/?api=1&query=9.53174,100.06462) | בשרי | מהדרין - חב״ד | 159 Ark Bar, Soi 72, Bo Put · [+972 52 817 2905](tel:+972528172905) · א-ה 12:00-02:00 · ו 12:00-16:00 · משלוחים |
-| [פומודורו](https://www.google.com/maps/search/?api=1&query=9.52541,100.05711) | חלבי איטלקי | מהדרין - חב״ד | 210/211 Bo Put · [+66 85 549 4353](tel:+66855494353) · א-ה 12:00-23:00 · ו 12:00-16:00 |
-| [בורקס רמלה](https://www.google.com/maps/search/?api=1&query=9.53055,100.0617) | חלבי | מהדרין - חב״ד | 200 Bo Put (כניסת Al's Resort) · [+66 83 791 0728](tel:+66837910728) · א-ה 8:00-17:00 · ו 8:00-15:00 |
-| [שיפודי באבי](https://www.google.com/maps/search/?api=1&query=9.53026,100.0614) | בשרי - גריל | מהדרין - חב״ד | 200/17 Moo 2, Bo Put · [+66 65 628 8705](tel:+66656288705) · א-ה 12:00-23:00 · ו 12:00-16:00 |
-| [זוהרה](https://www.google.com/maps/search/?api=1&query=9.53203,100.06388) | בשרי ישראלי-תאילנדי | מהדרין - חב״ד | 194/21 Bo Put (Shalom Center) · [+66 96 651 9657](tel:+66966519657) |
-| [תום ים](https://www.google.com/maps/search/?api=1&query=9.53212,100.06377) | אסייתי | מהדרין - חב״ד | 194 Chaweng Beach Rd (Shalom Center) · [+66 96 651 9657](tel:+66966519657) |
-| [ארנצ'יני](https://www.google.com/maps/search/?api=1&query=9.5321,100.06383) | איטלקי-אסייתי | מהדרין - חב״ד | 194 Shalom Center · [+66 95 590 8234](tel:+66955908234) |
-| [אבא שמעון](https://www.google.com/maps/search/?api=1&query=9.52374,100.05821) | בשרי - שיפודים | איגוד הרבנים | 888 Chaweng Beach Rd (Haven, C104) · [+66 96 642 0212](tel:+66966420212) · א-ה 12:00-23:30 · ו 12:00-16:00 |
-| [4 Spices](https://www.google.com/maps/search/?api=1&query=9.54793,100.04884) | פיוז'ן תאילנדי-ישראלי | איגוד הרבנים | 8/100 Soi Blessing Village, Bang Rak · [+66 64 025 8290](tel:+66640258290) · א-ה 16:00-23:00 · נוף למפרץ |
-| [מקסיקנו](https://www.google.com/maps/search/?api=1&query=9.5319,100.06283) | מקסיקני בשרי | איגוד הרבנים | 168/62 Moo 2 · [+66 64 880 0863](tel:+66648800863) · א-ה 12:00-02:00 · ו 12:00-16:00 |
-| [חלתי](https://www.google.com/maps/search/?api=1&query=9.55989,100.02977) | בשרי - אוכל רחוב | איגוד הרבנים | Fisherman's Village · [+66 63 418 2042](tel:+66634182042) · א-ה 14:00-23:00 · ו 12:00-16:00 |
-| [ג'נסיס](https://www.google.com/maps/search/?api=1&query=9.52258,100.05774) | חלבי - קפה ומאפייה | איגוד הרבנים | 155/28 Chaweng Beach Rd · [+66 81 476 6342](tel:+66814766342) · א-ה 8:00-17:00 · ו 8:00-15:00 |
-| [על הנהר](https://www.google.com/maps/search/?api=1&query=9.52739,100.05714) | דגים וסושי | איגוד הרבנים | Bo Put · [+66 65 414 8817](tel:+66654148817) · א-ה 16:00-02:00 |
-| [חומוס שושנה](https://www.google.com/maps/search/?api=1&query=9.52232,100.05657) | חומוסייה | איגוד הרבנים | 39/14 Bo Put · [+66 65 536 2827](tel:+66655362827) · א-ה 9:00-20:00 · ו 9:00-16:00 |
-| [בייקרי 26](https://www.google.com/maps/search/?api=1&query=9.52232,100.05655) | מאפייה | איגוד הרבנים | 39/15 Bo Put (סמטה מאחורי חב״ד) · [+66 63 020 3516](tel:+66630203516) · א-ה 9:30-17:00 · ו 9:00-16:30 |
-| [אוריה סוויטס](https://www.google.com/maps/search/?api=1&query=9.52273,100.05774) | קינוחים | איגוד הרבנים | Banana Market, Chaweng · [+66 83 463 4928](tel:+66834634928) · א-ה 13:00-01:00 · ו 10:00-17:00 |
-| [אוריה פלאפל](https://www.google.com/maps/search/?api=1&query=9.52293,100.0577) | בשרי - מזנון | איגוד הרבנים | Banana Market, Bo Put · א-ה 12:00-00:00 · ו 11:00-16:00 |
+| [סיטרה](https://www.google.com/maps/search/?api=1&query=9.52228,100.05718) | בשרי | מהדרין - חב״ד | 39/39 Chaweng Beach · [+66 80 009 5052](tel:+66800095052) · א-ה 12:00-22:00 · ו 12:00-15:00 · המסעדה של בית חב״ד, משלוחים · ניווט: [Waze](https://waze.com/ul?ll=9.52228,100.05718&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52228,100.05718) |
+| [פיצרייה חלבית בית חב״ד](https://www.google.com/maps/search/?api=1&query=9.52228,100.05718) | חלבי | מהדרין - חב״ד | 39 Chaweng Beach Rd · [+66 80 009 5052](tel:+66800095052) · א-ה 9:00-20:30 · ו 9:00-15:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52228,100.05718&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52228,100.05718) |
+| [המאפייה של חב״ד](https://www.google.com/maps/search/?api=1&query=9.52221,100.05732) | מאפייה | מהדרין - חב״ד | מתחם בית חב״ד, Chaweng · [+66 77 414 180](tel:+6677414180) · א-ה 9:00-20:30 · ו 9:00-15:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52221,100.05732&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52221,100.05732) |
+| [ג'פאניקו](https://www.google.com/maps/search/?api=1&query=9.52362,100.0582) | סושי ואסייתי (בשרי) | מהדרין - חב״ד | 888 Chaweng Beach Rd (Haven) · [+66 94 608 1018](tel:+66946081018) · א-ה 12:00-00:00 · ו 11:00-15:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52362,100.0582&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52362,100.0582) |
+| [בארכה](https://www.google.com/maps/search/?api=1&query=9.55928,100.03142) | בשרי ים-תיכוני | מהדרין - חב״ד | 43 Moo 1, Fisherman's Village · [+66 96 975 0534](tel:+66969750534) · א-ה 13:00-23:00 · ו 12:00-15:00 · ניווט: [Waze](https://waze.com/ul?ll=9.55928,100.03142&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.55928,100.03142) |
+| [מחנה יהודה](https://www.google.com/maps/search/?api=1&query=9.53174,100.06462) | בשרי | מהדרין - חב״ד | 159 Ark Bar, Soi 72, Bo Put · [+972 52 817 2905](tel:+972528172905) · א-ה 12:00-02:00 · ו 12:00-16:00 · משלוחים · ניווט: [Waze](https://waze.com/ul?ll=9.53174,100.06462&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53174,100.06462) |
+| [פומודורו](https://www.google.com/maps/search/?api=1&query=9.52541,100.05711) | חלבי איטלקי | מהדרין - חב״ד | 210/211 Bo Put · [+66 85 549 4353](tel:+66855494353) · א-ה 12:00-23:00 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52541,100.05711&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52541,100.05711) |
+| [בורקס רמלה](https://www.google.com/maps/search/?api=1&query=9.53055,100.0617) | חלבי | מהדרין - חב״ד | 200 Bo Put (כניסת Al's Resort) · [+66 83 791 0728](tel:+66837910728) · א-ה 8:00-17:00 · ו 8:00-15:00 · ניווט: [Waze](https://waze.com/ul?ll=9.53055,100.0617&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53055,100.0617) |
+| [שיפודי באבי](https://www.google.com/maps/search/?api=1&query=9.53026,100.0614) | בשרי - גריל | מהדרין - חב״ד | 200/17 Moo 2, Bo Put · [+66 65 628 8705](tel:+66656288705) · א-ה 12:00-23:00 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.53026,100.0614&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53026,100.0614) |
+| [זוהרה](https://www.google.com/maps/search/?api=1&query=9.53203,100.06388) | בשרי ישראלי-תאילנדי | מהדרין - חב״ד | 194/21 Bo Put (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · ניווט: [Waze](https://waze.com/ul?ll=9.53203,100.06388&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53203,100.06388) |
+| [תום ים](https://www.google.com/maps/search/?api=1&query=9.53212,100.06377) | אסייתי | מהדרין - חב״ד | 194 Chaweng Beach Rd (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · ניווט: [Waze](https://waze.com/ul?ll=9.53212,100.06377&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53212,100.06377) |
+| [ארנצ'יני](https://www.google.com/maps/search/?api=1&query=9.5321,100.06383) | איטלקי-אסייתי | מהדרין - חב״ד | 194 Shalom Center · [+66 95 590 8234](tel:+66955908234) · ניווט: [Waze](https://waze.com/ul?ll=9.5321,100.06383&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5321,100.06383) |
+| [אבא שמעון](https://www.google.com/maps/search/?api=1&query=9.52374,100.05821) | בשרי - שיפודים | איגוד הרבנים | 888 Chaweng Beach Rd (Haven, C104) · [+66 96 642 0212](tel:+66966420212) · א-ה 12:00-23:30 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52374,100.05821&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52374,100.05821) |
+| [4 Spices](https://www.google.com/maps/search/?api=1&query=9.54793,100.04884) | פיוז'ן תאילנדי-ישראלי | איגוד הרבנים | 8/100 Soi Blessing Village, Bang Rak · [+66 64 025 8290](tel:+66640258290) · א-ה 16:00-23:00 · נוף למפרץ · ניווט: [Waze](https://waze.com/ul?ll=9.54793,100.04884&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.54793,100.04884) |
+| [מקסיקנו](https://www.google.com/maps/search/?api=1&query=9.5319,100.06283) | מקסיקני בשרי | איגוד הרבנים | 168/62 Moo 2 · [+66 64 880 0863](tel:+66648800863) · א-ה 12:00-02:00 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.5319,100.06283&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5319,100.06283) |
+| [חלתי](https://www.google.com/maps/search/?api=1&query=9.55989,100.02977) | בשרי - אוכל רחוב | איגוד הרבנים | Fisherman's Village · [+66 63 418 2042](tel:+66634182042) · א-ה 14:00-23:00 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.55989,100.02977&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.55989,100.02977) |
+| [ג'נסיס](https://www.google.com/maps/search/?api=1&query=9.52258,100.05774) | חלבי - קפה ומאפייה | איגוד הרבנים | 155/28 Chaweng Beach Rd · [+66 81 476 6342](tel:+66814766342) · א-ה 8:00-17:00 · ו 8:00-15:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52258,100.05774&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52258,100.05774) |
+| [על הנהר](https://www.google.com/maps/search/?api=1&query=9.52739,100.05714) | דגים וסושי | איגוד הרבנים | Bo Put · [+66 65 414 8817](tel:+66654148817) · א-ה 16:00-02:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52739,100.05714&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52739,100.05714) |
+| [חומוס שושנה](https://www.google.com/maps/search/?api=1&query=9.52232,100.05657) | חומוסייה | איגוד הרבנים | 39/14 Bo Put · [+66 65 536 2827](tel:+66655362827) · א-ה 9:00-20:00 · ו 9:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52232,100.05657&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52232,100.05657) |
+| [בייקרי 26](https://www.google.com/maps/search/?api=1&query=9.52232,100.05655) | מאפייה | איגוד הרבנים | 39/15 Bo Put (סמטה מאחורי חב״ד) · [+66 63 020 3516](tel:+66630203516) · א-ה 9:30-17:00 · ו 9:00-16:30 · ניווט: [Waze](https://waze.com/ul?ll=9.52232,100.05655&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52232,100.05655) |
+| [אוריה סוויטס](https://www.google.com/maps/search/?api=1&query=9.52273,100.05774) | קינוחים | איגוד הרבנים | Banana Market, Chaweng · [+66 83 463 4928](tel:+66834634928) · א-ה 13:00-01:00 · ו 10:00-17:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52273,100.05774&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52273,100.05774) |
+| [אוריה פלאפל](https://www.google.com/maps/search/?api=1&query=9.52293,100.0577) | בשרי - מזנון | איגוד הרבנים | Banana Market, Bo Put · א-ה 12:00-00:00 · ו 11:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52293,100.0577&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52293,100.0577) |
 | צ'יפסמוי | בשרי - מזנון לילה | איגוד הרבנים | Chaweng · [+66 64 758 8421](tel:+66647588421) · א-ה 20:00-05:00 |
 
 עוד על היעד: [מדריך קוסמוי](/d/koh-samui/)
@@ -96,14 +96,14 @@ draft_key: r5kq
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [The Kosher Place](https://www.google.com/maps/search/?api=1&query=7.90441,98.30128) | בשרי | מהדרין - חב״ד | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · א-ה 12:00-21:30 · ו 10:30-14:30 · משלוחים ואוכל לשבת |
-| [J Cafe פוקט](https://www.google.com/maps/search/?api=1&query=7.90446,98.30128) | חלבי | מהדרין - חב״ד | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · א-ה 9:00-22:30 · ו 10:00-14:30 |
-| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | בשרי - גריל | מהדרין - חב״ד | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · א-ה 12:00-24:00 · ו 11:00-17:00 |
-| [ג'פאניקו פוקט](https://www.google.com/maps/search/?api=1&query=7.89574,98.29648) | אסייתי וסושי | מהדרין - חב״ד | 162/7 Thaweewong Rd · [+66 62 973 0267](tel:+66629730267) · א-ה 12:00-24:00 · ו 12:00-15:30 |
-| [הבית של פיסטוק](https://www.google.com/maps/search/?api=1&query=7.9048,98.30104) | בשרי ים-תיכוני | מהדרין - חב״ד | 9 Rat Uthit 200 Pee Rd · [+66 98 247 8555](tel:+66982478555) · א-ה 11:00-23:45 · ו 10:00-16:00 |
-| [זעתר](https://www.google.com/maps/search/?api=1&query=7.90478,98.30086) | חלבי | מהדרין - חב״ד | 18/3 Rat Uthit 200 Pee Rd · [+66 93 278 2378](tel:+66932782378) · א-ה 12:00-24:00 · ו 9:00-16:00 |
-| [הללויה](https://www.google.com/maps/search/?api=1&query=7.90443,98.30109) | ישראלי ופיצות | איגוד הרבנים | 11 Rat Uthit 200 Pee Rd · [+66 83 508 0200](tel:+66835080200) · א-ה 10:00-23:00 · ו 9:00-18:00 |
-| [שיפודי באבי פוקט](https://www.google.com/maps/search/?api=1&query=7.90007,98.29952) | בשרי - גריל | לבדיקה | 5/35 Patong · [+66 94 457 5713](tel:+66944575713) · א-ה 12:00-24:00 |
+| [The Kosher Place](https://www.google.com/maps/search/?api=1&query=7.90441,98.30128) | בשרי | מהדרין - חב״ד | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · א-ה 12:00-21:30 · ו 10:30-14:30 · משלוחים ואוכל לשבת · ניווט: [Waze](https://waze.com/ul?ll=7.90441,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90441,98.30128) |
+| [J Cafe פוקט](https://www.google.com/maps/search/?api=1&query=7.90446,98.30128) | חלבי | מהדרין - חב״ד | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · א-ה 9:00-22:30 · ו 10:00-14:30 · ניווט: [Waze](https://waze.com/ul?ll=7.90446,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90446,98.30128) |
+| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | בשרי - גריל | מהדרין - חב״ד | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · א-ה 12:00-24:00 · ו 11:00-17:00 · ניווט: [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
+| [ג'פאניקו פוקט](https://www.google.com/maps/search/?api=1&query=7.89574,98.29648) | אסייתי וסושי | מהדרין - חב״ד | 162/7 Thaweewong Rd · [+66 62 973 0267](tel:+66629730267) · א-ה 12:00-24:00 · ו 12:00-15:30 · ניווט: [Waze](https://waze.com/ul?ll=7.89574,98.29648&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.89574,98.29648) |
+| [הבית של פיסטוק](https://www.google.com/maps/search/?api=1&query=7.9048,98.30104) | בשרי ים-תיכוני | מהדרין - חב״ד | 9 Rat Uthit 200 Pee Rd · [+66 98 247 8555](tel:+66982478555) · א-ה 11:00-23:45 · ו 10:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=7.9048,98.30104&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.9048,98.30104) |
+| [זעתר](https://www.google.com/maps/search/?api=1&query=7.90478,98.30086) | חלבי | מהדרין - חב״ד | 18/3 Rat Uthit 200 Pee Rd · [+66 93 278 2378](tel:+66932782378) · א-ה 12:00-24:00 · ו 9:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=7.90478,98.30086&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90478,98.30086) |
+| [הללויה](https://www.google.com/maps/search/?api=1&query=7.90443,98.30109) | ישראלי ופיצות | איגוד הרבנים | 11 Rat Uthit 200 Pee Rd · [+66 83 508 0200](tel:+66835080200) · א-ה 10:00-23:00 · ו 9:00-18:00 · ניווט: [Waze](https://waze.com/ul?ll=7.90443,98.30109&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90443,98.30109) |
+| [שיפודי באבי פוקט](https://www.google.com/maps/search/?api=1&query=7.90007,98.29952) | בשרי - גריל | לבדיקה | 5/35 Patong · [+66 94 457 5713](tel:+66944575713) · א-ה 12:00-24:00 · ניווט: [Waze](https://waze.com/ul?ll=7.90007,98.29952&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90007,98.29952) |
 
 עוד על היעד: [מדריך פוקט](/d/phuket/)
 
@@ -111,10 +111,10 @@ draft_key: r5kq
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [מסעדה בשרית בית חב״ד](https://www.google.com/maps/search/?api=1&query=13.76171,100.49322) | בשרי | מהדרין - חב״ד | 18 Phra Sumen Rd, Khao San · [+66 81 869 5164](tel:+66818695164) · א-ה 13:00-22:00 · ו 10:00-15:00 · משלוחים |
-| [קפה חלבי בית חב״ד](https://www.google.com/maps/search/?api=1&query=13.76171,100.49322) | חלבי | מהדרין - חב״ד | 18 Phra Sumen Rd, Khao San · [+66 2 629 2755](tel:+6626292755) · א-ה 9:00-20:00 · ו 10:00-15:00 |
-| [J Cafe + חנות כשרה](https://www.google.com/maps/search/?api=1&query=13.73006,100.5637) | חלבי | מהדרין - חב״ד | Mille Malle, קומה 3, Sukhumvit Soi 20 · [+66 65 953 2671](tel:+66659532671) · א-ה 9:00-20:30 · ו 9:00-15:00 · מוצרים מישראל, טייק אוויי לשבת |
-| [J Deli](https://www.google.com/maps/search/?api=1&query=13.73006,100.5637) | בשרי | מהדרין - חב״ד | Mille Malle, קומה 3, Sukhumvit Soi 20 · [+66 81 753 5071](tel:+66817535071) · א-ה 13:30-21:30 |
+| [מסעדה בשרית בית חב״ד](https://www.google.com/maps/search/?api=1&query=13.76171,100.49322) | בשרי | מהדרין - חב״ד | 18 Phra Sumen Rd, Khao San · [+66 81 869 5164](tel:+66818695164) · א-ה 13:00-22:00 · ו 10:00-15:00 · משלוחים · ניווט: [Waze](https://waze.com/ul?ll=13.76171,100.49322&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=13.76171,100.49322) |
+| [קפה חלבי בית חב״ד](https://www.google.com/maps/search/?api=1&query=13.76171,100.49322) | חלבי | מהדרין - חב״ד | 18 Phra Sumen Rd, Khao San · [+66 2 629 2755](tel:+6626292755) · א-ה 9:00-20:00 · ו 10:00-15:00 · ניווט: [Waze](https://waze.com/ul?ll=13.76171,100.49322&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=13.76171,100.49322) |
+| [J Cafe + חנות כשרה](https://www.google.com/maps/search/?api=1&query=13.73006,100.5637) | חלבי | מהדרין - חב״ד | Mille Malle, קומה 3, Sukhumvit Soi 20 · [+66 65 953 2671](tel:+66659532671) · א-ה 9:00-20:30 · ו 9:00-15:00 · מוצרים מישראל, טייק אוויי לשבת · ניווט: [Waze](https://waze.com/ul?ll=13.73006,100.5637&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=13.73006,100.5637) |
+| [J Deli](https://www.google.com/maps/search/?api=1&query=13.73006,100.5637) | בשרי | מהדרין - חב״ד | Mille Malle, קומה 3, Sukhumvit Soi 20 · [+66 81 753 5071](tel:+66817535071) · א-ה 13:30-21:30 · ניווט: [Waze](https://waze.com/ul?ll=13.73006,100.5637&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=13.73006,100.5637) |
 
 עוד על היעד: [מדריך בנגקוק](/d/bangkok/)
 
@@ -122,7 +122,7 @@ draft_key: r5kq
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [מסעדת בית חב״ד](https://www.google.com/maps/search/?api=1&query=18.77691,98.99929) | בשרי ישראלי-תאילנדי | מהדרין - חב״ד | 189/15 Chang Klan Rd · [+66 53 279 015](tel:+6653279015) · א-ה 13:00-21:00 · ו 10:00-14:00 |
+| [מסעדת בית חב״ד](https://www.google.com/maps/search/?api=1&query=18.77691,98.99929) | בשרי ישראלי-תאילנדי | מהדרין - חב״ד | 189/15 Chang Klan Rd · [+66 53 279 015](tel:+6653279015) · א-ה 13:00-21:00 · ו 10:00-14:00 · ניווט: [Waze](https://waze.com/ul?ll=18.77691,98.99929&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=18.77691,98.99929) |
 
 עוד על היעד: [מדריך צ'יאנג מאי](/d/chiang-mai/)
 
@@ -130,7 +130,7 @@ draft_key: r5kq
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [מסעדת בית חב״ד](https://www.google.com/maps/search/?api=1&query=19.35613,98.44066) | בשרי | מהדרין - חב״ד | Rural Rd 4024, Wiang Tai · [+66 65 719 5466](tel:+66657195466) |
+| [מסעדת בית חב״ד](https://www.google.com/maps/search/?api=1&query=19.35613,98.44066) | בשרי | מהדרין - חב״ד | Rural Rd 4024, Wiang Tai · [+66 65 719 5466](tel:+66657195466) · ניווט: [Waze](https://waze.com/ul?ll=19.35613,98.44066&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=19.35613,98.44066) |
 
 עוד על היעד: [מדריך פאי](/d/pai/)
 
@@ -138,7 +138,7 @@ draft_key: r5kq
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [הבית הישראלי - בית חב״ד](https://www.google.com/maps/search/?api=1&query=9.75602,99.96631) | בשרי ומכולת | מהדרין - חב״ד | 143/2 Haad Rin · [+66 61 585 4786](tel:+66615854786) |
+| [הבית הישראלי - בית חב״ד](https://www.google.com/maps/search/?api=1&query=9.75602,99.96631) | בשרי ומכולת | מהדרין - חב״ד | 143/2 Haad Rin · [+66 61 585 4786](tel:+66615854786) · ניווט: [Waze](https://waze.com/ul?ll=9.75602,99.96631&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.75602,99.96631) |
 
 עוד על היעד: [מדריך קופנגן](/d/koh-phangan/)
 
@@ -146,8 +146,8 @@ draft_key: r5kq
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [בית הלל](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | בשרי | איגוד הרבנים | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · בשבת המסעדה סגורה, סעודות בהרשמה |
-| [שניצל חלה](https://www.google.com/maps/search/?api=1&query=8.04319,98.81168) | בשרי | לבדיקה | Landmark Night Market 259/31, Ao Nang · [+66 99 335 8085](tel:+66993358085) · מזומן בלבד |
+| [בית הלל](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | בשרי | איגוד הרבנים | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · בשבת המסעדה סגורה, סעודות בהרשמה · ניווט: [Waze](https://waze.com/ul?ll=8.03572,98.83329&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.03572,98.83329) |
+| [שניצל חלה](https://www.google.com/maps/search/?api=1&query=8.04319,98.81168) | בשרי | לבדיקה | Landmark Night Market 259/31, Ao Nang · [+66 99 335 8085](tel:+66993358085) · מזומן בלבד · ניווט: [Waze](https://waze.com/ul?ll=8.04319,98.81168&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.04319,98.81168) |
 
 עוד על היעד: [מדריך קראבי](/d/krabi/)
 
@@ -155,7 +155,7 @@ draft_key: r5kq
 
 | מקום | סוג | השגחה | פרטים |
 |---|---|---|---|
-| [ברכת אליהו](https://www.google.com/maps/search/?api=1&query=12.92911,100.8835) | בשרי | לבדיקה | מלון Centara Life Avenue · [+66 38 723 900](tel:+6638723900) · לפי מקור אחד כיום רק ארוחת בוקר |
+| [ברכת אליהו](https://www.google.com/maps/search/?api=1&query=12.92911,100.8835) | בשרי | לבדיקה | מלון Centara Life Avenue · [+66 38 723 900](tel:+6638723900) · לפי מקור אחד כיום רק ארוחת בוקר · ניווט: [Waze](https://waze.com/ul?ll=12.92911,100.8835&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=12.92911,100.8835) |
 
 עוד על היעד: [מדריך פטאיה](/d/pattaya/)
 
