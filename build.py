@@ -509,7 +509,10 @@ def attractions(d):
 <p class="atip"><b>טיפ:</b> {e(x['tip'])}</p>
 {('<a class="btn pri block ic ic-tours" href="' + e(klook_activity(x['klook'])) + '" ' + SP + '>לסיור ולכרטיסים ב-<bdi>Klook</bdi></a>') if x.get('klook') else ('<a class="btn sec2 block" href="' + e(gmaps(x['q'] + ' Thailand')) + '" ' + EXT + '>ניווט במפה</a>')}
 </article>"""
-    return '<div class="rail">' + out + '</div>'
+    note = ""
+    if any(("מקדש" in a["name"] or "וואט" in a["name"]) for a in ATTR if a["dest"] == d["slug"]):
+        note = '<p class="small muted">' + e(L3("חלק מהאטרקציות כאן הן מקדשים. לא כולם נכנסים אליהם, ושומרי מצוות רבים נמנעים מכך מסיבות הלכתיות. למי שמבקר: כתפיים וברכיים מכוסות.", "Some of these attractions are temples. Not everyone goes in, and many observant travelers avoid it for halachic reasons. If you visit: shoulders and knees covered.", "Certaines de ces activités sont des temples. Tout le monde n'y entre pas, et beaucoup de pratiquants s'en abstiennent pour des raisons de halakha. Si vous les visitez : épaules et genoux couverts.")) + '</p>'
+    return note + '<div class="rail">' + out + '</div>'
 
 POI_T = [("chabad", "✡", ("חב״ד ובתי כנסת", "Chabad and synagogues", "Beth Habad et synagogues")),
          ("food", "🍽", ("אוכל כשר", "Kosher food", "Restaurants casher")),
@@ -991,7 +994,7 @@ def etiquette():
     content = open(os.path.join(ROOT, "content/etiquette.html"), encoding="utf-8").read().replace("{BASE}", BASE)
     content = re.sub(r"\{ILL:([a-z]+):([^}]+)\}", lambda m: ill(m.group(1), m.group(2)) if os.path.exists(os.path.join(ROOT, "src/illus/ill-%s.webp" % m.group(1))) else "", content)
     qs = [
-        ("איך מתנהגים במקדש בתאילנד?", "מכסים כתפיים וברכיים, חולצים נעליים בכניסה, לא מטפסים ולא נשענים על פסלי בודהה ולא מפנים אליהם את הרגליים. נשים לא נוגעות בנזירים."),
+        ("מה חשוב לדעת למי שמבקר במקדש בתאילנד?", "לא כולם נכנסים למקדשים, ושומרי מצוות רבים נמנעים מכך מסיבות הלכתיות. מי שמבקר מכסה כתפיים וברכיים, חולץ נעליים בכניסה, לא מטפס ולא נשען על פסלי בודהה ולא מפנה אליהם את הרגליים. נשים לא נוגעות בנזירים."),
         ("מה אסור להגיד על המלך בתאילנד?", "פגיעה בכבוד בית המלוכה היא עבירה פלילית בתאילנד. לא מתבדחים על המלך, גם לא ברשתות, ולא דורכים על שטרות ומטבעות, שיש עליהם את דמותו."),
         ("איך אומרים תודה בתאית?", "קופ קון קא (אישה) או קופ קון קראפ (גבר)."),
         ("מתמקחים בתאילנד?", "בשווקים כן, עם חיוך ובמידה. בחנויות עם מחיר מודבק ובמסעדות לא מתמקחים."),
@@ -1699,7 +1702,7 @@ def packing_page():
         more = ('<p class="note">' + e(L3("מוצרים ארוזים קונים גם במקום:", "You can also buy packaged products locally:", "On trouve aussi des produits emballés sur place :")) + ' <a href="%s" target="_blank" rel="noopener">' % "https://www.thaikashrut.com/category/kosher-product-list.html" + e(L3("רשימת המוצרים הכשרים בתאילנד של ועד הכשרות", "Thai Kashrut Services kosher product list", "Liste des produits casher de Thai Kashrut Services")) + '</a></p>') if k == "kosher" else ""
         secs += f'<section class="pksec" data-t="{t or ""}"><h2>{e(L3(*g))}</h2><ul class="pklist">{li}</ul>{more}</section>'
     qs = [(L3("מה לארוז לטיול בתאילנד?", "What should I pack for Thailand?", "Que mettre dans sa valise pour la Thaïlande ?"),
-           L3("בגדים קלים, לבוש צנוע למקדשים, סוודר דק למזגנים, קרם הגנה ודוחה יתושים, מתאם חשמל ותרופות קבועות עם מרשם. בצפון בחורף צריך גם פליז ללילות.", "Light clothes, modest wear for temples, a thin sweater for air conditioning, sunscreen and mosquito repellent, a plug adapter and regular medication with a prescription. In the north in winter, add a fleece for the nights.", "Des vêtements légers, une tenue couvrante pour les temples, un pull léger pour la climatisation, crème solaire et anti-moustiques, un adaptateur et vos médicaments avec ordonnance. Dans le nord en hiver, une polaire pour les nuits.")),
+           L3("בגדים קלים, לבוש שמכסה כתפיים וברכיים לארמון ולמקדשים (למי שמבקר), סוודר דק למזגנים, קרם הגנה ודוחה יתושים, מתאם חשמל ותרופות קבועות עם מרשם. בצפון בחורף צריך גם פליז ללילות.", "Light clothes, something covering shoulders and knees for the palace and temples (if you visit), a thin sweater for air conditioning, sunscreen and mosquito repellent, a plug adapter and regular medication with a prescription. In the north in winter, add a fleece for the nights.", "Des vêtements légers, une tenue couvrant épaules et genoux pour le palais et les temples (si vous les visitez), un pull léger pour la climatisation, crème solaire et anti-moustiques, un adaptateur et vos médicaments avec ordonnance. Dans le nord en hiver, une polaire pour les nuits.")),
           (L3("איזה אוכל כשר לקחת לתאילנד?", "What kosher food should I take to Thailand?", "Quelle nourriture casher emporter en Thaïlande ?"),
            L3("חטיפים וקרקרים בהכשר, טונה, מנות חמות מוכנות ויין או מיץ ענבים לקידוש, לימים שאין בהם אוכל כשר בדרך. בשר לא מביאים, ואת רוב הארוחות אפשר לאכול בבתי חב״ד ובמסעדות בתעודה.", "Certified snacks and crackers, tuna, ready-to-eat hot meals and wine or grape juice for Kiddush, for days without kosher food on the way. Don't bring meat; most meals can be eaten at Chabad and certified restaurants.", "En-cas et crackers certifiés, thon, plats chauds prêts à manger et vin ou jus de raisin pour le Kiddouch, pour les jours sans nourriture casher. Pas de viande ; la plupart des repas se prennent au Beth Habad et dans les restaurants certifiés.")),
           (L3("מה אסור להכניס לתאילנד?", "What can't you bring into Thailand?", "Qu'est-il interdit d'apporter en Thaïlande ?"),
