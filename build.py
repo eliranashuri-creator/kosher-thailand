@@ -826,7 +826,7 @@ def dest_tile(d):
 <div class="tb"><b>{e(d['name'])}</b><small>{e(d['tagline'])}</small><div class="ts">{stats}</div></div></a>"""
 
 def home():
-    tot_food = len(P["food"]); tot_ch = len(P["chabad"]); tot_h = len(P["hotels"])
+    tot_food = len([x for x in P["food"] if x.get("level") != "verify"]); tot_verify = len(P["food"]) - tot_food; tot_ch = len(P["chabad"]); tot_h = len(P["hotels"])
     regions = ""
     for r in REGION_ORDER:
         R = REGIONS[r]
@@ -1398,7 +1398,7 @@ def machine(pub=()):
              "## Key facts (as of %s)" % UPD,
              "- Entry for Israelis: from 15 September 2026, Israeli passport holders get 30 days visa-free in Thailand (previously 60). Every traveler must fill the free Thailand Digital Arrival Card (TDAC) on the official site, up to 3 days before arrival. Source: %s/en/info/" % URL,
              "- Jewish community: %d Chabad Houses and community synagogues across %d destinations (Chabad Houses: %s; plus %s). Source: %s/en/shabbat/" % (len(P["chabad"]), len({c["dest"] for c in P["chabad"]}), ", ".join(dname(c["dest"])["en"] + (" (Khao San)" if c["slug"] == "bangkok-khao-san" else "") for c in P["chabad"] if "חב״ד" in c["name"]), ", ".join("%s in %s" % (TRL(c["name"], "en"), dname(c["dest"])["en"]) for c in P["chabad"] if "חב״ד" not in c["name"]), URL),
-             "- Kosher food: %d kosher restaurants, cafés and bakeries listed with their kashrut level - %d Mehadrin (Chabad / Thai Kashrut Services), %d Igud HaRabanim, %d to verify on site - plus %d places to buy kosher groceries. Source: %s/en/kashrut/" % (len(P["food"]), sum(f.get("level") == "mehadrin" for f in P["food"]), sum(f.get("level") == "igud" for f in P["food"]), sum(f.get("level") == "verify" for f in P["food"]), len(P.get("shops", [])), URL),
+             "- Kosher food: %d listed places (restaurants, cafés, bakeries), of which %d have verified supervision: %d Mehadrin (Chabad / Thai Kashrut Services) and %d Igud HaRabanim; %d more are marked \"to verify on site\" (supervision not recently confirmed) - plus %d places to buy kosher groceries. Source: %s/en/kashrut/" % (len(P["food"]), sum(f.get("level") != "verify" for f in P["food"]), sum(f.get("level") == "mehadrin" for f in P["food"]), sum(f.get("level") == "igud" for f in P["food"]), sum(f.get("level") == "verify" for f in P["food"]), len(P.get("shops", [])), URL),
              "- Kashrut levels: Mehadrin = chalav Yisrael milk, glatt (chalak) meat and a mashgiach on site, under Chabad Thailand / Thai Kashrut Services. Igud HaRabanim = a private Israeli supervision that allows regular (non-supervised) milk. 'Verify on site' = sources conflict; ask to see a valid certificate. Source: %s/en/kashrut/" % URL,
              "- Shabbat meals: offered at %s. Register in advance, usually by WhatsApp. Source: %s/en/shabbat/" % ("; ".join("%s (%s)" % (TRL(c["name"], "en"), dname(c["dest"])["en"]) for c in P["chabad"] if any("סעודות שבת" in x for x in c.get("services", []))), URL), "",
              "## Destinations"]
