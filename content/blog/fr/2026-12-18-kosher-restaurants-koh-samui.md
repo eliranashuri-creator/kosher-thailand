@@ -1,16 +1,16 @@
 ---
-title: "Restaurants casher (cacher) à Koh Samui : 23 adresses, par quartier et par surveillance"
+title: "Restaurants casher (cacher) à Koh Samui : 22 adresses, par quartier et par surveillance"
 description: Restaurant cacher à Koh Samui : toutes les adresses casher au même endroit - Chaweng, Bophut, Fisherman's Village, horaires, téléphones et itinéraires. Lesquelles sont sous Habad et lesquelles sous l'Igud HaRabanim.
 image_alt: Coucher de soleil sur la plage de Chaweng, Koh Samui
-summary: Koh Samui compte 23 adresses casher : 12 sous le comité de cacherout de Habad (mehadrin) et 11 sous l'Igud HaRabanim. La plupart sont à Chaweng et Bophut, à distance de marche du Beth Habad, et une à Fisherman's Village. Le vendredi, la plupart ferment entre 14 h 30 et 17 h.
+summary: Koh Samui compte 22 adresses casher : 12 sous le comité de cacherout de Habad (mehadrin) et 10 sous l'Igud HaRabanim. La plupart sont à Chaweng et Bophut, à distance de marche du Beth Habad, et une à Fisherman's Village. Le vendredi, la plupart ferment entre 14 h 30 et 17 h.
 ---
 
 Koh Samui est la destination au plus grand choix casher de Thaïlande : on peut manger dans un lieu différent chaque soir pendant deux semaines. Voici toutes les adresses, dans l'ordre de notre base de données, avec horaires, téléphone et itinéraire.
 
 ## En bref
 
-- **23 adresses** à Koh Samui : viande, lacté, sushi, italien, boulangerie et plus.
-- **12 sous Habad** (mehadrin, 'halav Israël) et **11 sous l'Igud HaRabanim**.
+- **22 adresses** à Koh Samui : viande, lacté, sushi, italien, boulangerie et plus.
+- **12 sous Habad** (mehadrin, 'halav Israël) et **10 sous l'Igud HaRabanim**.
 - La plupart sont à Chaweng et Bophut, à distance de marche les unes des autres. Mieux vaut choisir d'abord l'hôtel : [hôtels près du Beth Habad](/d/koh-samui/#hotels).
 - Le vendredi, elles ferment tôt (14 h 30-17 h). Pour Chabbat sur l'île : [premier Chabbat à Koh Samui](/blog/first-shabbat-koh-samui/).
 
@@ -32,7 +32,6 @@ Un clic sur le nom d'un lieu l'ouvre sur la carte, et chaque ligne propose un it
 | [Zohara](https://www.google.com/maps/search/?api=1&query=9.53203,100.06388) | Israélo-thaï viande | Mehadrin - Habad | 194/21 Bo Put (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · Itinéraire : [Waze](https://waze.com/ul?ll=9.53203,100.06388&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53203,100.06388) |
 | [Tom Yam](https://www.google.com/maps/search/?api=1&query=9.53212,100.06377) | Asiatique | Mehadrin - Habad | 194 Chaweng Beach Rd (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · Itinéraire : [Waze](https://waze.com/ul?ll=9.53212,100.06377&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53212,100.06377) |
 | [Arancini](https://www.google.com/maps/search/?api=1&query=9.5321,100.06383) | Italo-asiatique | Mehadrin - Habad | 194 Shalom Center · [+66 95 590 8234](tel:+66955908234) · Itinéraire : [Waze](https://waze.com/ul?ll=9.5321,100.06383&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5321,100.06383) |
-| [Abba Shimon](https://www.google.com/maps/search/?api=1&query=9.52374,100.05821) | Viande - brochettes | Igoud HaRabanim | 888 Chaweng Beach Rd (Haven, C104) · [+66 96 642 0212](tel:+66966420212) · Dim-jeu 12:00-23:30 · Ven 12:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=9.52374,100.05821&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52374,100.05821) |
 | [4 Spices](https://www.google.com/maps/search/?api=1&query=9.54793,100.04884) | Fusion thaï-israélienne | Igoud HaRabanim | 8/100 Soi Blessing Village, Bang Rak · [+66 64 025 8290](tel:+66640258290) · Dim-jeu 16:00-23:00 · vue sur la baie · Itinéraire : [Waze](https://waze.com/ul?ll=9.54793,100.04884&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.54793,100.04884) |
 | [Mexicano](https://www.google.com/maps/search/?api=1&query=9.5319,100.06283) | Mexicain viande | Igoud HaRabanim | 168/62 Moo 2 · [+66 64 880 0863](tel:+66648800863) · Dim-jeu 12:00-02:00 · Ven 12:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=9.5319,100.06283&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5319,100.06283) |
 | [Halati](https://www.google.com/maps/search/?api=1&query=9.55989,100.02977) | Viande - street food | Igoud HaRabanim | Fisherman's Village · [+66 63 418 2042](tel:+66634182042) · Dim-jeu 14:00-23:00 · Ven 12:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=9.55989,100.02977&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.55989,100.02977) |
@@ -52,7 +51,7 @@ Un clic sur le nom d'un lieu l'ouvre sur la carte, et chaque ligne propose un it
 
 ### Combien y a-t-il de restaurants casher à Koh Samui ?
 
-23 adresses dans notre base : 12 sous le comité de cacherout de Habad Thaïlande et 11 sous l'Igud HaRabanim.
+22 adresses dans notre base : 12 sous le comité de cacherout de Habad Thaïlande et 10 sous l'Igud HaRabanim.
 
 ### Où dormir à Koh Samui quand on observe Chabbat ?
 

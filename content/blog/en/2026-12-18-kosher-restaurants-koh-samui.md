@@ -1,16 +1,16 @@
 ---
-title: "Kosher restaurants in Koh Samui: 23 places, by area and supervision"
+title: "Kosher restaurants in Koh Samui: 22 places, by area and supervision"
 description: All the kosher restaurants in Koh Samui in one place: Chaweng, Bophut, Fisherman's Village, opening hours, phone numbers and directions. Which are under Chabad and which under Igud HaRabanim.
 image_alt: Sunset at Chaweng Beach, Koh Samui
-summary: Koh Samui has 23 kosher places: 12 under the Chabad Kashrut Committee (mehadrin) and 11 under Igud HaRabanim. Most are in Chaweng and Bophut within walking distance of the Chabad House, and one in Fisherman's Village. On Friday most close between 2:30 and 5:00 pm.
+summary: Koh Samui has 22 kosher places: 12 under the Chabad Kashrut Committee (mehadrin) and 10 under Igud HaRabanim. Most are in Chaweng and Bophut within walking distance of the Chabad House, and one in Fisherman's Village. On Friday most close between 2:30 and 5:00 pm.
 ---
 
 Koh Samui is the destination with the largest kosher choice in Thailand: you can eat at a different place every evening for two weeks. Here are all the places, in the order they appear in our database, with hours, phone and directions.
 
 ## In short
 
-- **23 places** in Koh Samui: meat, dairy, sushi, Italian, bakery and more.
-- **12 under Chabad** (mehadrin, chalav Yisrael) and **11 under Igud HaRabanim**.
+- **22 places** in Koh Samui: meat, dairy, sushi, Italian, bakery and more.
+- **12 under Chabad** (mehadrin, chalav Yisrael) and **10 under Igud HaRabanim**.
 - Most are in Chaweng and Bophut, within walking distance of one another. It is worth choosing a hotel first: [hotels near the Chabad House](/d/koh-samui/#hotels).
 - On Friday they close early (2:30-5:00 pm). For Shabbat on the island: [your first Shabbat in Koh Samui](/blog/first-shabbat-koh-samui/).
 
@@ -32,7 +32,6 @@ Clicking a place name opens it on the map, and each row has directions for Waze 
 | [Zohara](https://www.google.com/maps/search/?api=1&query=9.53203,100.06388) | Israeli-Thai meat | Mehadrin - Chabad | 194/21 Bo Put (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · Directions: [Waze](https://waze.com/ul?ll=9.53203,100.06388&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53203,100.06388) |
 | [Tom Yam](https://www.google.com/maps/search/?api=1&query=9.53212,100.06377) | Asian | Mehadrin - Chabad | 194 Chaweng Beach Rd (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · Directions: [Waze](https://waze.com/ul?ll=9.53212,100.06377&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53212,100.06377) |
 | [Arancini](https://www.google.com/maps/search/?api=1&query=9.5321,100.06383) | Italian-Asian | Mehadrin - Chabad | 194 Shalom Center · [+66 95 590 8234](tel:+66955908234) · Directions: [Waze](https://waze.com/ul?ll=9.5321,100.06383&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5321,100.06383) |
-| [Abba Shimon](https://www.google.com/maps/search/?api=1&query=9.52374,100.05821) | Meat - skewers | Igud HaRabanim | 888 Chaweng Beach Rd (Haven, C104) · [+66 96 642 0212](tel:+66966420212) · Sun-Thu 12:00-23:30 · Fri 12:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=9.52374,100.05821&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52374,100.05821) |
 | [4 Spices](https://www.google.com/maps/search/?api=1&query=9.54793,100.04884) | Thai-Israeli fusion | Igud HaRabanim | 8/100 Soi Blessing Village, Bang Rak · [+66 64 025 8290](tel:+66640258290) · Sun-Thu 16:00-23:00 · bay view · Directions: [Waze](https://waze.com/ul?ll=9.54793,100.04884&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.54793,100.04884) |
 | [Mexicano](https://www.google.com/maps/search/?api=1&query=9.5319,100.06283) | Mexican meat | Igud HaRabanim | 168/62 Moo 2 · [+66 64 880 0863](tel:+66648800863) · Sun-Thu 12:00-02:00 · Fri 12:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=9.5319,100.06283&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5319,100.06283) |
 | [Chalati](https://www.google.com/maps/search/?api=1&query=9.55989,100.02977) | Meat - street food | Igud HaRabanim | Fisherman's Village · [+66 63 418 2042](tel:+66634182042) · Sun-Thu 14:00-23:00 · Fri 12:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=9.55989,100.02977&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.55989,100.02977) |
@@ -52,7 +51,7 @@ Clicking a place name opens it on the map, and each row has directions for Waze 
 
 ### How many kosher restaurants are there in Koh Samui?
 
-23 places in our database: 12 under the Chabad Thailand Kashrut Committee and 11 under Igud HaRabanim.
+22 places in our database: 12 under the Chabad Thailand Kashrut Committee and 10 under Igud HaRabanim.
 
 ### Where is the best place to stay in Koh Samui if you keep Shabbat?
 

@@ -71,20 +71,20 @@ def glance(L):
     return first + "\n" + "\n".join(out)
 FM = {"en": """---
 title: Kosher restaurants in Thailand: where to eat in each destination
-description: 38 restaurants and eateries with verified supervision in 8 destinations in Thailand, plus 3 to verify, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
+description: 37 restaurants and eateries with verified supervision in 8 destinations in Thailand, plus 3 to verify, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
 image_alt: Khao San Road in Bangkok at night, with stalls and lights
-summary: The site lists 38 eateries with verified supervision in Thailand, plus 3 to verify (41 in the database), in 8 destinations. Koh Samui has 23 places, Phuket 8, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
+summary: The site lists 37 eateries with verified supervision in Thailand, plus 3 to verify (40 in the database), in 8 destinations. Koh Samui has 22 places, Phuket 8, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
 ---
 """, "fr": """---
 title: Restaurants casher en Thaïlande : où manger dans chaque destination
-description: 38 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 3 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
+description: 37 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 3 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
-summary: Le site recense 38 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 3 à vérifier (41 dans la base), dans 8 destinations. Koh Samui compte 23 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
+summary: Le site recense 37 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 3 à vérifier (40 dans la base), dans 8 destinations. Koh Samui compte 22 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
 ---
 """}
 BODY = {"en": """Thailand is not Cyprus, and it is not Israel either. Here is the picture: there are destinations where you can eat at a different kosher place every evening, and destinations where the only kosher place is the Chabad House. Anyone planning a route around food saves a lot of frustration.
 
-The site currently lists **41 eateries in 8 destinations**: 38 with verified supervision and 3 more marked "to verify", meaning their supervision has not been verified recently. Here is the overview, by destination.
+The site currently lists **40 eateries in 8 destinations**: 37 with verified supervision and 3 more marked "to verify", meaning their supervision has not been verified recently. Here is the overview, by destination.
 
 ## At a glance
 
@@ -94,7 +94,7 @@ The numbers change, and a restaurant that opens or closes is not always updated 
 
 ## Koh Samui: the widest choice
 
-On the island there are 12 places supervised by the **Chabad Kashrut Committee** (mehadrin) and 11 more supervised by **Igud HaRabanim**. In Chaweng there is a Chabad House with a meat restaurant (Sitra), a dairy pizzeria and a bakery. In Bophut there is meat, dairy and Italian, and around the Shalom Center there are clusters of restaurants close to one another. In Fisherman's Village there is Barcha and a few other places.
+On the island there are 12 places supervised by the **Chabad Kashrut Committee** (mehadrin) and 10 more supervised by **Igud HaRabanim**. In Chaweng there is a Chabad House with a meat restaurant (Sitra), a dairy pizzeria and a bakery. In Bophut there is meat, dairy and Italian, and around the Shalom Center there are clusters of restaurants close to one another. In Fisherman's Village there is Barcha and a few other places.
 
 The simplest way to get oriented is to choose first where you sleep, because everything is within walking distance. Full details are in the [Koh Samui guide](/d/koh-samui/), and for Shabbat on the island read [Your first Shabbat in Koh Samui](/blog/first-shabbat-koh-samui/).
 
@@ -135,7 +135,7 @@ In destinations with no restaurant there are still solutions: shops with kosher 
 
 ### Where are there the most kosher restaurants in Thailand?
 
-In Koh Samui, with 23 places: 12 supervised by the Chabad Kashrut Committee and 11 by Igud HaRabanim. Next comes Phuket (Patong) with 8 places.
+In Koh Samui, with 22 places: 12 supervised by the Chabad Kashrut Committee and 10 by Igud HaRabanim. Next comes Phuket (Patong) with 8 places.
 
 ### Is there kosher food in Bangkok?
 
@@ -156,7 +156,7 @@ In each of these destinations there is one Chabad House with a restaurant or gro
 """,
 "fr": """La Thaïlande n'est ni Chypre, ni Israël. Voici le tableau : il y a des destinations où l'on peut manger chaque soir dans un lieu casher différent, et des destinations où le seul lieu casher est le Beth Habad. Qui planifie son itinéraire en fonction de la nourriture s'évite beaucoup de frustration.
 
-Le site recense actuellement **41 lieux de restauration dans 8 destinations** : 38 sous surveillance vérifiée et 3 autres marqués « à vérifier », c'est-à-dire dont la surveillance n'a pas été vérifiée récemment. Voici l'aperçu, par destination.
+Le site recense actuellement **40 lieux de restauration dans 8 destinations** : 37 sous surveillance vérifiée et 3 autres marqués « à vérifier », c'est-à-dire dont la surveillance n'a pas été vérifiée récemment. Voici l'aperçu, par destination.
 
 ## En un coup d'œil
 
@@ -166,7 +166,7 @@ Les chiffres évoluent, et un restaurant qui ouvre ou ferme n'est pas toujours m
 
 ## Koh Samui : le plus grand choix
 
-Sur l'île, 12 lieux sont sous la surveillance du **comité de cacherout de Habad** (mehadrin) et 11 autres sous celle de l'**Igud HaRabanim**. À Chaweng, il y a un Beth Habad avec un restaurant de viande (Sitra), une pizzeria laitière et une boulangerie. À Bophut, il y a de la viande, du lacté et de l'italien, et autour du Shalom Center, des groupes de restaurants proches les uns des autres. À Fisherman's Village, il y a Barcha et quelques autres lieux.
+Sur l'île, 12 lieux sont sous la surveillance du **comité de cacherout de Habad** (mehadrin) et 10 autres sous celle de l'**Igud HaRabanim**. À Chaweng, il y a un Beth Habad avec un restaurant de viande (Sitra), une pizzeria laitière et une boulangerie. À Bophut, il y a de la viande, du lacté et de l'italien, et autour du Shalom Center, des groupes de restaurants proches les uns des autres. À Fisherman's Village, il y a Barcha et quelques autres lieux.
 
 Le plus simple pour s'orienter est de choisir d'abord où l'on dort, car tout est à distance de marche. Les détails complets sont dans le [guide de Koh Samui](/d/koh-samui/), et pour Chabbat sur l'île, lisez [Premier Chabbat à Koh Samui](/blog/first-shabbat-koh-samui/).
 
@@ -207,7 +207,7 @@ Dans les destinations sans restaurant, il existe quand même des solutions : des
 
 ### Où y a-t-il le plus de restaurants casher en Thaïlande ?
 
-À Koh Samui, avec 23 lieux : 12 sous la surveillance du comité de cacherout de Habad et 11 sous celle de l'Igud HaRabanim. Suit Phuket (Patong) avec 8 lieux.
+À Koh Samui, avec 22 lieux : 12 sous la surveillance du comité de cacherout de Habad et 10 sous celle de l'Igud HaRabanim. Suit Phuket (Patong) avec 8 lieux.
 
 ### Y a-t-il de la nourriture casher à Bangkok ?
 

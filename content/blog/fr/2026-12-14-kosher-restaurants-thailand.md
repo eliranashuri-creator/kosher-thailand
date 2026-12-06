@@ -1,19 +1,19 @@
 ---
 title: Restaurants casher en Thaïlande : où manger dans chaque destination
-description: 38 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 3 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
+description: 37 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 3 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
-summary: Le site recense 38 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 3 à vérifier (41 dans la base), dans 8 destinations. Koh Samui compte 23 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
+summary: Le site recense 37 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 3 à vérifier (40 dans la base), dans 8 destinations. Koh Samui compte 22 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
 ---
 
 La Thaïlande n'est ni Chypre, ni Israël. Voici le tableau : il y a des destinations où l'on peut manger chaque soir dans un lieu casher différent, et des destinations où le seul lieu casher est le Beth Habad. Qui planifie son itinéraire en fonction de la nourriture s'évite beaucoup de frustration.
 
-Le site recense actuellement **41 lieux de restauration dans 8 destinations** : 38 sous surveillance vérifiée et 3 autres marqués « à vérifier », c'est-à-dire dont la surveillance n'a pas été vérifiée récemment. Voici l'aperçu, par destination.
+Le site recense actuellement **40 lieux de restauration dans 8 destinations** : 37 sous surveillance vérifiée et 3 autres marqués « à vérifier », c'est-à-dire dont la surveillance n'a pas été vérifiée récemment. Voici l'aperçu, par destination.
 
 ## En un coup d'œil
 
 | Destination | Nombre de lieux | Ce qu'on mange |
 |---|---|---|
-| Koh Samui | 23 | Large choix : viande, lacté, sushi, pizza, houmous, boulangerie |
+| Koh Samui | 22 | Large choix : viande, lacté, sushi, pizza, houmous, boulangerie |
 | Phuket (Patong) | 8 | Grill, méditerranéen, asiatique, lacté |
 | Bangkok | 4 | Beth Habad à Khao San, plus J Cafe et J Deli à Sukhumvit |
 | Krabi | 2 | Beit Hillel à Ao Nang et un autre lieu à vérifier |
@@ -23,7 +23,7 @@ Les chiffres évoluent, et un restaurant qui ouvre ou ferme n'est pas toujours m
 
 ## Koh Samui : le plus grand choix
 
-Sur l'île, 12 lieux sont sous la surveillance du **comité de cacherout de Habad** (mehadrin) et 11 autres sous celle de l'**Igud HaRabanim**. À Chaweng, il y a un Beth Habad avec un restaurant de viande (Sitra), une pizzeria laitière et une boulangerie. À Bophut, il y a de la viande, du lacté et de l'italien, et autour du Shalom Center, des groupes de restaurants proches les uns des autres. À Fisherman's Village, il y a Barcha et quelques autres lieux.
+Sur l'île, 12 lieux sont sous la surveillance du **comité de cacherout de Habad** (mehadrin) et 10 autres sous celle de l'**Igud HaRabanim**. À Chaweng, il y a un Beth Habad avec un restaurant de viande (Sitra), une pizzeria laitière et une boulangerie. À Bophut, il y a de la viande, du lacté et de l'italien, et autour du Shalom Center, des groupes de restaurants proches les uns des autres. À Fisherman's Village, il y a Barcha et quelques autres lieux.
 
 Le plus simple pour s'orienter est de choisir d'abord où l'on dort, car tout est à distance de marche. Les détails complets sont dans le [guide de Koh Samui](/d/koh-samui/), et pour Chabbat sur l'île, lisez [Premier Chabbat à Koh Samui](/blog/first-shabbat-koh-samui/).
 
@@ -68,7 +68,6 @@ Chaque lieu comporte des liens de navigation vers Waze et Google Maps, et un cli
 | [Zohara](https://www.google.com/maps/search/?api=1&query=9.53203,100.06388) | Israélo-thaï viande | Mehadrin - Habad | 194/21 Bo Put (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · Itinéraire : [Waze](https://waze.com/ul?ll=9.53203,100.06388&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53203,100.06388) |
 | [Tom Yam](https://www.google.com/maps/search/?api=1&query=9.53212,100.06377) | Asiatique | Mehadrin - Habad | 194 Chaweng Beach Rd (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · Itinéraire : [Waze](https://waze.com/ul?ll=9.53212,100.06377&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53212,100.06377) |
 | [Arancini](https://www.google.com/maps/search/?api=1&query=9.5321,100.06383) | Italo-asiatique | Mehadrin - Habad | 194 Shalom Center · [+66 95 590 8234](tel:+66955908234) · Itinéraire : [Waze](https://waze.com/ul?ll=9.5321,100.06383&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5321,100.06383) |
-| [Abba Shimon](https://www.google.com/maps/search/?api=1&query=9.52374,100.05821) | Viande - brochettes | Igoud HaRabanim | 888 Chaweng Beach Rd (Haven, C104) · [+66 96 642 0212](tel:+66966420212) · Dim-jeu 12:00-23:30 · Ven 12:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=9.52374,100.05821&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52374,100.05821) |
 | [4 Spices](https://www.google.com/maps/search/?api=1&query=9.54793,100.04884) | Fusion thaï-israélienne | Igoud HaRabanim | 8/100 Soi Blessing Village, Bang Rak · [+66 64 025 8290](tel:+66640258290) · Dim-jeu 16:00-23:00 · vue sur la baie · Itinéraire : [Waze](https://waze.com/ul?ll=9.54793,100.04884&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.54793,100.04884) |
 | [Mexicano](https://www.google.com/maps/search/?api=1&query=9.5319,100.06283) | Mexicain viande | Igoud HaRabanim | 168/62 Moo 2 · [+66 64 880 0863](tel:+66648800863) · Dim-jeu 12:00-02:00 · Ven 12:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=9.5319,100.06283&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5319,100.06283) |
 | [Halati](https://www.google.com/maps/search/?api=1&query=9.55989,100.02977) | Viande - street food | Igoud HaRabanim | Fisherman's Village · [+66 63 418 2042](tel:+66634182042) · Dim-jeu 14:00-23:00 · Ven 12:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=9.55989,100.02977&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.55989,100.02977) |
@@ -159,7 +158,7 @@ Dans les destinations sans restaurant, il existe quand même des solutions : des
 
 ### Où y a-t-il le plus de restaurants casher en Thaïlande ?
 
-À Koh Samui, avec 23 lieux : 12 sous la surveillance du comité de cacherout de Habad et 11 sous celle de l'Igud HaRabanim. Suit Phuket (Patong) avec 8 lieux.
+À Koh Samui, avec 22 lieux : 12 sous la surveillance du comité de cacherout de Habad et 10 sous celle de l'Igud HaRabanim. Suit Phuket (Patong) avec 8 lieux.
 
 ### Y a-t-il de la nourriture casher à Bangkok ?
 

@@ -20,7 +20,7 @@ image_alt: שקיעה בחוף צ'אוונג, קוסמוי
 image_by: Damian Moore
 image_lic: CC BY-SA 2.0
 image_src: https://commons.wikimedia.org/wiki/File:Chaweng_Beach,_Koh_Samui_(27953535942).jpg
-summary: בקוסמוי %d מקומות כשרים: 12 בהשגחת ועד הכשרות של חב״ד (מהדרין) ו-11 בהשגחת איגוד הרבנים. רובם בצ'אוונג ובבופוט, במרחק הליכה מבית חב״ד, ואחד בפישרמנס וילג'. ביום שישי רובם נסגרים בין 14:30 ל-17:00.
+summary: בקוסמוי %d מקומות כשרים: 12 בהשגחת ועד הכשרות של חב״ד (מהדרין) ו-10 בהשגחת איגוד הרבנים. רובם בצ'אוונג ובבופוט, במרחק הליכה מבית חב״ד, ואחד בפישרמנס וילג'. ביום שישי רובם נסגרים בין 14:30 ל-17:00.
 status: published
 ---
 
@@ -29,7 +29,7 @@ status: published
 ## בקצרה
 
 - **%d מקומות** בקוסמוי: בשרי, חלבי, סושי, איטלקי, מאפייה ועוד.
-- **12 בהשגחת חב״ד** (מהדרין, חלב ישראל) ו-**11 בהשגחת איגוד הרבנים**.
+- **12 בהשגחת חב״ד** (מהדרין, חלב ישראל) ו-**10 בהשגחת איגוד הרבנים**.
 - רובם בצ'אוונג ובבופוט, במרחק הליכה אחד מהשני. כדאי לבחור קודם מלון: [המלונות הקרובים לבית חב״ד](/d/koh-samui/#hotels).
 - ביום שישי סוגרים מוקדם (14:30-17:00). על שבת באי: [שבת ראשונה בקוסמוי](/blog/first-shabbat-koh-samui/).
 
@@ -47,7 +47,7 @@ status: published
 
 ### כמה מסעדות כשרות יש בקוסמוי?
 
-%d מקומות במאגר: 12 בהשגחת ועד הכשרות של חב״ד ו-11 בהשגחת איגוד הרבנים.
+%d מקומות במאגר: 12 בהשגחת ועד הכשרות של חב״ד ו-10 בהשגחת איגוד הרבנים.
 
 ### איפה הכי כדאי לישון בקוסמוי למי ששומר שבת?
 
@@ -70,7 +70,7 @@ EN = """---
 title: "Kosher restaurants in Koh Samui: %d places, by area and supervision"
 description: All the kosher restaurants in Koh Samui in one place: Chaweng, Bophut, Fisherman's Village, opening hours, phone numbers and directions. Which are under Chabad and which under Igud HaRabanim.
 image_alt: Sunset at Chaweng Beach, Koh Samui
-summary: Koh Samui has %d kosher places: 12 under the Chabad Kashrut Committee (mehadrin) and 11 under Igud HaRabanim. Most are in Chaweng and Bophut within walking distance of the Chabad House, and one in Fisherman's Village. On Friday most close between 2:30 and 5:00 pm.
+summary: Koh Samui has %d kosher places: 12 under the Chabad Kashrut Committee (mehadrin) and 10 under Igud HaRabanim. Most are in Chaweng and Bophut within walking distance of the Chabad House, and one in Fisherman's Village. On Friday most close between 2:30 and 5:00 pm.
 ---
 
 Koh Samui is the destination with the largest kosher choice in Thailand: you can eat at a different place every evening for two weeks. Here are all the places, in the order they appear in our database, with hours, phone and directions.
@@ -78,7 +78,7 @@ Koh Samui is the destination with the largest kosher choice in Thailand: you can
 ## In short
 
 - **%d places** in Koh Samui: meat, dairy, sushi, Italian, bakery and more.
-- **12 under Chabad** (mehadrin, chalav Yisrael) and **11 under Igud HaRabanim**.
+- **12 under Chabad** (mehadrin, chalav Yisrael) and **10 under Igud HaRabanim**.
 - Most are in Chaweng and Bophut, within walking distance of one another. It is worth choosing a hotel first: [hotels near the Chabad House](/d/koh-samui/#hotels).
 - On Friday they close early (2:30-5:00 pm). For Shabbat on the island: [your first Shabbat in Koh Samui](/blog/first-shabbat-koh-samui/).
 
@@ -96,7 +96,7 @@ Clicking a place name opens it on the map, and each row has directions for Waze 
 
 ### How many kosher restaurants are there in Koh Samui?
 
-%d places in our database: 12 under the Chabad Thailand Kashrut Committee and 11 under Igud HaRabanim.
+%d places in our database: 12 under the Chabad Thailand Kashrut Committee and 10 under Igud HaRabanim.
 
 ### Where is the best place to stay in Koh Samui if you keep Shabbat?
 
@@ -115,7 +115,7 @@ FR = """---
 title: "Restaurants casher (cacher) à Koh Samui : %d adresses, par quartier et par surveillance"
 description: Restaurant cacher à Koh Samui : toutes les adresses casher au même endroit - Chaweng, Bophut, Fisherman's Village, horaires, téléphones et itinéraires. Lesquelles sont sous Habad et lesquelles sous l'Igud HaRabanim.
 image_alt: Coucher de soleil sur la plage de Chaweng, Koh Samui
-summary: Koh Samui compte %d adresses casher : 12 sous le comité de cacherout de Habad (mehadrin) et 11 sous l'Igud HaRabanim. La plupart sont à Chaweng et Bophut, à distance de marche du Beth Habad, et une à Fisherman's Village. Le vendredi, la plupart ferment entre 14 h 30 et 17 h.
+summary: Koh Samui compte %d adresses casher : 12 sous le comité de cacherout de Habad (mehadrin) et 10 sous l'Igud HaRabanim. La plupart sont à Chaweng et Bophut, à distance de marche du Beth Habad, et une à Fisherman's Village. Le vendredi, la plupart ferment entre 14 h 30 et 17 h.
 ---
 
 Koh Samui est la destination au plus grand choix casher de Thaïlande : on peut manger dans un lieu différent chaque soir pendant deux semaines. Voici toutes les adresses, dans l'ordre de notre base de données, avec horaires, téléphone et itinéraire.
@@ -123,7 +123,7 @@ Koh Samui est la destination au plus grand choix casher de Thaïlande : on peut 
 ## En bref
 
 - **%d adresses** à Koh Samui : viande, lacté, sushi, italien, boulangerie et plus.
-- **12 sous Habad** (mehadrin, 'halav Israël) et **11 sous l'Igud HaRabanim**.
+- **12 sous Habad** (mehadrin, 'halav Israël) et **10 sous l'Igud HaRabanim**.
 - La plupart sont à Chaweng et Bophut, à distance de marche les unes des autres. Mieux vaut choisir d'abord l'hôtel : [hôtels près du Beth Habad](/d/koh-samui/#hotels).
 - Le vendredi, elles ferment tôt (14 h 30-17 h). Pour Chabbat sur l'île : [premier Chabbat à Koh Samui](/blog/first-shabbat-koh-samui/).
 
@@ -141,7 +141,7 @@ Un clic sur le nom d'un lieu l'ouvre sur la carte, et chaque ligne propose un it
 
 ### Combien y a-t-il de restaurants casher à Koh Samui ?
 
-%d adresses dans notre base : 12 sous le comité de cacherout de Habad Thaïlande et 11 sous l'Igud HaRabanim.
+%d adresses dans notre base : 12 sous le comité de cacherout de Habad Thaïlande et 10 sous l'Igud HaRabanim.
 
 ### Où dormir à Koh Samui quand on observe Chabbat ?
 

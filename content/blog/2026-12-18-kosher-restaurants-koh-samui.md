@@ -1,5 +1,5 @@
 ---
-title: מסעדות כשרות בקוסמוי: 23 מקומות, לפי אזור ולפי השגחה
+title: מסעדות כשרות בקוסמוי: 22 מקומות, לפי אזור ולפי השגחה
 slug: kosher-restaurants-koh-samui
 date: 2026-12-06
 verified: 2026-12-06
@@ -12,7 +12,7 @@ image_alt: שקיעה בחוף צ'אוונג, קוסמוי
 image_by: Damian Moore
 image_lic: CC BY-SA 2.0
 image_src: https://commons.wikimedia.org/wiki/File:Chaweng_Beach,_Koh_Samui_(27953535942).jpg
-summary: בקוסמוי 23 מקומות כשרים: 12 בהשגחת ועד הכשרות של חב״ד (מהדרין) ו-11 בהשגחת איגוד הרבנים. רובם בצ'אוונג ובבופוט, במרחק הליכה מבית חב״ד, ואחד בפישרמנס וילג'. ביום שישי רובם נסגרים בין 14:30 ל-17:00.
+summary: בקוסמוי 22 מקומות כשרים: 12 בהשגחת ועד הכשרות של חב״ד (מהדרין) ו-10 בהשגחת איגוד הרבנים. רובם בצ'אוונג ובבופוט, במרחק הליכה מבית חב״ד, ואחד בפישרמנס וילג'. ביום שישי רובם נסגרים בין 14:30 ל-17:00.
 status: published
 ---
 
@@ -20,8 +20,8 @@ status: published
 
 ## בקצרה
 
-- **23 מקומות** בקוסמוי: בשרי, חלבי, סושי, איטלקי, מאפייה ועוד.
-- **12 בהשגחת חב״ד** (מהדרין, חלב ישראל) ו-**11 בהשגחת איגוד הרבנים**.
+- **22 מקומות** בקוסמוי: בשרי, חלבי, סושי, איטלקי, מאפייה ועוד.
+- **12 בהשגחת חב״ד** (מהדרין, חלב ישראל) ו-**10 בהשגחת איגוד הרבנים**.
 - רובם בצ'אוונג ובבופוט, במרחק הליכה אחד מהשני. כדאי לבחור קודם מלון: [המלונות הקרובים לבית חב״ד](/d/koh-samui/#hotels).
 - ביום שישי סוגרים מוקדם (14:30-17:00). על שבת באי: [שבת ראשונה בקוסמוי](/blog/first-shabbat-koh-samui/).
 
@@ -43,7 +43,6 @@ status: published
 | [זוהרה](https://www.google.com/maps/search/?api=1&query=9.53203,100.06388) | בשרי ישראלי-תאילנדי | מהדרין - חב״ד | 194/21 Bo Put (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · ניווט: [Waze](https://waze.com/ul?ll=9.53203,100.06388&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53203,100.06388) |
 | [תום ים](https://www.google.com/maps/search/?api=1&query=9.53212,100.06377) | אסייתי | מהדרין - חב״ד | 194 Chaweng Beach Rd (Shalom Center) · [+66 96 651 9657](tel:+66966519657) · ניווט: [Waze](https://waze.com/ul?ll=9.53212,100.06377&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.53212,100.06377) |
 | [ארנצ'יני](https://www.google.com/maps/search/?api=1&query=9.5321,100.06383) | איטלקי-אסייתי | מהדרין - חב״ד | 194 Shalom Center · [+66 95 590 8234](tel:+66955908234) · ניווט: [Waze](https://waze.com/ul?ll=9.5321,100.06383&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5321,100.06383) |
-| [אבא שמעון](https://www.google.com/maps/search/?api=1&query=9.52374,100.05821) | בשרי - שיפודים | איגוד הרבנים | 888 Chaweng Beach Rd (Haven, C104) · [+66 96 642 0212](tel:+66966420212) · א-ה 12:00-23:30 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.52374,100.05821&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52374,100.05821) |
 | [4 Spices](https://www.google.com/maps/search/?api=1&query=9.54793,100.04884) | פיוז'ן תאילנדי-ישראלי | איגוד הרבנים | 8/100 Soi Blessing Village, Bang Rak · [+66 64 025 8290](tel:+66640258290) · א-ה 16:00-23:00 · נוף למפרץ · ניווט: [Waze](https://waze.com/ul?ll=9.54793,100.04884&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.54793,100.04884) |
 | [מקסיקנו](https://www.google.com/maps/search/?api=1&query=9.5319,100.06283) | מקסיקני בשרי | איגוד הרבנים | 168/62 Moo 2 · [+66 64 880 0863](tel:+66648800863) · א-ה 12:00-02:00 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.5319,100.06283&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.5319,100.06283) |
 | [חלתי](https://www.google.com/maps/search/?api=1&query=9.55989,100.02977) | בשרי - אוכל רחוב | איגוד הרבנים | Fisherman's Village · [+66 63 418 2042](tel:+66634182042) · א-ה 14:00-23:00 · ו 12:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=9.55989,100.02977&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.55989,100.02977) |
@@ -63,7 +62,7 @@ status: published
 
 ### כמה מסעדות כשרות יש בקוסמוי?
 
-23 מקומות במאגר: 12 בהשגחת ועד הכשרות של חב״ד ו-11 בהשגחת איגוד הרבנים.
+22 מקומות במאגר: 12 בהשגחת ועד הכשרות של חב״ד ו-10 בהשגחת איגוד הרבנים.
 
 ### איפה הכי כדאי לישון בקוסמוי למי ששומר שבת?
 

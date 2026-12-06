@@ -367,18 +367,6 @@
   },
   {
    "dest": "koh-samui",
-   "name": "אבא שמעון",
-   "kind": "בשרי - שיפודים",
-   "level": "igud",
-   "sup": "איגוד הרבנים",
-   "addr": "888 Chaweng Beach Rd (Haven, C104)",
-   "phone": "+66 96 642 0212",
-   "hours": "א-ה 12:00-23:30 · ו 12:00-16:00",
-   "lat": 9.52374,
-   "lon": 100.05821
-  },
-  {
-   "dest": "koh-samui",
    "name": "4 Spices",
    "kind": "פיוז'ן תאילנדי-ישראלי",
    "level": "igud",
