@@ -1,2 +1,2 @@
-שותפי ההזמנות שלנו, חלקם דרך פלטפורמת Travelpayouts: <0>Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Yesim, {n0}Go</0>.
+איזו eSIM כדאי ואיך מפעילים
 --- data.en.js ---
