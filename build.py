@@ -591,7 +591,8 @@ def klook_widget(d):
     AUTO[he_box] = (he_box, box("fr"))
     h = L3("חוויות פופולריות ב%s ב-Klook" % d["name"], "Popular experiences in %s on Klook" % d["en"], "Expériences populaires à %s sur Klook" % d["en"])
     n = L3("מוצרים, תמונות ומחירים מ-Klook, בעדכון אוטומטי. הזמנה דרך הקישורים לא עולה לכם יותר. התוכן באנגלית.", "Products, photos and prices from Klook, updated automatically. Booking through these links costs you nothing extra.", "Produits, photos et prix de Klook, mis à jour automatiquement. Réserver via ces liens ne vous coûte rien de plus.")
-    return '<h3 style="margin-top:18px">%s</h3><p class="small">%s</p>%s' % (e(h), e(n), he_box)
+    hide = "<script>setTimeout(function(){var s=document.getElementById('klook');if(!s)return;var f=s.querySelector('iframe');if(!f||f.getBoundingClientRect().height<50)s.hidden=true;},7000)</script>"
+    return '<div id="klook"><h3 style="margin-top:18px">%s</h3><p class="small">%s</p>%s</div>%s' % (e(h), e(n), he_box, hide)
 
 def dest_page(d):
     slug = d["slug"]

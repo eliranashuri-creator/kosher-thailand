@@ -32,8 +32,8 @@
   "operator": "צוות KohSher",
   "travelpayouts": {
     "marker": "815182",
-    "trs": "611489",
-    "_note": "trs 611489 is the LinoTrip project, temporary. Replace with a kohsher.com project trs.",
+    "trs": "612810",
+    "_note": "trs 612810 is the Kohsher project in Travelpayouts, separate from the LinoTrip project.",
     "klook": {
       "campaign_id": 137,
       "p": 4110
