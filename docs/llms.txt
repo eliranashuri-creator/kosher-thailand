@@ -4,6 +4,13 @@
 
 Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Thailand (chalav Yisrael); 'igud' = Igud HaRabanim, a private Israeli body that allows chalav akum; 'verify' = conflicting sources, check the certificate on site.
 
+## Key facts (as of 2026-12-06)
+- Entry for Israelis: from 15 September 2026, Israeli passport holders get 30 days visa-free in Thailand (previously 60). Every traveler must fill the free Thailand Digital Arrival Card (TDAC) on the official site, up to 3 days before arrival. Source: https://kohsher.com/en/info/
+- Jewish community: 10 Chabad Houses and community synagogues across 8 destinations (Chabad Houses: Bangkok (Khao San), Koh Samui, Phuket, Chiang Mai, Pai, Koh Phangan; plus Beit Elisheva Synagogue (Sukhumvit) in Bangkok, Even Chen Synagogue (Sephardi) in Bangkok, Hillel House (Beit Hillel) in Krabi, Moshe ve-Yosef Synagogue in Pattaya). Source: https://kohsher.com/en/shabbat/
+- Kosher food: 41 kosher restaurants, cafés and bakeries listed with their kashrut level - 25 Mehadrin (Chabad / Thai Kashrut Services), 13 Igud HaRabanim, 3 to verify on site - plus 8 places to buy kosher groceries. Source: https://kohsher.com/en/kashrut/
+- Kashrut levels: Mehadrin = chalav Yisrael milk, glatt (chalak) meat and a mashgiach on site, under Chabad Thailand / Thai Kashrut Services. Igud HaRabanim = a private Israeli supervision that allows regular (non-supervised) milk. 'Verify on site' = sources conflict; ask to see a valid certificate. Source: https://kohsher.com/en/kashrut/
+- Shabbat meals: offered at Chabad Or Menachem (Khao San) (Bangkok); Beit Elisheva Synagogue (Sukhumvit) (Bangkok); Even Chen Synagogue (Sephardi) (Bangkok); Chabad Koh Samui (Koh Samui); Chabad Phuket (Phuket); Chabad Chiang Mai (Chiang Mai); Chabad Pai (Pai); Chabad Koh Phangan (Koh Phangan); Hillel House (Beit Hillel) (Krabi). Register in advance, usually by WhatsApp. Source: https://kohsher.com/en/shabbat/
+
 ## Destinations
 - [Koh Samui / קוסמוי](https://kohsher.com/d/koh-samui/): 23 certified food places, 1 Chabad/community, 9 hotels reviewed.
 - [Bangkok / בנגקוק](https://kohsher.com/d/bangkok/): 4 certified food places, 3 Chabad/community, 6 hotels reviewed.
