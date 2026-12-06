@@ -675,3 +675,5 @@ html[lang=he] .xl-only{display:none}
 .pacc td:nth-child(4){font-size:13.5px;color:var(--ink2);line-height:1.6}
 .pacc p{font-size:14px;margin:6px 0 12px}
 .tldr{background:#e8f3ef;border-inline-start:4px solid #066F5D;border-radius:12px;padding:12px 16px;margin:14px 0}.tldr b{color:#066F5D;font-size:14px}.tldr p{margin:4px 0 0;line-height:1.7}
+
+.brandpic{margin:6px 0 4px}.brandpic img{width:100%;height:auto;border-radius:16px;display:block}.brandpic figcaption{font-size:12px;color:var(--mute,#6b7280);margin-top:6px;text-align:center}

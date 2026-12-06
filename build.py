@@ -1096,6 +1096,7 @@ def about():
     imgs = [HERO] + [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()] + [dict(x["img"], alt=x["name"]) for x in ATTR if x.get("img")]
     cred = "".join('<li><a href="%s" %s>%s</a> · %s · %s</li>' % (e(i["src"]), EXT, e(i["alt"]), e(i["by"]), e(i["lic"])) for i in imgs)
     body = f"""<div class="wrap prose">
+<figure class="brandpic"><img src="{BASE}/assets/illus/brand-boat.webp?v={ASSET_V}" width="1672" height="884" alt="{e(L3('סירת לונגטייל על חוף בתאילנד עם הלוגו של KohSher', 'A longtail boat on a Thai beach with the KohSher logo', 'Un bateau longtail sur une plage thaïlandaise avec le logo KohSher'))}" decoding="async"><figcaption>{e(L3('איור שנוצר בבינה מלאכותית', 'AI-generated illustration', "Illustration générée par IA"))}</figcaption></figure>
 {ill("chabad", "בית קהילה מזמין ברחוב תאילנדי, עם שולחנות ערוכים לסעודת שבת", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">אודות</div><h1 style="font-size:40px">מי אנחנו</h1>
 <p style="font-size:19px">KohSher הוא מדריך עצמאי למטיילים ששומרים כשרות. אנחנו לא גוף כשרות, לא בית חב״ד ולא סוכנות נסיעות. אספנו למקום אחד את מה שמטייל צריך: איפה אוכלים, איפה מתפללים, איפה עושים שבת ואיפה ישנים קרוב.</p>
