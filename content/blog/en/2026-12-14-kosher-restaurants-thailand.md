@@ -78,6 +78,7 @@ Every place has navigation links to Waze and Google Maps, and clicking the name 
 | [Bakery 26](https://www.google.com/maps/search/?api=1&query=9.52232,100.05655) | Bakery | Igud HaRabanim | 39/15 Bo Put (alley behind Chabad) · [+66 63 020 3516](tel:+66630203516) · Sun-Thu 9:30-17:00 · Fri 9:00-16:30 · Directions: [Waze](https://waze.com/ul?ll=9.52232,100.05655&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52232,100.05655) |
 | [Oriya Sweets](https://www.google.com/maps/search/?api=1&query=9.52273,100.05774) | Desserts | Igud HaRabanim | Banana Market, Chaweng · [+66 83 463 4928](tel:+66834634928) · Sun-Thu 13:00-01:00 · Fri 10:00-17:00 · Directions: [Waze](https://waze.com/ul?ll=9.52273,100.05774&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52273,100.05774) |
 | [Oriya Falafel](https://www.google.com/maps/search/?api=1&query=9.52293,100.0577) | Meat - snack bar | Igud HaRabanim | Banana Market, Bo Put · Sun-Thu 12:00-00:00 · Fri 11:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=9.52293,100.0577&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52293,100.0577) |
+| Chipsamui | Meat - late-night snack bar | Igud HaRabanim | Chaweng · [+66 64 758 8421](tel:+66647588421) · Sun-Thu 20:00-05:00 |
 
 More about the destination: [Koh Samui guide](/d/koh-samui/)
 

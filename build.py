@@ -790,7 +790,7 @@ def dest_page(d):
     _k = "%s <0>%s</0>" % (d["name"], d["en"])
     REG("%s כשר {n0} <0>%s</0>" % (d["name"], d["en"]), *[(("Kosher " + _TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"]))) if L == "en" else (_TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"])).replace(" <0>", " casher <0>", 1))).replace(" <0>", " {n0} <0>", 1) for L in ("en", "fr")])
     JSE = {"חב״ד": ("Chabad", "Beth Habad"), "בית הלל": ("Hillel House", "Maison Hillel"), "בית כנסת": ("synagogue", "synagogue")}[JS]
-    ttl = L3("%s כשר %d: %s, מסעדות ומלונות | KohSher" % (d["name"], YEAR, JS), "Kosher %s %d: %s, restaurants and hotels | KohSher" % (d["en"], YEAR, JSE[0]), "%s casher %d : %s, restaurants et hôtels | KohSher" % (d["en"], YEAR, JSE[1]))
+    ttl = L3("%s כשר %d: %s, מסעדות ומלונות | KohSher" % (d["name"], YEAR, JS), "Kosher %s %d: %s, restaurants and hotels | KohSher" % (d["en"], YEAR, JSE[0]), "Restaurants casher (cacher) à %s %d : %s, hôtels | KohSher" % (d["en"], YEAR, JSE[1]))
     write("d/" + slug, page("d/%s/" % slug, ttl[:-len(" | KohSher")], desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
 def breadcrumb(items):

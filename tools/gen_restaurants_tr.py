@@ -37,8 +37,9 @@ def cell_details(L, c):
 def conv_table_row(L, line):
     c = [x.strip() for x in line.strip().strip("|").split(" | ")]
     m = re.match(r"\[(.*?)\](\(.*\))", c[0])
-    name = tr(L, m.group(1)) if m else c[0]
-    return "| [%s]%s | %s | %s | %s |" % (name, m.group(2), tr(L, c[1]), LV[L][c[2]], cell_details(L, c[3]))
+    name = tr(L, m.group(1) if m else c[0])
+    nm = "[%s]%s" % (name, m.group(2)) if m else name
+    return "| %s | %s | %s | %s |" % (nm, tr(L, c[1]), LV[L][c[2]], cell_details(L, c[3]))
 # --- extract per-destination table blocks
 blocks = {}
 sec = src.split("## הרשימה המלאה לפי יעד")[1].split("## ומה עם כל השאר?")[0]
@@ -50,7 +51,7 @@ def full_list(L):
     hdr = {"en": "| Place | Type | Supervision | Details |\n|---|---|---|---|", "fr": "| Lieu | Type | Surveillance | Détails |\n|---|---|---|---|"}[L]
     out = []
     for nm, (lines,) in blocks.items():
-        rows = [l for l in lines if l.startswith("| [")]
+        rows = [l for l in lines if l.startswith("| ") and "---" not in l and not l.startswith("| מקום")]
         extra = [l for l in lines if l and not l.startswith("|")]
         out.append("### %s\n\n%s\n%s" % (DEST[nm][0 if L == "en" else 1], hdr, "\n".join(conv_table_row(L, r) for r in rows)))
         for x in extra:
