@@ -291,7 +291,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
     if (path in ARTICLE_PATHS or path.startswith("d/") or path.startswith("chabad/")) and not any(isinstance(o, dict) and o.get("@type") in ("Article", "BlogPosting") for o in jsonld):
         jsonld.append({"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": "he",
                        "dateModified": UPD, "datePublished": CFG.get("launched", "2026-11-01"), "mainEntityOfPage": URL + "/" + path,
-                       "image": og_img or URL + "/assets/og.png", "author": {"@type": "Organization", "name": "KohSher", "url": URL + "/"},
+                       "image": og_img or URL + "/assets/og.jpg", "author": {"@type": "Organization", "name": "KohSher", "url": URL + "/"},
                        "publisher": {"@type": "Organization", "name": "KohSher", "logo": {"@type": "ImageObject", "url": URL + "/assets/logo-full.png"}}})
     for obj in jsonld:
         ld += '<script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False)
@@ -321,7 +321,9 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(canon)}">
-<meta property="og:image" content="{e(thumb(img, 1280) if og_img else URL + "/assets/og.png")}">
+<meta property="og:image" content="{e(thumb(img, 1280) if og_img else URL + "/assets/og.jpg")}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="{BASE}/assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -1430,8 +1432,8 @@ def assets():
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
-    if os.path.exists(os.path.join(ROOT, "src/brand/og.png")):
-        shutil.copy(os.path.join(ROOT, "src/brand/og.png"), os.path.join(a, "og.png"))
+    if os.path.exists(os.path.join(ROOT, "src/brand/og.jpg")):
+        shutil.copy(os.path.join(ROOT, "src/brand/og.jpg"), os.path.join(a, "og.jpg"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     if not CFG["base_path"]:
         open(os.path.join(OUT, "CNAME"), "w").write(CFG["base_url"].split("://")[1] + "\n")
