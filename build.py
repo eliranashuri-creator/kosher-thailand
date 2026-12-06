@@ -1352,7 +1352,7 @@ def blog():
                 "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".tldr"]},
                 **({"abstract": v["summary"]} if v.get("summary") else {}),
             }, breadcrumb([(S["blog"] if L != "he" else "בית", ""), (S["blog"], "blog/"), (v["title"], post_url(p))] if L == "he" else [("Home" if L == "en" else "Accueil", ""), (S["blog"], "blog/"), (v["title"], post_url(p))])]
-            if L == "he": ld[-1] = breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])
+            if L == "he" and ld: ld[-1] = breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])
             if not draft:
                 fq = re.search(r"<h2>(?:שאלות נפוצות|Frequently asked questions|Questions fréquentes)</h2>(.*?)(?=<h2>|\Z)", v["body"], re.S)
                 if fq:
