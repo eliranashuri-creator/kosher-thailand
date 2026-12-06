@@ -1313,7 +1313,7 @@ def blog():
             rows = re.findall(r"<tr>\s*<td><a href=\"[^\"]*query=([-0-9.]+),([-0-9.]+)\"[^>]*>(.*?)</a></td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>", p["body"], re.S)
             if rows:
                 ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": p["title"], "numberOfItems": len(rows), "itemListElement": [
-                    {"@type": "ListItem", "position": i + 1, "item": {"@type": "Restaurant", "name": re.sub(r"<[^>]+>", "", n), "servesCuisine": re.sub(r"<[^>]+>", "", k),
+                    {"@type": "ListItem", "position": i + 1, "item": {"@type": p.get("listtype", "Restaurant"), "name": re.sub(r"<[^>]+>", "", n), **({"servesCuisine": re.sub(r"<[^>]+>", "", k)} if not p.get("listtype") else {}),
                      "description": "השגחה: " + re.sub(r"<[^>]+>", "", lv), "geo": {"@type": "GeoCoordinates", "latitude": float(la), "longitude": float(lo)}}} for i, (la, lo, n, k, lv, _) in enumerate(rows)]})
         extra = '<meta name="robots" content="noindex,nofollow">\n' if draft else '<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL
         write(post_url(p).rstrip("/"), page(post_url(p), p["title"], p["description"], body, active="", jsonld=ld, extra_head=extra, og_img=p.get("image")))
