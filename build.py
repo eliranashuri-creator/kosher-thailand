@@ -302,7 +302,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
     bnav = "".join('<a href="%s/%s"%s>%s<span>%s</span></a>' % (BASE, h, ' class="on" aria-current="page"' if active == k else "", icon(ic), t) for k, h, t, ic in bn)
     img = og_img or HERO["u"]
     ROBOTS = "" if "noindex" in extra_head else ('<meta name="robots" content="noindex">' if path == "404.html" else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">')
-    has_en = not (path.startswith("blog/") and path != "blog/")
+    has_en = not (path.startswith("blog/") and path != "blog/" and path not in TR_POSTS)
     EN_ALT = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, e(URL + "/" + l + "/" + path)) for l in LANGS) if has_en else ""
     EN_SW = "".join('<a class="langsw" href="%s/%s/%s" hreflang="%s" lang="%s">%s</a>' % (BASE, l, path, l, l, LANGS[l]["label"]) for l in LANGS) if has_en else ""
     return f"""<!doctype html>
@@ -1218,33 +1218,49 @@ def terms():
 BLOG_DIR = os.path.join(ROOT, "content/blog")
 CATS = {"guide": "מדריכים", "shabbat": "שבת וחגים", "kashrut": "כשרות", "dest": "יעדים", "practical": "לפני הטיסה", "news": "עדכונים"}
 
-def load_posts():
+ACC_HEADS = ("הרשימה המלאה לפי יעד", "Full list by destination", "Liste complète par destination")
+TR_POSTS = set()
+
+def _parse_post(path):
     import markdown
+    raw = open(path, encoding="utf-8").read()
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    if not m: return None
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1); meta[k.strip()] = v.strip().strip('"')
+    html_body = markdown.markdown(m.group(2), extensions=["extra", "sane_lists"])
+    html_body = re.sub(r"<p>\{ILL:([a-z0-9]+):([^}]+)\}</p>", lambda mm: ill(mm.group(1), mm.group(2)) if os.path.exists(os.path.join(ROOT, "src/illus/ill-%s.webp" % mm.group(1))) else "", html_body)
+    for hd in ACC_HEADS:
+        if "<h2>%s</h2>" % hd in html_body:
+            def _acc(mm):
+                n = mm.group(2).count("<tr>") - 1
+                return '<details class="pacc"><summary><b>%s</b><span>%d</span></summary>%s</details>' % (mm.group(1), n, mm.group(2))
+            _m = re.search(r"(<h2>%s</h2>)(.*?)(?=<h2>|\Z)" % re.escape(hd), html_body, re.S)
+            html_body = html_body[:_m.start(2)] + re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", _acc, _m.group(2), flags=re.S) + html_body[_m.end(2):]
+    html_body = html_body.replace('href="/', 'href="%s/' % BASE)  # קישורים פנימיים יחסיים לשורש האתר
+    html_body = re.sub(r'<a href="(https?://(?!%s)[^"]+)"' % re.escape(URL.split("://")[1]), r'<a href="\1" target="_blank" rel="noopener"', html_body)
+    words = len(re.sub(r"<[^>]+>", " ", html_body).split())
+    meta.update(body=html_body, minutes=max(2, round(words / 180)))
+    return meta
+
+def load_posts():
     posts = []
     if not os.path.isdir(BLOG_DIR): return posts
     for fn in sorted(os.listdir(BLOG_DIR)):
         if not fn.endswith(".md"): continue
-        raw = open(os.path.join(BLOG_DIR, fn), encoding="utf-8").read()
-        m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
-        if not m: continue
-        meta = {}
-        for line in m.group(1).splitlines():
-            if ":" in line:
-                k, v = line.split(":", 1); meta[k.strip()] = v.strip().strip('"')
-        body_md = m.group(2)
-        html_body = markdown.markdown(body_md, extensions=["extra", "sane_lists"])
-        html_body = re.sub(r"<p>\{ILL:([a-z0-9]+):([^}]+)\}</p>", lambda m: ill(m.group(1), m.group(2)) if os.path.exists(os.path.join(ROOT, "src/illus/ill-%s.webp" % m.group(1))) else "", html_body)
-        if "הרשימה המלאה לפי יעד" in html_body:
-            def _acc(m):
-                n = m.group(2).count("<tr>") - 1
-                return '<details class="pacc"><summary><b>%s</b><span>%d</span></summary>%s</details>' % (m.group(1), n, m.group(2))
-            _m = re.search(r"(<h2>הרשימה המלאה לפי יעד</h2>)(.*?)(?=<h2>|\Z)", html_body, re.S)
-            html_body = html_body[:_m.start(2)] + re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", _acc, _m.group(2), flags=re.S) + html_body[_m.end(2):]
-        html_body = html_body.replace('href="/', 'href="%s/' % BASE)  # קישורים פנימיים יחסיים לשורש האתר
-        html_body = re.sub(r'<a href="(https?://(?!%s)[^"]+)"' % re.escape(URL.split("://")[1]), r'<a href="\1" target="_blank" rel="noopener"', html_body)
-        words = len(re.sub(r"<[^>]+>", " ", html_body).split())
-        meta.update(body=html_body, minutes=max(2, round(words / 180)), file=fn)
+        meta = _parse_post(os.path.join(BLOG_DIR, fn))
+        if not meta: continue
+        meta.update(file=fn)
         meta.setdefault("status", "draft")
+        meta["tr"] = {}
+        for L in ("en", "fr"):
+            vp = os.path.join(BLOG_DIR, L, fn)
+            if os.path.exists(vp):
+                v = _parse_post(vp)
+                if v: meta["tr"][L] = v
+        if meta["status"] == "published" and len(meta["tr"]) == 2: TR_POSTS.add("blog/%s/" % meta["slug"])
         posts.append(meta)
     posts.sort(key=lambda p: p["date"], reverse=True)
     return posts
@@ -1262,6 +1278,27 @@ def post_card(p):
     return f"""<a class="pcard" href="{BASE}/{post_url(p)}">{img}<div class="pc"><span class="cat">{e(CATS.get(p.get('category'), ''))}</span>
 <b>{e(p['title'])}</b><small>{e(p['description'])}</small><span class="pm">{he_date(p['date'])} · {p['minutes']} דק' קריאה</span></div></a>"""
 
+LGS = {
+ "he": dict(read="דק' קריאה", checked="נבדק לאחרונה", back="חזרה לבלוג", tldr="בקצרה", next="להמשך התכנון", more="עוד מהבלוג", guide_eyebrow="המדריך שלי", gtitle="כל הכשר של הטיול שלכם, ב-PDF אחד", gtext="זמני שבת לתאריכים שלכם, בתי חב״ד, מסעדות בתעודה וקודי QR למלונות.", gbtn="בונים את המדריך", all="הכול", blog="בלוג", photo="צילום", rss="הבלוג של KohSher"),
+ "en": dict(read="min read", checked="Last checked", back="Back to the blog", tldr="In short", next="Plan your trip", more="More from the blog", guide_eyebrow="My Guide", gtitle="All the kosher info for your trip, in one PDF", gtext="Shabbat times for your dates, Chabad Houses, certified restaurants and QR codes for hotels.", gbtn="Build my guide", all="All", blog="Blog", photo="Photo", rss="KohSher blog"),
+ "fr": dict(read="min de lecture", checked="Vérifié le", back="Retour au blog", tldr="En bref", next="Pour préparer le voyage", more="Autres articles", guide_eyebrow="Mon guide", gtitle="Tout le casher de votre voyage, en un seul PDF", gtext="Horaires de Chabbat pour vos dates, Beth Habad, restaurants certifiés et QR codes pour les hôtels.", gbtn="Créer mon guide", all="Tout", blog="Blog", photo="Photo", rss="Blog KohSher"),
+}
+CATS_L = {"en": {"guide": "Guides", "shabbat": "Shabbat and holidays", "kashrut": "Kashrut", "dest": "Destinations", "practical": "Before you fly", "news": "Updates"},
+          "fr": {"guide": "Guides", "shabbat": "Chabbat et fêtes", "kashrut": "Cacherout", "dest": "Destinations", "practical": "Avant le départ", "news": "Actualités"}}
+def l_date(iso, L):
+    if L == "he": return he_date(iso)
+    y, mth, dd = iso.split("-")
+    if L == "en": return "%d %s %s" % (int(dd), ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(mth) - 1], y)
+    return ("1er" if int(dd) == 1 else str(int(dd))) + " " + ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"][int(mth) - 1] + " " + y
+def view(p, L):
+    if L == "he": return p
+    v = dict(p); v.update(p["tr"][L]); return v
+def card_l(p, L):
+    v = view(p, L); S = LGS[L]; cats = CATS if L == "he" else CATS_L[L]
+    img = '<div class="ph"><img src="%s" alt="" loading="lazy"></div>' % e(p["image"]) if p.get("image") else ""
+    return f"""<a class="pcard" href="{BASE}/{post_url(p)}">{img}<div class="pc"><span class="cat">{e(cats.get(p.get('category'), ''))}</span>
+<b>{e(v['title'])}</b><small>{e(v['description'])}</small><span class="pm">{l_date(p['date'], L)} · {v['minutes']} {S['read']}</span></div></a>"""
+
 def blog():
     posts = load_posts()
     pub = [p for p in posts if p["status"] == "published"]
@@ -1269,54 +1306,63 @@ def blog():
         draft = p["status"] != "published"
         d = next((x for x in DESTS if x["slug"] == p.get("dest")), None)
         more = [x for x in pub if x is not p][:3]
-        dest_cta = ""
-        if d:
-            dest_cta = f"""<a class="rcard dcta" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="" loading="lazy"></div>
-<b>כל הכשר ב{e(d['name'])}</b><small>חב״ד, מסעדות בתעודה, זמני שבת ומלונות במרחק הליכה</small></a>"""
-        banner = '<div class="note" style="border:2px dashed var(--pri);margin-top:12px"><b>טיוטה לאישור.</b> העמוד הזה לא מופיע באתר ולא בגוגל עד שיאושר.</div>' if draft else ""
-        img = ""
-        if p.get("image"):
-            cr = '<a class="credit" href="%s" %s>צילום: %s · %s</a>' % (e(p.get("image_src", "")), EXT, e(p.get("image_by", "")), e(p.get("image_lic", ""))) if p.get("image_by") else ""
-            img = '<figure class="pimg">%s<img src="%s" alt="%s">%s</figure>' % ("", e(p["image"]), e(p.get("image_alt", p["title"])), cr)
-        body = f"""<div class="wrap">
-<div class="apphead"><a class="iconbtn" href="{BASE}/blog/" aria-label="חזרה לבלוג">{icon('back')}</a><span class="muted">{e(CATS.get(p.get('category'), 'בלוג'))}</span><span style="width:44px"></span></div>
+        langs = ["he"] + ([] if draft else [L for L in ("en", "fr") if L in p["tr"]])
+        for L in langs:
+            v = view(p, L); S = LGS[L]; cats = CATS if L == "he" else CATS_L[L]
+            dest_cta = ""
+            if d:
+                dn = d["name"] if L == "he" else d["en"]
+                ct = {"he": ("כל הכשר ב%s" % dn, "חב״ד, מסעדות בתעודה, זמני שבת ומלונות במרחק הליכה"),
+                      "en": ("All the kosher info for %s" % dn, "Chabad, certified restaurants, Shabbat times and hotels within walking distance"),
+                      "fr": ("Tout le casher à %s" % dn, "Beth Habad, restaurants certifiés, horaires de Chabbat et hôtels à distance de marche")}[L]
+                dest_cta = f"""<a class="rcard dcta" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="" loading="lazy"></div>
+<b>{e(ct[0])}</b><small>{e(ct[1])}</small></a>"""
+            banner = '<div class="note" style="border:2px dashed var(--pri);margin-top:12px"><b>טיוטה לאישור.</b> העמוד הזה לא מופיע באתר ולא בגוגל עד שיאושר.</div>' if draft else ""
+            img = ""
+            if p.get("image"):
+                cr = '<a class="credit" href="%s" %s>%s: %s · %s</a>' % (e(p.get("image_src", "")), EXT, S["photo"], e(p.get("image_by", "")), e(p.get("image_lic", ""))) if p.get("image_by") else ""
+                img = '<figure class="pimg">%s<img src="%s" alt="%s">%s</figure>' % ("", e(p["image"]), e(v.get("image_alt", v["title"])), cr)
+            body = f"""<div class="wrap">
+<div class="apphead"><a class="iconbtn" href="{BASE}/blog/" aria-label="{S['back']}">{icon('back')}</a><span class="muted">{e(cats.get(p.get('category'), S['blog']))}</span><span style="width:44px"></span></div>
 {banner}
 <article class="post">
-<h1 class="ptitle" style="margin-top:14px">{e(p['title'])}</h1>
-<p class="rating">{he_date(p['date'])} · {p['minutes']} דק' קריאה · <span>נבדק לאחרונה {he_date(p.get('verified', p['date']))}</span></p>
+<h1 class="ptitle" style="margin-top:14px">{e(v['title'])}</h1>
+<p class="rating">{l_date(p['date'], L)} · {v['minutes']} {S['read']} · <span>{S['checked']} {l_date(p.get('verified', p['date']), L)}</span></p>
 {img}
-<p class="lead">{e(p['description'])}</p>
-{('<div class="tldr"><b>בקצרה</b><p>' + e(p['summary']) + '</p></div>') if p.get('summary') else ''}
-<div class="prose pbody">{p['body']}</div>
+<p class="lead">{e(v['description'])}</p>
+{('<div class="tldr"><b>' + S['tldr'] + '</b><p>' + e(v['summary']) + '</p></div>') if v.get('summary') else ''}
+<div class="prose pbody">{v['body']}</div>
 </article>
-{('<section class="sec"><h2>להמשך התכנון</h2><div class="rail">' + dest_cta + '</div></section>') if dest_cta else ''}
-<section class="sec accent"><div class="eyebrow">המדריך שלי</div><h2 style="margin-top:6px">כל הכשר של הטיול שלכם, ב-PDF אחד</h2><p>זמני שבת לתאריכים שלכם, בתי חב״ד, מסעדות בתעודה וקודי QR למלונות.</p><a class="btn pri" href="{BASE}/my-guide/{('?d=' + d['slug']) if d else ''}">להכין את המדריך</a></section>
-{('<section class="sec"><h2>עוד מהבלוג</h2><div class="plist">' + ''.join(post_card(x) for x in more) + '</div></section>') if more else ''}
+{('<section class="sec"><h2>' + S['next'] + '</h2><div class="rail">' + dest_cta + '</div></section>') if dest_cta else ''}
+<section class="sec accent"><div class="eyebrow">{S['guide_eyebrow']}</div><h2 style="margin-top:6px">{S['gtitle']}</h2><p>{S['gtext']}</p><a class="btn pri" href="{BASE}/my-guide/{('?d=' + d['slug']) if d else ''}">{S['gbtn']}</a></section>
+{('<section class="sec"><h2>' + S['more'] + '</h2><div class="plist">' + ''.join(card_l(x, L) for x in more if (L == 'he' or L in x['tr'])) + '</div></section>') if more else ''}
 </div>"""
-        ld = [] if draft else [{
-            "@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
-            "datePublished": p["date"], "dateModified": p.get("verified", p["date"]), "inLanguage": "he",
-            "mainEntityOfPage": URL + "/" + post_url(p), "image": p.get("image"),
-            "author": {"@type": "Organization", "name": CFG["site_name"], "url": URL + "/"},
-            "publisher": {"@type": "Organization", "name": CFG["site_name"], "logo": {"@type": "ImageObject", "url": URL + "/assets/logo-full.png"}},
-            "wordCount": len(re.sub(r"<[^>]+>", " ", p["body"]).split()), "articleSection": CATS.get(p.get("category"), "בלוג"), "isAccessibleForFree": True,
-            "isPartOf": {"@type": "Blog", "name": "הבלוג של KohSher", "url": URL + "/blog/"},
-            "about": [{"@type": "Place", "name": "תאילנד"}] + ([{"@type": "Place", "name": d["name"]}] if d else []),
-            "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".tldr"]},
-            **({"abstract": p["summary"]} if p.get("summary") else {}),
-        }, breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])]
-        if not draft:
-            fq = re.search(r"<h2>שאלות נפוצות</h2>(.*?)(?=<h2>|\Z)", p["body"], re.S)
-            if fq:
-                qa = [(re.sub(r"<[^>]+>", "", a).strip(), re.sub(r"<[^>]+>", " ", b).strip()) for a, b in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", fq.group(1), re.S)]
-                if qa: ld.append(faq_ld(qa))
-            rows = re.findall(r"<tr>\s*<td><a href=\"[^\"]*query=([-0-9.]+),([-0-9.]+)\"[^>]*>(.*?)</a></td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>", p["body"], re.S)
-            if rows:
-                ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": p["title"], "numberOfItems": len(rows), "itemListElement": [
-                    {"@type": "ListItem", "position": i + 1, "item": {"@type": p.get("listtype", "Restaurant"), "name": re.sub(r"<[^>]+>", "", n), **({"servesCuisine": re.sub(r"<[^>]+>", "", k)} if not p.get("listtype") else {}),
-                     "description": "השגחה: " + re.sub(r"<[^>]+>", "", lv), "geo": {"@type": "GeoCoordinates", "latitude": float(la), "longitude": float(lo)}}} for i, (la, lo, n, k, lv, _) in enumerate(rows)]})
-        extra = '<meta name="robots" content="noindex,nofollow">\n' if draft else '<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL
-        write(post_url(p).rstrip("/"), page(post_url(p), p["title"], p["description"], body, active="", jsonld=ld, extra_head=extra, og_img=p.get("image")))
+            ld = [] if draft else [{
+                "@context": "https://schema.org", "@type": "BlogPosting", "headline": v["title"], "description": v["description"],
+                "datePublished": p["date"], "dateModified": p.get("verified", p["date"]), "inLanguage": "he",
+                "mainEntityOfPage": URL + "/" + post_url(p), "image": p.get("image"),
+                "author": {"@type": "Organization", "name": CFG["site_name"], "url": URL + "/"},
+                "publisher": {"@type": "Organization", "name": CFG["site_name"], "logo": {"@type": "ImageObject", "url": URL + "/assets/logo-full.png"}},
+                "wordCount": len(re.sub(r"<[^>]+>", " ", v["body"]).split()), "articleSection": cats.get(p.get("category"), "Blog"), "isAccessibleForFree": True,
+                "isPartOf": {"@type": "Blog", "name": S["rss"], "url": URL + "/blog/"},
+                "about": [{"@type": "Place", "name": "Thailand" if L != "he" else "תאילנד"}] + ([{"@type": "Place", "name": d["name"] if L == "he" else d["en"]}] if d else []),
+                "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".tldr"]},
+                **({"abstract": v["summary"]} if v.get("summary") else {}),
+            }, breadcrumb([(S["blog"] if L != "he" else "בית", ""), (S["blog"], "blog/"), (v["title"], post_url(p))] if L == "he" else [("Home" if L == "en" else "Accueil", ""), (S["blog"], "blog/"), (v["title"], post_url(p))])]
+            if L == "he": ld[-1] = breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])
+            if not draft:
+                fq = re.search(r"<h2>(?:שאלות נפוצות|Frequently asked questions|Questions fréquentes)</h2>(.*?)(?=<h2>|\Z)", v["body"], re.S)
+                if fq:
+                    qa = [(re.sub(r"<[^>]+>", "", a).strip(), re.sub(r"<[^>]+>", " ", b).strip()) for a, b in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", fq.group(1), re.S)]
+                    if qa: ld.append(faq_ld(qa))
+                rows = re.findall(r"<tr>\s*<td><a href=\"[^\"]*query=([-0-9.]+),([-0-9.]+)\"[^>]*>(.*?)</a></td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>", v["body"], re.S)
+                if rows:
+                    ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": v["title"], "numberOfItems": len(rows), "itemListElement": [
+                        {"@type": "ListItem", "position": i + 1, "item": {"@type": p.get("listtype", "Restaurant"), "name": re.sub(r"<[^>]+>", "", n), **({"servesCuisine": re.sub(r"<[^>]+>", "", k)} if not p.get("listtype") else {}),
+                         "geo": {"@type": "GeoCoordinates", "latitude": float(la), "longitude": float(lo)}}} for i, (la, lo, n, k, lv, _) in enumerate(rows)]})
+            extra = '<meta name="robots" content="noindex,nofollow">\n' if draft else '<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL
+            wp = post_url(p).rstrip("/") if L == "he" else "_tr/%s/%s" % (L, post_url(p).rstrip("/"))
+            write(wp, page(post_url(p), v["title"], v["description"], body, active="", jsonld=ld, extra_head=extra, og_img=p.get("image")))
 
     cats = sorted({p.get("category") for p in pub if p.get("category")})
     chips = '<div class="chips" data-chips="#plist"><button class="chip" data-f="all" aria-pressed="true">הכול</button>' + "".join('<button class="chip" data-f="%s" aria-pressed="false">%s</button>' % (c, e(CATS.get(c, c))) for c in cats) + "</div>"
@@ -1331,6 +1377,23 @@ def blog():
 </div>"""
     write("blog", page("blog/", "בלוג: טיול כשר בתאילנד", "כתבות מעשיות על טיול כשר בתאילנד: שבת עם חב״ד, אוכל כשר, יעדים, ויזה ומה שחשוב לדעת לפני הטיסה.", body, active="",
                        extra_head='<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL))
+    for L in ("en", "fr"):
+        trp = [x for x in pub if L in x["tr"]]
+        if not trp: continue
+        S = LGS[L]; cl = CATS_L[L]
+        cs = sorted({x.get("category") for x in trp if x.get("category")})
+        chips_l = '<div class="chips" data-chips="#plist"><button class="chip" data-f="all" aria-pressed="true">%s</button>' % S["all"] + "".join('<button class="chip" data-f="%s" aria-pressed="false">%s</button>' % (c, e(cl.get(c, c))) for c in cs) + "</div>"
+        lst = "".join(card_l(x, L).replace('<a class="pcard"', '<a class="pcard" data-tags="%s"' % e(x.get("category", "")), 1) for x in trp)
+        gr = {"en": ("Blog", "From the field", "Practical articles for a kosher trip to Thailand: Shabbat, food, destinations and what to know before you fly. Every article is checked against sources before publishing.", "Blog: kosher travel in Thailand", "Practical articles on kosher travel in Thailand: Shabbat with Chabad, kosher food, destinations, visa and what to know before you fly."),
+              "fr": ("Blog", "Depuis le terrain", "Articles pratiques pour un voyage casher en Thaïlande : Chabbat, nourriture, destinations et ce qu'il faut savoir avant le départ. Chaque article est vérifié auprès des sources avant publication.", "Blog : voyage casher en Thaïlande", "Articles pratiques sur le voyage casher en Thaïlande : Chabbat avec Habad, cuisine casher, destinations, visa et ce qu'il faut savoir avant le départ.")}[L]
+        bl = f"""<div class="wrap">
+<div class="greet"><div><p class="muted">{gr[0]}</p><h1>{gr[1]}</h1></div><a class="iconbtn" href="{BASE}/blog/feed.xml" aria-label="RSS">{icon('book')}</a></div>
+{ill("blog", "Open travel journal with drawings of a longtail boat and a temple, iced coffee and a camera", "ill hero-ill")}
+<p class="muted" style="margin:8px 0 0">{e(gr[2])}</p>
+{chips_l}
+<div class="plist" id="plist">{lst}</div>
+</div>"""
+        write("_tr/%s/blog" % L, page("blog/", gr[3], gr[4], bl, active="", extra_head='<link rel="alternate" type="application/rss+xml" title="KohSher blog" href="%s/blog/feed.xml">\n' % URL))
     # RSS
     from email.utils import format_datetime
     from datetime import datetime, timezone
@@ -1383,7 +1446,7 @@ def machine(pub=()):
         return ('<xhtml:link rel="alternate" hreflang="he" href="%s/%s"/>' % (URL, u) + "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s/%s"/>' % (l, URL, l, u) for l in LANGS)
                 + '<xhtml:link rel="alternate" hreflang="x-default" href="%s/%s"/>' % (URL, u))
     for u in urls:
-        bi = u not in lm
+        bi = u not in lm or u in TR_POSTS
         sm += "<url><loc>%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, u, lm.get(u, UPD), alt(u) if bi else "")
         if bi:
             for l in LANGS: sm += "<url><loc>%s/%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, l, u, UPD, alt(u))
@@ -1545,12 +1608,15 @@ def make_en(L="en"):
     pages = []
     for root, dirs, files in os.walk(OUT):
         rel = os.path.relpath(root, OUT)
-        if rel.split(os.sep)[0] in LANGS or rel.startswith("assets") or "draft-" in rel: continue
-        if rel.startswith("blog" + os.sep): continue  # כתבות הבלוג בעברית בלבד
+        if rel.split(os.sep)[0] in LANGS or rel.startswith("assets") or "draft-" in rel or rel.split(os.sep)[0] == "_tr": continue
+        if rel.startswith("blog" + os.sep) or rel == "blog": continue  # הבלוג נבנה בנפרד לכל שפה (_tr)
         for f in files:
-            if f.endswith(".html"): pages.append(os.path.join(rel, f))
-    for relf in pages:
-        src = os.path.join(OUT, relf)
+            if f.endswith(".html"): pages.append((os.path.join(rel, f), os.path.join(OUT, rel, f)))
+    _trd = os.path.join(OUT, "_tr", L)
+    for root, dirs, files in os.walk(_trd):
+        for f in files:
+            if f.endswith(".html"): pages.append((os.path.relpath(os.path.join(root, f), _trd), os.path.join(root, f)))
+    for relf, src in pages:
         soup = BeautifulSoup(open(src, encoding="utf-8").read(), "lxml")
         for _x in soup.select(".he-only"): _x.decompose()
         path = "" if relf == "index.html" else (relf[:-len("index.html")] if relf.endswith("index.html") else relf)
@@ -1596,7 +1662,7 @@ def make_en(L="en"):
             sc["src"] = sc["src"].replace("/assets/data.js", "/assets/data.%s.js" % L)
         for sc in soup.find_all("script", type="application/ld+json"):
             txt = sc.string
-            txt = _re.sub(r'"(https://kohsher\.com)/(?!en/|assets/)([^"]*)"', lambda m: '"%s/en/%s"' % (m.group(1), m.group(2)) if "." not in m.group(2).split("/")[-1] else m.group(0), txt)
+            txt = _re.sub(r'"(https://kohsher\.com)/(?!en/|fr/|assets/)([^"]*)"', lambda m: '"%s/%s/%s"' % (m.group(1), L, m.group(2)) if "." not in m.group(2).split("/")[-1] else m.group(0), txt)
             txt = txt.replace(".he.html", LC["booking"])
             txt = txt.replace('"inLanguage": "he"', '"inLanguage": "%s"' % L).replace('"he-IL"', '"%s"' % L)
             sc.string = txt
@@ -1909,5 +1975,6 @@ if __name__ == "__main__":
     packing_page()
     kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     for L in LANGS: make_en(L)
+    shutil.rmtree(os.path.join(OUT, "_tr"), ignore_errors=True)
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)
