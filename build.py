@@ -1233,6 +1233,7 @@ def load_posts():
                 k, v = line.split(":", 1); meta[k.strip()] = v.strip().strip('"')
         body_md = m.group(2)
         html_body = markdown.markdown(body_md, extensions=["extra", "sane_lists"])
+        html_body = re.sub(r"<p>\{ILL:([a-z0-9]+):([^}]+)\}</p>", lambda m: ill(m.group(1), m.group(2)) if os.path.exists(os.path.join(ROOT, "src/illus/ill-%s.webp" % m.group(1))) else "", html_body)
         html_body = html_body.replace('href="/', 'href="%s/' % BASE)  # קישורים פנימיים יחסיים לשורש האתר
         html_body = re.sub(r'<a href="(https?://(?!%s)[^"]+)"' % re.escape(URL.split("://")[1]), r'<a href="\1" target="_blank" rel="noopener"', html_body)
         words = len(re.sub(r"<[^>]+>", " ", html_body).split())
