@@ -38,7 +38,7 @@ def TRL(x, L):
     k, nums = _nmask(x.strip())
     return _nunmask(_TBL[L][k], nums) if k in _TBL[L] else x
 import hashlib
-ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/app.js", "src/guide.js", "data/places.json", "data/destinations.json"] + sorted("src/illus/" + x for x in os.listdir(os.path.join(ROOT, "src/illus")) if not x.startswith(".")))).hexdigest()[:8]
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/app.js", "src/guide.js", "src/pack.js", "data/places.json", "data/destinations.json"] + sorted("src/illus/" + x for x in os.listdir(os.path.join(ROOT, "src/illus")) if not x.startswith(".")))).hexdigest()[:8]
 
 def ltr(t):
     return re.sub(r"(\+?\d[\d ]{7,}\d)", r'<bdi dir="ltr">\1</bdi>', t)
@@ -1326,7 +1326,7 @@ def notfound():
 # ---------- assets & machine files ----------
 def assets():
     a = os.path.join(OUT, "assets"); os.makedirs(a, exist_ok=True)
-    for f in ["style.css", "app.js", "guide.js", "t.js"]:
+    for f in ["style.css", "app.js", "guide.js", "pack.js", "t.js"]:
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(a, f))
     region_name = {r: REGIONS[r]["name"] for r in REGIONS}
     data = {
@@ -1731,8 +1731,8 @@ def packing_page():
 <div class="pkhead print-only"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"><span>kohsher.com/packing-list</span></div>
 <div class="eyebrow" style="margin-top:10px">{e(L3("בונוס להורדה", "Free download", "Bonus à télécharger"))}</div><h1 style="font-size:38px">{e(ttl)}</h1>
 <p style="font-size:19px">{e(desc)}</p>
-<div class="bkbar no-print"><button class="btn pri" type="button" onclick="window.print()">{e(L3("להורדה כ-PDF / הדפסה", "Download as PDF / print", "Télécharger en PDF / imprimer"))}</button><button class="btn sec2" type="button" data-pkreset>{e(L3("לנקות סימונים", "Clear ticks", "Effacer les coches"))}</button></div>
-<p class="small muted no-print">{e(L3("מה שתסמנו נשמר בדפדפן שלכם. בחלון ההדפסה בוחרים 'שמירה כ-PDF'. מסננים לפי סוג הטיול:", "Your ticks are saved in your browser. In the print window choose 'Save as PDF'. Filter by trip type:", "Vos coches sont enregistrées dans votre navigateur. Dans la fenêtre d'impression, choisissez « Enregistrer en PDF ». Filtrez selon votre voyage :"))}</p>
+<div class="bkbar no-print"><button class="btn pri" type="button" data-pkpdf>{e(L3("להורדה כ-PDF", "Download as PDF", "Télécharger en PDF"))}</button><button class="btn sec2" type="button" onclick="window.print()">{e(L3("הדפסה", "Print", "Imprimer"))}</button><button class="btn sec2" type="button" data-pkreset>{e(L3("לנקות סימונים", "Clear ticks", "Effacer les coches"))}</button></div>
+<p class="small muted no-print">{e(L3("מה שתסמנו נשמר בדפדפן שלכם. ה-PDF כולל את הסימונים ואת הסינון שבחרתם. מסננים לפי סוג הטיול:", "Your ticks are saved in your browser. The PDF reflects your ticks and filter. Filter by trip type:", "Vos coches sont enregistrées dans votre navigateur. Le PDF reprend vos coches et votre filtre. Filtrez selon votre voyage :"))}</p>
 {chips}
 <p class="small">{REG("<0>!</0> מסומן באדום: אזהרה או משהו שכדאי לשים לב אליו במיוחד.", "<0>!</0> Marked in red: a warning or something to watch out for.", "<0>!</0> En rouge : un avertissement ou un point d'attention.") or ""}<span class="pkwarn">!</span> {e(L3("מסומן באדום: אזהרה או משהו שכדאי לשים לב אליו במיוחד.", "Marked in red: a warning or something to watch out for.", "En rouge : un avertissement ou un point d'attention."))}</p>
 <div class="pksecs">{secs}</div>
@@ -1744,7 +1744,7 @@ def packing_page():
 document.querySelectorAll('.pk input').forEach(function(c){{c.checked=!!s[c.dataset.id];c.addEventListener('change',function(){{s[c.dataset.id]=c.checked;try{{localStorage.setItem(K,JSON.stringify(s))}}catch(e){{}}}})}});
 var r=document.querySelector('[data-pkreset]');r&&r.addEventListener('click',function(){{s={{}};try{{localStorage.removeItem(K)}}catch(e){{}}document.querySelectorAll('.pk input').forEach(function(c){{c.checked=false}})}});
 document.querySelectorAll('[data-pk] .chip').forEach(function(b){{b.addEventListener('click',function(){{var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelectorAll('.pksec[data-t="'+b.dataset.t+'"]').forEach(function(x){{x.hidden=!on}})}})}});}})();</script>"""
-    write("packing-list", page("packing-list/", ttl, desc, body, active="", jsonld=[faq_ld(qs)]))
+    write("packing-list", page("packing-list/", ttl, desc, body, active="", jsonld=[faq_ld(qs)], scripts='<script src="%s/assets/pack.js?v=%s" defer></script>' % (BASE, ASSET_V)))
 
 # ---------- עמודי חגים ----------
 HOLI = {

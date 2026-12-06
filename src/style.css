@@ -641,3 +641,20 @@ html[lang=he] .xl-only{display:none}
 .homebar .btn2,.bkbar .btn2{flex:1 1 auto}
 @media(max-width:600px){.homebar .btn2{padding:8px 12px}.homebar .btn2 .bn{font-size:14.5px}}
 @media(max-width:600px){.homebar{grid-template-columns:minmax(0,1fr)}.homebar .btn.pri{grid-column:auto}.bkbar .btn2{width:100%}}
+/* רשימת ציוד - PDF אמיתי */
+.pkpdf{background:#fff;color:#1c2b27;font-family:'Rubik',system-ui,sans-serif;line-height:1.4}
+.pkpdf *{box-sizing:border-box}
+.pkp{position:relative;padding:36px 44px 0;background:#fff;overflow:hidden}
+.pkh{display:flex;gap:18px;align-items:center;border-bottom:3px solid #066F5D;padding-bottom:16px;margin-bottom:18px}
+.pkh img{height:44px;width:auto}.pkh h1{font-size:26px;margin:0;color:#066F5D;line-height:1.25}.pkh p{margin:4px 0 0;font-size:13px;color:#5b6b66}
+.pkh2{border-bottom:2px solid #cfe0db;padding-bottom:8px;margin-bottom:14px}.pkh2 img{height:26px;width:auto}
+.pkc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.pkcol{display:block}
+.pks{margin:0 0 16px}.pks h2{font-size:16px;color:#066F5D;margin:0 0 6px;padding-bottom:3px;border-bottom:1.5px solid #cfe0db}
+.pkr{display:flex;gap:9px;align-items:flex-start;padding:5px 0}.pkr b{display:block;font-size:12.5px;font-weight:600;line-height:1.35}.pkr small{display:block;font-size:10.5px;color:#5b6b66;line-height:1.4;margin-top:1px}
+.pkr .bx{flex:none;width:15px;height:15px;border:1.6px solid #066F5D;border-radius:3px;margin-top:2px;font-style:normal;color:#fff;font-size:11px;line-height:12px;text-align:center;font-weight:700}
+.pkr.on .bx{background:#066F5D}.pkr.on b{opacity:.6;text-decoration:line-through}
+.pkr.w b{color:#9b2c20}.pkr.w .bx{border-color:#c0392b}.pkr.w::after{content:'!';flex:none;margin-inline-start:auto;width:15px;height:15px;border-radius:50%;background:#c0392b;color:#fff;font-size:10px;font-weight:700;text-align:center;line-height:15px}
+.pkf{position:absolute;left:44px;right:44px;bottom:20px;display:flex;justify-content:space-between;font-size:10.5px;color:#7a8984;border-top:1px solid #dfe8e5;padding-top:8px}
+.pkf span:first-child{direction:ltr;color:#066F5D;font-weight:600}
+.pkf .pn{direction:ltr}
