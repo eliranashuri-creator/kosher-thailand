@@ -11,7 +11,7 @@ image_alt: מבט מלמעלה על המפרצים והחופים של פוקט
 image_by: Bennypc
 image_lic: CC BY-SA 4.0
 image_src: https://commons.wikimedia.org/wiki/File:Phuket_Aerial.jpg
-status: draft
+status: published
 draft_key: hgf7
 ---
 
