@@ -1238,7 +1238,8 @@ def load_posts():
             def _acc(m):
                 n = m.group(2).count("<tr>") - 1
                 return '<details class="pacc"><summary><b>%s</b><span>%d</span></summary>%s</details>' % (m.group(1), n, m.group(2))
-            html_body = re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h3>|<h2>|\Z)", _acc, html_body, flags=re.S)
+            _m = re.search(r"(<h2>הרשימה המלאה לפי יעד</h2>)(.*?)(?=<h2>|\Z)", html_body, re.S)
+            html_body = html_body[:_m.start(2)] + re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", _acc, _m.group(2), flags=re.S) + html_body[_m.end(2):]
         html_body = html_body.replace('href="/', 'href="%s/' % BASE)  # קישורים פנימיים יחסיים לשורש האתר
         html_body = re.sub(r'<a href="(https?://(?!%s)[^"]+)"' % re.escape(URL.split("://")[1]), r'<a href="\1" target="_blank" rel="noopener"', html_body)
         words = len(re.sub(r"<[^>]+>", " ", html_body).split())
@@ -1285,6 +1286,7 @@ def blog():
 <p class="rating">{he_date(p['date'])} · {p['minutes']} דק' קריאה · <span>נבדק לאחרונה {he_date(p.get('verified', p['date']))}</span></p>
 {img}
 <p class="lead">{e(p['description'])}</p>
+{('<div class="tldr"><b>בקצרה</b><p>' + e(p['summary']) + '</p></div>') if p.get('summary') else ''}
 <div class="prose pbody">{p['body']}</div>
 </article>
 {('<section class="sec"><h2>להמשך התכנון</h2><div class="rail">' + dest_cta + '</div></section>') if dest_cta else ''}
@@ -1297,7 +1299,22 @@ def blog():
             "mainEntityOfPage": URL + "/" + post_url(p), "image": p.get("image"),
             "author": {"@type": "Organization", "name": CFG["site_name"], "url": URL + "/"},
             "publisher": {"@type": "Organization", "name": CFG["site_name"], "logo": {"@type": "ImageObject", "url": URL + "/assets/logo-full.png"}},
+            "wordCount": len(re.sub(r"<[^>]+>", " ", p["body"]).split()), "articleSection": CATS.get(p.get("category"), "בלוג"), "isAccessibleForFree": True,
+            "isPartOf": {"@type": "Blog", "name": "הבלוג של KohSher", "url": URL + "/blog/"},
+            "about": [{"@type": "Place", "name": "תאילנד"}] + ([{"@type": "Place", "name": d["name"]}] if d else []),
+            "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".tldr"]},
+            **({"abstract": p["summary"]} if p.get("summary") else {}),
         }, breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])]
+        if not draft:
+            fq = re.search(r"<h2>שאלות נפוצות</h2>(.*?)(?=<h2>|\Z)", p["body"], re.S)
+            if fq:
+                qa = [(re.sub(r"<[^>]+>", "", a).strip(), re.sub(r"<[^>]+>", " ", b).strip()) for a, b in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", fq.group(1), re.S)]
+                if qa: ld.append(faq_ld(qa))
+            rows = re.findall(r"<tr>\s*<td><a href=\"[^\"]*query=([-0-9.]+),([-0-9.]+)\"[^>]*>(.*?)</a></td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>", p["body"], re.S)
+            if rows:
+                ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": p["title"], "numberOfItems": len(rows), "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "item": {"@type": "Restaurant", "name": re.sub(r"<[^>]+>", "", n), "servesCuisine": re.sub(r"<[^>]+>", "", k),
+                     "description": "השגחה: " + re.sub(r"<[^>]+>", "", lv), "geo": {"@type": "GeoCoordinates", "latitude": float(la), "longitude": float(lo)}}} for i, (la, lo, n, k, lv, _) in enumerate(rows)]})
         extra = '<meta name="robots" content="noindex,nofollow">\n' if draft else '<link rel="alternate" type="application/rss+xml" title="הבלוג של KohSher" href="%s/blog/feed.xml">\n' % URL
         write(post_url(p).rstrip("/"), page(post_url(p), p["title"], p["description"], body, active="", jsonld=ld, extra_head=extra, og_img=p.get("image")))
 
@@ -1394,7 +1411,7 @@ def machine(pub=()):
               "- [Etiquette in Thailand for Israeli travelers](%s/etiquette/)" % URL,
               "- [Personal PDF guide builder](%s/my-guide/)" % URL, ""]
     if pub:
-        lines += ["## Blog (Hebrew)"] + ["- [%s](%s/%s): %s" % (p["title"], URL, post_url(p), p["description"]) for p in pub[:40]] + [""]
+        lines += ["## Blog (Hebrew)"] + ["- [%s](%s/%s): %s" % (p["title"], URL, post_url(p), p.get("summary") or p["description"]) for p in pub[:40]] + [""]
     lines += ["## English version", "The full site is also available in English under %s/en/ (same data, same kashrut labels)." % URL,
               "- [Home (English)](%s/en/)" % URL] + ["- [Kosher %s (English)](%s/en/d/%s/)" % (d["en"], URL, d["slug"]) for d in DESTS] + [
               "- [Kashrut levels (English)](%s/en/kashrut/)" % URL, "- [Practical Thailand guide (English)](%s/en/info/)" % URL,
