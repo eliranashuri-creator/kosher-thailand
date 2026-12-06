@@ -577,6 +577,22 @@ def qa(answer, btn=""):
 UPDATES = json.load(open(os.path.join(ROOT, "data/updates.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/updates.json")) else []
 
 # ---------- destination page ----------
+KLOOK_CITY = {"bangkok": 4, "phuket": 7, "chiang-mai": 703137, "koh-samui": 702414, "krabi": 702328, "pattaya": 17, "pai": 702661}
+def klook_widget(d):
+    """ווידג'ט רשמי של Klook (Travelpayouts): 3 חוויות עם תמונה, דירוג ומחיר. אין עיר ב-Klook לקופנגן."""
+    cid = KLOOK_CITY.get(d["slug"])
+    if not cid or not TP: return ""
+    kp = TP.get("klook", {})
+    def src(loc):
+        return ("https://tpscr.com/content?currency=USD&amp;trs=%s&amp;shmarker=%s&amp;locale=%s&amp;city_id=%d&amp;amount=3&amp;powered_by=true&amp;campaign_id=%s&amp;promo_id=4497"
+                % (TP.get("trs", ""), TP.get("marker", ""), loc, cid, kp.get("campaign_id", 137)))
+    box = lambda loc: '<div class="kwidget" dir="ltr" style="min-height:120px;padding:8px;background:#fff;border-radius:14px"><script async src="%s" charset="utf-8"></script></div>' % src(loc)
+    he_box = box("en")
+    AUTO[he_box] = (he_box, box("fr"))
+    h = L3("חוויות פופולריות ב%s ב-Klook" % d["name"], "Popular experiences in %s on Klook" % d["en"], "Expériences populaires à %s sur Klook" % d["en"])
+    n = L3("מוצרים, תמונות ומחירים מ-Klook, בעדכון אוטומטי. הזמנה דרך הקישורים לא עולה לכם יותר. התוכן באנגלית.", "Products, photos and prices from Klook, updated automatically. Booking through these links costs you nothing extra.", "Produits, photos et prix de Klook, mis à jour automatiquement. Réserver via ces liens ne vous coûte rien de plus.")
+    return '<h3 style="margin-top:18px">%s</h3><p class="small">%s</p>%s' % (e(h), e(n), he_box)
+
 def dest_page(d):
     slug = d["slug"]
     reg = REGIONS[d["region"]]
@@ -747,7 +763,7 @@ def dest_page(d):
 <section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>{e(q_hot)}</h2>{qa(e(a_hot), btn_near) if a_hot else ''}<p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
 {DATEBAR}{hotels_html}{support()}</section>
-<section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}</section>
+<section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}{klook_widget(d)}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 {cont_html}
 <section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
@@ -1979,6 +1995,13 @@ if __name__ == "__main__":
     packing_page()
     kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     for L in LANGS: make_en(L)
+    # ווידג'ט Klook: בצרפתית locale=fr (בעברית ובאנגלית en)
+    for _r, _, _fs in os.walk(os.path.join(OUT, "fr")):
+        for _f in _fs:
+            if _f.endswith(".html"):
+                _p = os.path.join(_r, _f); _t = open(_p, encoding="utf-8").read()
+                if "tpscr.com/content" in _t:
+                    open(_p, "w", encoding="utf-8").write(_t.replace("&amp;locale=en&amp;city_id=", "&amp;locale=fr&amp;city_id="))
     shutil.rmtree(os.path.join(OUT, "_tr"), ignore_errors=True)
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)
