@@ -659,3 +659,18 @@ html[lang=he] .xl-only{display:none}
 .pkf span:first-child{direction:ltr;color:#066F5D;font-weight:600}
 .pkf .pn{direction:ltr}
 .pkpdf a{color:inherit;text-decoration:none}.pkpdf a.pkl{color:#066F5D;font-size:11px;font-weight:600;text-decoration:underline;margin-top:2px;display:inline-block}.pkn{font-size:10.5px;color:#5b6b66;margin:4px 0 0;line-height:1.45}.pkf a{direction:ltr;color:#066F5D;font-weight:600}
+
+.pacc{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin:10px 0;padding:0 14px}
+.pacc summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;cursor:pointer;list-style:none;font-size:17px}
+.pacc summary::-webkit-details-marker{display:none}
+.pacc summary span{margin-inline-start:auto;background:#e3f1ed;color:#066F5D;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.pacc summary::after{content:"+";font-size:22px;color:#066F5D;line-height:1}
+.pacc[open] summary::after{content:"\2212"}
+.pacc table{box-shadow:none;background:none;width:100%;display:block}
+.pacc thead{display:none}.pacc tbody,.pacc tr,.pacc td{display:block}
+.pacc tr{padding:10px 0;border-top:1px solid var(--line)}
+.pacc td{border:0;padding:1px 0;text-align:start}
+.pacc td:nth-child(1){font-weight:700;font-size:16px}
+.pacc td:nth-child(2),.pacc td:nth-child(3){display:inline-block;margin-inline-end:8px;font-size:13px;color:#066F5D;font-weight:600}
+.pacc td:nth-child(4){font-size:13.5px;color:var(--ink2);line-height:1.6}
+.pacc p{font-size:14px;margin:6px 0 12px}
