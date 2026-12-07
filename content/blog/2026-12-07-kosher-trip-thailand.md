@@ -73,6 +73,8 @@ image_src: https://commons.wikimedia.org/wiki/File:Chaweng_Noi_Beach,_Koh_Samui_
 
 מי שרוצה לשמור את המסלול והמקומות שבחר, מוזמן ליצור [מדריך אישי](/my-guide/).
 
+על בתי חב״ד, שעות תפילה וסעודות שבת: [בתי חב״ד בתאילנד לפי יעד](/blog/chabad-houses-thailand/).
+
 ## שאלות נפוצות
 
 ### האם אפשר לטייל בתאילנד ולשמור כשרות?

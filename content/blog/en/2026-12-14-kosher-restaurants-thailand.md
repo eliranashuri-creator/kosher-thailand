@@ -156,6 +156,8 @@ More about the destination: [Pattaya guide](/d/pattaya/)
 
 In destinations with no restaurant there are still solutions: shops with kosher products, whole fruit in its peel (which needs no supervision) and food from Israel. There is an organized list in the [downloadable packing list](/packing-list/), and on restaurants without a certificate on the [places without a certificate page](/no-cert/).
 
+For Chabad houses, prayer times and Shabbat meals: [Chabad houses in Thailand by destination](/blog/chabad-houses-thailand/).
+
 ## Frequently asked questions
 
 ### Where are there the most kosher restaurants in Thailand?

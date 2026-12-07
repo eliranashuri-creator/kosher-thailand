@@ -63,6 +63,8 @@ Ce sont des suggestions de planification, pas des données de restaurants :
 
 Pour garder votre itinéraire et vos adresses, créez un [guide personnel](/my-guide/).
 
+Pour les maisons Habad, horaires de prière et repas de Chabbat : [maisons Habad en Thaïlande par destination](/blog/chabad-houses-thailand/).
+
 ## Questions fréquentes
 
 ### Peut-on voyager en Thaïlande en respectant la cacheroute ?

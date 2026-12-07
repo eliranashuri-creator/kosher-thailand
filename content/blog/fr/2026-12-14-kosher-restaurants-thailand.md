@@ -156,6 +156,8 @@ Plus sur la destination : [guide Pattaya](/d/pattaya/)
 
 Dans les destinations sans restaurant, il existe quand même des solutions : des boutiques de produits casher, des fruits entiers avec leur peau (qui ne nécessitent pas de surveillance) et de la nourriture venue d'Israël. Une liste organisée se trouve dans la [liste d'équipement à télécharger](/packing-list/), et sur les restaurants sans certificat, sur la [page des lieux sans certificat](/no-cert/).
 
+Pour les maisons Habad, horaires de prière et repas de Chabbat : [maisons Habad en Thaïlande par destination](/blog/chabad-houses-thailand/).
+
 ## Questions fréquentes
 
 ### Où y a-t-il le plus de restaurants casher en Thaïlande ?

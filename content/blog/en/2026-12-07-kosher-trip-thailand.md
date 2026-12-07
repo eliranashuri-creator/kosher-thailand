@@ -85,3 +85,5 @@ Go to a destination with a Chabad house, book meals in advance and build the rou
 - [Chabad Thailand Kashrut Committee (Thai Kashrut Services)](https://www.thaikashrut.com) - supervised places and product list
 - [TDAC - Thailand immigration site](https://tdac.immigration.go.th)
 - The place data on the site was checked on 7 December 2026 from public sources. A place marked "to check" was not verified recently.
+
+For Chabad houses, prayer times and Shabbat meals: [Chabad houses in Thailand by destination](/blog/chabad-houses-thailand/).
