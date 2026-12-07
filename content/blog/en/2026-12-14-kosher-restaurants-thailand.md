@@ -42,6 +42,8 @@ In the capital there are two spots: the Chabad House in the Khao San area (a mea
 - **Krabi (Ao Nang):** Beit Hillel, supervised by Igud HaRabanim, closed on Shabbat (meals by registration). One more place is marked to verify.
 - **Pattaya:** one place in a hotel, and according to one source currently only breakfast. Check first.
 
+Anyone planning the whole trip, not just the meals, will find everything in the [kosher trip to Thailand guide](/blog/kosher-trip-thailand-guide/).
+
 ## How to read the markings
 
 On the site the green marking is **Mehadrin - Chabad**, and the blue is **Igud HaRabanim**, which is lenient on non-Jewish milk. The full detail on the difference is in the [kashrut levels guide](/blog/kashrut-levels-thailand/). A place marked "to verify" appears in the sources but its supervision has not been verified recently. Those who are strict call before going.

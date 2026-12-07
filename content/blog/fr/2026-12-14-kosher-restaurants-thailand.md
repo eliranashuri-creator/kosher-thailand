@@ -42,6 +42,8 @@ Dans la capitale, il y a deux pôles : le Beth Habad dans le quartier de Khao Sa
 - **Krabi (Ao Nang) :** Beit Hillel, sous la surveillance de l'Igud HaRabanim, fermé le Chabbat (repas sur inscription). Un autre lieu est marqué à vérifier.
 - **Pattaya :** un lieu dans un hôtel, et selon une source, actuellement uniquement le petit-déjeuner. Vérifiez avant.
 
+Pour planifier tout le voyage, et pas seulement les repas, consultez le [guide du voyage casher en Thaïlande](/blog/kosher-trip-thailand-guide/).
+
 ## Comment lire les indications
 
 Sur le site, l'indication verte est **Mehadrin - Habad**, et la bleue **Igoud HaRabanim**, plus souple sur le lait non juif. Le détail complet de la différence se trouve dans le [guide des niveaux de cacherout](/blog/kashrut-levels-thailand/). Un lieu marqué « à vérifier » apparaît dans les sources mais sa surveillance n'a pas été vérifiée récemment. Les plus rigoureux appellent avant d'y aller.
