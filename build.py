@@ -1473,7 +1473,25 @@ def assets():
 
 INDEXNOW_KEY = "030c7e0f554cf7b5e22898add4a905c3"
 
+LM_FILE = os.path.join(ROOT, "data/lastmod.json")
+def _page_hash(path):
+    f = os.path.join(OUT, path, "index.html") if path else os.path.join(OUT, "index.html")
+    if not os.path.exists(f): return None
+    h = open(f, encoding="utf-8").read()
+    h = re.sub(r"\?v=[0-9a-f]{8}", "", h)
+    for s in (UPD, UPD_HE): h = h.replace(s, "")
+    return hashlib.md5(h.encode("utf-8")).hexdigest()
+def lastmod_for(path, state, today):
+    """lastmod אמיתי: התאריך משתנה רק כשתוכן העמוד השתנה."""
+    hv = _page_hash(path)
+    if hv is None: return UPD
+    cur = state.get(path)
+    if not cur or cur["h"] != hv: state[path] = {"h": hv, "d": today}
+    return state[path]["d"]
+
 def machine(pub=()):
+    _state = json.load(open(LM_FILE, encoding="utf-8")) if os.path.exists(LM_FILE) else {}
+    import datetime as _dtm; _today = _dtm.date.today().isoformat()
     urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
@@ -1482,9 +1500,10 @@ def machine(pub=()):
                 + '<xhtml:link rel="alternate" hreflang="x-default" href="%s/%s"/>' % (URL, u))
     for u in urls:
         bi = u not in lm or u in TR_POSTS
-        sm += "<url><loc>%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, u, lm.get(u, UPD), alt(u) if bi else "")
+        sm += "<url><loc>%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, u, lm.get(u) or lastmod_for(u, _state, _today), alt(u) if bi else "")
         if bi:
-            for l in LANGS: sm += "<url><loc>%s/%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, l, u, UPD, alt(u))
+            for l in LANGS: sm += "<url><loc>%s/%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, l, u, lastmod_for(l + "/" + u, _state, _today), alt(u))
+    json.dump(_state, open(LM_FILE, "w", encoding="utf-8"), indent=0, sort_keys=True)
     sm += "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
@@ -2018,6 +2037,7 @@ if __name__ == "__main__":
                 _p = os.path.join(_r, _f); _t = open(_p, encoding="utf-8").read()
                 if "tpscr.com/content" in _t:
                     open(_p, "w", encoding="utf-8").write(_t.replace("&amp;locale=en&amp;city_id=", "&amp;locale=fr&amp;city_id="))
+    machine(pub)  # שוב אחרי שכל גרסאות השפה נכתבו, כדי ש-lastmod ייגזר מהתוכן הסופי
     shutil.rmtree(os.path.join(OUT, "_tr"), ignore_errors=True)
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)
