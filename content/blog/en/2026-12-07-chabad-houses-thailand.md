@@ -53,6 +53,22 @@ The house is at 200 Pee Road, Rat-U-Thit, in Patong, in the middle of the kosher
 - **Krabi (Ao Nang):** [Hillel House](/chabad/krabi-hillel/) is not a Chabad house. It has prayers, a restaurant under the Rabbinate union supervision and paid Shabbat meals.
 - **Pattaya:** the [Moses and Yosef synagogue](/chabad/pattaya/), a Sephardic synagogue at the Shilat Avenue hotel.
 
+## Hotels near Chabad houses in Thailand
+
+If you keep Shabbat, pick a hotel within walking distance of the house. Distances come from KohSher data, so check the map before booking. Each hotel links to Booking (affiliate link, no extra cost). The full list is on the destination pages.
+
+- **Bangkok, Khao San:** <a href="https://www.booking.com/hotel/th/chillax-heritage.he.html" rel="sponsored nofollow noopener" target="_blank">Chillax Heritage Khaosan</a> (next door), <a href="https://www.booking.com/hotel/th/riva-surya-bangkok.he.html" rel="sponsored nofollow noopener" target="_blank">Riva Surya Bangkok</a> (opposite), <a href="https://www.booking.com/hotel/th/rambuttri-village-plaza.he.html" rel="sponsored nofollow noopener" target="_blank">Rambuttri Village Inn & Plaza</a> (4 min walk)
+- **Bangkok, Silom:** <a href="https://www.booking.com/hotel/th/hilton-garden-inn-bangkok-silom.he.html" rel="sponsored nofollow noopener" target="_blank">Hilton Garden Inn Bangkok Silom</a> (inside the hotel)
+- **Bangkok, Sukhumvit:** <a href="https://www.booking.com/hotel/th/sheraton-grande-sukhumvit-a-luxury-collection.he.html" rel="sponsored nofollow noopener" target="_blank">Sheraton Grande Sukhumvit</a> (10-20 min)
+- **Koh Samui:** <a href="https://www.booking.com/hotel/th/bedtime-samui.he.html" rel="sponsored nofollow noopener" target="_blank">BedTime Samui</a> (1 min walk), <a href="https://www.booking.com/hotel/th/avani-chaweng-samui-resort.he.html" rel="sponsored nofollow noopener" target="_blank">Avani Chaweng Samui</a> (2 min walk), <a href="https://www.booking.com/hotel/th/samui-green.he.html" rel="sponsored nofollow noopener" target="_blank">Samui Green Hotel</a> (2 min walk)
+- **Phuket:** <a href="https://www.booking.com/hotel/th/movenpick-myth-phuket-patong-resort.he.html" rel="sponsored nofollow noopener" target="_blank">Movenpick Myth Patong</a> (3 min walk), <a href="https://www.booking.com/hotel/th/None.he.html" rel="sponsored nofollow noopener" target="_blank">Zenseana Resort Patong</a> (3 min walk)
+- **Chiang Mai:** <a href="https://www.booking.com/hotel/th/shangri-la-chiang-mai.he.html" rel="sponsored nofollow noopener" target="_blank">Shangri-La Chiang Mai</a> (3 min walk), <a href="https://www.booking.com/hotel/th/the-empress-chiangmai.he.html" rel="sponsored nofollow noopener" target="_blank">The Empress Chiang Mai</a> (5 min walk)
+- **Pattaya:** <a href="https://www.booking.com/hotel/th/centra-by-centara-avenue-pattaya.he.html" rel="sponsored nofollow noopener" target="_blank">Shilat Avenue Pattaya</a> (inside the hotel)
+
+Hotels by destination: [Koh Samui](/d/koh-samui/), [Phuket](/d/phuket/), [Bangkok](/d/bangkok/), [Chiang Mai](/d/chiang-mai/), [Pattaya](/d/pattaya/).
+
+Pai, Koh Phangan and Krabi: no hotel is verified as close to the house, so choose by the address on the house page.
+
 ## How to book a Shabbat meal at a Chabad house
 
 1. Pick your Shabbat destination first, then build the rest of the route.

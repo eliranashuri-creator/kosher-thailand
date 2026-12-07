@@ -53,6 +53,22 @@ La maison est au 200 Pee Road, Rat-U-Thit, à Patong, au coeur du quartier des r
 - **Krabi (Ao Nang) :** [Hillel House](/chabad/krabi-hillel/) n'est pas une maison Habad. On y trouve des prières, un restaurant sous la supervision de l'Union des rabbinats et des repas de Chabbat payants.
 - **Pattaya :** la [synagogue Moïse et Yossef](/chabad/pattaya/), synagogue séfarade à l'hôtel Shilat Avenue.
 
+## Hôtels près des maisons Habad en Thaïlande
+
+Si vous respectez Chabbat, choisissez un hôtel à distance de marche de la maison. Les distances viennent des données KohSher, vérifiez la carte avant de réserver. Chaque hôtel renvoie vers Booking (lien d'affiliation, sans frais supplémentaires). La liste complète est sur les pages destinations.
+
+- **Bangkok, Khao San:** <a href="https://www.booking.com/hotel/th/chillax-heritage.he.html" rel="sponsored nofollow noopener" target="_blank">Chillax Heritage Khaosan</a> (juste à côté), <a href="https://www.booking.com/hotel/th/riva-surya-bangkok.he.html" rel="sponsored nofollow noopener" target="_blank">Riva Surya Bangkok</a> (en face), <a href="https://www.booking.com/hotel/th/rambuttri-village-plaza.he.html" rel="sponsored nofollow noopener" target="_blank">Rambuttri Village Inn & Plaza</a> (4 min à pied)
+- **Bangkok, Silom:** <a href="https://www.booking.com/hotel/th/hilton-garden-inn-bangkok-silom.he.html" rel="sponsored nofollow noopener" target="_blank">Hilton Garden Inn Bangkok Silom</a> (dans l'hôtel)
+- **Bangkok, Sukhumvit:** <a href="https://www.booking.com/hotel/th/sheraton-grande-sukhumvit-a-luxury-collection.he.html" rel="sponsored nofollow noopener" target="_blank">Sheraton Grande Sukhumvit</a> (10-20 min)
+- **Koh Samui:** <a href="https://www.booking.com/hotel/th/bedtime-samui.he.html" rel="sponsored nofollow noopener" target="_blank">BedTime Samui</a> (1 min à pied), <a href="https://www.booking.com/hotel/th/avani-chaweng-samui-resort.he.html" rel="sponsored nofollow noopener" target="_blank">Avani Chaweng Samui</a> (2 min à pied), <a href="https://www.booking.com/hotel/th/samui-green.he.html" rel="sponsored nofollow noopener" target="_blank">Samui Green Hotel</a> (2 min à pied)
+- **Phuket:** <a href="https://www.booking.com/hotel/th/movenpick-myth-phuket-patong-resort.he.html" rel="sponsored nofollow noopener" target="_blank">Movenpick Myth Patong</a> (3 min à pied), <a href="https://www.booking.com/hotel/th/None.he.html" rel="sponsored nofollow noopener" target="_blank">Zenseana Resort Patong</a> (3 min à pied)
+- **Chiang Mai:** <a href="https://www.booking.com/hotel/th/shangri-la-chiang-mai.he.html" rel="sponsored nofollow noopener" target="_blank">Shangri-La Chiang Mai</a> (3 min à pied), <a href="https://www.booking.com/hotel/th/the-empress-chiangmai.he.html" rel="sponsored nofollow noopener" target="_blank">The Empress Chiang Mai</a> (5 min à pied)
+- **Pattaya:** <a href="https://www.booking.com/hotel/th/centra-by-centara-avenue-pattaya.he.html" rel="sponsored nofollow noopener" target="_blank">Shilat Avenue Pattaya</a> (dans l'hôtel)
+
+Hôtels par destination : [Koh Samui](/d/koh-samui/), [Phuket](/d/phuket/), [Bangkok](/d/bangkok/), [Chiang Mai](/d/chiang-mai/), [Pattaya](/d/pattaya/).
+
+Pai, Koh Phangan et Krabi : aucun hôtel n'est vérifié comme proche de la maison, choisissez selon l'adresse de la page de la maison.
+
 ## Comment réserver un repas de Chabbat dans une maison Habad
 
 1. Choisissez d'abord la destination de Chabbat, puis construisez le reste de l'itinéraire.

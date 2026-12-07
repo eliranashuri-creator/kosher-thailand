@@ -63,6 +63,22 @@ image_src: https://commons.wikimedia.org/wiki/File:Sunset_at_Wat_Arun,_Bangkok_(
 - **קראבי (או-נאנג):** [בית הלל](/chabad/krabi-hillel/) הוא לא בית חב״ד. יש בו תפילות, מסעדה בהשגחת איגוד הרבנים וסעודות שבת בתשלום.
 - **פאטאיה:** [בית הכנסת משה ויוסף](/chabad/pattaya/), בית כנסת ספרדי במלון Shilat Avenue.
 
+## מלונות ליד בית חב״ד בתאילנד
+
+מי ששומר שבת צריך מלון במרחק הליכה מהבית. המרחקים לפי הנתונים ב-KohSher, ולפני הזמנה כדאי לוודא במפה. כל מלון הוא קישור הזמנה ב-Booking (קישור שותפים, ללא עלות נוספת). הרשימה המלאה בדפי היעדים.
+
+- **בנגקוק, קאו סאן:** <a href="https://www.booking.com/hotel/th/chillax-heritage.he.html" rel="sponsored nofollow noopener" target="_blank">Chillax Heritage Khaosan</a> (צמוד לבית), <a href="https://www.booking.com/hotel/th/riva-surya-bangkok.he.html" rel="sponsored nofollow noopener" target="_blank">Riva Surya Bangkok</a> (ממול), <a href="https://www.booking.com/hotel/th/rambuttri-village-plaza.he.html" rel="sponsored nofollow noopener" target="_blank">Rambuttri Village Inn & Plaza</a> (4 דק' הליכה)
+- **בנגקוק, סילום:** <a href="https://www.booking.com/hotel/th/hilton-garden-inn-bangkok-silom.he.html" rel="sponsored nofollow noopener" target="_blank">Hilton Garden Inn Bangkok Silom</a> (בתוך המלון)
+- **בנגקוק, סוקומוויט:** <a href="https://www.booking.com/hotel/th/sheraton-grande-sukhumvit-a-luxury-collection.he.html" rel="sponsored nofollow noopener" target="_blank">Sheraton Grande Sukhumvit</a> (10-20 דק')
+- **קוסמוי:** <a href="https://www.booking.com/hotel/th/bedtime-samui.he.html" rel="sponsored nofollow noopener" target="_blank">BedTime Samui</a> (דקה הליכה), <a href="https://www.booking.com/hotel/th/avani-chaweng-samui-resort.he.html" rel="sponsored nofollow noopener" target="_blank">Avani Chaweng Samui</a> (2 דק' הליכה), <a href="https://www.booking.com/hotel/th/samui-green.he.html" rel="sponsored nofollow noopener" target="_blank">Samui Green Hotel</a> (2 דק' הליכה)
+- **פוקט:** <a href="https://www.booking.com/hotel/th/movenpick-myth-phuket-patong-resort.he.html" rel="sponsored nofollow noopener" target="_blank">Movenpick Myth Patong</a> (3 דק' הליכה), <a href="https://www.booking.com/hotel/th/None.he.html" rel="sponsored nofollow noopener" target="_blank">Zenseana Resort Patong</a> (3 דק' הליכה)
+- **צ'יאנג מאי:** <a href="https://www.booking.com/hotel/th/shangri-la-chiang-mai.he.html" rel="sponsored nofollow noopener" target="_blank">Shangri-La Chiang Mai</a> (3 דק' הליכה), <a href="https://www.booking.com/hotel/th/the-empress-chiangmai.he.html" rel="sponsored nofollow noopener" target="_blank">The Empress Chiang Mai</a> (5 דק' הליכה)
+- **פאטאיה:** <a href="https://www.booking.com/hotel/th/centra-by-centara-avenue-pattaya.he.html" rel="sponsored nofollow noopener" target="_blank">Shilat Avenue Pattaya</a> (בתוך המלון)
+
+מלונות לפי יעד בדפי היעדים: [קוסמוי](/d/koh-samui/), [פוקט](/d/phuket/), [בנגקוק](/d/bangkok/), [צ'יאנג מאי](/d/chiang-mai/), [פאטאיה](/d/pattaya/).
+
+פאי, קופנגן וקראבי: אין מלון בסמיכות מוכחת לבית, ולכן בוחרים לפי הכתובת בדף הבית.
+
 ## איך מזמינים סעודת שבת בבית חב״ד
 
 1. קובעים קודם את יעד השבת, ורק אחר כך את שאר המסלול.
