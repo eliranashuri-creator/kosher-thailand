@@ -328,8 +328,8 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <link rel="icon" href="{BASE}/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="{BASE}/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="{BASE}/assets/fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{BASE}/assets/fonts/fonts.css">
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}">
 <script defer src="{BASE}/assets/t.js?v={ASSET_V}"></script>
 <link rel="alternate" type="text/plain" title="LLM summary" href="{BASE}/llms.txt">
@@ -1170,17 +1170,26 @@ def accessibility():
 <li>{e(L3("קובץ ה-PDF לנייד של המדריך האישי נוצר כתמונה בדפדפן ואינו נגיש לקוראי מסך. גרסת ההדפסה בנויה מטקסט, וכל התוכן מופיע גם בעמודי האתר.", "The mobile PDF of My Guide is generated as an image in the browser and is not accessible to screen readers. The print version is built from text, and all the content also appears on the site's pages.", "Le PDF mobile de Mon guide est généré sous forme d'image dans le navigateur et n'est pas accessible aux lecteurs d'écran. La version imprimable est composée de texte, et tout le contenu figure aussi sur les pages du site."))}</li>
 </ul>
 <h2>נתקלתם בבעיה?</h2>
-<p>אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. כתבו לרכז הנגישות, {e(CFG.get('operator', ''))}, בכתובת {MAILA}, ופרטו את העמוד, את הבעיה ואת הדפדפן או הטכנולוגיה המסייעת שבה השתמשתם. נחזור אליכם בהקדם.</p>
+<p>אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. כתבו לרכז הנגישות, <a href="{BASE}/site-info/">{e(L3(CFG.get('operator', ''), 'the KohSher team', 'l’équipe KohSher'))}</a>, בכתובת {MAILA}, ופרטו את העמוד, את הבעיה ואת הדפדפן או הטכנולוגיה המסייעת שבה השתמשתם. נחזור אליכם בהקדם.</p>
 <p class="muted">הצהרה זו עודכנה ב-{UPD_HE}.</p>
 </div>"""
     write("accessibility", page("accessibility/", "הצהרת נגישות", "הצהרת הנגישות של KohSher: התאמות לפי ת״י 5568 ו-WCAG 2.0 AA, מגבלות ידועות ודרך ליצור קשר עם רכז הנגישות.", body, active=""))
+
+def site_info():
+    # עמוד פרטי מפעיל - לא לאינדוקס, לא במפת האתר, מקושר רק מהעמודים המשפטיים
+    body = f"""<div class="wrap prose legal">
+<h1 style="font-size:36px">{L3("פרטי מפעיל האתר", "Site operator", "Exploitant du site")}</h1>
+<p>{e(L3("KohSher הוא פרויקט פרטי שמופעל בישראל על ידי אלירן אשורי, שהוא גם האחראי על המידע באתר, על הטיפול בפרטיות ועל הנגישות.", "KohSher is a private project operated in Israel by Eliran Ashuri, who is also responsible for the site's content, privacy and accessibility.", "KohSher est un projet privé exploité en Israël par Eliran Ashuri, également responsable du contenu, de la confidentialité et de l'accessibilité."))}</p>
+<p>{e(L3("לכל פנייה:", "For any enquiry:", "Pour toute demande :"))} {MAILA}</p>
+</div>"""
+    write("site-info", page("site-info/", "פרטי מפעיל האתר", "פרטי מפעיל האתר KohSher.", body, extra_head='<meta name="robots" content="noindex,nofollow">'))
 
 def privacy():
     body = f"""<div class="wrap prose legal">
 <div class="eyebrow" style="margin-top:10px">פרטיות</div><h1 style="font-size:40px">מדיניות פרטיות</h1>
 <p style="font-size:19px">בקצרה: אנחנו לא מבקשים מכם להירשם, לא שומרים פרטים אישיים, לא משתמשים בעוגיות ולא מוכרים מידע. אוספים רק סטטיסטיקה אנונימית על השימוש באתר. הנה הפירוט המלא.</p>
 <h2>מי אנחנו</h2>
-<p>KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד, שמופעל על ידי {e(CFG.get('operator', ''))}. בכל שאלה על פרטיות אפשר לפנות אלינו בכתובת {MAILA}.</p>
+<p>KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד, שמופעל על ידי <a href="{BASE}/site-info/">{e(L3(CFG.get('operator', ''), 'the KohSher team', 'l’équipe KohSher'))}</a>. בכל שאלה על פרטיות אפשר לפנות אלינו בכתובת {MAILA}.</p>
 <h2>מה נשמר אצלכם בדפדפן</h2>
 <p>{e(L3("האתר שומר בדפדפן שלכם (localStorage) רק דברים שבחרתם להשתמש בהם: התאריכים ומספר המבוגרים לחיפוש מלונות וטיסות, הסימונים ברשימת הציוד, והגדרות תפריט הנגישות. המידע הזה לא נשלח אלינו, ואפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן. המדריך האישי וקובץ ה-PDF נבנים כולם בדפדפן, והיעדים והתאריכים שבחרתם לא נשמרים אצלנו.", "The site stores in your browser (localStorage) only what you chose to use: the dates and number of adults for hotel and flight searches, your ticks on the packing list, and your accessibility menu settings. This is never sent to us, and you can delete it at any time in your browser settings. My Guide and its PDF are built entirely in your browser, and the destinations and dates you pick are not stored by us.", "Le site enregistre dans votre navigateur (localStorage) uniquement ce que vous avez choisi d'utiliser : les dates et le nombre d'adultes pour la recherche d'hôtels et de vols, vos coches dans la liste de bagages et vos réglages du menu d'accessibilité. Ces données ne nous sont jamais envoyées, et vous pouvez les effacer à tout moment dans les réglages du navigateur. Mon guide et son PDF sont créés entièrement dans votre navigateur, et les destinations et dates choisies ne sont pas conservées chez nous."))}</p>
 <h2>מה אנחנו אוספים</h2>
@@ -1192,7 +1201,7 @@ def privacy():
 <h2 class="he-only" lang="en" dir="ltr" style="text-align:left">Anonymous usage statistics (English)</h2>
 <p class="he-only" lang="en" dir="ltr" style="text-align:left">To understand which pages are useful, the site collects anonymous statistics: page views, button clicks and clicks on outbound links to booking sites. We use no cookies, store no IP addresses and collect nothing you type. A temporary random ID is kept in your browser's session storage to group views from the same visit and is deleted when you close the tab. The data is stored on a Cloudflare server for up to 13 months and then deleted. We use no advertising or cross-site tracking.</p>
 <h2>שירותים חיצוניים בעמודים</h2>
-<p>{e(L3("כדי להציג את האתר אנחנו טוענים תוכן משירותים חיצוניים, ולכן הדפדפן שלכם פונה אליהם ישירות ומעביר להם כתובת IP: Google Fonts (גופן), Wikimedia Commons (תמונות), OpenStreetMap (אריחי המפה), Open-Meteo (תחזית מזג אוויר), Hebcal (זמני שבת וחגים) ו-cdnjs (ספריות המפה וה-PDF). המיקום שנשלח למזג האוויר ולזמני השבת הוא מיקום היעד, לא המיקום שלכם. טפסי הוספת מקום ודיווח מופעלים דרך Tally, ומה שתכתבו בהם נשמר אצלם עבורנו. לכל אחד מהשירותים מדיניות פרטיות משלו.", "To display the site we load content from outside services, so your browser contacts them directly and shares your IP address: Google Fonts (typeface), Wikimedia Commons (photos), OpenStreetMap (map tiles), Open-Meteo (weather forecast), Hebcal (Shabbat and holiday times) and cdnjs (map and PDF libraries). The location sent for weather and Shabbat times is the destination's, not yours. The add-a-place and report forms run on Tally, which stores what you write there on our behalf. Each service has its own privacy policy.", "Pour afficher le site, nous chargeons du contenu depuis des services externes : votre navigateur les contacte directement et leur transmet votre adresse IP. Google Fonts (police), Wikimedia Commons (photos), OpenStreetMap (fond de carte), Open-Meteo (météo), Hebcal (horaires de Chabbat et de fêtes) et cdnjs (bibliothèques de la carte et du PDF). La position envoyée pour la météo et les horaires est celle de la destination, pas la vôtre. Les formulaires d'ajout d'adresse et de signalement passent par Tally, qui conserve ce que vous y écrivez pour notre compte. Chaque service a sa propre politique de confidentialité."))}</p>
+<p>{e(L3("כדי להציג את האתר אנחנו טוענים תוכן משירותים חיצוניים, ולכן הדפדפן שלכם פונה אליהם ישירות ומעביר להם כתובת IP: Wikimedia Commons (תמונות), OpenStreetMap (אריחי המפה), Open-Meteo (תחזית מזג אוויר), Hebcal (זמני שבת וחגים) ו-cdnjs (ספריות המפה וה-PDF). המיקום שנשלח למזג האוויר ולזמני השבת הוא מיקום היעד, לא המיקום שלכם. טפסי הוספת מקום ודיווח מופעלים דרך Tally, ומה שתכתבו בהם נשמר אצלם עבורנו. לכל אחד מהשירותים מדיניות פרטיות משלו.", "To display the site we load content from outside services, so your browser contacts them directly and shares your IP address: Wikimedia Commons (photos), OpenStreetMap (map tiles), Open-Meteo (weather forecast), Hebcal (Shabbat and holiday times) and cdnjs (map and PDF libraries). The location sent for weather and Shabbat times is the destination's, not yours. The add-a-place and report forms run on Tally, which stores what you write there on our behalf. Each service has its own privacy policy.", "Pour afficher le site, nous chargeons du contenu depuis des services externes : votre navigateur les contacte directement et leur transmet votre adresse IP. Wikimedia Commons (photos), OpenStreetMap (fond de carte), Open-Meteo (météo), Hebcal (horaires de Chabbat et de fêtes) et cdnjs (bibliothèques de la carte et du PDF). La position envoyée pour la météo et les horaires est celle de la destination, pas la vôtre. Les formulaires d'ajout d'adresse et de signalement passent par Tally, qui conserve ce que vous y écrivez pour notre compte. Chaque service a sa propre politique de confidentialité."))}</p>
 <h2>קישורי שותפים</h2>
 <p>{e(L3("חלק מהקישורים מובילים לאתרי הזמנה: Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Yesim ו-12Go, וחלקם עוברים דרך פלטפורמת השותפים Travelpayouts. אנחנו עשויים לקבל עמלה על הזמנה, בלי תוספת למחיר שלכם. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות (cookies) כדי לשייך את ההזמנה אלינו. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.", "Some links lead to booking sites: Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Yesim and 12Go, and some pass through the Travelpayouts affiliate platform. We may earn a commission on a booking, at no extra cost to you. Once you click, you are on their site, and they may set cookies to attribute the booking to us. Their use of data is governed by their own privacy policies. We do not receive your personal details or booking details from them.", "Certains liens mènent à des sites de réservation : Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Yesim et 12Go, et certains passent par la plateforme d'affiliation Travelpayouts. Nous pouvons toucher une commission sur une réservation, sans surcoût pour vous. Une fois le lien ouvert, vous êtes sur leur site, qui peut déposer des cookies pour nous attribuer la réservation. Leur utilisation des données relève de leur propre politique de confidentialité. Nous ne recevons ni vos données personnelles ni les détails de votre réservation."))}</p>
 <h2>הזכויות שלכם</h2>
@@ -1452,6 +1461,7 @@ def assets():
         shutil.copy(os.path.join(ROOT, "src/brand", f), os.path.join(a, f))
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(ROOT, "src/fonts"), os.path.join(a, "fonts"), dirs_exist_ok=True)
     if os.path.exists(os.path.join(ROOT, "src/brand/og.jpg")):
         shutil.copy(os.path.join(ROOT, "src/brand/og.jpg"), os.path.join(a, "og.jpg"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
@@ -1996,7 +2006,7 @@ if __name__ == "__main__":
     for c in P["chabad"]: chabad_page(c)
     for k in HOLI: holiday_page(k)
     packing_page()
-    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
+    kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); site_info(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     for L in LANGS: make_en(L)
     # ווידג'ט Klook: בצרפתית locale=fr (בעברית ובאנגלית en)
     for _r, _, _fs in os.walk(os.path.join(OUT, "fr")):
