@@ -53,7 +53,7 @@ The house is at 200 Pee Road, Rat-U-Thit, in Patong, in the middle of the kosher
 - **Krabi (Ao Nang):** [Hillel House](/chabad/krabi-hillel/) is not a Chabad house. It has prayers, a restaurant under the Rabbinate union supervision and paid Shabbat meals.
 - **Pattaya:** the [Moses and Yosef synagogue](/chabad/pattaya/), a Sephardic synagogue at the Shilat Avenue hotel.
 
-## Hotels near Chabad houses in Thailand
+<h2 id="hotels">Hotels near Chabad houses in Thailand</h2>
 
 If you keep Shabbat, pick a hotel within walking distance of the house. Distances come from KohSher data, so check the map before booking. Each hotel links to Booking (affiliate link, no extra cost). The full list is on the destination pages.
 

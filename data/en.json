@@ -1678,5 +1678,9 @@
  "{n0} + {n1} בבדיקה": "{n0} + {n1} in verification",
  "דרך חב״ד + {n0} בבדיקה": "Via Chabad + {n0} in verification",
  "אוכל כשר בקראבי: בית הלל, מקום אחד בתעודה עם רמת הכשרות, זמני שבת, איפה לישון ליד בית הלל ושאלות נפוצות.": "Kosher food in Krabi: Hillel House, one certified place with its kashrut level, Shabbat times, where to stay near Hillel House and FAQ.",
- "פטאיה כשר: בית הכנסת, סעודות שבת, זמני שבת, איפה לישון ליד בית הכנסת ושאלות נפוצות.": "Kosher Pattaya: the synagogue, Shabbat meals, Shabbat times, where to stay near the synagogue and FAQ."
+ "פטאיה כשר: בית הכנסת, סעודות שבת, זמני שבת, איפה לישון ליד בית הכנסת ושאלות נפוצות.": "Kosher Pattaya: the synagogue, Shabbat meals, Shabbat times, where to stay near the synagogue and FAQ.",
+ "<0><1><2></2></1></0><6>שבת בתאילנד</6><8>זמני כניסה ויציאה</8>": "<0><1><2></2></1></0><6>Shabbat in Thailand</6><8>candle lighting and havdalah</8>",
+ "<0>{n0}</0><2>בתי חב״ד</2><4>וקהילות</4>": "<0>{n0}</0><2>Chabad houses</2><4>and communities</4>",
+ "<0>{n0}</0><2>מלונות ליד חב״ד</2><4>במרחק הליכה</4>": "<0>{n0}</0><2>Hotels near Chabad</2><4>within walking distance</4>",
+ "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Kosher restaurants</2><4>with kashrut level</4>"
 }

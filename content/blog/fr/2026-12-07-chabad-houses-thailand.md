@@ -53,7 +53,7 @@ La maison est au 200 Pee Road, Rat-U-Thit, à Patong, au coeur du quartier des r
 - **Krabi (Ao Nang) :** [Hillel House](/chabad/krabi-hillel/) n'est pas une maison Habad. On y trouve des prières, un restaurant sous la supervision de l'Union des rabbinats et des repas de Chabbat payants.
 - **Pattaya :** la [synagogue Moïse et Yossef](/chabad/pattaya/), synagogue séfarade à l'hôtel Shilat Avenue.
 
-## Hôtels près des maisons Habad en Thaïlande
+<h2 id="hotels">Hôtels près des maisons Habad en Thaïlande</h2>
 
 Si vous respectez Chabbat, choisissez un hôtel à distance de marche de la maison. Les distances viennent des données KohSher, vérifiez la carte avant de réserver. Chaque hôtel renvoie vers Booking (lien d'affiliation, sans frais supplémentaires). La liste complète est sur les pages destinations.
 

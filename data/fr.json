@@ -1678,5 +1678,9 @@
  "{n0} + {n1} בבדיקה": "{n0} + {n1} en vérification",
  "דרך חב״ד + {n0} בבדיקה": "Via Habad + {n0} en vérification",
  "אוכל כשר בקראבי: בית הלל, מקום אחד בתעודה עם רמת הכשרות, זמני שבת, איפה לישון ליד בית הלל ושאלות נפוצות.": "Cuisine casher à Krabi : Hillel House, une adresse certifiée avec son niveau de cacheroute, horaires de Chabbat, où dormir près de Hillel House et FAQ.",
- "פטאיה כשר: בית הכנסת, סעודות שבת, זמני שבת, איפה לישון ליד בית הכנסת ושאלות נפוצות.": "Pattaya casher : la synagogue, repas de Chabbat, horaires de Chabbat, où dormir près de la synagogue et FAQ."
+ "פטאיה כשר: בית הכנסת, סעודות שבת, זמני שבת, איפה לישון ליד בית הכנסת ושאלות נפוצות.": "Pattaya casher : la synagogue, repas de Chabbat, horaires de Chabbat, où dormir près de la synagogue et FAQ.",
+ "<0><1><2></2></1></0><6>שבת בתאילנד</6><8>זמני כניסה ויציאה</8>": "<0><1><2></2></1></0><6>Chabbat en Thaïlande</6><8>entrée et sortie</8>",
+ "<0>{n0}</0><2>בתי חב״ד</2><4>וקהילות</4>": "<0>{n0}</0><2>Maisons Habad</2><4>et communautés</4>",
+ "<0>{n0}</0><2>מלונות ליד חב״ד</2><4>במרחק הליכה</4>": "<0>{n0}</0><2>Hôtels près de Habad</2><4>à distance de marche</4>",
+ "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Restaurants casher</2><4>avec niveau de cacheroute</4>"
 }

@@ -882,6 +882,12 @@ def home():
 </div>
 {credit(HERO)}
 </section>
+<nav class="entries" aria-label="{e(L3('כניסות מהירות', 'Quick links', 'Accès rapides'))}">
+<a href="{BASE}/blog/kosher-restaurants-thailand/"><b>{tot_food}</b><span>{e(L3('מסעדות כשרות', 'Kosher restaurants', 'Restaurants casher'))}</span><small>{e(L3('עם רמת הכשרות', 'with kashrut level', 'avec niveau de cacheroute'))}</small></a>
+<a href="{BASE}/blog/chabad-houses-thailand/"><b>{tot_ch}</b><span>{e(L3('בתי חב״ד', 'Chabad houses', 'Maisons Habad'))}</span><small>{e(L3('וקהילות', 'and communities', 'et communautés'))}</small></a>
+<a href="{BASE}/shabbat/"><b>{icon('candle', 26)}</b><span>{e(L3('שבת בתאילנד', 'Shabbat in Thailand', 'Chabbat en Thaïlande'))}</span><small>{e(L3('זמני כניסה ויציאה', 'candle lighting and havdalah', 'entrée et sortie'))}</small></a>
+<a href="{BASE}/blog/chabad-houses-thailand/#hotels"><b>{tot_h}</b><span>{e(L3('מלונות ליד חב״ד', 'Hotels near Chabad', 'Hôtels près de Habad'))}</span><small>{e(L3('במרחק הליכה', 'within walking distance', 'à distance de marche'))}</small></a>
+</nav>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
 <div class="trust"><span><b>{tot_food}</b> מקומות אוכל בתעודה</span><span><b>{tot_ch}</b> בתי חב״ד וקהילות</span><span><b>{tot_h}</b> מלונות שנמדד מרחקם מחב״ד</span><span class="upd">עודכן {UPD_HE}</span><span class="thtime">{e(L3("השעה בתאילנד", "Time in Thailand", "Heure en Thaïlande"))} <b data-thclock>--:--</b></span></div>
 {home_bar()}<div class="fr-only" data-fr="home"></div>
