@@ -1180,7 +1180,7 @@ def site_info():
     body = f"""<div class="wrap prose legal">
 <h1 style="font-size:36px">{L3("פרטי מפעיל האתר", "Site operator", "Exploitant du site")}</h1>
 <p>{e(L3("KohSher הוא פרויקט פרטי שמופעל בישראל על ידי אלירן אשורי, שהוא גם האחראי על המידע באתר, על הטיפול בפרטיות ועל הנגישות.", "KohSher is a private project operated in Israel by Eliran Ashuri, who is also responsible for the site's content, privacy and accessibility.", "KohSher est un projet privé exploité en Israël par Eliran Ashuri, également responsable du contenu, de la confidentialité et de l'accessibilité."))}</p>
-<p>{e(L3("לכל פנייה:", "For any enquiry:", "Pour toute demande :"))} {MAILA}</p>
+<p>{e(L3("לכל פנייה:", "For any enquiry:", "Pour toute demande :"))} {MAILA} · {e(L3("טלפון:", "Phone:", "Téléphone :"))} <a href="tel:+972546566591"><bdi dir="ltr">054-6566591</bdi></a></p>
 </div>"""
     write("site-info", page("site-info/", "פרטי מפעיל האתר", "פרטי מפעיל האתר KohSher.", body, extra_head='<meta name="robots" content="noindex,nofollow">'))
 
