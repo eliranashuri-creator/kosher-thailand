@@ -329,7 +329,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <link rel="icon" href="{BASE}/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}">
 <script defer src="{BASE}/assets/t.js?v={ASSET_V}"></script>
 <link rel="alternate" type="text/plain" title="LLM summary" href="{BASE}/llms.txt">
@@ -870,7 +870,7 @@ def home():
     regchips = "".join('<a href="#r-%s">%s</a>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
     body = f"""<div class="wrap">
 <section class="hero2">
-<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 640))} 640w, {e(thumb(HERO['u'], 960))} 960w, {e(thumb(HERO['u'], 1280))} 1280w, {e(thumb(HERO['u'], 1920))} 1920w" sizes="100vw" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
+<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 640))} 640w, {e(thumb(HERO['u'], 960))} 960w, {e(thumb(HERO['u'], 1280))} 1280w, {e(thumb(HERO['u'], 1920))} 1920w" sizes="(max-width:700px) 640px, 100vw" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
 <div class="hcap">
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
 <h1>{e(L3("תאילנד כשר %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
