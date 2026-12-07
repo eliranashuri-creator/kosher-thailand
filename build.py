@@ -737,7 +737,7 @@ def dest_page(d):
 <div class="apphead"><a class="iconbtn" href="{BASE}/" aria-label="חזרה לדף הבית">{icon('back')}</a><span class="muted">{reg['name']}</span><a class="iconbtn" href="{BASE}/my-guide/?d={slug}" aria-label="הוספה למדריך שלי">{icon('heart')}</a></div>
 <nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/#r-{d['region']}">{reg['name']}</a><span>/</span><b>{e(d['name'])}</b></nav>
 <section class="dhero">
-<img src="{e(d['img']['u'])}" alt="{e(d['img']['alt'])}" fetchpriority="high">
+<img src="{e(thumb(d['img']['u'], 960))}" srcset="{e(thumb(d['img']['u'], 640))} 640w, {e(thumb(d['img']['u'], 960))} 960w, {e(thumb(d['img']['u'], 1280))} 1280w" sizes="100vw" alt="{e(d['img']['alt'])}" fetchpriority="high" decoding="async">
 <div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span><h1>{e(d['name'])} כשר {YEAR} <span dir="ltr">{e(d['en'])}</span></h1><p>{e(d['tagline'])}</p>
 <div class="dstats"><span><b>{len(food)}</b> {'מקום אוכל בתעודה' if len(food) == 1 else 'מקומות אוכל בתעודה'}</span><span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else JL}</span>{('<span><b>%d</b> %s</span>' % (len(hotels), 'מלון ליד' if len(hotels) == 1 else 'מלונות ליד')) if hotels else ''}</div></div>
 {credit(d['img'])}
@@ -870,7 +870,7 @@ def home():
     regchips = "".join('<a href="#r-%s">%s</a>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
     body = f"""<div class="wrap">
 <section class="hero2">
-<img src="{e(thumb(HERO['u'], 1920))}" alt="{e(HERO['alt'])}" fetchpriority="high">
+<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 640))} 640w, {e(thumb(HERO['u'], 960))} 960w, {e(thumb(HERO['u'], 1280))} 1280w, {e(thumb(HERO['u'], 1920))} 1920w" sizes="100vw" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
 <div class="hcap">
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
 <h1>{e(L3("תאילנד כשר %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
