@@ -1669,5 +1669,14 @@
  "אתרים נוספים שלנו": "More of our sites",
  "GreeKosher - כשר ביוון": "GreeKosher - kosher in Greece",
  "LinoTrip - מתכנן טיול לווייטנאם": "LinoTrip - Vietnam trip planner (Hebrew)",
- "בקצרה: אנחנו לא מבקשים מכם להירשם, לא שומרים פרטים אישיים, לא שמים עוגיות משלנו ולא מוכרים מידע. אוספים רק סטטיסטיקה אנונימית על השימוש באתר. הנה הפירוט המלא.": "In short: we do not ask you to register, do not store personal details, do not set cookies of our own and do not sell information. We only collect anonymous usage statistics. Here are the full details."
+ "בקצרה: אנחנו לא מבקשים מכם להירשם, לא שומרים פרטים אישיים, לא שמים עוגיות משלנו ולא מוכרים מידע. אוספים רק סטטיסטיקה אנונימית על השימוש באתר. הנה הפירוט המלא.": "In short: we do not ask you to register, do not store personal details, do not set cookies of our own and do not sell information. We only collect anonymous usage statistics. Here are the full details.",
+ "בבדיקה": "in verification",
+ "<0><1>{n0}</1> בבדיקה</0><4><5>{n1}</5> בית כנסת</4><8><9>{n2}</9> מלון ליד</8>": "<0><1>{n0}</1> in verification</0><4><5>{n1}</5> synagogue</4><8><9>{n2}</9> hotel nearby</8>",
+ "<0><1>{n0}</1> מקום אוכל בתעודה</0><4><5>{n1}</5> בבדיקה</4><8><9>{n2}</9> מרכז יהודי</8>": "<0><1>{n0}</1> certified kosher place to eat</0><4><5>{n1}</5> in verification</4><8><9>{n2}</9> Jewish centre</8>",
+ "<0><1>{n0}</1> מקומות אוכל בתעודה</0><4><5>{n1}</5> בבדיקה</4><8><9>{n2}</9> בית חב״ד</8><12><13>{n3}</13> מלונות ליד</12>": "<0><1>{n0}</1> certified kosher places to eat</0><4><5>{n1}</5> in verification</4><8><9>{n2}</9> Chabad house</8><12><13>{n3}</13> hotels nearby</12>",
+ "{n0} ({n1} מהדרין) + {n2} בבדיקה": "{n0} ({n1} Mehadrin) + {n2} in verification",
+ "{n0} + {n1} בבדיקה": "{n0} + {n1} in verification",
+ "דרך חב״ד + {n0} בבדיקה": "Via Chabad + {n0} in verification",
+ "אוכל כשר בקראבי: בית הלל, מקום אחד בתעודה עם רמת הכשרות, זמני שבת, איפה לישון ליד בית הלל ושאלות נפוצות.": "Kosher food in Krabi: Hillel House, one certified place with its kashrut level, Shabbat times, where to stay near Hillel House and FAQ.",
+ "פטאיה כשר: בית הכנסת, סעודות שבת, זמני שבת, איפה לישון ליד בית הכנסת ושאלות נפוצות.": "Kosher Pattaya: the synagogue, Shabbat meals, Shabbat times, where to stay near the synagogue and FAQ."
 }

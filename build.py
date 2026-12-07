@@ -603,6 +603,7 @@ def dest_page(d):
     areas_html = "".join('<div class="area"><b>%s</b><p>%s</p></div>' % (e(a), e(b)) for a, b in G["stay"])
     ch = by_dest("chabad", slug)
     food = by_dest("food", slug)
+    nfc = sum(1 for x in food if x.get("level") != "verify"); nvf = len(food) - nfc
     shops = by_dest("shops", slug)
     hotels = sorted(by_dest("hotels", slug), key=lambda h: (nearest(h) or (9e9,))[0])
     nm = sum(1 for f in food if f["level"] == "mehadrin")
@@ -678,7 +679,7 @@ def dest_page(d):
     btn_sh = (f'<a class="btn pri wabtn" href="{wa_link(cw["phone"], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ")}" {EXT}>{WA_ICON} ' + L3("הרשמה בוואטסאפ", "Sign up on WhatsApp", "S'inscrire sur WhatsApp") + '</a>') if cw else ""
     q_food = L3("איפה אוכלים כשר ב%s?" % X, "Where can you eat kosher in %s?" % XE, "Où manger casher à %s ?" % XE)
     if food:
-        a_food = L3("יש ב%s %d מקומות אוכל בתעודה" % (X, len(food)), "%s has %d certified kosher places to eat" % (XE, len(food)), "%s compte %d adresses certifiées casher" % (XE, len(food)))
+        a_food = L3("יש ב%s %d מקומות אוכל בתעודה" % (X, nfc), "%s has %d certified kosher places to eat" % (XE, nfc), "%s compte %d adresses certifiées casher" % (XE, nfc))
         a_food = L3J([a_food, L3(", %d מהם בהשגחת מהדרין" % nm, ", %d of them mehadrin" % nm, ", dont %d mehadrin" % nm) if nm else "", "."], "")
     else:
         a_food = L3("האוכל הכשר ב%s עובר דרך %s." % (X, JW), "Kosher food in %s goes through %s." % (XE, JWE[0]), "À %s, la nourriture casher passe par %s." % (XE, JWE[1]))
@@ -731,7 +732,7 @@ def dest_page(d):
     facts = f"""<div class="card qfacts"><h3>בקצרה</h3><dl>
 <div><dt>אזור</dt><dd>{reg['name']}</dd></div>
 <div><dt>עונה מומלצת</dt><dd>{reg['season'].replace('עונה מומלצת: ', '')}</dd></div>
-<div><dt>אוכל בתעודה</dt><dd>{len(food) or 'דרך חב״ד'}{(' (' + str(nm) + ' מהדרין)') if nm else ''}</dd></div>
+<div><dt>אוכל בתעודה</dt><dd>{nfc or 'דרך חב״ד'}{(' (' + str(nm) + ' מהדרין)') if nm else ''}{(' + ' + str(nvf) + ' בבדיקה') if nvf else ''}</dd></div>
 <div><dt>מקווה</dt><dd>{'יש, בתיאום מראש' if d.get('mikveh') else 'אין ביעד'}</dd></div>
 </dl></div>"""
     body = f"""<div class="wrap">
@@ -740,7 +741,7 @@ def dest_page(d):
 <section class="dhero">
 <img src="{e(thumb(d['img']['u'], 960))}" srcset="{e(thumb(d['img']['u'], 640))} 640w, {e(thumb(d['img']['u'], 960))} 960w, {e(thumb(d['img']['u'], 1280))} 1280w" sizes="100vw" alt="{e(d['img']['alt'])}" fetchpriority="high" decoding="async">
 <div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span><h1>{e(d['name'])} כשר {YEAR} <span dir="ltr">{e(d['en'])}</span></h1><p>{e(d['tagline'])}</p>
-<div class="dstats"><span><b>{len(food)}</b> {'מקום אוכל בתעודה' if len(food) == 1 else 'מקומות אוכל בתעודה'}</span><span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else JL}</span>{('<span><b>%d</b> %s</span>' % (len(hotels), 'מלון ליד' if len(hotels) == 1 else 'מלונות ליד')) if hotels else ''}</div></div>
+<div class="dstats">{('<span><b>%d</b> %s</span>' % (nfc, 'מקום אוכל בתעודה' if nfc == 1 else 'מקומות אוכל בתעודה')) if nfc else ''}{('<span><b>%d</b> בבדיקה</span>' % nvf) if nvf else ''}<span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else JL}</span>{('<span><b>%d</b> %s</span>' % (len(hotels), 'מלון ליד' if len(hotels) == 1 else 'מלונות ליד')) if hotels else ''}</div></div>
 {credit(d['img'])}
 </section>
 <nav class="tabs" aria-label="בעמוד הזה">
@@ -806,8 +807,8 @@ def dest_page(d):
             **({"geo": {"@type": "GeoCoordinates", "latitude": h["lat"], "longitude": h["lon"]}} if h.get("lat") else {}),
             "url": booking_hotel(h["booking_slug"])}} for i, h in enumerate(hotels)],
     }, faq_ld(G["faq"]), breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
-    nfood = ("מקום אחד בתעודה" if len(food) == 1 else "%d מקומות בתעודה" % len(food))
-    desc = ("אוכל כשר ב%s: %s, %s עם רמת הכשרות, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, nfood, JW)) if food else ("%s כשר: %s, סעודות שבת, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, JW))
+    nfood = ("מקום אחד בתעודה" if nfc == 1 else "%d מקומות בתעודה" % nfc)
+    desc = ("אוכל כשר ב%s: %s, %s עם רמת הכשרות, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, nfood, JW)) if nfc else ("%s כשר: %s, סעודות שבת, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, JW))
     _k = "%s <0>%s</0>" % (d["name"], d["en"])
     REG("%s כשר {n0} <0>%s</0>" % (d["name"], d["en"]), *[(("Kosher " + _TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"]))) if L == "en" else (_TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"])).replace(" <0>", " casher <0>", 1))).replace(" <0>", " {n0} <0>", 1) for L in ("en", "fr")])
     JSE = {"חב״ד": ("Chabad", "Beth Habad"), "בית הלל": ("Hillel House", "Maison Hillel"), "בית כנסת": ("synagogue", "synagogue")}[JS]
@@ -820,7 +821,7 @@ def breadcrumb(items):
 
 # ---------- home ----------
 def dcard(d):
-    n = len(by_dest("food", d["slug"])) + len(by_dest("chabad", d["slug"]))
+    n = len([x for x in by_dest("food", d["slug"]) if x.get("level") != "verify"]) + len(by_dest("chabad", d["slug"]))
     reg = REGIONS[d["region"]]
     return f"""<a class="dcard" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="{e(d['img']['alt'])}" loading="lazy"><span class="badge">{n} מקומות כשרים</span></div>
 <small style="color:{reg['color']}">{reg['name']}</small><b>{e(d['name'])}</b></a>"""
