@@ -355,6 +355,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
 <div><h4>יעדים</h4>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
 <div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
+<div><h4>אתרים נוספים שלנו</h4><a href="https://greekosher.com/">GreeKosher - כשר ביוון</a><a href="https://linotrip.com/">LinoTrip - מתכנן טיול לווייטנאם</a></div>
 <div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
 </div>
 <div class="wrap legalbar"><a href="{BASE}/accessibility/">הצהרת נגישות</a><a href="{BASE}/privacy/">מדיניות פרטיות</a><a href="{BASE}/terms/">תנאי שימוש</a><span>© 2026 KohSher</span></div></footer>
@@ -1681,6 +1682,7 @@ def make_en(L="en"):
                 if el.get(at) and "/assets/thailand-map." in el[at]: el[at] = el[at].replace("/assets/thailand-map.", "/assets/" + LC["map"])
         for sc in soup.find_all("script", src=True):
             sc["src"] = sc["src"].replace("/assets/data.js", "/assets/data.%s.js" % L)
+        for _a in soup.find_all("a", href="https://greekosher.com/"): _a["href"] = "https://greekosher.com/%s/" % L
         for sc in soup.find_all("script", type="application/ld+json"):
             txt = sc.string
             txt = _re.sub(r'"(https://kohsher\.com)/(?!en/|fr/|assets/)([^"]*)"', lambda m: '"%s/%s/%s"' % (m.group(1), L, m.group(2)) if "." not in m.group(2).split("/")[-1] else m.group(0), txt)

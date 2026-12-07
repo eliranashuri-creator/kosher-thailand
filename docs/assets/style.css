@@ -311,7 +311,7 @@ footer.site{background:var(--card);margin-top:56px;padding:36px 0 28px;border-to
   .daside .sticky{position:sticky;top:76px;display:grid;gap:14px;margin-top:56px}
   .daside .accent{padding:20px}
   .only-m{display:none}
-  .fgrid{grid-template-columns:2fr 1.4fr 1fr 1fr}
+  .fgrid{grid-template-columns:2fr 1.4fr 1fr 1fr 1fr}
   .fgrid>div:not(.fbrand){display:block}
   .tabs{top:0}
 }
