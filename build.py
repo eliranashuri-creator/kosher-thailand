@@ -1162,7 +1162,7 @@ def accessibility():
 <li>ניגודיות צבעים מספקת וטקסט שאפשר להגדיל בדפדפן עד 200% בלי לאבד תוכן.</li>
 <li>האתר מותאם לטלפונים, לטאבלטים ולמחשבים.</li>
 <li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
-<li>תפריט נגישות (הכפתור העגול בפינת המסך): הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא וגווני אפור. הבחירה נשמרת בדפדפן שלכם.</li>
+
 </ul>
 <h2>מגבלות ידועות</h2>
 <ul>
@@ -1192,7 +1192,7 @@ def privacy():
 <h2>מי אנחנו</h2>
 <p>KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד, שמופעל על ידי <a href="{BASE}/site-info/">{e(L3(CFG.get('operator', ''), 'the KohSher team', 'l’équipe KohSher'))}</a>. בכל שאלה על פרטיות אפשר לפנות אלינו בכתובת {MAILA}.</p>
 <h2>מה נשמר אצלכם בדפדפן</h2>
-<p>{e(L3("האתר שומר בדפדפן שלכם (localStorage) רק דברים שבחרתם להשתמש בהם: התאריכים ומספר המבוגרים לחיפוש מלונות וטיסות, הסימונים ברשימת הציוד, והגדרות תפריט הנגישות. המידע הזה לא נשלח אלינו, ואפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן. המדריך האישי וקובץ ה-PDF נבנים כולם בדפדפן, והיעדים והתאריכים שבחרתם לא נשמרים אצלנו.", "The site stores in your browser (localStorage) only what you chose to use: the dates and number of adults for hotel and flight searches, your ticks on the packing list, and your accessibility menu settings. This is never sent to us, and you can delete it at any time in your browser settings. My Guide and its PDF are built entirely in your browser, and the destinations and dates you pick are not stored by us.", "Le site enregistre dans votre navigateur (localStorage) uniquement ce que vous avez choisi d'utiliser : les dates et le nombre d'adultes pour la recherche d'hôtels et de vols, vos coches dans la liste de bagages et vos réglages du menu d'accessibilité. Ces données ne nous sont jamais envoyées, et vous pouvez les effacer à tout moment dans les réglages du navigateur. Mon guide et son PDF sont créés entièrement dans votre navigateur, et les destinations et dates choisies ne sont pas conservées chez nous."))}</p>
+<p>{e(L3("האתר שומר בדפדפן שלכם (localStorage) רק דברים שבחרתם להשתמש בהם: התאריכים ומספר המבוגרים לחיפוש מלונות וטיסות והסימונים ברשימת הציוד. המידע הזה לא נשלח אלינו, ואפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן. המדריך האישי וקובץ ה-PDF נבנים כולם בדפדפן, והיעדים והתאריכים שבחרתם לא נשמרים אצלנו.", "The site stores in your browser (localStorage) only what you chose to use: the dates and number of adults for hotel and flight searches and your ticks on the packing list. This is never sent to us, and you can delete it at any time in your browser settings. My Guide and its PDF are built entirely in your browser, and the destinations and dates you pick are not stored by us.", "Le site enregistre dans votre navigateur (localStorage) uniquement ce que vous avez choisi d'utiliser : les dates et le nombre d'adultes pour la recherche d'hôtels et de vols et vos coches dans la liste de bagages. Ces données ne nous sont jamais envoyées, et vous pouvez les effacer à tout moment dans les réglages du navigateur. Mon guide et son PDF sont créés entièrement dans votre navigateur, et les destinations et dates choisies ne sont pas conservées chez nous."))}</p>
 <h2>מה אנחנו אוספים</h2>
 <ul>
 <li><b>פנייה במייל או בטופס:</b> אם תכתבו לנו או תמלאו טופס הוספת מקום או דיווח, נקבל את מה שכתבתם, כולל שם ופרטי קשר אם מסרתם. נשתמש בזה רק כדי לטפל בפנייה ולעדכן את האתר. מסירת המידע אינה חובה חוקית, אבל בלעדיו לא נוכל לחזור אליכם.</li>
