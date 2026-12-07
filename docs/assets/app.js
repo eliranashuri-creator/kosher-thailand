@@ -31,10 +31,14 @@
   // חיפוש יעד בעמוד הבית
   var sf=document.getElementById('searchform');
   if(sf){sf.addEventListener('submit',function(e){
-    e.preventDefault();var q=(document.getElementById('q').value||'').trim().toLowerCase();if(!q)return;
-    var hit=(window.KT_DEST||[]).find(function(d){return d.name.indexOf(q)>-1||d.en.toLowerCase().indexOf(q)>-1});
-    if(hit)location.href=sf.getAttribute('data-base')+'/d/'+hit.slug+'/';
-    else alert(T('לא מצאנו יעד בשם הזה. נסו: בנגקוק, קוסמוי, פוקט, צ\'יאנג מאי','No destination by that name. Try: Bangkok, Koh Samui, Phuket, Chiang Mai'));
+    e.preventDefault();var q=(document.getElementById('q').value||'').trim().toLowerCase().replace(/[\u05f3\u05f4"'`\u2019]/g,'');if(!q)return;
+    var base=sf.getAttribute('data-base'),AL={'koh-samui':['סמוי','samui'],'phuket':['פוקט','פטונג','patong'],'bangkok':['בנגקוק','באנגקוק','קאו סאן','סוקומוויט'],'chiang-mai':['צאנג מאי','chiang','צנג מאי','צינג מאי'],'koh-phangan':['קופנגן','קו פנגן','פנגן','phangan'],'pattaya':['פטאיה','פאטאיה','פטיה','pattaya'],'krabi':['קראבי','אאו נאנג','אונאנג','krabi'],'pai':['פאי','pai']};
+    var hit=(window.KT_DEST||[]).find(function(d){var n=d.name.toLowerCase().replace(/[\u05f3\u05f4"'`\u2019]/g,''),s=[n,d.en.toLowerCase()].concat(AL[d.slug]||[]);return s.some(function(x){return x&&q.indexOf(x)>-1})});
+    var sec=/אוכל|מסעד|restaurant|food|eat|manger|restaurants/.test(q)?'#food':/שבת|סעוד|shabbat|sabbath|chabbat/.test(q)?'#shabbat':/מלון|מלונות|לינה|ללון|hotel|stay|hôtel/.test(q)?'#hotels':/חבד|חב״ד|chabad|habad|synagog|בית כנסת|מקווה/.test(q)?'#chabad':/חנות|חנויות|סופר|shop|store|magasin/.test(q)?'#shops':'';
+    if(hit)location.href=base+'/d/'+hit.slug+'/'+sec;
+    else if(sec==='#food')location.href=base+'/blog/kosher-restaurants-thailand/';
+    else if(sec==='#shabbat')location.href=base+'/shabbat/';
+    else alert(T('לא מצאנו יעד בשם הזה. נסו: בנגקוק, קוסמוי, פוקט, צ\'יאנג מאי, או למשל "מסעדות כשרות בפוקט"','No destination by that name. Try: Bangkok, Koh Samui, Phuket, Chiang Mai, or e.g. "kosher restaurants in Phuket"'));
   });}
 
   // תאריכים: נבחרים אצלנו ומוצמדים לכל קישור Booking / Agoda, כדי שנקודת החיפוש ליד חב"ד לא תאבד
