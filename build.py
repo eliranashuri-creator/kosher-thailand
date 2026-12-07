@@ -935,7 +935,7 @@ def home():
     }]
     _t = L3("תאילנד כשר %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher %d : Beth Habad, restaurants casher, Chabbat et hôtels" % YEAR)
     L3(_t + " | KohSher", AUTO[_t][0] + " | KohSher", AUTO[_t][1] + " | KohSher")
-    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld))
+    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 640w, %s 960w, %s 1280w, %s 1920w" imagesizes="(max-width:700px) 640px, 100vw">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 640)), e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 1280)), e(thumb(HERO['u'], 1920)))) ))
 
 # ---------- static content pages ----------
 def kashrut():
