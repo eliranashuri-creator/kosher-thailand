@@ -870,7 +870,7 @@ def home():
     regchips = "".join('<a href="#r-%s">%s</a>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
     body = f"""<div class="wrap">
 <section class="hero2">
-<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 640))} 640w, {e(thumb(HERO['u'], 960))} 960w, {e(thumb(HERO['u'], 1280))} 1280w, {e(thumb(HERO['u'], 1920))} 1920w" sizes="(max-width:700px) 640px, 100vw" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
+<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 640))} 640w, {e(thumb(HERO['u'], 960))} 960w, {e(thumb(HERO['u'], 1280))} 1280w" sizes="(max-width:700px) 640px, 100vw" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
 <div class="hcap">
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
 <h1>{e(L3("תאילנד כשר %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
@@ -935,7 +935,7 @@ def home():
     }]
     _t = L3("תאילנד כשר %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher %d : Beth Habad, restaurants casher, Chabbat et hôtels" % YEAR)
     L3(_t + " | KohSher", AUTO[_t][0] + " | KohSher", AUTO[_t][1] + " | KohSher")
-    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 640w, %s 960w, %s 1280w, %s 1920w" imagesizes="(max-width:700px) 640px, 100vw">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 640)), e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 1280)), e(thumb(HERO['u'], 1920)))) ))
+    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 640w, %s 960w, %s 1280w," imagesizes="(max-width:700px) 640px, 100vw">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 640)), e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 1280)))) ))
 
 # ---------- static content pages ----------
 def kashrut():
