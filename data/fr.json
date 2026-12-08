@@ -1682,5 +1682,7 @@
  "<0><1><2></2></1></0><6>שבת בתאילנד</6><8>זמני כניסה ויציאה</8>": "<0><1><2></2></1></0><6>Chabbat en Thaïlande</6><8>entrée et sortie</8>",
  "<0>{n0}</0><2>בתי חב״ד</2><4>וקהילות</4>": "<0>{n0}</0><2>Maisons Habad</2><4>et communautés</4>",
  "<0>{n0}</0><2>מלונות ליד חב״ד</2><4>במרחק הליכה</4>": "<0>{n0}</0><2>Hôtels près de Habad</2><4>à distance de marche</4>",
- "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Restaurants casher</2><4>avec niveau de cacheroute</4>"
+ "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Restaurants casher</2><4>avec niveau de cacheroute</4>",
+ "איך מסתדרים עם אוכל כשר בטיסה פנימית מבנגקוק?": "Comment gérer la nourriture casher sur un vol intérieur depuis Bangkok ?",
+ "בטיסות פנים אין ארוחה כשרה מלאה: בבנגקוק איירווייז מנת KSML בקווים הפנימיים היא פרי שלם, ובלואו-קוסט אין כלום. מצטיידים בבית חב״ד אור מנחם לפני הטיסה. הפירוט המלא בבלוג: ארוחה כשרה בטיסה לתאילנד.": "Les vols intérieurs n'ont pas de vrai repas casher : chez Bangkok Airways, le KSML sur les lignes intérieures est un fruit entier, et les low-cost n'ont rien. Faites vos provisions au Beth Habad Or Menahem avant le vol. Tous les détails sur le blog : repas casher en vol vers la Thaïlande."
 }

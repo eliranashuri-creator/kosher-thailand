@@ -1682,5 +1682,7 @@
  "<0><1><2></2></1></0><6>שבת בתאילנד</6><8>זמני כניסה ויציאה</8>": "<0><1><2></2></1></0><6>Shabbat in Thailand</6><8>candle lighting and havdalah</8>",
  "<0>{n0}</0><2>בתי חב״ד</2><4>וקהילות</4>": "<0>{n0}</0><2>Chabad houses</2><4>and communities</4>",
  "<0>{n0}</0><2>מלונות ליד חב״ד</2><4>במרחק הליכה</4>": "<0>{n0}</0><2>Hotels near Chabad</2><4>within walking distance</4>",
- "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Kosher restaurants</2><4>with kashrut level</4>"
+ "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Kosher restaurants</2><4>with kashrut level</4>",
+ "איך מסתדרים עם אוכל כשר בטיסה פנימית מבנגקוק?": "How do I manage kosher food on a domestic flight from Bangkok?",
+ "בטיסות פנים אין ארוחה כשרה מלאה: בבנגקוק איירווייז מנת KSML בקווים הפנימיים היא פרי שלם, ובלואו-קוסט אין כלום. מצטיידים בבית חב״ד אור מנחם לפני הטיסה. הפירוט המלא בבלוג: ארוחה כשרה בטיסה לתאילנד.": "Domestic flights have no full kosher meal: on Bangkok Airways the KSML on domestic routes is whole fruit, and low-cost airlines have nothing. Stock up at Chabad Or Menachem before the flight. Full details on the blog: kosher meal on a flight to Thailand."
 }

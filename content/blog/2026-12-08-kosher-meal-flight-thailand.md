@@ -9,7 +9,7 @@ dest: bangkok
 summary: בטיסות אל על כל האוכל כשר, ומנה מהדרין בבד״ץ העדה החרדית מזמינים עד 12 שעות לפני טיסה מתל אביב בימים שני עד שישי. בחברה זרה מזמינים KSML: באתיחאד לפחות 72 שעות מראש, בבנגקוק איירווייז לפחות 24 שעות, ובקווים הפנימיים שלה מנת KSML היא פרי שלם בלבד.
 image: https://kohsher.com/assets/illus/ill-flights.webp
 image_alt: איור של מטוס מעל איים וסירת זנב ארוך בתאילנד
-status: draft
+status: published
 draft_key: er7o
 ---
 
