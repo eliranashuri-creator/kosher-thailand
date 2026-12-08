@@ -76,7 +76,6 @@ La nourriture solide passe en général sans problème. Sur les vols internation
 - [El Al - Repas et boissons à bord, repas spéciaux](https://www.elal.com/en/PassengersInfo/OnBoard/Pages/Archive/Food-Beverages.aspx)
 - [Etihad - Special meals](https://etihad.com/en-gb/help/special-assistance/special-meals)
 - [Bangkok Airways - Special meal](https://bangkokair.com/special-meal)
-- [IAS - Le nouveau chef d'Arkia et la cacherout des long-courriers (février 2026, hébreu)](https://www.ias.co.il/?p=184840)
 - [Maariv - Arkia lance la ligne Bangkok (novembre 2025, hébreu)](https://www.maariv.co.il/lifestyle/travel/article-1255866)
 - [TAT News - Le vol inaugural d'Arkia vers Bangkok](https://www.tatnews.org/2025/11/tat-welcomes-inaugural-arkia-israeli-airlines-flight-on-the-tel-aviv-bangkok-route/)
 - [Trip.com - Quels aliments emporter dans l'avion (thaï)](https://th.trip.com/ask/questions/can+bring+food+on+plane.html)

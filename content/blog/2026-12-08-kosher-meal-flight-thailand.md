@@ -84,7 +84,6 @@ draft_key: er7o
 - [אל על - אוכל ושתייה בטיסה וארוחות מיוחדות](https://www.elal.com/en/PassengersInfo/OnBoard/Pages/Archive/Food-Beverages.aspx)
 - [Etihad - Special meals](https://etihad.com/en-gb/help/special-assistance/special-meals)
 - [Bangkok Airways - Special meal](https://bangkokair.com/special-meal)
-- [IAS - השף הראשי החדש של ארקיע וכשרות המנות בקווים הארוכים (פברואר 2026)](https://www.ias.co.il/?p=184840)
 - [מעריב - ארקיע פותחת קו לבנגקוק (נובמבר 2025)](https://www.maariv.co.il/lifestyle/travel/article-1255866)
 - [TAT News - הטיסה הראשונה של ארקיע לבנגקוק](https://www.tatnews.org/2025/11/tat-welcomes-inaugural-arkia-israeli-airlines-flight-on-the-tel-aviv-bangkok-route/)
 - [Trip.com - אילו מאכלים מותר להעלות למטוס (בתאית)](https://th.trip.com/ask/questions/can+bring+food+on+plane.html)

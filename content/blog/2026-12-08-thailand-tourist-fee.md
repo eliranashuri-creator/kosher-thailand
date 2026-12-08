@@ -69,6 +69,4 @@ image_alt: איור של כסף ותשלום בתאילנד
 - [Nation Thailand - תמיכה בתוכנית ויעד של 8 מיליארד באט בשנה](https://www.nationthailand.com/news/tourism/40071948)
 - [Thai Examiner - צעד קרוב יותר עם יעד 2027](https://www.thaiexaminer.com/thai-news-foreigners/2026/10/07/new-tourist-tax-of-450-baht-a-step-closer-with-officials-targeting-early-2027-after-cabinet-approval/)
 - [Khaosod English - האגרה בדרך לשנת 2027](https://www.khaosodenglish.com/featured/2026/11/11/flying-to-thailand-a-13-tourist-entry-fee-could-be-coming-in-2027/)
-- [VisasNews - האגרה עדיין לא בתוקף](https://visasnews.com/en/thailand-proposed-450-baht-tourist-fee-takes-shape/)
-- [אתר ias.co.il - מס התיירים החדש](https://www.ias.co.il/?p=190695)
 - הנתונים נבדקו ב-8 בדצמבר 2026. ההליך עדיין פתוח, ולכן מומלץ לוודא לפני הטיסה.

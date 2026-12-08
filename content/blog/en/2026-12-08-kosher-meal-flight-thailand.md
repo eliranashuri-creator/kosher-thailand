@@ -76,7 +76,6 @@ Solid food usually goes through without trouble. On international flights, liqui
 - [El Al - Food and beverages on board and special meals](https://www.elal.com/en/PassengersInfo/OnBoard/Pages/Archive/Food-Beverages.aspx)
 - [Etihad - Special meals](https://etihad.com/en-gb/help/special-assistance/special-meals)
 - [Bangkok Airways - Special meal](https://bangkokair.com/special-meal)
-- [IAS - Arkia's new head chef and kashrut on long-haul routes (February 2026, Hebrew)](https://www.ias.co.il/?p=184840)
 - [Maariv - Arkia launches Bangkok route (November 2025, Hebrew)](https://www.maariv.co.il/lifestyle/travel/article-1255866)
 - [TAT News - Arkia's inaugural flight to Bangkok](https://www.tatnews.org/2025/11/tat-welcomes-inaugural-arkia-israeli-airlines-flight-on-the-tel-aviv-bangkok-route/)
 - [Trip.com - Which foods you can bring on a plane (Thai)](https://th.trip.com/ask/questions/can+bring+food+on+plane.html)

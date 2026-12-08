@@ -62,6 +62,4 @@ No. The TDAC is a free information form, and the fee is a separate payment that 
 - [Nation Thailand - support for the plan and 8 billion baht yearly target](https://www.nationthailand.com/news/tourism/40071948)
 - [Thai Examiner - a step closer, targeting 2027](https://www.thaiexaminer.com/thai-news-foreigners/2026/10/07/new-tourist-tax-of-450-baht-a-step-closer-with-officials-targeting-early-2027-after-cabinet-approval/)
 - [Khaosod English - the fee could arrive in 2027](https://www.khaosodenglish.com/featured/2026/11/11/flying-to-thailand-a-13-tourist-entry-fee-could-be-coming-in-2027/)
-- [VisasNews - the fee is not yet in force](https://visasnews.com/en/thailand-proposed-450-baht-tourist-fee-takes-shape/)
-- [ias.co.il - the new tourist tax](https://www.ias.co.il/?p=190695)
 - Facts checked on December 8, 2026. The process is still open, so confirm before you fly.
