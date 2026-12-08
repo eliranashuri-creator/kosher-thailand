@@ -23,6 +23,8 @@
 ## תמונה
 רק מוויקישיתוף (Wikimedia Commons) ברישיון חופשי (CC0, CC BY, CC BY-SA, Public domain), תמונה רוחבית ברוחב 1,400px לפחות. בלי אנשים מזוהים בתקריב ובלי תמונות של מלונות ספציפיים. ממלאים image (thumb 1280px ב-upload.wikimedia.org), image_alt, image_by, image_lic, image_src.
 
+**גיוון תמונות (הנחיה קבועה של אלירן):** כל פוסט מקבל תמונה שלא הופיעה באף פוסט אחר בבלוג. לפני שבוחרים, בודקים את שדות image בכל content/blog/*.md. סדר עדיפויות: תמונה חדשה מוויקישיתוף, ואם לא מצליחים לאמת אחת - איור מ-assets/illus שעוד לא שימש בבלוג (כתובת https://kohsher.com/assets/illus/<שם>.webp, בלי image_by/lic/src), ורק בסוף תמונת היעד מ-data/destinations.json, ובתנאי שאינה בשימוש בפוסט אחר.
+
 ## Front matter
 ```
 ---
