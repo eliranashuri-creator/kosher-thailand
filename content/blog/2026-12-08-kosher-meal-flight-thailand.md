@@ -7,11 +7,8 @@ description: ארוחה כשרה בטיסה לתאילנד: באל על ובאר
 category: practical
 dest: bangkok
 summary: בטיסות אל על כל האוכל כשר, ומנה מהדרין בבד״ץ העדה החרדית מזמינים עד 12 שעות לפני טיסה מתל אביב בימים שני עד שישי. בחברה זרה מזמינים KSML: באתיחאד לפחות 72 שעות מראש, בבנגקוק איירווייז לפחות 24 שעות, ובקווים הפנימיים שלה מנת KSML היא פרי שלם בלבד.
-image: https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Suvarnabhumi_Airport_Terminal_C_interior_%28I%29.jpg/1280px-Suvarnabhumi_Airport_Terminal_C_interior_%28I%29.jpg
-image_alt: טרמינל בשדה התעופה סוברנבומי בבנגקוק, נקודת המעבר לרוב הטיסות הפנימיות
-image_by: Supanu
-image_lic: CC BY 4.0
-image_src: https://commons.wikimedia.org/wiki/File:Suvarnabhumi_Airport_Terminal_C_interior_(I).jpg
+image: https://kohsher.com/assets/illus/ill-flights.webp
+image_alt: איור של מטוס מעל איים וסירת זנב ארוך בתאילנד
 status: draft
 draft_key: er7o
 ---
