@@ -1,7 +1,7 @@
 ---
 title: "Kosher restaurants in Koh Samui: 22 places, by area and supervision"
 description: All the kosher restaurants in Koh Samui in one place: Chaweng, Bophut, Fisherman's Village, opening hours, phone numbers and directions. Which are under Chabad and which under Igud HaRabanim.
-image_alt: Sunset at Chaweng Beach, Koh Samui
+image_alt: Illustration of a table with shakshuka, hummus, Thai curry and mango
 summary: Koh Samui has 22 kosher places: 12 under the Chabad Kashrut Committee (mehadrin) and 10 under Igud HaRabanim. Most are in Chaweng and Bophut within walking distance of the Chabad House, and one in Fisherman's Village. On Friday most close between 2:30 and 5:00 pm.
 ---
 

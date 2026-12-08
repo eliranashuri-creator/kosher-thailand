@@ -8,11 +8,8 @@ summary: לפי האתר הרשמי של חב״ד תאילנד פועלים בת
 category: kashrut
 status: published
 draft_key: ch7h
-image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Sunset_at_Wat_Arun%2C_Bangkok_%282026%29_-_IMG_02.jpg/1920px-Sunset_at_Wat_Arun%2C_Bangkok_%282026%29_-_IMG_02.jpg
-image_alt: שקיעה מעל מקדש וואט ארון בבנגקוק
-image_by: Chainwit.
-image_lic: CC BY 4.0
-image_src: https://commons.wikimedia.org/wiki/File:Sunset_at_Wat_Arun,_Bangkok_(2026)_-_IMG_02.jpg
+image: https://kohsher.com/assets/illus/ill-chabad.webp
+image_alt: איור של בית חב״ד בתאילנד
 ---
 
 בתי חב״ד בתאילנד הם הציר שעליו בנוי כמעט כל טיול כשר במדינה: שם מתפללים, שם אוכלים סעודות שבת, ובהרבה יעדים זה גם המקום הכשר היחיד. לפי האתר הרשמי של חב״ד תאילנד פועלים בתי חב״ד בבנגקוק (באזור קאו סאן), בקוסמוי, בפוקט, בצ'יאנג מאי, בפאי ובקופנגן, ובבנגקוק יש גם בתי כנסת בסוקומוויט ובסילום. כאן הסקירה לפי יעד: איפה כל בית נמצא, מה יש בו ואיך מתכננים שבת.

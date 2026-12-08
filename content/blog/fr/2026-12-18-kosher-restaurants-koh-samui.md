@@ -1,7 +1,7 @@
 ---
 title: "Restaurants casher (cacher) à Koh Samui : 22 adresses, par quartier et par surveillance"
 description: Restaurant cacher à Koh Samui : toutes les adresses casher au même endroit - Chaweng, Bophut, Fisherman's Village, horaires, téléphones et itinéraires. Lesquelles sont sous Habad et lesquelles sous l'Igud HaRabanim.
-image_alt: Coucher de soleil sur la plage de Chaweng, Koh Samui
+image_alt: Illustration d'une table avec chakchouka, houmous, curry thaï et mangue
 summary: Koh Samui compte 22 adresses casher : 12 sous le comité de cacherout de Habad (mehadrin) et 10 sous l'Igud HaRabanim. La plupart sont à Chaweng et Bophut, à distance de marche du Beth Habad, et une à Fisherman's Village. Le vendredi, la plupart ferment entre 14 h 30 et 17 h.
 ---
 

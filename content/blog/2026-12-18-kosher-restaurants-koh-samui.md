@@ -7,11 +7,8 @@ description: כל המסעדות הכשרות בקוסמוי במקום אחד: 
 category: kashrut
 dest: koh-samui
 listtype: Restaurant
-image: https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg/1280px-Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg
-image_alt: שקיעה בחוף צ'אוונג, קוסמוי
-image_by: Damian Moore
-image_lic: CC BY-SA 2.0
-image_src: https://commons.wikimedia.org/wiki/File:Chaweng_Beach,_Koh_Samui_(27953535942).jpg
+image: https://kohsher.com/assets/illus/ill-food.webp
+image_alt: איור של שולחן עם שקשוקה, חומוס, קארי תאילנדי ומנגו
 summary: בקוסמוי 22 מקומות כשרים: 12 בהשגחת ועד הכשרות של חב״ד (מהדרין) ו-10 בהשגחת איגוד הרבנים. רובם בצ'אוונג ובבופוט, במרחק הליכה מבית חב״ד, ואחד בפישרמנס וילג'. ביום שישי רובם נסגרים בין 14:30 ל-17:00.
 status: published
 ---

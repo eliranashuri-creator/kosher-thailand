@@ -1,7 +1,7 @@
 ---
 title: "Maisons Habad en Thaïlande : liste complète par destination (2026)"
 description: "Maisons Habad en Thaïlande par destination : Bangkok, Koh Samui, Phuket, Chiang Mai, Pai et Koh Phangan. Adresses, repas de Chabbat, prières, mikvé et restaurants. Mis à jour en décembre 2026."
-image_alt: Rue de Bangkok près de Khao San
+image_alt: Illustration d'un Beth Habad en Thaïlande
 summary: Selon le site officiel de Habad Thaïlande, des maisons Habad existent à Bangkok, Koh Samui, Phuket, Chiang Mai, Pai et Koh Phangan, plus des synagogues à Bangkok (Sukhumvit et Silom). Chaque maison propose des prières et la plupart organisent des repas de Chabbat sur inscription. Le mikvé et le restaurant varient selon les maisons, appelez avant d'arriver. Krabi et Pattaya ont des synagogues qui ne sont pas Habad.
 ---
 
