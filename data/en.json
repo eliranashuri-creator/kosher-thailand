@@ -1697,5 +1697,10 @@
  "אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. כתבו לרכז הנגישות,": "If anything on the site is not accessible to you, we would like to hear and fix it. Write to the accessibility coordinator,",
  "לכל פנייה: <0>contact@kohsher.com</0> · טלפון: <2><3>{n0}-{n1}</3></2>": "For any enquiry: <0>contact@kohsher.com</0> · Phone: <2><3>{n0}-{n1}</3></2>",
  "פרטי מפעיל האתר KohSher.": "KohSher site operator details.",
- "פרטי מפעיל האתר | KohSher": "Site operator | KohSher"
+ "פרטי מפעיל האתר | KohSher": "Site operator | KohSher",
+ "השגחת איגוד הרבנים, לפי מקורות ציבוריים, בלי תעודה שפורסמה<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Rabbinate Union supervision, per public sources, no published certificate<0/><1>Last checked: <2>{n0}-{n1}-{n2}</2></1>",
+ "השגחת ועד הכשרות של חב״ד, לפי מקורות ציבוריים<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Chabad kashrut committee supervision, per public sources<0/><1>Last checked: <2>{n0}-{n1}-{n2}</2></1>",
+ "מקורות סותרים, לא אומת<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Conflicting sources, not verified<0/><1>Last checked: <2>{n0}-{n1}-{n2}</2></1>",
+ "מקורות ציבוריים<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Public sources<0/><1>Last checked: <2>{n0}-{n1}-{n2}</2></1>",
+ "מקור": "Source"
 }

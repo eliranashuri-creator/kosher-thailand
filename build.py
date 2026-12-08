@@ -400,10 +400,12 @@ def food_item(f, show_dest=False):
         if w: links += '<a class="walink" href="%s" %s>%s וואטסאפ</a>' % (w, EXT, WA_ICON)
     hours = e(f.get("hours") or "").replace(" · ", "<br>")
     note = '<span class="fnote">%s</span>' % e(f["note"]) if f.get("note") else ""
+    _src = {"mehadrin": "השגחת ועד הכשרות של חב״ד, לפי מקורות ציבוריים", "igud": "השגחת איגוד הרבנים, לפי מקורות ציבוריים, בלי תעודה שפורסמה", "verify": "מקורות סותרים, לא אומת"}.get(f["level"], "מקורות ציבוריים")
+    src_row = '<div><dt>מקור</dt><dd>%s<br><small>נבדק לאחרונה: <time>%s</time></small></dd></div>' % (e(_src), CFG.get("updated", ""))
     return f"""<article class="fitem" data-tags="{food_tags(f)}">
 <div class="row"><h3>{e(f['name'])}</h3>{lvl_badge(f['level'])}</div>
 <div class="fkind">{e(f['kind'])}{note}</div>
-<dl class="fdl"><div><dt>כתובת</dt><dd>{e(f['addr']) if re.search('[\u0590-\u05FF]', f['addr']) else '<bdi dir="ltr">' + e(f['addr']) + '</bdi>'}</dd></div>{('<div><dt>שעות</dt><dd>' + hours + '</dd></div>') if hours else ''}<div><dt>השגחה</dt><dd>{e(f.get('sup') or '-')}</dd></div></dl>
+<dl class="fdl"><div><dt>כתובת</dt><dd>{e(f['addr']) if re.search('[\u0590-\u05FF]', f['addr']) else '<bdi dir="ltr">' + e(f['addr']) + '</bdi>'}</dd></div>{('<div><dt>שעות</dt><dd>' + hours + '</dd></div>') if hours else ''}<div><dt>השגחה</dt><dd>{e(f.get('sup') or '-')}</dd></div>{src_row}</dl>
 <div class="links">{links}</div>
 </article>"""
 
