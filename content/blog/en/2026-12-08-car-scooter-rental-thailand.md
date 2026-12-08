@@ -69,7 +69,6 @@ Ranges come from price comparison sites and the rental market, checked in Decemb
 | Suits | Small islands, short days | Families, mountain roads, distance |
 | Risk | Injuries and accidents are common, no insurance protection without a licence | Relatively low |
 | Rain and heat | Exposed | Air-conditioned |
-| Shabbat | Park on Friday, do not drive | Park on Friday, do not drive |
 
 **Our recommendation:** a family with children, or travellers with suitcases, should choose a car. A single traveller or couple with a motorcycle category, who already ride a scooter and want to explore the island, can rent a 125 cc scooter. Without experience, do not start on a mountain road, a sandy beach or on Koh Samui in the rain.
 
@@ -97,13 +96,13 @@ The best-known route on the island: the ring road, about 51 km. Non-stop it take
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Koh_Samui,_Big_Buddha_19.jpg/1280px-Koh_Samui,_Big_Buddha_19.jpg" alt="The Big Buddha of Koh Samui" loading="lazy" width="1280" height="853"><figcaption>The Big Buddha on Koh Samui. Photo: Golfer70, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>
 
-Kosher food on Koh Samui is concentrated in Chaweng and Bophut, so the loop is easy to combine with lunch at the Chabad House: [kosher restaurants on Koh Samui](/en/blog/kosher-restaurants-koh-samui/) and [first Shabbat on Koh Samui](/en/blog/first-shabbat-koh-samui/).
+Kosher food on Koh Samui is concentrated in Chaweng and Bophut, so the loop is easy to combine with lunch at the Chabad House: [kosher restaurants on Koh Samui](/en/blog/kosher-restaurants-koh-samui/).
 
 ### 2. Phuket's south coast: from Promthep to Karon Viewpoint
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Promthep_Cape_Phuket.jpg/1280px-Promthep_Cape_Phuket.jpg" alt="Promthep Cape in Phuket with a lighthouse and rocky shore" loading="lazy" width="1280" height="960"><figcaption>Promthep Cape at the southern tip of Phuket. Photo: Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-From Patong drive south along the coast. The first stop is Karon Viewpoint, where you see three beaches at once. From there continue to Kata beach and on to Promthep Cape at the southern tip of the island, Phuket's famous sunset spot. It is a half-day trip, and it is worth arriving an hour before sunset to find a place. On the way back you can return to Patong for a kosher dinner: [kosher restaurants in Phuket](/en/d/phuket/#food) and [Shabbat in Phuket](/en/blog/shabbat-phuket-patong/).
+From Patong drive south along the coast. The first stop is Karon Viewpoint, where you see three beaches at once. From there continue to Kata beach and on to Promthep Cape at the southern tip of the island, Phuket's famous sunset spot. It is a half-day trip, and it is worth arriving an hour before sunset to find a place. On the way back you can return to Patong for a kosher dinner: [kosher restaurants in Phuket](/en/d/phuket/#food).
 
 ### 3. Doi Inthanon: the highest mountain in Thailand
 
@@ -123,13 +122,12 @@ The famous northern loop: leave Chiang Mai and pass through Pai, Soppong, Mae Ho
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Pai_Canyon_3.jpg/1280px-Pai_Canyon_3.jpg" alt="Pai Canyon in northern Thailand" loading="lazy" width="1280" height="960"><figcaption>Pai Canyon. Photo: Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-The road to Pai is the best-known part of the loop, with about 762 bends between Chiang Mai and Pai. It demands concentration and patience, because the road winds almost continuously. If you are sensitive to winding roads, take a motion-sickness pill and stop at least once on the way. In Pai itself you can leave the car and explore on foot or by bicycle. Many travellers stop in Pai for Shabbat: [Chabad House Pai](/en/chabad/pai/) and [Chabad Houses in Thailand](/en/blog/chabad-houses-thailand/).
+The road to Pai is the best-known part of the loop, with about 762 bends between Chiang Mai and Pai. It demands concentration and patience, because the road winds almost continuously. If you are sensitive to winding roads, take a motion-sickness pill and stop at least once on the way. In Pai itself you can leave the car and explore on foot or by bicycle. Pai has a Chabad House: [Chabad House Pai](/en/chabad/pai/) and [Chabad Houses in Thailand](/en/blog/chabad-houses-thailand/).
 
-## Shabbat and travelling with children: tips for observant travellers
+## Kosher food on the road
 
-- **Plan trips around Shabbat.** Buy food on Friday and return the vehicle before Shabbat begins. Do not drive or ride on Shabbat.
-- **A cool box and food for the road.** Chabad Houses can prepare food for a day trip, and J Cafe in Bangkok and the kosher shops have products for the road. See [kosher products in Thailand](/en/blog/kosher-products-thailand/).
-- **Choosing a hotel.** A hotel within walking distance of a Chabad House solves the Shabbat problem, and the car is only for the day trip. List: [hotels near Chabad Houses](/en/blog/chabad-houses-thailand/#hotels).
+- **A cool box and food for a day trip.** Chabad Houses can prepare food in advance for a day out, and the kosher shops have products for the road. See [kosher products in Thailand](/en/blog/kosher-products-thailand/).
+- **Choosing a hotel.** A hotel within walking distance of a Chabad House saves driving, and the car is used for the day trip. List: [hotels near Chabad Houses](/en/blog/chabad-houses-thailand/#hotels).
 
 ## 8 common mistakes and how to avoid them
 

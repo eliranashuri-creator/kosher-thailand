@@ -73,7 +73,6 @@ Les fourchettes viennent de sites de comparaison de prix et du marché de la loc
 | Convient pour | Petites îles, journées courtes | Familles, routes de montagne, distances |
 | Risque | Blessures et accidents fréquents, pas de protection d'assurance sans permis | Relativement faible |
 | Pluie et chaleur | Exposé | Climatisé |
-| Shabbat | On gare le vendredi, on ne conduit pas | On gare le vendredi, on ne conduit pas |
 
 **Notre recommandation :** une famille avec enfants, ou des voyageurs avec des valises, choisit une voiture. Un voyageur seul ou un couple ayant la catégorie moto, qui roule déjà en scooter et veut explorer l'île, peut louer un scooter 125 cc. Sans expérience, ne commencez pas sur une route de montagne, une plage de sable ou à Koh Samui sous la pluie.
 
@@ -101,13 +100,13 @@ L'itinéraire le plus connu de l'île : la route circulaire, environ 51 km. Sans
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Koh_Samui,_Big_Buddha_19.jpg/1280px-Koh_Samui,_Big_Buddha_19.jpg" alt="Le Grand Bouddha de Koh Samui" loading="lazy" width="1280" height="853"><figcaption>Le Grand Bouddha de Koh Samui. Photo : Golfer70, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>
 
-La nourriture casher de Koh Samui est concentrée à Chaweng et Bophut, la boucle se combine donc facilement avec un déjeuner à la Beth Habad : [restaurants casher à Koh Samui](/fr/blog/kosher-restaurants-koh-samui/) et [premier Shabbat à Koh Samui](/fr/blog/first-shabbat-koh-samui/).
+La nourriture casher de Koh Samui est concentrée à Chaweng et Bophut, la boucle se combine donc facilement avec un déjeuner à la Beth Habad : [restaurants casher à Koh Samui](/fr/blog/kosher-restaurants-koh-samui/).
 
 ### 2. La côte sud de Phuket : de Promthep au point de vue de Karon
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Promthep_Cape_Phuket.jpg/1280px-Promthep_Cape_Phuket.jpg" alt="Cap Promthep à Phuket avec un phare et une côte rocheuse" loading="lazy" width="1280" height="960"><figcaption>Cap Promthep, à la pointe sud de Phuket. Photo : Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-Depuis Patong, roulez vers le sud le long de la côte. Le premier arrêt est le point de vue de Karon, d'où l'on voit trois plages à la fois. Continuez ensuite vers la plage de Kata puis le cap Promthep, à la pointe sud de l'île, le célèbre lieu de coucher de soleil de Phuket. C'est une excursion d'une demi-journée, et il vaut mieux arriver une heure avant le coucher du soleil pour trouver une place. Au retour, on revient à Patong pour un dîner casher : [restaurants casher à Phuket](/fr/d/phuket/#food) et [Shabbat à Phuket](/fr/blog/shabbat-phuket-patong/).
+Depuis Patong, roulez vers le sud le long de la côte. Le premier arrêt est le point de vue de Karon, d'où l'on voit trois plages à la fois. Continuez ensuite vers la plage de Kata puis le cap Promthep, à la pointe sud de l'île, le célèbre lieu de coucher de soleil de Phuket. C'est une excursion d'une demi-journée, et il vaut mieux arriver une heure avant le coucher du soleil pour trouver une place. Au retour, on revient à Patong pour un dîner casher : [restaurants casher à Phuket](/fr/d/phuket/#food).
 
 ### 3. Doi Inthanon : la plus haute montagne de Thaïlande
 
@@ -127,13 +126,12 @@ La célèbre boucle du nord : départ de Chiang Mai, passage par Pai, Soppong, M
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Pai_Canyon_3.jpg/1280px-Pai_Canyon_3.jpg" alt="Canyon de Pai dans le nord de la Thaïlande" loading="lazy" width="1280" height="960"><figcaption>Canyon de Pai. Photo : Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-La route de Pai est la partie la plus connue de la boucle, avec environ 762 virages entre Chiang Mai et Pai. Elle demande de la concentration et de la patience, car la route serpente presque sans interruption. Si vous êtes sensible aux routes sinueuses, prenez un comprimé contre le mal des transports et arrêtez-vous au moins une fois en chemin. À Pai même, on peut laisser la voiture et explorer à pied ou à vélo. Beaucoup de voyageurs passent le Shabbat à Pai : [Beth Habad de Pai](/fr/chabad/pai/) et [maisons Habad en Thaïlande](/fr/blog/chabad-houses-thailand/).
+La route de Pai est la partie la plus connue de la boucle, avec environ 762 virages entre Chiang Mai et Pai. Elle demande de la concentration et de la patience, car la route serpente presque sans interruption. Si vous êtes sensible aux routes sinueuses, prenez un comprimé contre le mal des transports et arrêtez-vous au moins une fois en chemin. À Pai même, on peut laisser la voiture et explorer à pied ou à vélo. Pai compte une Beth Habad : [Beth Habad de Pai](/fr/chabad/pai/) et [maisons Habad en Thaïlande](/fr/blog/chabad-houses-thailand/).
 
-## Shabbat et voyage casher : conseils pour les pratiquants
+## Nourriture casher sur la route
 
-- **Planifiez les trajets autour du Shabbat.** Achetez la nourriture le vendredi et rendez le véhicule avant l'entrée du Shabbat. On ne conduit pas et on ne roule pas le Shabbat.
-- **Une glacière et de la nourriture pour la route.** Les maisons Habad peuvent préparer de quoi manger pour une excursion, et le J Cafe de Bangkok et les magasins casher proposent des produits pour la route. Voir [produits casher en Thaïlande](/fr/blog/kosher-products-thailand/).
-- **Choisir l'hôtel.** Un hôtel à distance de marche d'une Beth Habad règle le problème du Shabbat, et la voiture ne sert que pour l'excursion. Liste : [hôtels près des maisons Habad](/fr/blog/chabad-houses-thailand/#hotels).
+- **Une glacière et de la nourriture pour l'excursion.** Les maisons Habad peuvent préparer de quoi manger à l'avance pour une journée, et les magasins casher proposent des produits pour la route. Voir [produits casher en Thaïlande](/fr/blog/kosher-products-thailand/).
+- **Choisir l'hôtel.** Un hôtel à distance de marche d'une Beth Habad évite des trajets, et la voiture sert pour l'excursion. Liste : [hôtels près des maisons Habad](/fr/blog/chabad-houses-thailand/#hotels).
 
 ## 8 erreurs courantes et comment les éviter
 
