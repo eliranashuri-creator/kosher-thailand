@@ -5,7 +5,9 @@ image_alt: Forested hills and clouds near Mae Hong Son in northern Thailand
 summary: Israelis can rent a car in Thailand with an Israeli licence plus an international permit. A scooter needs a motorcycle category on the licence, and without it insurance may refuse to pay. A small car averages about 32 dollars a day and a 125 cc scooter 150 to 350 baht. Traffic drives on the left, and the guide covers five routes on Koh Samui, Phuket and northern Thailand.
 ---
 
-Renting a car in Thailand is simple if you sort out three things before the flight: a valid Israeli driving licence, an international driving permit, and full insurance. A scooter also needs a motorcycle category on the licence, and without it insurance may refuse to pay even if everything else looks in order. A small car averages about 32 dollars a day and a 125 cc scooter costs 150 to 350 baht. Traffic drives on the left, and most Israelis get used to it within a day.
+Renting a car or scooter is the most convenient way to see Thailand beyond the crowded tourist areas: quiet beaches on the islands, waterfalls in the hills, villages in the north, and a kosher meal at a Chabad House without waiting for a taxi. It is also where many travellers get stuck, mostly because of three things that should be settled before the flight rather than after it: a valid driving licence together with an international permit, adequate insurance, and the rules of driving on the left. Those who arrange them in advance enjoy full freedom of movement. Those who skip them can end up with a fine, an insurer that refuses to pay, and in the worst case a bill of tens of thousands of baht.
+
+This guide covers what matters before you book: what the rules say about the licence, what it really costs, how to drive on the left, how to choose between a scooter and a car, and which five routes are worth the drive. At the end you will find booking links by destination.
 
 <div class="facts"><div><b>Left side</b><span>Steering wheel on the right, overtake on the right</span></div><div><b>~$32</b><span>average per day, small car</span></div><div><b>150-350</b><span>baht a day, 125 cc scooter</span></div><div><b>2,000</b><span>baht fine for no helmet</span></div></div>
 
@@ -101,7 +103,7 @@ Kosher food on Koh Samui is concentrated in Chaweng and Bophut, so the loop is e
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Promthep_Cape_Phuket.jpg/1280px-Promthep_Cape_Phuket.jpg" alt="Promthep Cape in Phuket with a lighthouse and rocky shore" loading="lazy" width="1280" height="960"><figcaption>Promthep Cape at the southern tip of Phuket. Photo: Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-From Patong drive south along the coast: Karon Viewpoint with its three beaches, Kata beach, and on to Promthep Cape, Phuket's famous sunset spot. It is a half-day trip, and on the way back you return to Patong for a kosher dinner: [kosher restaurants in Phuket](/en/d/phuket/#food) and [Shabbat in Phuket](/en/blog/shabbat-phuket-patong/).
+From Patong drive south along the coast. The first stop is Karon Viewpoint, where you see three beaches at once. From there continue to Kata beach and on to Promthep Cape at the southern tip of the island, Phuket's famous sunset spot. It is a half-day trip, and it is worth arriving an hour before sunset to find a place. On the way back you can return to Patong for a kosher dinner: [kosher restaurants in Phuket](/en/d/phuket/#food) and [Shabbat in Phuket](/en/blog/shabbat-phuket-patong/).
 
 ### 3. Doi Inthanon: the highest mountain in Thailand
 
@@ -121,9 +123,9 @@ The famous northern loop: leave Chiang Mai and pass through Pai, Soppong, Mae Ho
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Pai_Canyon_3.jpg/1280px-Pai_Canyon_3.jpg" alt="Pai Canyon in northern Thailand" loading="lazy" width="1280" height="960"><figcaption>Pai Canyon. Photo: Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-The road to Pai is the best-known part of the loop, with about 762 bends between Pai and Soppong. If you are sensitive to winding roads, take a motion-sickness pill. Many travellers stop in Pai for Shabbat: [Chabad House Pai](/en/chabad/pai/) and [Chabad Houses in Thailand](/en/blog/chabad-houses-thailand/).
+The road to Pai is the best-known part of the loop, with about 762 bends between Chiang Mai and Pai. It demands concentration and patience, because the road winds almost continuously. If you are sensitive to winding roads, take a motion-sickness pill and stop at least once on the way. In Pai itself you can leave the car and explore on foot or by bicycle. Many travellers stop in Pai for Shabbat: [Chabad House Pai](/en/chabad/pai/) and [Chabad Houses in Thailand](/en/blog/chabad-houses-thailand/).
 
-## Driving as an Israeli and Shabbat: tips for observant travellers
+## Shabbat and travelling with children: tips for observant travellers
 
 - **Plan trips around Shabbat.** Buy food on Friday and return the vehicle before Shabbat begins. Do not drive or ride on Shabbat.
 - **A cool box and food for the road.** Chabad Houses can prepare food for a day trip, and J Cafe in Bangkok and the kosher shops have products for the road. See [kosher products in Thailand](/en/blog/kosher-products-thailand/).
@@ -143,25 +145,25 @@ The road to Pai is the best-known part of the loop, with about 762 bends between
 ## Frequently asked questions
 
 ### Can Israelis rent a car in Thailand?
-Yes, with a valid Israeli driving licence and an international driving permit. You get the international permit in Israel before the trip.
+Yes. You need a valid Israeli driving licence and an international driving permit, and you carry both together. The international permit is issued in Israel before the trip, not at the airport or online.
 
 ### Do I need an international permit to rent a scooter?
-Yes, and also a motorcycle category on the Israeli licence. A car-only licence does not cover a scooter, and insurance may refuse to pay.
+Yes, and a motorcycle category must appear on both the Israeli licence and the international permit. A car-only licence does not cover a scooter, and the insurer may refuse to pay after an accident. Without a motorcycle category, choose a car or a taxi.
 
 ### How much does car rental cost in Thailand?
-On average about 32 dollars a day for a small car, between 20 and about 36 dollars depending on season. December prices are much higher than September.
+On average about 32 dollars a day for a small car, from about 20 dollars in September to about 36 in December. Prices depend on season, destination and availability, and peak periods such as Hanukkah and winter are much higher. Booking ahead saves money.
 
 ### How much does it cost to rent a scooter in Thailand?
-A 125 cc scooter costs 150 to 350 baht a day, or 900 to 1,800 baht a week. The deposit is 500 to 2,000 baht.
+A 125 cc scooter costs 150 to 350 baht a day, or 900 to 1,800 baht a week. The deposit is 500 to 2,000 baht in cash. Add fuel (100 to 150 baht for a full tank) and comprehensive insurance to your budget.
 
 ### Which side of the road do they drive on in Thailand?
-On the left. The steering wheel is on the right and you overtake on the right.
+On the left. The steering wheel is on the right, you drive in the left lane and overtake on the right. Most drivers adapt within a day.
 
-### What is the fine for driving without a licence or without a helmet?
-The fine for a missing licence is 500 to 2,000 baht, and for a helmet up to 2,000 baht. Enforcement has been stricter since June 2025.
+### What is the fine for driving without a licence or a helmet?
+The fine for a missing licence is 500 to 2,000 baht, and for a missing helmet up to 2,000 baht. The amount is not the main risk: without a suitable licence the insurer may refuse to pay, and the cost of an accident or theft then falls on the rider. Enforcement has been stricter since June 2025.
 
 ### Is it worth renting a car in Bangkok?
-Usually not. There is heavy traffic and parking is hard. Use the BTS, the metro and taxis, and rent a car in other destinations.
+Usually not. The city has heavy traffic and parking is hard to find. Use the BTS, the metro and taxis, and rent a car in destinations where it really saves time.
 
 ## Sources
 

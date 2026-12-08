@@ -5,7 +5,9 @@ image_alt: Collines boisées et nuages près de Mae Hong Son, dans le nord de la
 summary: Les Français comme les Israéliens peuvent louer une voiture en Thaïlande avec leur permis national et un permis international. Le scooter exige la catégorie moto sur le permis, sans quoi l'assurance peut refuser de payer. Une petite voiture coûte en moyenne 32 dollars par jour et un scooter 125 cc de 150 à 350 bahts. On roule à gauche, et le guide propose cinq itinéraires à Koh Samui, Phuket et dans le nord.
 ---
 
-Louer une voiture en Thaïlande est simple si l'on règle trois points avant le vol : votre permis national en cours de validité (français ou israélien), un permis international et une assurance complète. Le scooter exige en plus la catégorie moto sur le permis, sans laquelle l'assurance peut refuser de payer même si tout semble en règle. Une petite voiture coûte en moyenne 32 dollars par jour et un scooter 125 cc de 150 à 350 bahts. On roule à gauche, et la plupart des voyageurs s'y habituent en une journée.
+Louer une voiture ou un scooter est la façon la plus pratique de découvrir la Thaïlande au-delà des zones touristiques bondées : plages tranquilles sur les îles, cascades dans les collines, villages du nord, et un repas casher à la Beth Habad sans attendre un taxi. C'est aussi là que beaucoup de voyageurs se retrouvent bloqués, surtout à cause de trois points à régler avant le vol et non après : un permis de conduire valide accompagné d'un permis international, une assurance suffisante, et les règles de la conduite à gauche. Ceux qui s'en occupent à l'avance profitent d'une liberté de déplacement totale. Ceux qui les négligent risquent une amende, un assureur qui refuse de payer et, au pire, une facture de plusieurs dizaines de milliers de bahts.
+
+Ce guide rassemble l'essentiel avant de réserver : ce que disent les règles sur le permis, ce que cela coûte vraiment, comment conduire à gauche, comment choisir entre scooter et voiture, et quels cinq itinéraires valent le détour. À la fin, vous trouverez des liens de réservation par destination.
 
 <div class="facts"><div><b>À gauche</b><span>Volant à droite, dépassement par la droite</span></div><div><b>~32 $</b><span>moyenne par jour, petite voiture</span></div><div><b>150-350</b><span>bahts par jour, scooter 125 cc</span></div><div><b>2 000</b><span>bahts d'amende sans casque</span></div></div>
 
@@ -105,7 +107,7 @@ La nourriture casher de Koh Samui est concentrée à Chaweng et Bophut, la boucl
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Promthep_Cape_Phuket.jpg/1280px-Promthep_Cape_Phuket.jpg" alt="Cap Promthep à Phuket avec un phare et une côte rocheuse" loading="lazy" width="1280" height="960"><figcaption>Cap Promthep, à la pointe sud de Phuket. Photo : Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-Depuis Patong, roulez vers le sud le long de la côte : le point de vue de Karon avec ses trois plages, la plage de Kata, puis le cap Promthep, le célèbre lieu de coucher de soleil de Phuket. C'est une excursion d'une demi-journée, et au retour on revient à Patong pour un dîner casher : [restaurants casher à Phuket](/fr/d/phuket/#food) et [Shabbat à Phuket](/fr/blog/shabbat-phuket-patong/).
+Depuis Patong, roulez vers le sud le long de la côte. Le premier arrêt est le point de vue de Karon, d'où l'on voit trois plages à la fois. Continuez ensuite vers la plage de Kata puis le cap Promthep, à la pointe sud de l'île, le célèbre lieu de coucher de soleil de Phuket. C'est une excursion d'une demi-journée, et il vaut mieux arriver une heure avant le coucher du soleil pour trouver une place. Au retour, on revient à Patong pour un dîner casher : [restaurants casher à Phuket](/fr/d/phuket/#food) et [Shabbat à Phuket](/fr/blog/shabbat-phuket-patong/).
 
 ### 3. Doi Inthanon : la plus haute montagne de Thaïlande
 
@@ -125,7 +127,7 @@ La célèbre boucle du nord : départ de Chiang Mai, passage par Pai, Soppong, M
 
 <figure class="pfig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Pai_Canyon_3.jpg/1280px-Pai_Canyon_3.jpg" alt="Canyon de Pai dans le nord de la Thaïlande" loading="lazy" width="1280" height="960"><figcaption>Canyon de Pai. Photo : Christophe95, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
 
-La route de Pai est la partie la plus connue de la boucle, avec environ 762 virages entre Pai et Soppong. Si vous êtes sensible aux routes sinueuses, prenez un comprimé contre le mal des transports. Beaucoup de voyageurs passent le Shabbat à Pai : [Beth Habad de Pai](/fr/chabad/pai/) et [maisons Habad en Thaïlande](/fr/blog/chabad-houses-thailand/).
+La route de Pai est la partie la plus connue de la boucle, avec environ 762 virages entre Chiang Mai et Pai. Elle demande de la concentration et de la patience, car la route serpente presque sans interruption. Si vous êtes sensible aux routes sinueuses, prenez un comprimé contre le mal des transports et arrêtez-vous au moins une fois en chemin. À Pai même, on peut laisser la voiture et explorer à pied ou à vélo. Beaucoup de voyageurs passent le Shabbat à Pai : [Beth Habad de Pai](/fr/chabad/pai/) et [maisons Habad en Thaïlande](/fr/blog/chabad-houses-thailand/).
 
 ## Shabbat et voyage casher : conseils pour les pratiquants
 
@@ -147,25 +149,25 @@ La route de Pai est la partie la plus connue de la boucle, avec environ 762 vira
 ## Questions fréquentes
 
 ### Les Français et les Israéliens peuvent-ils louer une voiture en Thaïlande ?
-Oui, avec un permis national valide (français ou israélien) et un permis de conduire international. En France il se demande en ligne sur l'ANTS, en Israël dans les bureaux des permis, avant le voyage.
+Oui, avec un permis national valide (français ou israélien) et un permis de conduire international, que l'on porte ensemble. En France le permis international se demande en ligne sur l'ANTS, en Israël dans les bureaux des permis, avant le voyage et non à l'aéroport.
 
 ### Faut-il un permis international pour louer un scooter ?
-Oui, ainsi que la catégorie moto sur votre permis national. Un permis voiture seul ne couvre pas un scooter, et l'assurance peut refuser de payer.
+Oui, et la catégorie moto doit figurer à la fois sur votre permis national et sur le permis international. Un permis voiture seul ne couvre pas un scooter, et l'assurance peut refuser de payer en cas d'accident. Sans catégorie moto, choisissez une voiture ou un taxi.
 
 ### Combien coûte la location de voiture en Thaïlande ?
-En moyenne environ 32 dollars par jour pour une petite voiture, entre 20 et environ 36 dollars selon la saison. Les prix de décembre sont bien plus élevés qu'en septembre.
+En moyenne environ 32 dollars par jour pour une petite voiture, de 20 dollars en septembre à environ 36 en décembre. Les prix dépendent de la saison, de la destination et de la disponibilité, et les périodes de pointe comme Hanoucca et l'hiver sont nettement plus chères. Réserver à l'avance permet d'économiser.
 
 ### Combien coûte la location d'un scooter en Thaïlande ?
-Un scooter 125 cc coûte 150 à 350 bahts par jour, ou 900 à 1 800 bahts par semaine. La caution est de 500 à 2 000 bahts.
+Un scooter 125 cc coûte 150 à 350 bahts par jour, ou 900 à 1 800 bahts par semaine. La caution est de 500 à 2 000 bahts en espèces. Ajoutez au budget le carburant (100 à 150 bahts pour un plein) et l'assurance tous risques.
 
 ### De quel côté roule-t-on en Thaïlande ?
-À gauche. Le volant est à droite et on dépasse par la droite.
+À gauche. Le volant est à droite, on roule sur la voie de gauche et on dépasse par la droite. La plupart des conducteurs s'adaptent en une journée.
 
 ### Quelle est l'amende pour conduite sans permis ou sans casque ?
-L'amende pour permis manquant est de 500 à 2 000 bahts, et pour le casque jusqu'à 2 000 bahts. Les contrôles sont plus stricts depuis juin 2025.
+L'amende pour permis manquant est de 500 à 2 000 bahts, et pour l'absence de casque jusqu'à 2 000 bahts. Le montant n'est pas le risque principal : sans permis adapté, l'assureur peut refuser de payer, et le coût d'un accident ou d'un vol retombe sur le conducteur. Les contrôles sont plus stricts depuis juin 2025.
 
 ### Vaut-il la peine de louer une voiture à Bangkok ?
-En général non. Il y a des embouteillages et le stationnement est difficile. Prenez le BTS, le métro et les taxis, et louez une voiture dans d'autres destinations.
+En général non. La circulation est dense et le stationnement difficile. Prenez le BTS, le métro et les taxis, et louez une voiture dans les destinations où elle fait vraiment gagner du temps.
 
 ## Sources
 
