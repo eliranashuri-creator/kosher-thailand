@@ -1,26 +1,30 @@
 ---
 title: "Location de voiture et de scooter en Thaïlande : permis, prix, conduite à gauche et itinéraires"
-description: "Guide complet de location de voiture et de scooter en Thaïlande pour les Israéliens : permis international, prix par jour, assurance, conduite à gauche, amendes et 5 itinéraires. Liens de réservation par destination."
+description: "Guide complet de location de voiture et de scooter en Thaïlande pour les voyageurs français et israéliens : permis international, prix par jour, assurance, conduite à gauche, amendes et 5 itinéraires. Liens de réservation par destination."
 image_alt: Collines boisées et nuages près de Mae Hong Son, dans le nord de la Thaïlande
-summary: Les Israéliens peuvent louer une voiture en Thaïlande avec le permis israélien et un permis international. Le scooter exige la catégorie moto sur le permis, sans quoi l'assurance peut refuser de payer. Une petite voiture coûte en moyenne 32 dollars par jour et un scooter 125 cc de 150 à 350 bahts. On roule à gauche, et le guide propose cinq itinéraires à Koh Samui, Phuket et dans le nord.
+summary: Les Français comme les Israéliens peuvent louer une voiture en Thaïlande avec leur permis national et un permis international. Le scooter exige la catégorie moto sur le permis, sans quoi l'assurance peut refuser de payer. Une petite voiture coûte en moyenne 32 dollars par jour et un scooter 125 cc de 150 à 350 bahts. On roule à gauche, et le guide propose cinq itinéraires à Koh Samui, Phuket et dans le nord.
 ---
 
-Louer une voiture en Thaïlande est simple si l'on règle trois points avant le vol : un permis israélien en cours de validité, un permis international et une assurance complète. Le scooter exige en plus la catégorie moto sur le permis, sans laquelle l'assurance peut refuser de payer même si tout semble en règle. Une petite voiture coûte en moyenne 32 dollars par jour et un scooter 125 cc de 150 à 350 bahts. On roule à gauche, et la plupart des Israéliens s'y habituent en une journée.
+Louer une voiture en Thaïlande est simple si l'on règle trois points avant le vol : votre permis national en cours de validité (français ou israélien), un permis international et une assurance complète. Le scooter exige en plus la catégorie moto sur le permis, sans laquelle l'assurance peut refuser de payer même si tout semble en règle. Une petite voiture coûte en moyenne 32 dollars par jour et un scooter 125 cc de 150 à 350 bahts. On roule à gauche, et la plupart des voyageurs s'y habituent en une journée.
 
 <div class="facts"><div><b>À gauche</b><span>Volant à droite, dépassement par la droite</span></div><div><b>~32 $</b><span>moyenne par jour, petite voiture</span></div><div><b>150-350</b><span>bahts par jour, scooter 125 cc</span></div><div><b>2 000</b><span>bahts d'amende sans casque</span></div></div>
 
 ## En bref : ce qu'il faut pour louer
 
-- **Un permis israélien valide et un permis international.** Le permis international s'obtient en Israël avant le voyage. Il ne remplace pas le permis israélien, il l'accompagne. Les bureaux des permis le délivrent, et la page [gov.il](https://www.gov.il/he/service/license-international) donne les détails.
-- **Pour un scooter : la catégorie moto** sur le permis israélien et sur le permis international. Un permis voiture seul ne couvre pas un scooter, même petit.
+- **Votre permis national valide et un permis international.** Le permis international ne remplace pas le permis national, il l'accompagne. En France il se demande en ligne sur le site de l'ANTS (7,25 euros, environ 2 à 4 semaines de délai, voir [Service-Public](https://www.service-public.gouv.fr/particuliers/vosdroits/R33870)). En Israël il se délivre dans les bureaux des permis ([gov.il](https://www.gov.il/he/service/license-international)).
+- **Pour un scooter : la catégorie moto** sur votre permis national et sur le permis international. Un permis voiture seul ne couvre pas un scooter, même petit.
 - **Une assurance de haut niveau.** Les loueurs n'incluent en général qu'une responsabilité civile de base. L'assurance voyage ne paiera pas si vous rouliez sans le permis adéquat.
 - **Photographier le véhicule avant de partir.** Photos et vidéo de chaque rayure, et ne laissez jamais votre passeport en caution.
 
-## Permis de conduire pour les Israéliens : ce qui est vraiment exigé
+## Permis de conduire pour les Français et les Israéliens : ce qui est vraiment exigé
 
-La Thaïlande reconnaît les permis internationaux selon les conventions de l'ONU, et ses consignes de transport acceptent un permis israélien accompagné d'un permis international. Le permis international est une traduction du permis israélien, on porte donc les deux. Selon Israel Hayom, il est délivré dans les bureaux des permis et les agences agréées en quelques minutes, pour des frais symboliques, avec le permis israélien au format carte plastique. Il ne peut pas être délivré en ligne, à l'aéroport ni par courrier, il faut donc s'en occuper avant le vol. Il est valable jusqu'à 3 ans ou jusqu'à l'expiration du permis israélien, selon la première échéance.
+La Thaïlande reconnaît les permis internationaux selon les conventions de l'ONU, et ses consignes de transport acceptent un permis national accompagné d'un permis international. Le permis international est une traduction du permis national, on porte donc les deux.
 
-**Le scooter, c'est différent.** Le permis doit comporter la catégorie moto, et elle doit aussi figurer sur le permis international. Selon le Thaiger (mars 2026), celui qui roule en scooter avec un permis voiture seul est considéré comme roulant sans permis : l'amende va de 500 à 2 000 bahts, et l'assurance peut refuser de payer blessures ou dommages. Sans catégorie moto, choisissez une voiture, des taxis ou Grab.
+**En France.** Le permis international (PCI) se demande en ligne sur le site de l'ANTS, pour 7,25 euros. Comptez 2 à 4 semaines de délai et faites la demande au moins un mois avant le départ. Il est valable 3 ans ou jusqu'à l'expiration du permis français, si elle est plus proche, et il ne vaut rien en France : il s'ajoute au permis français, qu'on garde sur soi. Il reprend les catégories du permis national, donc pour un scooter vérifiez que la catégorie moto y figure, car certaines catégories obtenues par équivalence ne peuvent pas y apparaître.
+
+**En Israël.** Selon Israel Hayom, il est délivré dans les bureaux des permis et les agences agréées en quelques minutes, pour des frais symboliques, avec le permis israélien au format carte plastique. Il ne peut pas être délivré en ligne, à l'aéroport ni par courrier, il faut donc s'en occuper avant le vol. Il est valable jusqu'à 3 ans ou jusqu'à l'expiration du permis israélien, selon la première échéance.
+
+**Le scooter, c'est différent.** Le permis national doit comporter la catégorie moto, et elle doit aussi figurer sur le permis international. Selon le Thaiger (mars 2026), celui qui roule en scooter avec un permis voiture seul est considéré comme roulant sans permis : l'amende va de 500 à 2 000 bahts, et l'assurance peut refuser de payer blessures ou dommages. Sans catégorie moto, choisissez une voiture, des taxis ou Grab.
 
 **Combien de temps peut-on conduire ?** Pour un court séjour, le permis international suffit en général. Certains assureurs et loueurs demandent une limite de 60 ou 90 jours, donc pour un long voyage vérifiez les conditions auprès de la société.
 
@@ -63,7 +67,7 @@ Les fourchettes viennent de sites de comparaison de prix et du marché de la loc
 | | Scooter | Voiture |
 |---|---|---|
 | Coût par jour | Plus bas | Plus élevé |
-| Conditions | Catégorie moto sur le permis | Permis israélien et international |
+| Conditions | Catégorie moto sur le permis | Permis national et international |
 | Convient pour | Petites îles, journées courtes | Familles, routes de montagne, distances |
 | Risque | Blessures et accidents fréquents, pas de protection d'assurance sans permis | Relativement faible |
 | Pluie et chaleur | Exposé | Climatisé |
@@ -123,7 +127,7 @@ La célèbre boucle du nord : départ de Chiang Mai, passage par Pai, Soppong, M
 
 La route de Pai est la partie la plus connue de la boucle, avec environ 762 virages entre Pai et Soppong. Si vous êtes sensible aux routes sinueuses, prenez un comprimé contre le mal des transports. Beaucoup de voyageurs passent le Shabbat à Pai : [Beth Habad de Pai](/fr/chabad/pai/) et [maisons Habad en Thaïlande](/fr/blog/chabad-houses-thailand/).
 
-## Conduire en tant qu'Israélien et Shabbat : conseils pour les pratiquants
+## Shabbat et voyage casher : conseils pour les pratiquants
 
 - **Planifiez les trajets autour du Shabbat.** Achetez la nourriture le vendredi et rendez le véhicule avant l'entrée du Shabbat. On ne conduit pas et on ne roule pas le Shabbat.
 - **Une glacière et de la nourriture pour la route.** Les maisons Habad peuvent préparer de quoi manger pour une excursion, et le J Cafe de Bangkok et les magasins casher proposent des produits pour la route. Voir [produits casher en Thaïlande](/fr/blog/kosher-products-thailand/).
@@ -142,11 +146,11 @@ La route de Pai est la partie la plus connue de la boucle, avec environ 762 vira
 
 ## Questions fréquentes
 
-### Les Israéliens peuvent-ils louer une voiture en Thaïlande ?
-Oui, avec un permis israélien valide et un permis de conduire international. Le permis international s'obtient en Israël avant le voyage.
+### Les Français et les Israéliens peuvent-ils louer une voiture en Thaïlande ?
+Oui, avec un permis national valide (français ou israélien) et un permis de conduire international. En France il se demande en ligne sur l'ANTS, en Israël dans les bureaux des permis, avant le voyage.
 
 ### Faut-il un permis international pour louer un scooter ?
-Oui, ainsi que la catégorie moto sur le permis israélien. Un permis voiture seul ne couvre pas un scooter, et l'assurance peut refuser de payer.
+Oui, ainsi que la catégorie moto sur votre permis national. Un permis voiture seul ne couvre pas un scooter, et l'assurance peut refuser de payer.
 
 ### Combien coûte la location de voiture en Thaïlande ?
 En moyenne environ 32 dollars par jour pour une petite voiture, entre 20 et environ 36 dollars selon la saison. Les prix de décembre sont bien plus élevés qu'en septembre.
@@ -165,7 +169,8 @@ En général non. Il y a des embouteillages et le stationnement est difficile. P
 
 ## Sources
 
-- [Obtenir un permis de conduire international - gov.il](https://www.gov.il/he/service/license-international)
+- [Permis international pour conduire à l'étranger - Service-Public (France)](https://www.service-public.gouv.fr/particuliers/vosdroits/R33870)
+- [Obtenir un permis de conduire international - gov.il (Israël)](https://www.gov.il/he/service/license-international)
 - [Israel Hayom - permis international pour conduire à l'étranger](https://www.israelhayom.co.il/travel/article/18165358)
 - [The Thaiger - permis international en Thaïlande (mars 2026)](https://thethaiger.com/guides/automotive/international-driving-permit-in-thailand)
 - [Lonely Planet - boucle de Mae Hong Son](https://www.lonelyplanet.com/articles/mae-hong-son-loop-thailand-road-trip)
