@@ -39,7 +39,7 @@ The first target was the first quarter of 2027. Since collection begins only 180
 
 > **Tip:** if your flight is in early 2027, keep a copy of your booking confirmation and ask the airline whether the fee is included in the price.
 
-## FAQ
+## Frequently asked questions
 
 ### Is there an entry fee for Thailand?
 Not at the moment. A 450 baht fee is going through approval and is not charged to any tourist as of December 2026.

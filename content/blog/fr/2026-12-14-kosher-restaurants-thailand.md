@@ -33,7 +33,7 @@ Presque tous les lieux casher sont dans une seule rue, Rat-U-Thit 200 Pee, à Pa
 
 ## Bangkok : peu de lieux, bien ciblés
 
-Dans la capitale, il y a deux pôles : le Beth Habad dans le quartier de Khao San (un restaurant de viande et un café laitier, avec livraison) et le complexe Mille Malle à Sukhumvit Soi 20, où J Cafe tient une boutique casher et J Deli est le lieu de viande. Qui passe quelques jours à Bangkok peut organiser ses repas autour de ces deux pôles.
+Dans la capitale, il y a deux pôles : le Beth Habad dans le quartier de Khao San (un restaurant de viande et un café laitier, avec livraison) et le complexe Mille Malle à Sukhumvit Soi 20, où J Cafe tient une boutique casher et J Deli est le lieu de viande. Qui passe quelques jours à Bangkok peut organiser ses repas autour de ces deux pôles. Détails complets dans [restaurants casher à Bangkok](/fr/blog/kosher-restaurants-bangkok/).
 
 ## Nord et petites îles
 

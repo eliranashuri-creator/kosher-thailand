@@ -33,7 +33,7 @@ Almost all the kosher places are on one street, Rat-U-Thit 200 Pee, in Patong. H
 
 ## Bangkok: few places, focused
 
-In the capital there are two spots: the Chabad House in the Khao San area (a meat restaurant and a dairy cafe, including delivery) and the Mille Malle compound on Sukhumvit Soi 20, where J Cafe has a kosher shop and J Deli is the meat place. Anyone spending a few days in Bangkok can arrange their food around these two spots.
+In the capital there are two spots: the Chabad House in the Khao San area (a meat restaurant and a dairy cafe, including delivery) and the Mille Malle compound on Sukhumvit Soi 20, where J Cafe has a kosher shop and J Deli is the meat place. Anyone spending a few days in Bangkok can arrange their food around these two spots. Full details in [kosher restaurants in Bangkok](/en/blog/kosher-restaurants-bangkok/).
 
 ## North and small islands
 
