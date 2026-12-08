@@ -2008,8 +2008,8 @@ def chabad_page(c):
     hotels_html = ('<div class="rail">' + "".join(hotel_card(h, d) for h in hs[:8]) + "</div>") if hs else ""
     others = [x for x in P["chabad"] if x["dest"] == d["slug"] and x is not c]
     oth = ("<h2>" + L3("עוד בתי כנסת ב%s" % X, "More synagogues in %s" % XE, "Autres synagogues à %s" % XE) + "</h2><ul>" + "".join('<li><a href="%s/chabad/%s/">%s</a></li>' % (BASE, x["slug"], e(x["name"])) for x in others) + "</ul>") if others else ""
-    nf = len(by_dest("food", d["slug"]))
-    food_line = L3("ב%s יש %d מקומות אוכל בתעודה, עם רמת הכשרות של כל אחד." % (X, nf), "%s has %d certified kosher places to eat, each with its kashrut level." % (XE, nf), "%s compte %d adresses certifiées casher, chacune avec son niveau de cacherout." % (XE, nf)) if nf else L3("האוכל הכשר ב%s עובר דרך %s." % (X, JWh), "Kosher food in %s goes through %s." % (XE, JWe[0]), "À %s, la nourriture casher passe par %s." % (XE, JWe[1]))
+    nf = sum(1 for x in by_dest("food", d["slug"]) if x.get("level") != "verify")
+    food_line = L3(("ב%s יש מקום אוכל אחד בתעודה, עם רמת הכשרות שלו." % X if nf == 1 else "ב%s יש %d מקומות אוכל בתעודה, עם רמת הכשרות של כל אחד." % (X, nf)), "%s has %d certified kosher places to eat, each with its kashrut level." % (XE, nf), "%s compte %d adresses certifiées casher, chacune avec son niveau de cacherout." % (XE, nf)) if nf else L3("האוכל הכשר ב%s עובר דרך %s." % (X, JWh), "Kosher food in %s goes through %s." % (XE, JWe[0]), "À %s, la nourriture casher passe par %s." % (XE, JWe[1]))
     bbox = "%f,%f,%f,%f" % (c["lon"] - .006, c["lat"] - .004, c["lon"] + .006, c["lat"] + .004)
     osm = poi_map(d, [c], by_dest("food", d["slug"]), by_dest("shops", d["slug"]), hs, (c["lat"], c["lon"]))
     body = f"""<div class="wrap">
