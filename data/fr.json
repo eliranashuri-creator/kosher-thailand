@@ -1684,5 +1684,18 @@
  "<0>{n0}</0><2>מלונות ליד חב״ד</2><4>במרחק הליכה</4>": "<0>{n0}</0><2>Hôtels près de Habad</2><4>à distance de marche</4>",
  "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Restaurants casher</2><4>avec niveau de cacheroute</4>",
  "איך מסתדרים עם אוכל כשר בטיסה פנימית מבנגקוק?": "Comment gérer la nourriture casher sur un vol intérieur depuis Bangkok ?",
- "בטיסות פנים אין ארוחה כשרה מלאה: בבנגקוק איירווייז מנת KSML בקווים הפנימיים היא פרי שלם, ובלואו-קוסט אין כלום. מצטיידים בבית חב״ד אור מנחם לפני הטיסה. הפירוט המלא בבלוג: ארוחה כשרה בטיסה לתאילנד.": "Les vols intérieurs n'ont pas de vrai repas casher : chez Bangkok Airways, le KSML sur les lignes intérieures est un fruit entier, et les low-cost n'ont rien. Faites vos provisions au Beth Habad Or Menahem avant le vol. Tous les détails sur le blog : repas casher en vol vers la Thaïlande."
+ "בטיסות פנים אין ארוחה כשרה מלאה: בבנגקוק איירווייז מנת KSML בקווים הפנימיים היא פרי שלם, ובלואו-קוסט אין כלום. מצטיידים בבית חב״ד אור מנחם לפני הטיסה. הפירוט המלא בבלוג: ארוחה כשרה בטיסה לתאילנד.": "Les vols intérieurs n'ont pas de vrai repas casher : chez Bangkok Airways, le KSML sur les lignes intérieures est un fruit entier, et les low-cost n'ont rien. Faites vos provisions au Beth Habad Or Menahem avant le vol. Tous les détails sur le blog : repas casher en vol vers la Thaïlande.",
+ "<0>ל-<1>Localrent</1> ←</0>": "<0>Vers <1>Localrent</1> →</0>",
+ "<0>רכב שכור</0>": "<0>Voiture de location</0>",
+ "השכרת רכב": "Location de voiture",
+ "השכרת רכב בצ'יאנג מאי": "Location de voiture à Chiang Mai",
+ "לדרך ההררית לפאי, נוח יותר ברכב מאשר במיניוואן. משווים חברות מקומיות מדורגות עם ביטוח מלא. צריך רישיון נהיגה בינלאומי, ונוהגים בצד שמאל.": "Pour la route de montagne vers Pai, la voiture est plus confortable que le minibus. Comparez des loueurs locaux bien notés avec assurance complète. Permis international obligatoire, conduite à gauche.",
+ "משווים חברות מקומיות מדורגות עם ביטוח מלא. צריך רישיון נהיגה בינלאומי, ונוהגים בצד שמאל.": "Comparez des loueurs locaux bien notés avec assurance complète. Permis international obligatoire, conduite à gauche.",
+ ", בכתובת <0>contact@kohsher.com</0>, ופרטו את העמוד, את הבעיה ואת הדפדפן או הטכנולוגיה המסייעת שבה השתמשתם. נחזור אליכם בהקדם.": ", à <0>contact@kohsher.com</0>, en précisant la page, le problème et le navigateur ou la technologie d'assistance utilisés. Nous vous répondrons rapidement.",
+ ". בכל שאלה על פרטיות אפשר לפנות אלינו בכתובת <0>contact@kohsher.com</0>.": ". Pour toute question de confidentialité, écrivez-nous à <0>contact@kohsher.com</0>.",
+ "KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד, שמופעל על ידי": "KohSher (kohsher.com) est un guide indépendant pour les voyageurs cachères en Thaïlande, géré par",
+ "אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. כתבו לרכז הנגישות,": "Si quelque chose sur le site ne vous est pas accessible, dites-le-nous et nous corrigerons. Écrivez au référent accessibilité,",
+ "לכל פנייה: <0>contact@kohsher.com</0> · טלפון: <2><3>{n0}-{n1}</3></2>": "Pour toute demande : <0>contact@kohsher.com</0> · Téléphone : <2><3>{n0}-{n1}</3></2>",
+ "פרטי מפעיל האתר KohSher.": "Coordonnées de l'exploitant du site KohSher.",
+ "פרטי מפעיל האתר | KohSher": "Exploitant du site | KohSher"
 }

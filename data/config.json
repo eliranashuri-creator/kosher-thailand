@@ -54,6 +54,10 @@
       "campaign_id": 57,
       "p": 1767
     },
+    "localrent": {
+      "campaign_id": 87,
+      "p": 2043
+    },
     "_twelvego_note": "When 12Go is approved in Travelpayouts, add 'twelvego': {campaign_id, p} here and every 12Go link switches automatically."
   }
 }

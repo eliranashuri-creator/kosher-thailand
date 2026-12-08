@@ -1684,5 +1684,18 @@
  "<0>{n0}</0><2>מלונות ליד חב״ד</2><4>במרחק הליכה</4>": "<0>{n0}</0><2>Hotels near Chabad</2><4>within walking distance</4>",
  "<0>{n0}</0><2>מסעדות כשרות</2><4>עם רמת הכשרות</4>": "<0>{n0}</0><2>Kosher restaurants</2><4>with kashrut level</4>",
  "איך מסתדרים עם אוכל כשר בטיסה פנימית מבנגקוק?": "How do I manage kosher food on a domestic flight from Bangkok?",
- "בטיסות פנים אין ארוחה כשרה מלאה: בבנגקוק איירווייז מנת KSML בקווים הפנימיים היא פרי שלם, ובלואו-קוסט אין כלום. מצטיידים בבית חב״ד אור מנחם לפני הטיסה. הפירוט המלא בבלוג: ארוחה כשרה בטיסה לתאילנד.": "Domestic flights have no full kosher meal: on Bangkok Airways the KSML on domestic routes is whole fruit, and low-cost airlines have nothing. Stock up at Chabad Or Menachem before the flight. Full details on the blog: kosher meal on a flight to Thailand."
+ "בטיסות פנים אין ארוחה כשרה מלאה: בבנגקוק איירווייז מנת KSML בקווים הפנימיים היא פרי שלם, ובלואו-קוסט אין כלום. מצטיידים בבית חב״ד אור מנחם לפני הטיסה. הפירוט המלא בבלוג: ארוחה כשרה בטיסה לתאילנד.": "Domestic flights have no full kosher meal: on Bangkok Airways the KSML on domestic routes is whole fruit, and low-cost airlines have nothing. Stock up at Chabad Or Menachem before the flight. Full details on the blog: kosher meal on a flight to Thailand.",
+ "<0>ל-<1>Localrent</1> ←</0>": "<0>To <1>Localrent</1> →</0>",
+ "<0>רכב שכור</0>": "<0>Car hire</0>",
+ "השכרת רכב": "Car rental",
+ "השכרת רכב בצ'יאנג מאי": "Car rental in Chiang Mai",
+ "לדרך ההררית לפאי, נוח יותר ברכב מאשר במיניוואן. משווים חברות מקומיות מדורגות עם ביטוח מלא. צריך רישיון נהיגה בינלאומי, ונוהגים בצד שמאל.": "For the mountain road to Pai, a car is more comfortable than the minivan. Compare rated local companies with full insurance. You need an International Driving Permit, and traffic drives on the left.",
+ "משווים חברות מקומיות מדורגות עם ביטוח מלא. צריך רישיון נהיגה בינלאומי, ונוהגים בצד שמאל.": "Compare rated local companies with full insurance. You need an International Driving Permit, and traffic drives on the left.",
+ ", בכתובת <0>contact@kohsher.com</0>, ופרטו את העמוד, את הבעיה ואת הדפדפן או הטכנולוגיה המסייעת שבה השתמשתם. נחזור אליכם בהקדם.": ", at <0>contact@kohsher.com</0>, with the page, the problem and the browser or assistive technology you used. We will get back to you soon.",
+ ". בכל שאלה על פרטיות אפשר לפנות אלינו בכתובת <0>contact@kohsher.com</0>.": ". For any privacy question, contact us at <0>contact@kohsher.com</0>.",
+ "KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד, שמופעל על ידי": "KohSher (kohsher.com) is an independent guide for kosher travellers in Thailand, run by",
+ "אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. כתבו לרכז הנגישות,": "If anything on the site is not accessible to you, we would like to hear and fix it. Write to the accessibility coordinator,",
+ "לכל פנייה: <0>contact@kohsher.com</0> · טלפון: <2><3>{n0}-{n1}</3></2>": "For any enquiry: <0>contact@kohsher.com</0> · Phone: <2><3>{n0}-{n1}</3></2>",
+ "פרטי מפעיל האתר KohSher.": "KohSher site operator details.",
+ "פרטי מפעיל האתר | KohSher": "Site operator | KohSher"
 }

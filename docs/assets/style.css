@@ -463,7 +463,7 @@ html[lang=fr] .topnav a{padding:8px 10px;font-size:14px}
 .btn.block:has(>bdi){display:block}
 .skit{margin:8px 0 0;padding:0;list-style:none;font-size:14px}.skit li{padding:7px 0;border-bottom:1px solid var(--line)}.skit li:last-child{border-bottom:0}.skit a{font-weight:600}
 .ic::before{content:"";display:inline-block;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;vertical-align:-.22em;margin-inline-end:.35em}
-.ic-flight{--ic:url(ic-flight.svg)}.ic-transfer{--ic:url(ic-transfer.svg)}.ic-scooter{--ic:url(ic-scooter.svg)}.ic-esim{--ic:url(ic-esim.svg)}.ic-ticket{--ic:url(ic-ticket.svg)}.ic-tours{--ic:url(ic-tours.svg)}
+.ic-flight{--ic:url(ic-flight.svg)}.ic-transfer{--ic:url(ic-transfer.svg)}.ic-scooter{--ic:url(ic-scooter.svg)}.ic-car{--ic:url(ic-car.svg)}.ic-esim{--ic:url(ic-esim.svg)}.ic-ticket{--ic:url(ic-ticket.svg)}.ic-tours{--ic:url(ic-tours.svg)}
 .kit .eyebrow.ic::before{display:block;width:30px;height:30px;margin:0 0 10px;color:var(--pri)}
 .sec-ill{max-width:230px;margin:0 auto 6px}
 @media(min-width:860px){.sec-ill{float:inline-end;width:210px;margin:-6px 0 6px;margin-inline-start:22px}.sec .fgrid2,.sec .rail,.sec .kitgrid,.sec .areas,.sec .datebar,.sec .note,.sec h3,.sec .panel{clear:both}.sec::after{content:"";display:block;clear:both}}
