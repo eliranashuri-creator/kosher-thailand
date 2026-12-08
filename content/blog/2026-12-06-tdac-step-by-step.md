@@ -71,3 +71,5 @@ TDAC הוא כרטיס הנחיתה הדיגיטלי של תאילנד, והוא
 
 - [האתר הרשמי של TDAC](https://tdac.immigration.go.th)
 - [Visit-Thailand.org, מדריך TDAC (אתר עצמאי, מצטט את מדריך המשתמש והשאלות הנפוצות של רשות ההגירה)](https://www.visit-thailand.org/plan-your-trip/tdac-thailand-digital-arrival-card)
+
+מתכננים טיסה לאחר אמצע 2027? קראו על [אגרת התיירים של 450 באט](/blog/thailand-tourist-fee-450-baht/), שעדיין לא נגבית.
