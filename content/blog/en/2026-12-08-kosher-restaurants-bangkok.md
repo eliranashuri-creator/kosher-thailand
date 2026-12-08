@@ -31,17 +31,17 @@ Ohr Menachem Chabad House is on Phra Sumen Road, in the Khao San area. It has a 
 
 Good to know:
 
-- **Meat restaurant:** delivers, and is open on Saturday night. Some sources say it opens at noon and others in the morning, so confirm by phone.
+- **Meat restaurant:** delivers. Some sources say it opens at noon and others in the morning, so confirm by phone.
 - **Dairy cafe:** open from the morning, good for breakfast before a day out.
 - **On Friday:** everything closes around 15:00. Order Shabbat food ahead from the house, not on the way.
-- **Hotels:** Chillax Heritage Khaosan is next to the Chabad House, Riva Surya is opposite, and New Siam Riverside is about a minute's walk. According to Chabad Thailand, some staff at these hotels are familiar with Shabbat-observant guests. A list with booking links is in [hotels near Chabad houses in Thailand](/en/blog/chabad-houses-thailand/#hotels).
+- **Hotels:** Chillax Heritage Khaosan is next to the Chabad House, Riva Surya is opposite, and New Siam Riverside is about a minute's walk. A list with booking links is in [hotels near Chabad houses in Thailand](/en/blog/chabad-houses-thailand/#hotels).
 
 ## Sukhumvit Soi 20: Mille Malle
 
 On the 3rd floor of the Mille Malle mall, three kosher businesses sit side by side: J Cafe (dairy), J Deli (meat) and a kosher shop, **The Kosher Place**, with products from Israel and elsewhere. The mall sign is big and the J Cafe sign is small, so look for Wine Connection on the ground floor and go up from there.
 
-- **J Cafe:** breakfasts, pizza, toasts, pastries and sandwiches, with delivery and Shabbat takeaway.
-- **J Deli:** Middle Eastern style meat: shawarma, schnitzel, skewers and chips. Open from early afternoon to evening, with no Friday hours listed, so do not plan a Friday meal there.
+- **J Cafe:** a dairy place with an online kosher shop, self-pickup, delivery and Shabbat takeaway.
+- **J Deli:** the meat place of the complex. Open from early afternoon to evening, with no Friday hours listed, so do not plan a Friday meal there.
 - **The shop:** kosher products, including from Israel, that suit meals in your room.
 
 Sukhumvit also has a community synagogue (Beit Elisheva, Sukhumvit Soi 22), but it is a synagogue only, not a restaurant.
@@ -81,5 +81,5 @@ All four places are under the Chabad Thailand kashrut committee, at mehadrin lev
 
 - [Kosher Food in Bangkok - Chabad Thailand](https://jewishthailand.com/templates/articlecco_cdo/aid/5553108/jewish/Kosher-Food-in-Bangkok.htm)
 - [Chabad House Restaurants and Food Stores](https://www.jewishthailand.com/3202590)
-- [Kosher restaurants in Bangkok - Easy Kosher Travel](https://easykoshertravel.com/kosher-restaurants-in-bangkok/)
+- [J Cafe Kosher - official site](https://jcafekosher.com)
 - Restaurant data checked on December 8, 2026 from public sources.

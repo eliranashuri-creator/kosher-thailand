@@ -31,17 +31,17 @@ Le Beth Habad Ohr Menachem est sur Phra Sumen Road, dans le quartier de Khao San
 
 Bon à savoir :
 
-- **Restaurant de viande :** livre, et ouvert le samedi soir. Certaines sources indiquent une ouverture à midi, d'autres le matin : confirmez par téléphone.
+- **Restaurant de viande :** livre. Certaines sources indiquent une ouverture à midi, d'autres le matin : confirmez par téléphone.
 - **Café laitier :** ouvert dès le matin, pratique pour le petit-déjeuner avant une journée de visites.
 - **Le vendredi :** tout ferme vers 15 h. Commandez la nourriture de Shabbat à l'avance auprès de la maison.
-- **Hôtels :** Chillax Heritage Khaosan est à côté du Beth Habad, Riva Surya en face et New Siam Riverside à environ une minute à pied. Selon Chabad Thaïlande, une partie du personnel de ces hôtels connaît les besoins des clients qui observent Shabbat. Liste avec liens de réservation : [hôtels près des Beth Habad en Thaïlande](/fr/blog/chabad-houses-thailand/#hotels).
+- **Hôtels :** Chillax Heritage Khaosan est à côté du Beth Habad, Riva Surya en face et New Siam Riverside à environ une minute à pied. Liste avec liens de réservation : [hôtels près des Beth Habad en Thaïlande](/fr/blog/chabad-houses-thailand/#hotels).
 
 ## Sukhumvit Soi 20 : Mille Malle
 
 Au 3e étage du centre Mille Malle, trois commerces casher sont côte à côte : J Cafe (laitier), J Deli (viande) et une épicerie casher, **The Kosher Place**, avec des produits d'Israël et d'ailleurs. L'enseigne du centre est grande et celle de J Cafe petite : repérez Wine Connection au rez-de-chaussée et montez de là.
 
-- **J Cafe :** petits-déjeuners, pizza, toasts, viennoiseries et sandwichs, avec livraison et plats à emporter pour Shabbat.
-- **J Deli :** viande de style moyen-oriental : chawarma, schnitzel, brochettes et frites. Ouvert de début d'après-midi au soir, sans horaire le vendredi : n'y prévoyez pas un repas du vendredi.
+- **J Cafe :** un lieu laitier avec boutique casher en ligne, retrait sur place, livraison et plats à emporter pour Shabbat.
+- **J Deli :** le lieu de viande du complexe. Ouvert de début d'après-midi au soir, sans horaire le vendredi : n'y prévoyez pas un repas du vendredi.
 - **L'épicerie :** produits casher, dont des produits d'Israël, adaptés aux repas dans la chambre.
 
 Sukhumvit a aussi une synagogue communautaire (Beit Elisheva, Sukhumvit Soi 22), mais c'est une synagogue seulement, pas un restaurant.
@@ -81,5 +81,5 @@ Les quatre adresses sont sous le comité de cacherout de Chabad Thaïlande, au n
 
 - [Kosher Food in Bangkok - Chabad Thailand](https://jewishthailand.com/templates/articlecco_cdo/aid/5553108/jewish/Kosher-Food-in-Bangkok.htm)
 - [Chabad House Restaurants and Food Stores](https://www.jewishthailand.com/3202590)
-- [Kosher restaurants in Bangkok - Easy Kosher Travel](https://easykoshertravel.com/kosher-restaurants-in-bangkok/)
+- [J Cafe Kosher - site officiel](https://jcafekosher.com)
 - Données vérifiées le 8 décembre 2026 à partir de sources publiques.
