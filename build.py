@@ -1289,6 +1289,8 @@ def _parse_post(path):
     html_body = html_body.replace('href="/', 'href="%s/' % BASE)  # קישורים פנימיים יחסיים לשורש האתר
     html_body = re.sub(r'<a href="(https?://(?!%s)[^"]+)"' % re.escape(URL.split("://")[1]), r'<a href="\1" target="_blank" rel="noopener"', html_body)
     html_body = html_body.replace("{YESIM}", e(YESIM))  # קישור שותפים (eSIM), נרשם אחרי סימון הקישורים החיצוניים
+    html_body = re.sub(r"\{CARS:([a-z-]+)\}", lambda m_: e(cars(m_.group(1))), html_body)
+    html_body = re.sub(r"\{BIKES:([a-z-]+)\}", lambda m_: e(bikes(m_.group(1))), html_body)
     words = len(re.sub(r"<[^>]+>", " ", html_body).split())
     meta.update(body=html_body, minutes=max(2, round(words / 180)))
     return meta

@@ -671,3 +671,15 @@ html[lang=he] .xl-only{display:none}
 .entries span{font-weight:700;font-size:15px}
 .entries small{font-size:12.5px;color:var(--muted)}
 @media(max-width:700px){.entries{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+/* rental article */
+.pbody .pfig{margin:22px 0}.pbody .pfig img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:var(--sh)}
+.pbody .pfig figcaption{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.5}
+.rentgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:18px 0}
+.rentcard{background:var(--card);border-radius:var(--r2);box-shadow:var(--sh);padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--pri)}
+.rentcard b{font-size:17px}.rentcard span{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.rentcard .rb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rentcard .rb a{flex:1 1 auto;text-align:center;font-size:14px;padding:9px 10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--pril);border-radius:var(--r2);padding:12px 14px}.facts b{display:block;font-size:22px;color:var(--pri);line-height:1.2}.facts span{font-size:13px;color:var(--ink2)}
+.routecard{background:var(--card);border-radius:var(--r2);box-shadow:var(--sh);padding:14px 16px;margin:16px 0}
+.routecard h3{margin-top:0}.routecard .rmeta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.routecard .rmeta span{background:var(--pril);color:var(--pri);border-radius:999px;font-size:12.5px;padding:3px 10px;font-weight:600}
