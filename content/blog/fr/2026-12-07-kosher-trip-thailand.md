@@ -52,6 +52,7 @@ Les repas de Chabbat dans les maisons Habad de Thaïlande se font sur inscriptio
 3. **Internet à l'atterrissage :** une [eSIM Thaïlande](/blog/esim-thailand-israelis/), installée à la maison.
 4. **Produits d'Israël :** pour les jours de route et les destinations sans restaurant. Voir la [liste d'équipement](/packing-list/).
 5. **Savoir-vivre :** [règles de conduite en Thaïlande](/blog/thailand-etiquette-dos-and-donts/) pour être à l'aise dans les temples et sur la plage.
+6. **Voiture ou scooter :** si vous comptez louer, réglez à l'avance le permis international et l'assurance. Voir le [guide de location de voiture et de scooter](/fr/blog/car-scooter-rental-thailand/).
 
 ## Itinéraires types
 

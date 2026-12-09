@@ -62,6 +62,7 @@ image_src: https://commons.wikimedia.org/wiki/File:Chaweng_Noi_Beach,_Koh_Samui_
 3. **אינטרנט בנחיתה:** [eSIM לתאילנד](/blog/esim-thailand-israelis/), מותקן מהבית.
 4. **מוצרים מהארץ:** לימי הדרך וליעדים בלי מסעדה. הרשימה ב[רשימת הציוד](/packing-list/).
 5. **כללי התנהגות:** [כללי התנהגות בתאילנד](/blog/thailand-etiquette-dos-and-donts/) כדי לא להתבלבל במקדשים ובחוף.
+6. **רכב או קטנוע:** מי שמתכנן לשכור, מסדר מראש רישיון בינלאומי וביטוח. ראו [מדריך השכרת רכב וקטנוע](/blog/car-scooter-rental-thailand/).
 
 ## מסלולים לדוגמה
 

@@ -724,6 +724,8 @@ def dest_page(d):
     if YESIM:
         K.append(kit("אינטרנט", "eSIM לתאילנד", "מפעילים עוד בארץ ונוחתים עם אינטרנט, בלי לחפש כרטיס SIM בשדה.", YESIM, "Yesim"))
     getting += '<h3 style="margin-top:18px">להזמין את הדרך</h3><div class="kitgrid">' + "".join(K) + "</div>"
+    if slug in CARS or slug in BIKES:
+        getting += '<p class="small" style="margin-top:10px"><a class="ic ic-car" href="%s/blog/car-scooter-rental-thailand/">%s</a></p>' % (BASE, e(L3("לפני ששוכרים: רישיון, מחירים ונהיגה בצד שמאל", "Before you rent: licence, prices and driving on the left", "Avant de louer : permis, prix et conduite à gauche")))
     getting += fly_search("BKK", APT.get(slug, "HKT") if slug != "bangkok" else "HKT")
 
     mik = f'<p class="note" style="margin-top:12px"><b>מקווה:</b> {ltr(e(d["mikveh"]))}</p>' if d.get("mikveh") else ""

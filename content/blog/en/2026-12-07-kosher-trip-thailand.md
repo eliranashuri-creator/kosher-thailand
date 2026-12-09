@@ -52,6 +52,7 @@ Shabbat meals at Chabad houses in Thailand are by advance registration, and some
 3. **Internet on landing:** a [Thailand eSIM](/blog/esim-thailand-israelis/), installed at home.
 4. **Products from home:** for travel days and destinations without a restaurant. See the [packing list](/packing-list/).
 5. **Etiquette:** [Thailand etiquette](/blog/thailand-etiquette-dos-and-donts/) so you are comfortable in temples and on the beach.
+6. **Car or scooter:** if you plan to rent, arrange an international permit and insurance in advance. See the [car and scooter rental guide](/en/blog/car-scooter-rental-thailand/).
 
 ## Sample routes
 
