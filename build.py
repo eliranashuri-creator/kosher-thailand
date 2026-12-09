@@ -1085,27 +1085,6 @@ def nocert():
 <p>הרשימה בבנייה. אנחנו מוסיפים אליה רק מקומות שבדקנו שאין להם תעודה, ומעדכנים כשמקום מקבל השגחה.</p>
 <p><a href="{BASE}/join/#report">מכירים מקום כזה? ספרו לנו</a> · <a href="{BASE}/kashrut/">איך לבדוק תעודה</a></p>
 </div>"""
-    # דף הדגמה: כרטיס מלון משופר (לא באינדקס)
-    def demo_card(h):
-        ar = AREAS.get(h.get("area") or "")
-        img = ('<img src="%s" alt="" loading="eager">' % e(thumb(ar["u"], 960))) if ar else '<span style="position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);font-size:13px">כאן תבוא תמונת המלון</span>'
-        return ('<article class="hc2"><div class="hc2-ph">%s<span class="hc2-badge">%s</span></div>'
-                '<div class="hc2-b"><div class="hc2-top"><span class="tier"><img src="%s/assets/tier-%s.svg" alt="" width="16" height="16"><span>%s</span></span>'
-                '<span class="walk">%s</span></div><h3>%s</h3><div class="meta muted">%s</div>'
-                '<ul class="hc2-f"><li>%s</li><li>%s</li></ul>'
-                '<a class="btn pri block" href="%s" %s>מחירים וזמינות ב-<bdi>Booking</bdi></a></div></article>') % (
-            img, e(h.get("fit") or "מלון"), BASE, TIER_IC.get(h["tier"], "mid"), e(h["tier"]), e(walk_label(h)),
-            e(h["name"]), e(walk_from(h)), e(h.get("fit") or "בדיקת כשרות מול החב״ד"), e(h["info"][:90] + "..."), booking_hotel(h["booking_slug"]), SP)
-    demo = [h for h in P["hotels"] if h["name"] in ("Kimpton Kitalay Samui", "Sheraton Grande Sukhumvit", "Shangri-La Chiang Mai")]
-    dbody = ('<style>.hc2-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:20px 0}'
-             '.hc2{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}'
-             '.hc2-ph{position:relative;aspect-ratio:16/10;background:var(--soft)}.hc2-ph img{width:100%;height:100%;object-fit:cover}'
-             '.hc2-badge{position:absolute;bottom:10px;right:10px;background:var(--mehadrin,#1b7f4b);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:10px}'
-             '.hc2-b{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}.hc2-top{display:flex;justify-content:space-between;align-items:center}'
-             '.hc2-f{list-style:none;padding:0;margin:6px 0 10px;font-size:14px;color:var(--ink2);flex:1}.hc2-f li{padding:3px 0}</style>'
-             '<div class="wrap"><section class="sec"><h1>הדגמה: כרטיס מלון משופר</h1><p>במקום שם בלבד: תמונה, דרגה, כשרות, מרחק וכפתור. התמונות כאן הן תמונות הסביבה הקיימות, ואת תמונות המלון עצמן נחבר אחרי שנבחר מקור חוקי.</p>'
-             '<div class="hc2-grid">' + "".join(demo_card(h) for h in demo) + '</div></section></div>')
-    write("demo-hotels", page("demo-hotels/", "הדגמה: כרטיס מלון", "הדגמה פנימית.", dbody, active="", extra_head='<meta name="robots" content="noindex,nofollow">\n'))
     write("no-cert", page("no-cert/", "מסעדות ישראליות בתאילנד ללא תעודת כשרות", "רשימת מסעדות ישראליות בתאילנד שאין להן תעודת כשרות, כדי לדעת בבירור מה כשר ומה לא.", body, active="", extra_head='<meta name="robots" content="noindex,follow">\n'))
 
 def guide():
