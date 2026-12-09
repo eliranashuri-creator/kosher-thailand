@@ -1088,7 +1088,7 @@ def nocert():
     # דף הדגמה: כרטיס מלון משופר (לא באינדקס)
     def demo_card(h):
         ar = AREAS.get(h.get("area") or "")
-        img = ('<img src="%s" alt="" loading="eager">' % e(thumb(ar["u"], 600))) if ar else '<span style="position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);font-size:13px">כאן תבוא תמונת המלון</span>'
+        img = ('<img src="%s" alt="" loading="eager">' % e(thumb(ar["u"], 960))) if ar else '<span style="position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);font-size:13px">כאן תבוא תמונת המלון</span>'
         return ('<article class="hc2"><div class="hc2-ph">%s<span class="hc2-badge">%s</span></div>'
                 '<div class="hc2-b"><div class="hc2-top"><span class="tier"><img src="%s/assets/tier-%s.svg" alt="" width="16" height="16"><span>%s</span></span>'
                 '<span class="walk">%s</span></div><h3>%s</h3><div class="meta muted">%s</div>'
