@@ -1,13 +1,13 @@
 ---
 title: Restaurants casher en Thaïlande : où manger dans chaque destination
-description: 37 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 3 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
+description: 36 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 4 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
-summary: Le site recense 37 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 3 à vérifier (40 dans la base), dans 8 destinations. Koh Samui compte 22 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
+summary: Le site recense 36 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 4 à vérifier (40 dans la base), dans 8 destinations. Koh Samui compte 22 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
 ---
 
 La Thaïlande n'est ni Chypre, ni Israël. Voici le tableau : il y a des destinations où l'on peut manger chaque soir dans un lieu casher différent, et des destinations où le seul lieu casher est le Beth Habad. Qui planifie son itinéraire en fonction de la nourriture s'évite beaucoup de frustration.
 
-Le site recense actuellement **40 lieux de restauration dans 8 destinations** : 37 sous surveillance vérifiée et 3 autres marqués « à vérifier », c'est-à-dire dont la surveillance n'a pas été vérifiée récemment. Voici l'aperçu, par destination.
+Le site recense actuellement **40 lieux de restauration dans 8 destinations** : 36 sous surveillance vérifiée et 4 autres marqués « à vérifier », c'est-à-dire dont la surveillance n'a pas été vérifiée récemment. Voici l'aperçu, par destination.
 
 ## En un coup d'œil
 
@@ -29,7 +29,7 @@ Le plus simple pour s'orienter est de choisir d'abord où l'on dort, car tout es
 
 ## Phuket : Patong
 
-Presque tous les lieux casher sont dans une seule rue, Rat-U-Thit 200 Pee, à Patong. On y trouve The Kosher Place (viande, avec livraison et repas de Chabbat), J Cafe, Setai Grill Bar, Za'atar et d'autres. Un seul lieu, Babi Skewers Phuket, est marqué « à vérifier », c'est-à-dire que nous n'avons pas pu confirmer une surveillance actuelle ; demandez donc avant de commander. Plus de détails dans le [guide de Phuket](/d/phuket/) et dans [Chabbat à Patong](/blog/shabbat-phuket-patong/).
+Presque tous les lieux casher sont dans une seule rue, Rat-U-Thit 200 Pee, à Patong. On y trouve The Kosher Place (viande, avec livraison et repas de Chabbat), J Cafe, Za'atar et d'autres. Deux lieux, Babi Skewers Phuket et Setai Grill Bar, sont marqués « à vérifier » : nous n'avons pas pu confirmer une surveillance actuelle et les sources se contredisent, renseignez-vous donc auprès de la Beth Habad de Phuket avant d'y aller. Plus de détails dans le [guide de Phuket](/d/phuket/) et dans [Chabbat à Patong](/blog/shabbat-phuket-patong/).
 
 ## Bangkok : peu de lieux, bien ciblés
 
@@ -89,7 +89,7 @@ Plus sur la destination : [guide Koh Samui](/d/koh-samui/)
 |---|---|---|---|
 | [The Kosher Place](https://www.google.com/maps/search/?api=1&query=7.90441,98.30128) | Viande | Mehadrin - Habad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Dim-jeu 12:00-21:30 · Ven 10:30-14:30 · livraison et repas de Chabbat · Itinéraire : [Waze](https://waze.com/ul?ll=7.90441,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90441,98.30128) |
 | [J Cafe Phuket](https://www.google.com/maps/search/?api=1&query=7.90446,98.30128) | Lacté | Mehadrin - Habad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Dim-jeu 9:00-22:30 · Ven 10:00-14:30 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90446,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90446,98.30128) |
-| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | Viande - grill | Mehadrin - Habad | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · Dim-jeu 12:00-24:00 · Ven 11:00-17:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
+| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | Viande - grill | À vérifier | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · Dim-jeu 12:00-24:00 · Ven 11:00-17:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
 | [Japanico Phuket](https://www.google.com/maps/search/?api=1&query=7.89574,98.29648) | Asiatique et sushis | Mehadrin - Habad | 162/7 Thaweewong Rd · [+66 62 973 0267](tel:+66629730267) · Dim-jeu 12:00-24:00 · Ven 12:00-15:30 · Itinéraire : [Waze](https://waze.com/ul?ll=7.89574,98.29648&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.89574,98.29648) |
 | [La maison de Pistouk](https://www.google.com/maps/search/?api=1&query=7.9048,98.30104) | Méditerranéen viande | Mehadrin - Habad | 9 Rat Uthit 200 Pee Rd · [+66 98 247 8555](tel:+66982478555) · Dim-jeu 11:00-23:45 · Ven 10:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.9048,98.30104&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.9048,98.30104) |
 | [Zaatar](https://www.google.com/maps/search/?api=1&query=7.90478,98.30086) | Lacté | Mehadrin - Habad | 18/3 Rat Uthit 200 Pee Rd · [+66 93 278 2378](tel:+66932782378) · Dim-jeu 12:00-24:00 · Ven 9:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90478,98.30086&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90478,98.30086) |

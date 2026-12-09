@@ -1,13 +1,13 @@
 ---
 title: Kosher restaurants in Thailand: where to eat in each destination
-description: 37 restaurants and eateries with verified supervision in 8 destinations in Thailand, plus 3 to verify, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
+description: 36 restaurants and eateries with verified supervision in 8 destinations in Thailand, plus 4 to verify, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
 image_alt: Khao San Road in Bangkok at night, with stalls and lights
-summary: The site lists 37 eateries with verified supervision in Thailand, plus 3 to verify (40 in the database), in 8 destinations. Koh Samui has 22 places, Phuket 8, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
+summary: The site lists 36 eateries with verified supervision in Thailand, plus 4 to verify (40 in the database), in 8 destinations. Koh Samui has 22 places, Phuket 8, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
 ---
 
 Thailand is not Cyprus, and it is not Israel either. Here is the picture: there are destinations where you can eat at a different kosher place every evening, and destinations where the only kosher place is the Chabad House. Anyone planning a route around food saves a lot of frustration.
 
-The site currently lists **40 eateries in 8 destinations**: 37 with verified supervision and 3 more marked "to verify", meaning their supervision has not been verified recently. Here is the overview, by destination.
+The site currently lists **40 eateries in 8 destinations**: 36 with verified supervision and 4 more marked "to verify", meaning their supervision has not been verified recently. Here is the overview, by destination.
 
 ## At a glance
 
@@ -29,7 +29,7 @@ The simplest way to get oriented is to choose first where you sleep, because eve
 
 ## Phuket: Patong
 
-Almost all the kosher places are on one street, Rat-U-Thit 200 Pee, in Patong. Here you will find The Kosher Place (meat, including delivery and Shabbat food), J Cafe, Setai Grill Bar, Za'atar and more. Only one place, Babi Skewers Phuket, is marked "to verify", meaning we could not confirm current supervision, so ask before you order. Read more in the [Phuket guide](/d/phuket/) and in [Shabbat in Patong](/blog/shabbat-phuket-patong/).
+Almost all the kosher places are on one street, Rat-U-Thit 200 Pee, in Patong. Here you will find The Kosher Place (meat, including delivery and Shabbat food), J Cafe, Za'atar and more. Two places, Babi Skewers Phuket and Setai Grill Bar, are marked "to verify", meaning we could not confirm current supervision and the sources conflict, so check with Chabad Phuket before you go. Read more in the [Phuket guide](/d/phuket/) and in [Shabbat in Patong](/blog/shabbat-phuket-patong/).
 
 ## Bangkok: few places, focused
 
@@ -89,7 +89,7 @@ More about the destination: [Koh Samui guide](/d/koh-samui/)
 |---|---|---|---|
 | [The Kosher Place](https://www.google.com/maps/search/?api=1&query=7.90441,98.30128) | Meat | Mehadrin - Chabad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Sun-Thu 12:00-21:30 · Fri 10:30-14:30 · delivery and Shabbat food · Directions: [Waze](https://waze.com/ul?ll=7.90441,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90441,98.30128) |
 | [J Cafe Phuket](https://www.google.com/maps/search/?api=1&query=7.90446,98.30128) | Dairy | Mehadrin - Chabad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Sun-Thu 9:00-22:30 · Fri 10:00-14:30 · Directions: [Waze](https://waze.com/ul?ll=7.90446,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90446,98.30128) |
-| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | Meat - grill | Mehadrin - Chabad | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · Sun-Thu 12:00-24:00 · Fri 11:00-17:00 · Directions: [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
+| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | Meat - grill | To verify | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · Sun-Thu 12:00-24:00 · Fri 11:00-17:00 · Directions: [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
 | [Japanico Phuket](https://www.google.com/maps/search/?api=1&query=7.89574,98.29648) | Asian and sushi | Mehadrin - Chabad | 162/7 Thaweewong Rd · [+66 62 973 0267](tel:+66629730267) · Sun-Thu 12:00-24:00 · Fri 12:00-15:30 · Directions: [Waze](https://waze.com/ul?ll=7.89574,98.29648&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.89574,98.29648) |
 | [Pistuk's House](https://www.google.com/maps/search/?api=1&query=7.9048,98.30104) | Mediterranean meat | Mehadrin - Chabad | 9 Rat Uthit 200 Pee Rd · [+66 98 247 8555](tel:+66982478555) · Sun-Thu 11:00-23:45 · Fri 10:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=7.9048,98.30104&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.9048,98.30104) |
 | [Za'atar](https://www.google.com/maps/search/?api=1&query=7.90478,98.30086) | Dairy | Mehadrin - Chabad | 18/3 Rat Uthit 200 Pee Rd · [+66 93 278 2378](tel:+66932782378) · Sun-Thu 12:00-24:00 · Fri 9:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=7.90478,98.30086&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90478,98.30086) |

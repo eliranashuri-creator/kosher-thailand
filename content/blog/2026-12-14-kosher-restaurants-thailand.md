@@ -3,21 +3,21 @@ title: מסעדות כשרות בתאילנד: איפה אוכלים בכל יע
 slug: kosher-restaurants-thailand
 date: 2026-12-06
 verified: 2026-12-06
-description: 37 מסעדות ובתי אוכל בהשגחה מאומתת ב-8 יעדים בתאילנד, ועוד 3 לבדיקה, לפי יעד ולפי גוף ההשגחה. איפה יש מבחר, איפה יש רק בית חב״ד, ומה בודקים לפני שהולכים.
+description: 36 מסעדות ובתי אוכל בהשגחה מאומתת ב-8 יעדים בתאילנד, ועוד 4 לבדיקה, לפי יעד ולפי גוף ההשגחה. איפה יש מבחר, איפה יש רק בית חב״ד, ומה בודקים לפני שהולכים.
 category: kashrut
 image: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Khao_San_Road_at_night_by_kevinpoh.jpg/1280px-Khao_San_Road_at_night_by_kevinpoh.jpg
 image_alt: רחוב קאו סאן בבנגקוק בלילה, עם דוכנים ואורות
 image_by: kevinpoh
 image_lic: CC BY 2.0
 image_src: https://commons.wikimedia.org/wiki/File:Khao_San_Road_at_night_by_kevinpoh.jpg
-summary: באתר 37 בתי אוכל בהשגחה מאומתת בתאילנד, ועוד 3 לבדיקה (40 במאגר), ב-8 יעדים. בקוסמוי 22 מקומות, 8 בפוקט, 4 בבנגקוק ובית חב״ד אחד בכל אחד מצ׳יאנג מאי, פאי וקופנגן. מהדרין הוא ועד הכשרות של חב״ד, ואיגוד הרבנים מקל בחלב נכרי.
+summary: באתר 36 בתי אוכל בהשגחה מאומתת בתאילנד, ועוד 4 לבדיקה (40 במאגר), ב-8 יעדים. בקוסמוי 22 מקומות, 8 בפוקט, 4 בבנגקוק ובית חב״ד אחד בכל אחד מצ׳יאנג מאי, פאי וקופנגן. מהדרין הוא ועד הכשרות של חב״ד, ואיגוד הרבנים מקל בחלב נכרי.
 status: published
 draft_key: r5kq
 ---
 
 תאילנד היא לא קפריסין, וגם לא ארץ ישראל. הנה תמונת המצב: יש יעדים שבהם אפשר לאכול בבית אוכל כשר שונה בכל ערב, ויש יעדים שבהם המקום הכשר היחיד הוא בית חב״ד. מי שמתכנן את המסלול לפי האוכל חוסך הרבה תסכול.
 
-באתר מופיעים כרגע **40 בתי אוכל ב-8 יעדים**: 37 בהשגחה מאומתת ועוד 3 שמסומנים "לבדיקה", כלומר שההשגחה שלהם לא אומתה לאחרונה. הנה הסקירה, לפי יעד.
+באתר מופיעים כרגע **40 בתי אוכל ב-8 יעדים**: 36 בהשגחה מאומתת ועוד 4 שמסומנים "לבדיקה", כלומר שההשגחה שלהם לא אומתה לאחרונה. הנה הסקירה, לפי יעד.
 
 ## במבט אחד
 
@@ -39,7 +39,7 @@ draft_key: r5kq
 
 ## פוקט: פטונג
 
-כמעט כל המקומות הכשרים נמצאים ברחוב אחד, ראט אוטהית 200 פי, בפטונג. יש כאן The Kosher Place (בשרי, כולל משלוחים ואוכל לשבת), J Cafe, Setai Grill Bar, זעתר ועוד. רק מקום אחד, שיפודי באבי פוקט, מסומן כ"לבדיקה", כלומר שלא הצלחנו לאמת השגחה עדכנית, ולכן שואלים לפני שמזמינים. קראו עוד ב[מדריך פוקט](/d/phuket/) וב[שבת בפטונג](/blog/shabbat-phuket-patong/).
+כמעט כל המקומות הכשרים נמצאים ברחוב אחד, ראט אוטהית 200 פי, בפטונג. יש כאן The Kosher Place (בשרי, כולל משלוחים ואוכל לשבת), J Cafe, זעתר ועוד. שני מקומות, שיפודי באבי פוקט ו-Setai Grill Bar, מסומנים כ"לבדיקה", כלומר שלא הצלחנו לאמת השגחה עדכנית ושהמקורות סותרים, ולכן מבררים מול בית חב״ד פוקט לפני שמגיעים. קראו עוד ב[מדריך פוקט](/d/phuket/) וב[שבת בפטונג](/blog/shabbat-phuket-patong/).
 
 ## בנגקוק: מעט מקומות, ממוקדים
 
@@ -99,7 +99,7 @@ draft_key: r5kq
 |---|---|---|---|
 | [The Kosher Place](https://www.google.com/maps/search/?api=1&query=7.90441,98.30128) | בשרי | מהדרין - חב״ד | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · א-ה 12:00-21:30 · ו 10:30-14:30 · משלוחים ואוכל לשבת · ניווט: [Waze](https://waze.com/ul?ll=7.90441,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90441,98.30128) |
 | [J Cafe פוקט](https://www.google.com/maps/search/?api=1&query=7.90446,98.30128) | חלבי | מהדרין - חב״ד | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · א-ה 9:00-22:30 · ו 10:00-14:30 · ניווט: [Waze](https://waze.com/ul?ll=7.90446,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90446,98.30128) |
-| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | בשרי - גריל | מהדרין - חב״ד | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · א-ה 12:00-24:00 · ו 11:00-17:00 · ניווט: [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
+| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | בשרי - גריל | לבדיקה | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · א-ה 12:00-24:00 · ו 11:00-17:00 · ניווט: [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
 | [ג'פאניקו פוקט](https://www.google.com/maps/search/?api=1&query=7.89574,98.29648) | אסייתי וסושי | מהדרין - חב״ד | 162/7 Thaweewong Rd · [+66 62 973 0267](tel:+66629730267) · א-ה 12:00-24:00 · ו 12:00-15:30 · ניווט: [Waze](https://waze.com/ul?ll=7.89574,98.29648&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.89574,98.29648) |
 | [הבית של פיסטוק](https://www.google.com/maps/search/?api=1&query=7.9048,98.30104) | בשרי ים-תיכוני | מהדרין - חב״ד | 9 Rat Uthit 200 Pee Rd · [+66 98 247 8555](tel:+66982478555) · א-ה 11:00-23:45 · ו 10:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=7.9048,98.30104&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.9048,98.30104) |
 | [זעתר](https://www.google.com/maps/search/?api=1&query=7.90478,98.30086) | חלבי | מהדרין - חב״ד | 18/3 Rat Uthit 200 Pee Rd · [+66 93 278 2378](tel:+66932782378) · א-ה 12:00-24:00 · ו 9:00-16:00 · ניווט: [Waze](https://waze.com/ul?ll=7.90478,98.30086&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90478,98.30086) |
