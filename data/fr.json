@@ -1702,5 +1702,8 @@
  "השגחת ועד הכשרות של חב״ד, לפי מקורות ציבוריים<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Supervision du comité de cacherout de Chabad, selon des sources publiques<0/><1>Vérifié le : <2>{n0}-{n1}-{n2}</2></1>",
  "מקורות סותרים, לא אומת<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Sources contradictoires, non vérifié<0/><1>Vérifié le : <2>{n0}-{n1}-{n2}</2></1>",
  "מקורות ציבוריים<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Sources publiques<0/><1>Vérifié le : <2>{n0}-{n1}-{n2}</2></1>",
- "מקור": "Source"
+ "מקור": "Source",
+ "<0>הכי קרוב לחב״ד</0>": "Le plus proche du Beth Habad",
+ "<0>Setai Grill Bar</0><2>לאימות</2>": "<0>Setai Grill Bar</0><2>À vérifier</2>",
+ "בשרי - גריל<0>מקורות סותרים לגבי ההשגחה, כדאי לברר מול בית חב״ד פוקט לפני ההגעה</0>": "Viande - grill<0>Sources contradictoires sur la surveillance, vérifiez auprès du Beth Habad de Phuket avant de venir</0>"
 }

@@ -462,6 +462,13 @@ def walk_from(h):
     return "מ%s · כ-%s מ'" % (src if src.startswith("בית") else "בית הכנסת " + src, int(round(n[0] / 10.0) * 10)) if n[0] >= 25 else src
 
 TIER_IC = {"תקציבי": "budget", "ביניים": "mid", "יוקרה": "luxury"}
+def _best_hotels():
+    out = {}
+    for h in P["hotels"]:
+        n = nearest(h)
+        if n and (h["dest"] not in out or n[0] < out[h["dest"]][0]): out[h["dest"]] = (n[0], h["name"])
+    return {k: v[1] for k, v in out.items() if v[0] < 1500}
+BEST_HOTEL = _best_hotels()
 def hotel_card(h, dest):
     fit = '<div class="meta" style="margin-top:6px;font-weight:700;color:var(--mehadrin)">%s</div>' % e(h["fit"]) if h.get("fit") else ""
     btns = ""
@@ -475,8 +482,9 @@ def hotel_card(h, dest):
               '<a class="credit" href="%s" %s>%s · %s</a></div>') % (e(ar["u"]), e("הסביבה של המלון - " + ar["name"]), e(ar["name"]), e(ar["src"]), EXT, e(ar["by"]), e(ar["lic"]))
     else:
         ph = ""
+    best_badge = '<div style="margin-bottom:6px"><span class="walk" style="background:var(--mehadrin,#1b7f4b);color:#fff">הכי קרוב לחב״ד</span></div>' if BEST_HOTEL.get(h["dest"]) == h["name"] else ""
     return f"""<article class="hcard">{ph}
-<div><span class="walk">{e(walk_label(h))}</span> <span class="tier"><img src="{BASE}/assets/tier-{TIER_IC.get(h['tier'], 'mid')}.svg" alt="" width="16" height="16"><span>{e(h['tier'])}</span></span></div>
+{best_badge}<div><span class="walk">{e(walk_label(h))}</span> <span class="tier"><img src="{BASE}/assets/tier-{TIER_IC.get(h['tier'], 'mid')}.svg" alt="" width="16" height="16"><span>{e(h['tier'])}</span></span></div>
 <h3>{e(h['name'])}</h3><div class="meta muted" style="font-size:12.5px;margin-top:2px">{e(walk_from(h))}</div>{fit}
 <p><b>בקצרה:</b> {e(h['info'])}</p>
 {('<p class="small muted" style="margin:0 0 8px">' + e(h['flag']) + '</p>') if h.get('flag') else ''}{btns}
@@ -703,6 +711,14 @@ def dest_page(d):
     exp_url = (CFG["forms"]["report"] + "&ref=" + slug) if CFG["forms"]["report"] else BASE + "/join/"
     exp_btn = f'<div class="expbox"><p>' + L3("הייתם ב%s לאחרונה? ספרו לנו מה חוויתם, מה השתנה או מה חסר כאן. כל עדכון נבדק ומתפרסם עם תאריך." % X, "Been to %s lately? Tell us what you experienced, what changed or what's missing here. Every update is checked and published with a date." % XE, "Vous êtes allés à %s récemment ? Racontez-nous votre expérience, ce qui a changé ou ce qui manque ici. Chaque mise à jour est vérifiée et publiée avec sa date." % XE) + f'</p><a class="btn sec2" href="{e(exp_url)}" {EXT}>' + L3("ספרו לנו", "Tell us", "Racontez-nous") + '</a></div>'
     cont = continue_block(d)
+    _pub = [x for x in load_posts() if x["status"] == "published"]
+    _sel = [x for x in _pub if x.get("dest") == d["slug"]]
+    for _sl in ("best-time-visit-thailand", "kosher-trip-thailand-guide") + (("car-scooter-rental-thailand",) if d["slug"] in CARS or d["slug"] in BIKES else ()):
+        _x = next((y for y in _pub if y["slug"] == _sl), None)
+        if _x and _x not in _sel: _sel.append(_x)
+    _sel = _sel[:4]
+    reads_html = ('<section class="sec" id="reads"><h2>' + L3("כתבות שכדאי לקרוא", "Articles worth reading", "Articles à lire") + '</h2><ul class="rlist">' + "".join(
+        '<li><a href="%s/%s">%s</a></li>' % (BASE, post_url(x), e(L3(x["title"], x["tr"]["en"]["title"] if "en" in x["tr"] else x["title"], x["tr"]["fr"]["title"] if "fr" in x["tr"] else x["title"]))) for x in _sel) + '</ul></section>') if _sel else ""
     cont_html = ('<section class="sec" id="next"><h2>' + L3("ממשיכים מ%s?" % X, "Moving on from %s?" % XE, "Vous continuez après %s ?" % XE) + '</h2><div class="ngrid">' + cont + '</div></section>') if cont else ""
 
     frm = FROM[slug]
@@ -779,7 +795,7 @@ def dest_page(d):
 {DATEBAR}{hotels_html}{support()}</section>
 <section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}{klook_widget(d)}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
-{cont_html}
+{reads_html}{cont_html}
 <section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
 <div class="sec only-m">{guide_cta}</div>
 <p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
@@ -1351,6 +1367,37 @@ def card_l(p, L):
     return f"""<a class="pcard" href="{BASE}/{post_url(p)}">{img}<div class="pc"><span class="cat">{e(cats.get(p.get('category'), ''))}</span>
 <b>{e(v['title'])}</b><small>{e(v['description'])}</small><span class="pm">{l_date(p['date'], L)} · {v['minutes']} {S['read']}</span></div></a>"""
 
+BOOK_T = {
+ "he": dict(h="מזמינים את הטיול", p="הקישורים למטה הם קישורי שותפים. אנחנו עשויים לקבל עמלה, בלי תוספת מחיר עבורכם.",
+            hotel="מלונות ב%s", hotelc="מלונות ליד חב״ד ב%s", flight="טיסות מישראל", esim="eSIM לתאילנד", car="רכב שכור ב%s", bike="קטנוע ב%s", taxi="הסעה מהשדה"),
+ "en": dict(h="Book your trip", p="The links below are affiliate links. We may earn a commission, at no extra cost to you.",
+            hotel="Hotels in %s", hotelc="Hotels near Chabad in %s", flight="Flights from Israel", esim="eSIM for Thailand", car="Car rental in %s", bike="Scooter rental in %s", taxi="Airport transfer"),
+ "fr": dict(h="Réservez votre voyage", p="Les liens ci-dessous sont des liens d'affiliation. Nous pouvons toucher une commission, sans surcoût pour vous.",
+            hotel="Hôtels à %s", hotelc="Hôtels près du Beth Habad à %s", flight="Vols depuis Israël", esim="eSIM pour la Thaïlande", car="Location de voiture à %s", bike="Location de scooter à %s", taxi="Transfert depuis l'aéroport"),
+}
+BOOK_KINDS = {"car-scooter-rental-thailand": ["car", "bike", "hotel"], "best-time-visit-thailand": ["flight", "hotel", "esim"],
+              "esim-thailand-israelis": ["esim", "flight", "hotel"], "kosher-trip-thailand-guide": ["hotel", "flight", "esim", "taxi"]}
+def book_block(p, d, L):
+    """בלוק הזמנה בסוף כתבה: שני עד ארבעה כפתורים לפי נושא הכתבה והיעד."""
+    T = BOOK_T[L]; slug = (d or {}).get("slug") or "bangkok"
+    dn = (d["name"] if L == "he" else d["en"]) if d else {"he": "בנגקוק", "en": "Bangkok", "fr": "Bangkok"}[L]
+    kinds = BOOK_KINDS.get(p["slug"], ["hotel", "flight", "esim"])
+    ch = next((c for c in P["chabad"] if c["dest"] == slug and c.get("lat")), None)
+    dsl = (d or {}).get("slug"); car_slug = dsl if dsl in CARS else "phuket"; car_n = (next(x for x in DESTS if x["slug"] == car_slug)); cn = car_n["name"] if L == "he" else car_n["en"]
+    bike_slug = dsl if dsl in BIKES else "phuket"; bike_n = next(x for x in DESTS if x["slug"] == bike_slug); bn = bike_n["name"] if L == "he" else bike_n["en"]
+    items = []
+    for k in kinds:
+        if k == "hotel":
+            if ch and p.get("category") in ("kashrut", "shabbat"): items.append((booking_near(ch["lat"], ch["lon"]), T["hotelc"] % dn))
+            else: items.append((booking(dn if L != "he" else d["en"] if d else "Bangkok"), T["hotel"] % dn))
+        elif k == "flight": items.append((flights("TLV-BKK-r"), T["flight"]))
+        elif k == "esim": items.append((YESIM, T["esim"]))
+        elif k == "car": items.append((cars(car_slug), T["car"] % cn))
+        elif k == "bike": items.append((bikes(bike_slug), T["bike"] % bn))
+        elif k == "taxi": items.append((kiwitaxi(slug), T["taxi"]))
+    btns = "".join('<a class="btn pri btn2" href="%s" %s>%s</a>' % (e(u), SP, e(t)) for u, t in items)
+    return '<section class="sec" id="book"><h2>%s</h2><div class="bkbar">%s</div><p class="small muted">%s</p></section>' % (e(T["h"]), btns, e(T["p"]))
+
 def blog():
     posts = load_posts()
     pub = [p for p in posts if p["status"] == "published"]
@@ -1385,6 +1432,7 @@ def blog():
 {('<div class="tldr"><b>' + S['tldr'] + '</b><p>' + e(v['summary']) + '</p></div>') if v.get('summary') else ''}
 <div class="prose pbody">{v['body']}</div>
 </article>
+{book_block(p, d, L)}
 {('<section class="sec"><h2>' + S['next'] + '</h2><div class="rail">' + dest_cta + '</div></section>') if dest_cta else ''}
 <section class="sec accent"><div class="eyebrow">{S['guide_eyebrow']}</div><h2 style="margin-top:6px">{S['gtitle']}</h2><p>{S['gtext']}</p><a class="btn pri" href="{BASE}/my-guide/{('?d=' + d['slug']) if d else ''}">{S['gbtn']}</a></section>
 {('<section class="sec"><h2>' + S['more'] + '</h2><div class="plist">' + ''.join(card_l(x, L) for x in more if (L == 'he' or L in x['tr'])) + '</div></section>') if more else ''}

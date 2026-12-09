@@ -1702,5 +1702,8 @@
  "השגחת ועד הכשרות של חב״ד, לפי מקורות ציבוריים<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Chabad kashrut committee supervision, per public sources<0/><1>Last checked: <2>{n0}-{n1}-{n2}</2></1>",
  "מקורות סותרים, לא אומת<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Conflicting sources, not verified<0/><1>Last checked: <2>{n0}-{n1}-{n2}</2></1>",
  "מקורות ציבוריים<0/><1>נבדק לאחרונה: <2>{n0}-{n1}-{n2}</2></1>": "Public sources<0/><1>Last checked: <2>{n0}-{n1}-{n2}</2></1>",
- "מקור": "Source"
+ "מקור": "Source",
+ "<0>הכי קרוב לחב״ד</0>": "Closest to Chabad",
+ "<0>Setai Grill Bar</0><2>לאימות</2>": "<0>Setai Grill Bar</0><2>To verify</2>",
+ "בשרי - גריל<0>מקורות סותרים לגבי ההשגחה, כדאי לברר מול בית חב״ד פוקט לפני ההגעה</0>": "Meat - grill<0>Conflicting sources on supervision, check with Chabad Phuket before you go</0>"
 }
