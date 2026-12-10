@@ -12,14 +12,14 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 - Shabbat meals: offered at Chabad Or Menachem (Khao San) (Bangkok); Beit Elisheva Synagogue (Sukhumvit) (Bangkok); Even Chen Synagogue (Sephardi) (Bangkok); Chabad Koh Samui (Koh Samui); Chabad Phuket (Phuket); Chabad Chiang Mai (Chiang Mai); Chabad Pai (Pai); Chabad Koh Phangan (Koh Phangan); Hillel House (Beit Hillel) (Krabi). Register in advance, usually by WhatsApp. Source: https://kohsher.com/en/shabbat/
 
 ## Destinations
-- [Koh Samui / קוסמוי](https://kohsher.com/d/koh-samui/): 22 certified food places, 1 Chabad/community, 9 hotels reviewed.
-- [Bangkok / בנגקוק](https://kohsher.com/d/bangkok/): 4 certified food places, 3 Chabad/community, 6 hotels reviewed.
-- [Phuket / פוקט](https://kohsher.com/d/phuket/): 8 certified food places, 1 Chabad/community, 4 hotels reviewed.
-- [Chiang Mai / צ'יאנג מאי](https://kohsher.com/d/chiang-mai/): 1 certified food places, 1 Chabad/community, 4 hotels reviewed.
-- [Koh Phangan / קופנגן](https://kohsher.com/d/koh-phangan/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.
-- [Pai / פאי](https://kohsher.com/d/pai/): 1 certified food places, 1 Chabad/community, 0 hotels reviewed.
-- [Krabi / קראבי](https://kohsher.com/d/krabi/): 2 certified food places, 1 Chabad/community, 0 hotels reviewed.
-- [Pattaya / פטאיה](https://kohsher.com/d/pattaya/): 1 certified food places, 1 Chabad/community, 1 hotels reviewed.
+- [Koh Samui / קוסמוי](https://kohsher.com/d/koh-samui/): 22 certified food places, 1 Chabad House/community, 9 hotels reviewed. Attractions: https://kohsher.com/d/koh-samui/attractions/
+- [Bangkok / בנגקוק](https://kohsher.com/d/bangkok/): 4 certified food places, 3 Chabad Houses/communities, 6 hotels reviewed. Attractions: https://kohsher.com/d/bangkok/attractions/
+- [Phuket / פוקט](https://kohsher.com/d/phuket/): 8 certified food places, 1 Chabad House/community, 4 hotels reviewed. Attractions: https://kohsher.com/d/phuket/attractions/
+- [Chiang Mai / צ'יאנג מאי](https://kohsher.com/d/chiang-mai/): 1 certified food place, 1 Chabad House/community, 4 hotels reviewed. Attractions: https://kohsher.com/d/chiang-mai/attractions/
+- [Koh Phangan / קופנגן](https://kohsher.com/d/koh-phangan/): 1 certified food place, 1 Chabad House/community, 0 hotels reviewed. Attractions: https://kohsher.com/d/koh-phangan/attractions/
+- [Pai / פאי](https://kohsher.com/d/pai/): 1 certified food place, 1 Chabad House/community, 0 hotels reviewed. Attractions: https://kohsher.com/d/pai/attractions/
+- [Krabi / קראבי](https://kohsher.com/d/krabi/): 2 certified food places, 1 Chabad House/community, 0 hotels reviewed. Attractions: https://kohsher.com/d/krabi/attractions/
+- [Pattaya / פטאיה](https://kohsher.com/d/pattaya/): 1 certified food place, 1 Chabad House/community, 1 hotel reviewed. Attractions: https://kohsher.com/d/pattaya/attractions/
 
 ## Guides
 - [Kashrut levels in Thailand](https://kohsher.com/kashrut/)
@@ -46,6 +46,16 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 - [30 יום במקום 60: איך מתכננים טיול לתאילנד תחת כללי הוויזה החדשים](https://kohsher.com/blog/visa-30-days-israelis/): מאז 15 בספטמבר 2026 ישראלים מקבלים 30 יום בלי ויזה. מה זה אומר על מסלול של חודשיים, מתי כדאי להאריך, ומה לא לעשות במעבר יבשתי.
 - [שבת ראשונה בקוסמוי: מה לדעת לפני שנרשמים לסעודה](https://kohsher.com/blog/first-shabbat-koh-samui/): איפה נרשמים, עד מתי, איפה לישון כדי ללכת ברגל, ומה עושים עם הזמן שבין קבלת שבת לסעודה. כל מה שכדאי לדעת לפני השבת הראשונה בצ'אוונג.
 - [מהדרין, איגוד או "בלי חזיר": מדריך מהיר לכשרות בתאילנד](https://kohsher.com/blog/kashrut-levels-thailand/): יש בתאילנד שני גופי כשרות מרכזיים, ועוד הרבה מסעדות ישראליות בלי תעודה בכלל. ככה מבינים מה עומד מאחורי כל שלט, בלי לנחש.
+
+## Attractions pages (Hebrew)
+- [אטרקציות בקוסמוי: 15 הדברים הכי שווים לעשות באי](https://kohsher.com/d/koh-samui/attractions/): אטרקציות בקוסמוי: הפארק הימי אנג תונג, הבודהה הגדול, מפלי נה מואנג, ספארי ג'יפים, קו טאו ואי החזירים. כמה זמן כל אחת לוקחת, מתי הכי טוב ואיך מזמינים.
+- [אטרקציות בבנגקוק: 12 הדברים הכי שווים לעשות בעיר](https://kohsher.com/d/bangkok/attractions/): מה לעשות בבנגקוק: הארמון הגדול, וואט פו ווואט ארון, שוק צ'אטוצ'אק, שוק הרכבת, השוק הצף, צ'יינה טאון ותצפית מהנקון. כמה זמן לכל מקום, איך מגיעים וטיפים לשומרי כשרות.
+- [אטרקציות בפוקט: 14 הדברים הכי שווים לעשות באי](https://kohsher.com/d/phuket/attractions/): מה לעשות בפוקט: מפרץ פאנג נגה, איי פי פי, איי סימילן, הבודהה הגדול, העיר העתיקה, כף פרומטפ ותצפית קרון. כמה זמן לכל אטרקציה, מתי הכי טוב וטיפים לשומרי כשרות.
+- [אטרקציות בצ'יאנג מאי: 12 הדברים הכי שווים לעשות בצפון](https://kohsher.com/d/chiang-mai/attractions/): מה לעשות בצ'יאנג מאי: דוי סוטפ, דוי אינתנון, מקדש פילים אתי, המפל הדביק, שוק יום ראשון, המקדש הלבן בצ'יאנג ראי ועוד. כמה זמן לכל מקום, מתי הכי טוב וטיפים לשומרי כשרות.
+- [אטרקציות בקופנגן: 11 הדברים הכי שווים לעשות באי](https://kohsher.com/d/koh-phangan/attractions/): מה לעשות בקופנגן: חוף בוטל, תונג נאי פאן, מפלי תן סאדט ופאנג, קו מא, מסיבת הירח המלא בהאד רין, שייט לאנג תונג ולקו טאו. כמה זמן לכל מקום וטיפים לשומרי כשרות.
+- [אטרקציות בקראבי: 12 הדברים הכי שווים לעשות](https://kohsher.com/d/krabi/attractions/): מה לעשות בקראבי: טיול ארבעת האיים, חוף ריילי, איי הונג, איי פי פי, מקדש מערת הנמר, בריכת האמרלד, קיאקים באאו טאלן וקו לנטה. כמה זמן לכל אטרקציה וטיפים לשומרי כשרות.
+- [אטרקציות בפטאיה: 11 הדברים הכי שווים לעשות](https://kohsher.com/d/pattaya/attractions/): מה לעשות בפטאיה: מקדש האמת, האי קו לארן, גני נונג נוץ', השוק הצף, פארק המים רמאיאנה, גן החיות הפתוח חאו קיאו, תצפית פרטמנאק וחוף ג'ומטיין. כמה זמן לכל מקום וטיפים לשומרי כשרות.
+- [אטרקציות בפאי: 10 הדברים הכי שווים לעשות בעמק](https://kohsher.com/d/pai/attractions/): מה לעשות בפאי: קניון פאי, מפל מו פאנג, המעיינות החמים, גשר הבמבוק, תצפית יון לאי, מערת טאם לוד, הכפר הסיני והבודהה הלבן. כמה זמן לכל מקום וטיפים לשומרי כשרות.
 
 ## English version
 The full site is also available in English under https://kohsher.com/en/ (same data, same kashrut labels).

@@ -799,7 +799,7 @@ def dest_page(d):
     btn_sh = (f'<a class="btn pri wabtn" href="{wa_link(cw["phone"], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ")}" {EXT}>{WA_ICON} ' + L3("הרשמה בוואטסאפ", "Sign up on WhatsApp", "S'inscrire sur WhatsApp") + '</a>') if cw else ""
     q_food = L3("איפה אוכלים כשר ב%s?" % X, "Where can you eat kosher in %s?" % XE, "Où manger casher à %s ?" % XE)
     if food:
-        a_food = L3("יש ב%s %d מקומות אוכל בתעודה" % (X, nfc), "%s has %d certified kosher places to eat" % (XE, nfc), "%s compte %d adresses certifiées casher" % (XE, nfc))
+        a_food = L3("יש ב%s מקום אוכל אחד בתעודה" % X, "%s has 1 certified kosher place to eat" % XE, "%s compte 1 adresse certifiée casher" % XE) if nfc == 1 else L3("יש ב%s %d מקומות אוכל בתעודה" % (X, nfc), "%s has %d certified kosher places to eat" % (XE, nfc), "%s compte %d adresses certifiées casher" % (XE, nfc))
         a_food = L3J([a_food, L3(", %d מהם בהשגחת מהדרין" % nm, ", %d of them mehadrin" % nm, ", dont %d mehadrin" % nm) if nm else "", "."], "")
     else:
         a_food = L3("האוכל הכשר ב%s עובר דרך %s." % (X, JW), "Kosher food in %s goes through %s." % (XE, JWE[0]), "À %s, la nourriture casher passe par %s." % (XE, JWE[1]))
@@ -807,7 +807,8 @@ def dest_page(d):
     a_hot = ""
     if hotels:
         h0 = hotels[0]
-        a_hot = L3("בדקנו %d מלונות. הקרוב ביותר: %s (%s)." % (len(hotels), h0["name"], walk_label(h0)), "We checked %d hotels. The closest: %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "en")), "Nous avons vérifié %d hôtels. Le plus proche : %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "fr")))
+        a_hot = (L3("בדקנו מלון אחד: %s (%s)." % (h0["name"], walk_label(h0)), "We checked one hotel: %s (%s)." % (h0["name"], TRL(walk_label(h0), "en")), "Nous avons vérifié un hôtel : %s (%s)." % (h0["name"], TRL(walk_label(h0), "fr"))) if len(hotels) == 1 else
+                 L3("בדקנו %d מלונות. הקרוב ביותר: %s (%s)." % (len(hotels), h0["name"], walk_label(h0)), "We checked %d hotels. The closest: %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "en")), "Nous avons vérifié %d hôtels. Le plus proche : %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "fr"))))
     q_todo = L3("מה עושים ב%s?" % X, "What to do in %s?" % XE, "Que faire à %s ?" % XE)
     btn_todo = f'<a class="btn sec2 ic ic-tours" href="{e(klook_city(XE))}" {SP}>' + L3("סיורים ופעילויות ב-Klook", "Tours and activities on Klook", "Visites et activités sur Klook") + '</a>'
     q_get = L3("איך מגיעים ל%s ואיך מתניידים?" % X, "How do you get to %s and get around?" % XE, "Comment aller à %s et s'y déplacer ?" % XE)
@@ -1084,11 +1085,11 @@ def kashrut():
 {ill("food", "שקשוקה, חומוס, פיתות וסלט לצד קארי ירוק תאילנדי ומנגו", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">רמות כשרות</div><h1 style="font-size:40px">מה אומר כל סימון</h1>
 <p style="font-size:19px">בתאילנד פועלים כמה גופי כשרות, ולא כולם מחזיקים באותה רמה. אנחנו לא פוסקים ולא ממליצים על רמה. אנחנו מסמנים כל מקום לפי מי שמשגיח עליו, כדי שתוכלו להחליט בעצמכם.</p>
-<h2>{lvl_badge('mehadrin')} מהדרין - חב״ד</h2>
+<h2>{lvl_badge('mehadrin')} ועד הכשרות של חב״ד תאילנד</h2>
 <p>מקומות בהשגחת ועד הכשרות של חב״ד תאילנד (Thai Kashrut Services), בראשות הרב יוסף חיים קנטור, ובהשגחת שלוחי חב״ד המקומיים. חלב ישראל, בשר חלק, משגיח בשטח. זו הרמה שמקובלת על רוב שומרי הכשרות המחמירים.</p>
-<h2>{lvl_badge('igud')} רגילה - איגוד הרבנים</h2>
+<h2>{lvl_badge('igud')} איגוד הרבנים</h2>
 <p>איגוד הרבנים הוא גוף כשרות ישראלי פרטי שמשגיח על חלק גדול מהמסעדות הישראליות בתאילנד. ההבדל המרכזי: האיגוד מקל בחלב נכרי (חלב ללא השגחה על החליבה). מי שמקפיד על חלב ישראל צריך לשים לב במיוחד במקומות חלביים.</p>
-<h2>{lvl_badge('verify')} לאימות</h2>
+<h2>{lvl_badge('verify')} מקורות סותרים</h2>
 <p>מקומות שהמקורות עליהם סותרים, או שלא הצלחנו לאמת את התעודה העדכנית. כדאי לבקש לראות תעודה בתוקף לפני שמזמינים.</p>
 <h2><span class="lvl none">ללא תעודה</span> מסעדות ישראליות בלי השגחה</h2>
 <p>מסעדה עם תפריט בעברית ושקשוקה היא לא מסעדה כשרה. לפני שמזמינים מבקשים לראות תעודה בתוקף, עם שם המקום ותאריך.</p>
@@ -1468,6 +1469,7 @@ def _parse_post(path):
         if ":" in line:
             k, v = line.split(":", 1); meta[k.strip()] = v.strip().strip('"')
     html_body = markdown.markdown(m.group(2), extensions=["extra", "sane_lists"])
+    html_body = re.sub(r"<table>", '<div class="tblw" tabindex="0" role="region" aria-label="טבלה"><table>', html_body).replace("</table>", "</table></div>")
     html_body = re.sub(r"<p>\{ILL:([a-z0-9]+):([^}]+)\}</p>", lambda mm: ill(mm.group(1), mm.group(2)) if os.path.exists(os.path.join(ROOT, "src/illus/ill-%s.webp" % mm.group(1))) else "", html_body)
     for hd in ACC_HEADS:
         if "<h2>%s</h2>" % hd in html_body:
@@ -1728,6 +1730,9 @@ def lastmod_for(path, state, today):
     if not cur or cur["h"] != hv: state[path] = {"h": hv, "d": today}
     return state[path]["d"]
 
+def _pl(n, one, many=None):
+    return "%d %s" % (n, one if n == 1 else (many or one + "s"))
+
 def machine(pub=()):
     _state = json.load(open(LM_FILE, encoding="utf-8")) if os.path.exists(LM_FILE) else {}
     import datetime as _dtm; _today = _dtm.date.today().isoformat()
@@ -1759,7 +1764,7 @@ def machine(pub=()):
              "- Shabbat meals: offered at %s. Register in advance, usually by WhatsApp. Source: %s/en/shabbat/" % ("; ".join("%s (%s)" % (TRL(c["name"], "en"), dname(c["dest"])["en"]) for c in P["chabad"] if any("סעודות שבת" in x for x in c.get("services", []))), URL), "",
              "## Destinations"]
     for d in DESTS:
-        lines.append("- [%s / %s](%s/d/%s/): %d certified food places, %d Chabad/community, %d hotels reviewed." % (d["en"], d["name"], URL, d["slug"], len(by_dest("food", d["slug"])), len(by_dest("chabad", d["slug"])), len(by_dest("hotels", d["slug"]))))
+        lines.append("- [%s / %s](%s/d/%s/): %s, %s, %s. Attractions: %s/d/%s/attractions/" % (d["en"], d["name"], URL, d["slug"], _pl(len(by_dest("food", d["slug"])), "certified food place"), _pl(len(by_dest("chabad", d["slug"])), "Chabad House/community", "Chabad Houses/communities"), _pl(len(by_dest("hotels", d["slug"])), "hotel reviewed", "hotels reviewed"), URL, d["slug"]))
     lines += ["", "## Guides",
               "- [Kashrut levels in Thailand](%s/kashrut/)" % URL,
               "- [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](%s/info/)" % URL,
@@ -1768,6 +1773,7 @@ def machine(pub=()):
               "- [Personal PDF guide builder](%s/my-guide/)" % URL, ""]
     if pub:
         lines += ["## Blog (Hebrew)"] + ["- [%s](%s/%s): %s" % (p["title"], URL, post_url(p), p.get("summary") or p["description"]) for p in pub[:40]] + [""]
+    lines += ["## Attractions pages (Hebrew)"] + ["- [%s](%s/d/%s/attractions/): %s" % (APAGES[k]["title"], URL, k, APAGES[k]["desc"]) for k in APAGES if not APAGES[k].get("draft")] + [""]
     lines += ["## English version", "The full site is also available in English under %s/en/ (same data, same kashrut labels)." % URL,
               "- [Home (English)](%s/en/)" % URL] + ["- [Kosher %s (English)](%s/en/d/%s/)" % (d["en"], URL, d["slug"]) for d in DESTS] + [
               "- [Kashrut levels (English)](%s/en/kashrut/)" % URL, "- [Practical Thailand guide (English)](%s/en/info/)" % URL,
@@ -1807,6 +1813,9 @@ def machine(pub=()):
             for h in hs:
                 F.append("- %s | %s | %s | %s" % (h["name"], h["tier"], walk_label(h), h["info"]))
         F += ["", "### Where to stay"] + ["- %s: %s" % (a, b) for a, b in G["stay"]]
+        if d["slug"] in APAGES:
+            A_ = APAGES[d["slug"]]
+            F += ["", "### Top attractions (Hebrew page: %s/d/%s/attractions/)" % (URL, d["slug"])] + ["- %s | %s | %s | best: %s | kids: %s | %s" % (it["h"], it["area"], it["time"], it["when"], it["kids"], it["body"]) for it in A_["items"]]
         F += ["", "### FAQ"] + ["Q: %s\nA: %s" % (q, a) for q, a in G["faq"]] + [""]
     open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(F))
     # IndexNow
@@ -1895,6 +1904,8 @@ def make_en(L="en"):
             return URL + "/" + L + h[len(URL):]
         if h.startswith(BASE + "/") and not any(h.startswith(BASE + "/%s/" % x) for x in LANGS) and not h.startswith(BASE + "/assets/"):
             last = h[len(BASE):].split("#")[0].split("?")[0].split("/")[-1]
+            pth = h[len(BASE) + 1:].split("#")[0].split("?")[0]
+            if pth in HE_ONLY or (pth.startswith("blog/") and pth != "blog/" and pth not in TR_POSTS): return h
             if "." not in last: return BASE + "/" + L + h[len(BASE):]
         return h
     missing = set(); n = 0
@@ -2237,7 +2248,7 @@ def chabad_page(c):
     others = [x for x in P["chabad"] if x["dest"] == d["slug"] and x is not c]
     oth = ("<h2>" + L3("עוד בתי כנסת ב%s" % X, "More synagogues in %s" % XE, "Autres synagogues à %s" % XE) + "</h2><ul>" + "".join('<li><a href="%s/chabad/%s/">%s</a></li>' % (BASE, x["slug"], e(x["name"])) for x in others) + "</ul>") if others else ""
     nf = sum(1 for x in by_dest("food", d["slug"]) if x.get("level") != "verify")
-    food_line = L3(("ב%s יש מקום אוכל אחד בתעודה, עם רמת הכשרות שלו." % X if nf == 1 else "ב%s יש %d מקומות אוכל בתעודה, עם רמת הכשרות של כל אחד." % (X, nf)), "%s has %d certified kosher places to eat, each with its kashrut level." % (XE, nf), "%s compte %d adresses certifiées casher, chacune avec son niveau de cacherout." % (XE, nf)) if nf else L3("האוכל הכשר ב%s עובר דרך %s." % (X, JWh), "Kosher food in %s goes through %s." % (XE, JWe[0]), "À %s, la nourriture casher passe par %s." % (XE, JWe[1]))
+    food_line = L3(("ב%s יש מקום אוכל אחד בתעודה, עם רמת הכשרות שלו." % X if nf == 1 else "ב%s יש %d מקומות אוכל בתעודה, עם רמת הכשרות של כל אחד." % (X, nf)), ("%s has 1 certified kosher place to eat, with its kashrut level." % XE if nf == 1 else "%s has %d certified kosher places to eat, each with its kashrut level." % (XE, nf)), ("%s compte 1 adresse certifiée casher, avec son niveau de cacherout." % XE if nf == 1 else "%s compte %d adresses certifiées casher, chacune avec son niveau de cacherout." % (XE, nf))) if nf else L3("האוכל הכשר ב%s עובר דרך %s." % (X, JWh), "Kosher food in %s goes through %s." % (XE, JWe[0]), "À %s, la nourriture casher passe par %s." % (XE, JWe[1]))
     bbox = "%f,%f,%f,%f" % (c["lon"] - .006, c["lat"] - .004, c["lon"] + .006, c["lat"] + .004)
     osm = poi_map(d, [c], by_dest("food", d["slug"]), by_dest("shops", d["slug"]), hs, (c["lat"], c["lon"]))
     body = f"""<div class="wrap">

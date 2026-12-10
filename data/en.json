@@ -1705,5 +1705,10 @@
  "מקור": "Source",
  "<0>הכי קרוב לחב״ד</0>": "Closest to Chabad",
  "<0>Setai Grill Bar</0><2>לאימות</2>": "<0>Setai Grill Bar</0><2>To verify</2>",
- "בשרי - גריל<0>מקורות סותרים לגבי ההשגחה, כדאי לברר מול בית חב״ד פוקט לפני ההגעה</0>": "Meat - grill<0>Conflicting sources on supervision, check with Chabad Phuket before you go</0>"
+ "בשרי - גריל<0>מקורות סותרים לגבי ההשגחה, כדאי לברר מול בית חב״ד פוקט לפני ההגעה</0>": "Meat - grill<0>Conflicting sources on supervision, check with Chabad Phuket before you go</0>",
+ "ממשלת תאילנד מקדמת אגרת כניסה של {n0} באט לתייר זר (בעבר דובר על {n1} באט). נכון ל-{n2}.{n3}.{n4} היא לא נגבית ועדיין לא אושרה בממשלה. היעד הרשמי הוא הרבעון הראשון של {n5}, והגבייה יכולה להתחיל רק {n6} יום אחרי פרסום רשמי. אם זה ישתנה, נעדכן כאן.": "The Thai government is advancing a {n0}-baht entry fee per foreign tourist (earlier plans spoke of {n1} baht). As of {n2}.{n3}.{n4} it is not being charged and has not yet been approved by the cabinet. The official target is the first quarter of {n5}, and collection can only start {n6} days after official publication. If that changes, we will update here.",
+ "טבלה": "Table",
+ "<0>לאימות</0> מקורות סותרים": "<0>Verify</0> Conflicting sources",
+ "<0>מהדרין - חב״ד</0> ועד הכשרות של חב״ד תאילנד": "<0>Mehadrin - Chabad</0> Chabad Thailand kashrut committee",
+ "<0>רגילה - איגוד הרבנים</0> איגוד הרבנים": "<0>Regular - Igud HaRabanim</0> Igud HaRabanim"
 }

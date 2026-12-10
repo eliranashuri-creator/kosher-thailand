@@ -729,3 +729,11 @@ html[lang=he] .xl-only{display:none}
 .avia{margin-top:10px!important;font-size:14.5px}.avia a{font-weight:600;color:var(--pri)}
 .aitem.agyg{display:block}
 .aitem.agyg .gygbox{margin-top:14px;min-height:200px}
+.tblw{overflow-x:auto;max-width:100%}
+.tblw:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+/* audit: touch targets and minimum text size */
+.fitem .links,.item .links{gap:8px}
+.fitem .links a,.item .links a{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft)}
+.lvl,.fnote,.hph .area{font-size:12px}
+.credit,.hph .credit{font-size:11px}
+.rpill{font-size:12px}

@@ -1111,7 +1111,7 @@
  "שבת בתאילנד": "Le Chabbat en Thaïlande",
  "זמני השבת הקרובה בכל יעד, ואיפה עושים סעודות. ההרשמה לסעודות נסגרת בדרך כלל ביום חמישי, ובחגים מוקדם יותר.": "Les horaires de ce Chabbat dans chaque destination, et où prendre les repas. L'inscription aux repas ferme en général le jeudi, et plus tôt les jours de fête.",
  "<0>נרות <1>--:--</1> · צאת <3>--:--</3></0>": "<0>Bougies <1>--:--</1> · Fin <3>--:--</3></0>",
- "סעודות שבת בבית חב״ד בהרשמה מראש, עד יום חמישי. בשבתות עמוסות מגיעים מאות סועדים.": "Repas de Chabbat au Beth Habad sur inscription préalable, jusqu'au jeudi. Les Chabbat chargés, des centaines de convives viennent.",
+ "סעודות שבת בבית חב״ד בהרשמה מראש, עד יום חמישי. בשבתות עמוסות מגיעים מאות סועדים.": "Repas de Chabbat au Beth Habad sur inscription préalable, jusqu'au jeudi. Les Chabbats de grande affluence, des centaines de convives y participent.",
  "<0><1></1><3></3></0> הרשמה לשבת בוואטסאפ": "<0><1></1><3></3></0> S'inscrire pour Chabbat sur WhatsApp",
  "סעודות שבת בבית חב״ד בהרשמה מראש. מניין שחרית, מנחה וערבית בימי חול.": "Repas de Chabbat au Beth Habad sur inscription préalable. Minyanim de Cha'harit, Minha et Arvit en semaine.",
  "סעודות שבת בבית חב״ד בהרשמה מראש.": "Repas de Chabbat au Beth Habad sur inscription préalable.",
@@ -1705,5 +1705,10 @@
  "מקור": "Source",
  "<0>הכי קרוב לחב״ד</0>": "Le plus proche du Beth Habad",
  "<0>Setai Grill Bar</0><2>לאימות</2>": "<0>Setai Grill Bar</0><2>À vérifier</2>",
- "בשרי - גריל<0>מקורות סותרים לגבי ההשגחה, כדאי לברר מול בית חב״ד פוקט לפני ההגעה</0>": "Viande - grill<0>Sources contradictoires sur la surveillance, vérifiez auprès du Beth Habad de Phuket avant de venir</0>"
+ "בשרי - גריל<0>מקורות סותרים לגבי ההשגחה, כדאי לברר מול בית חב״ד פוקט לפני ההגעה</0>": "Viande - grill<0>Sources contradictoires sur la surveillance, vérifiez auprès du Beth Habad de Phuket avant de venir</0>",
+ "ממשלת תאילנד מקדמת אגרת כניסה של {n0} באט לתייר זר (בעבר דובר על {n1} באט). נכון ל-{n2}.{n3}.{n4} היא לא נגבית ועדיין לא אושרה בממשלה. היעד הרשמי הוא הרבעון הראשון של {n5}, והגבייה יכולה להתחיל רק {n6} יום אחרי פרסום רשמי. אם זה ישתנה, נעדכן כאן.": "Le gouvernement thaïlandais prépare une taxe d'entrée de {n0} bahts par touriste étranger (il était question auparavant de {n1} bahts). Au {n2}.{n3}.{n4}, elle n'est pas perçue et n'a pas encore été approuvée par le gouvernement. L'objectif officiel est le premier trimestre {n5}, et la perception ne pourra commencer que {n6} jours après la publication officielle. Si cela change, nous mettrons à jour ici.",
+ "טבלה": "Tableau",
+ "<0>לאימות</0> מקורות סותרים": "<0>À vérifier</0> Sources contradictoires",
+ "<0>מהדרין - חב״ד</0> ועד הכשרות של חב״ד תאילנד": "<0>Mehadrin - Habad</0> Comité de cacherout du Habad de Thaïlande",
+ "<0>רגילה - איגוד הרבנים</0> איגוד הרבנים": "<0>Standard - Igoud HaRabanim</0> Igoud HaRabanim"
 }
