@@ -61,39 +61,67 @@
 },
 "d/bangkok/": {
 "d": "2026-12-10",
-"h": "0d70e251fbaf4b2255224777fa63ab94"
+"h": "c7fe40ea8f6413d460f25123233a5b9d"
+},
+"d/bangkok/attractions/": {
+"d": "2026-12-10",
+"h": "d150a14ad4c2399d6db8fc9b3ebda82a"
 },
 "d/chiang-mai/": {
 "d": "2026-12-10",
-"h": "6a314a8f6849deedd7ab9df20a42efc0"
+"h": "42ee6ac43d4d2b591d5b3c4fb3cdfba0"
+},
+"d/chiang-mai/attractions/": {
+"d": "2026-12-10",
+"h": "8980e52df26e39d18e4c8bb2a2853653"
 },
 "d/koh-phangan/": {
 "d": "2026-12-10",
-"h": "5869137373d04abae7336d354254bfb8"
+"h": "dc64602f83b20b45a788d04d7fb80625"
+},
+"d/koh-phangan/attractions/": {
+"d": "2026-12-10",
+"h": "1ab2f61128ae01673cc2ddb97014775d"
 },
 "d/koh-samui/": {
 "d": "2026-12-10",
-"h": "dc750fb084432141cabe440c81460cb5"
+"h": "2f81f0d249c940f147c2fa7e8056b130"
 },
 "d/koh-samui/attractions/": {
 "d": "2026-12-10",
-"h": "94e3ec5a151f4b453551ab14502c1ecd"
+"h": "db908385230c27f863249ba8c0cc31f2"
 },
 "d/krabi/": {
 "d": "2026-12-10",
-"h": "3f790fb974ca607ec3225a6940624d00"
+"h": "a018f91e1a59c239f66a1c7abf9cfe91"
+},
+"d/krabi/attractions/": {
+"d": "2026-12-10",
+"h": "f7f70adae5a30e9bae87b94758f9910d"
 },
 "d/pai/": {
 "d": "2026-12-10",
-"h": "09aef6642c4f51ee0468ba578a13ce22"
+"h": "f9fa40adcb19eedbf7967347082c0caa"
+},
+"d/pai/attractions/": {
+"d": "2026-12-10",
+"h": "eaa0281aa42a216eb7d4cd9720e84ba1"
 },
 "d/pattaya/": {
 "d": "2026-12-10",
-"h": "9b97a3fd82acea7148b02cf7c9078e6a"
+"h": "264add3cdcfd4948625e0e264fa864e7"
+},
+"d/pattaya/attractions/": {
+"d": "2026-12-10",
+"h": "95d90b65edd6755a2970f3d901d80f12"
 },
 "d/phuket/": {
 "d": "2026-12-10",
-"h": "8f6974eccf7b81a070473327b254c5f3"
+"h": "cdbc2da69ca69138442cfcbad6328774"
+},
+"d/phuket/attractions/": {
+"d": "2026-12-10",
+"h": "ac35e0315295410b74e340a902eb1ac1"
 },
 "en/": {
 "d": "2026-12-10",
