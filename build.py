@@ -592,7 +592,7 @@ UPDATES = json.load(open(os.path.join(ROOT, "data/updates.json"), encoding="utf-
 
 # ---------- attractions pages (Hebrew only for now) ----------
 APAGES = json.load(open(os.path.join(ROOT, "data/attraction_pages.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/attraction_pages.json")) else {}
-HE_ONLY = {"d/%s/attractions/" % k for k in APAGES} | {"d/koh-samui/attractions-gyg/"}
+HE_ONLY = {"d/%s/attractions/" % k for k in APAGES}
 LIC_URL = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
            "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/",
            "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/", "CC0": "https://creativecommons.org/publicdomain/zero/1.0/"}
@@ -639,8 +639,9 @@ def attr_page(slug, variant=""):
             btns += f'<a class="btn sec2" href="{e(kl)}" {SP}>להשוואה ב-<bdi>Klook</bdi></a>'
         elif kid: btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a>'
         elif it.get("btn"): btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it["btn"]).replace("Klook", "<bdi>Klook</bdi>")}</a>'
+        if it.get("via"): btns += f'<a class="btn sec2" href="#a-{it["via"]}">בסיור נקודות השיא של האי</a>'
         btns += f'<a class="btn sec2" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
-        if variant == "gyg" and GYG_ID and gids:
+        if GYG_ID and gids:
             fig = f'<div class="apic gygcard"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="{gids[0]}" data-gyg-locale-code="he-IL" data-gyg-currency="ILS" data-gyg-widget="availability" data-gyg-variant="vertical" data-gyg-partner-id="{e(GYG_ID)}"></div></div>'
         secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">
 <h2><span class="ano">{i}.</span> {e(it["h"])}</h2>
@@ -2259,7 +2260,6 @@ if __name__ == "__main__":
     assets(); home()
     for d in DESTS: dest_page(d)
     for _s in APAGES: attr_page(_s)
-    attr_page("koh-samui", "gyg")
     for c in P["chabad"]: chabad_page(c)
     for k in HOLI: holiday_page(k)
     packing_page()

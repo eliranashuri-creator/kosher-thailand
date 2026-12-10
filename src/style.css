@@ -721,3 +721,4 @@ html[lang=he] .xl-only{display:none}
 @media(max-width:560px){.qlist{grid-template-columns:minmax(0,1fr)}}
 .gygcard{background:transparent;min-height:120px}
 .gygcard>div{min-height:120px}
+@media(max-width:760px){.aitem .gygcard{order:2}.aitem .abody{order:1}}
