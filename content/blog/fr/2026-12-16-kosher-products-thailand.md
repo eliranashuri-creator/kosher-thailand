@@ -15,8 +15,8 @@ Deux choses à savoir : la liste n'a pas de catégorie lait, et elle ne mentionn
 
 ## Lait, pain et glaces
 
-- **Lait :** qui observe le 'halav Israël ne se fiera pas au lait du supermarché. Demandez au Beth Habad ou à la boutique casher de Habad de la destination. Le détail sur la différence entre les organismes se trouve dans le [guide des niveaux de cacherout](/blog/kashrut-levels-thailand/).
-- **Pain et viennoiseries :** la voie sûre est une boulangerie sous surveillance. À Koh Samui, il y a une boulangerie du Beth Habad à Chaweng et une boulangerie sous la surveillance de l'Igud HaRabanim à Bophut, et à Bangkok J Cafe et une boutique casher à Sukhumvit. Ceux qui se contentent d'une surveillance standard suivent l'organisme auquel ils font confiance.
+- **Lait :** le Habad de Thaïlande déconseille le lait local sans surveillance. Le détail, avec les cafés lactés sous surveillance par destination, est dans notre [guide du lait casher en Thaïlande](/blog/kosher-milk-thailand/). Qui observe le 'halav Israël ne se fiera pas au lait du supermarché. Demandez au Beth Habad ou à la boutique casher de Habad de la destination. Le détail sur la différence entre les organismes se trouve dans le [guide des niveaux de cacherout](/blog/kashrut-levels-thailand/).
+- **Pain et viennoiseries :** la voie sûre est une boulangerie sous surveillance. Toutes les boulangeries et les 'hallot de Chabbat par destination sont dans notre [guide du pain casher en Thaïlande](/blog/kosher-bread-thailand/). À Koh Samui, il y a une boulangerie du Beth Habad à Chaweng et une boulangerie sous la surveillance de l'Igud HaRabanim à Bophut, et à Bangkok J Cafe et une boutique casher à Sukhumvit. Ceux qui se contentent d'une surveillance standard suivent l'organisme auquel ils font confiance.
 - **Glaces :** pour les glaces connues, ne concluez pas à partir de la seule marque. Vérifiez le sigle sur l'emballage ou la liste. Magnum et d'autres marques ne figuraient pas sur la liste que nous avons consultée ; nous ne les approuvons donc pas ici.
 
 ## Boutiques casher et supermarchés par destination

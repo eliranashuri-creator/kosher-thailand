@@ -15,8 +15,8 @@ Two things worth knowing: the list has no milk category, and it does not state c
 
 ## Milk, bread and ice cream
 
-- **Milk:** if you keep chalav Yisrael, don't rely on supermarket milk. Ask at the Chabad House or the Chabad kosher shop in your destination. The detail on the difference between the bodies is in the [kashrut levels guide](/blog/kashrut-levels-thailand/).
-- **Bread and baked goods:** the safe way is a supervised bakery. In Koh Samui there is a Chabad House bakery in Chaweng and a bakery under Igud HaRabanim supervision in Bophut, and in Bangkok J Cafe and a kosher shop on Sukhumvit. Those who are satisfied with regular supervision follow the body they trust.
+- **Milk:** Chabad Thailand advises against buying local milk without supervision. Details, including supervised dairy cafés by destination, are in our [kosher milk in Thailand guide](/blog/kosher-milk-thailand/). If you keep chalav Yisrael, don't rely on supermarket milk. Ask at the Chabad House or the Chabad kosher shop in your destination. The detail on the difference between the bodies is in the [kashrut levels guide](/blog/kashrut-levels-thailand/).
+- **Bread and baked goods:** the safe way is a supervised bakery. All the bakeries and Shabbat challah by destination are in our [kosher bread in Thailand guide](/blog/kosher-bread-thailand/). In Koh Samui there is a Chabad House bakery in Chaweng and a bakery under Igud HaRabanim supervision in Bophut, and in Bangkok J Cafe and a kosher shop on Sukhumvit. Those who are satisfied with regular supervision follow the body they trust.
 - **Ice cream:** with well-known ice creams don't conclude from the brand alone. Check the symbol on the package or the list. Magnum and other brands we did not find on the list we checked, so we will not approve them here.
 
 ## Kosher shops and supermarkets by destination
