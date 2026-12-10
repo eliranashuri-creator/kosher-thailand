@@ -599,6 +599,14 @@ LIC_URL = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 3
 def lic_link(l):
     u = LIC_URL.get(l)
     return ('<a href="%s" %s rel="license noopener">%s</a>' % (u, 'target="_blank"', e(l))) if u else e(l)
+GYG_ID = AFF.get("gyg_partner_id", "")
+def gyg_he(q):
+    """קישור שותפים ישיר ל-GetYourGuide בעברית. פעיל רק כשיש gyg_partner_id ב-config."""
+    return "https://www.getyourguide.com/he-il/s/?q=%s&partner_id=%s&cmp=kohsher-attr" % (quote_plus(q), GYG_ID)
+def gyg_widget(q, n=3):
+    if not GYG_ID: return ""
+    return ('<div class="gygw" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="he-IL" data-gyg-widget="activities" '
+            'data-gyg-number-of-items="%d" data-gyg-partner-id="%s" data-gyg-q="%s"></div>' % (n, e(GYG_ID), e(q)))
 def attr_page(slug):
     A = APAGES[slug]; d = dname(slug); reg = REGIONS[d["region"]] if isinstance(REGIONS, dict) else next(r for r in REGIONS if r["id"] == d["region"])
     path = "d/%s/attractions/" % slug
@@ -621,8 +629,12 @@ def attr_page(slug):
         else:
             fig = f'<div class="apic anum" aria-hidden="true"><span>{i}</span></div>'
         btns = ""
-        if kid: btns += f'<a class="btn pri ic ic-tours" href="{e(klook_activity(kid))}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a>'
-        elif it.get("btn"): btns += f'<a class="btn pri ic ic-tours" href="{e(attr_url({"name": it["h"], "q": q}))}" {SP}>{e(it["btn"]).replace("Klook", "<bdi>Klook</bdi>")}</a>'
+        kl = klook_activity(kid) if kid else (attr_url({"name": it["h"], "q": q}) if it.get("btn") else "")
+        if GYG_ID and kl:
+            btns += f'<a class="btn pri ic ic-tours" href="{e(gyg_he(it.get("gyg_q") or (q if d["en"].lower() in q.lower() else q + " " + d["en"])))}" {SP}>להזמנה ב-<bdi>GetYourGuide</bdi></a>'
+            btns += f'<a class="btn sec2" href="{e(kl)}" {SP}>להשוואה ב-<bdi>Klook</bdi></a>'
+        elif kid: btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a>'
+        elif it.get("btn"): btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it["btn"]).replace("Klook", "<bdi>Klook</bdi>")}</a>'
         btns += f'<a class="btn sec2" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
         secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">
 <h2><span class="ano">{i}.</span> {e(it["h"])}</h2>
@@ -663,13 +675,14 @@ def attr_page(slug):
 <p>{e(A['kosher'])}</p>
 <div class="abtns"><a class="btn sec2" href="{BASE}/d/{slug}/#food">כל האוכל הכשר ב{e(d['name'])}</a><a class="btn sec2" href="{BASE}/chabad/{A.get('chabad', slug)}/">{e(A.get('chabad_name', 'בית חב״ד ' + d['name']))}</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a></div>
 </section>
-<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d['en']))}" {SP}>כל הסיורים ב{e(d['name'])} ב-<bdi>Klook</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{klook_widget(d)}</section>
+<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d['en']))}" {SP}>כל הסיורים ב{e(d['name'])} ב-<bdi>Klook</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{gyg_widget(d["en"])}{klook_widget(d)}</section>
 <section class="sec" id="faq"><h2>שאלות נפוצות על אטרקציות ב{e(d["name"])}</h2>{faq_html(A['faq'])}</section>
 <p class="small muted" style="margin-top:24px"><a href="{BASE}/d/{slug}/">← חזרה למדריך הכשר לקוסמוי</a></p>
 </div>"""
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": ttl, "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(ilist), "itemListElement": ilist},
           faq_ld(A["faq"]), breadcrumb([("בית", ""), (d["name"], "d/%s/" % slug), ("אטרקציות", path)])]
-    write(path.rstrip("/"), page(path, seo, A["desc"], body, active="", jsonld=ld, og_img=d["img"]["u"], extra_head='<meta name="robots" content="noindex">' if A.get("draft") else ""))
+    gscript = ('<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="%s"></script>' % e(GYG_ID)) if GYG_ID else ""
+    write(path.rstrip("/"), page(path, seo, A["desc"], body, active="", jsonld=ld, og_img=d["img"]["u"], scripts=gscript, extra_head='<meta name="robots" content="noindex">' if A.get("draft") else ""))
 
 # ---------- destination page ----------
 KLOOK_CITY = {"bangkok": 4, "phuket": 7, "chiang-mai": 703137, "koh-samui": 702414, "krabi": 702328, "pattaya": 17, "pai": 702661}
@@ -1240,6 +1253,7 @@ def about():
 <h2>{e(L3("איך האתר ממומן", "How the site is funded", "Comment le site est financé"))}</h2>
 <p>{e(L3("KohSher חינם למטיילים, ורישום מקום באתר חינם. האתר מתפרנס מקישורי שותפים: כשמזמינים דרכנו מלון, טיסה, אטרקציה, הסעה או eSIM, אנחנו מקבלים עמלה קטנה, בלי תוספת למחיר שלכם. את המלונות אנחנו בוחרים לפי המרחק מבית חב״ד ומהשבת, ואת המסעדות לפי הכשרות, ולא לפי גובה העמלה. העמלות לא משפיעות על סימון רמת הכשרות.", "KohSher is free for travelers, and listing a place is free. The site is funded by affiliate links: when you book a hotel, flight, attraction, transfer or eSIM through us, we earn a small commission at no extra cost to you. We choose hotels by their distance from Chabad and Shabbat, and restaurants by their kashrut, never by the size of the commission. Commissions never affect the kashrut labels.", "KohSher est gratuit pour les voyageurs, et l'inscription d'une adresse est gratuite. Le site vit des liens d'affiliation : quand vous réservez par notre intermédiaire un hôtel, un vol, une activité, un transfert ou une eSIM, nous touchons une petite commission, sans surcoût pour vous. Nous choisissons les hôtels selon leur distance du Beth Habad et le Chabbat, et les restaurants selon leur cacherout, jamais selon le montant de la commission. Les commissions n'influencent jamais les labels de cacherout."))}</p>
 <p class="small">{e(L3("שותפי ההזמנות שלנו, חלקם דרך פלטפורמת Travelpayouts:", "Our booking partners, some through the Travelpayouts platform:", "Nos partenaires de réservation, certains via la plateforme Travelpayouts :"))} <bdi dir="ltr">Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim, 12Go</bdi>.</p>{REG("שותפי ההזמנות שלנו, חלקם דרך פלטפורמת Travelpayouts: <0>Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim, {n0}Go</0>.", "Our booking partners, some through the Travelpayouts platform: <0>Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim, {n0}Go</0>.", "Nos partenaires de réservation, certains via la plateforme Travelpayouts : <0>Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim, {n0}Go</0>.") or ""}
+{('<p class="small">' + e(L3("לאטרקציות אנחנו עובדים גם עם GetYourGuide, בתוכנית השותפים הישירה שלהם.", "For attractions we also work with GetYourGuide, through their direct partner program.", "Pour les activités, nous travaillons aussi avec GetYourGuide, via leur programme de partenariat direct.")) + '</p>') if GYG_ID else ""}
 <h2>קרדיטים לתמונות</h2>
 <p>התמונות מוויקישיתוף (Wikimedia Commons), ברישיונות Creative Commons:</p>
 <ul style="font-size:14px">{cred}</ul>
@@ -1379,6 +1393,7 @@ def privacy():
 {H("קישורי שותפים ועוגיות של אתרים אחרים", "Affiliate links and other sites' cookies", "Liens affiliés et cookies d'autres sites")}
 {P("בעמודי היעדים בעברית מוצג רכיב \"חוויות פופולריות\" של Klook. הוא נטען רק כשגוללים אליו, ו-Klook עשויה לשמור בו עוגיות משלה, לפי מדיניות הפרטיות שלה. זה הרכיב היחיד באתר שעשוי לשמור עוגיות.", "Our English pages contain no third-party widgets that set cookies.", "Nos pages en français ne contiennent aucun module tiers déposant des cookies.")}
 {P("חלק מהקישורים מובילים לאתרי הזמנה: Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim ו-12Go, וחלקם עוברים דרך פלטפורמת השותפים Travelpayouts. אנחנו עשויים לקבל עמלה על הזמנה, בלי תוספת למחיר שלכם. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות כדי לשייך את ההזמנה אלינו. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.", "Some links lead to booking sites: Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim and 12Go, and some pass through the Travelpayouts affiliate platform. We may earn a commission on a booking, at no extra cost to you. Once you click, you are on their site, and they may set cookies to attribute the booking to us. Their use of data is governed by their own privacy policies. We do not receive your personal details or booking details from them.", "Certains liens mènent à des sites de réservation : Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim et 12Go, et certains passent par la plateforme d'affiliation Travelpayouts. Nous pouvons toucher une commission sur une réservation, sans surcoût pour vous. Une fois le lien ouvert, vous êtes sur leur site, qui peut déposer des cookies pour nous attribuer la réservation. Leur utilisation des données relève de leur propre politique de confidentialité. Nous ne recevons ni vos données personnelles ni les détails de votre réservation.")}
+{P("GetYourGuide: בעמודי האטרקציות יש קישורים ווידג'ט של GetYourGuide, דרך תוכנית השותפים הישירה שלהם. הווידג'ט נטען מהשרתים של GetYourGuide ומציג סיורים עם תמונות, ולכן הדפדפן פונה אליהם ומעביר כתובת IP. אחרי לחיצה הם עשויים לשמור עוגיות כדי לשייך את ההזמנה אלינו, לפי מדיניות הפרטיות שלהם.", "GetYourGuide: attraction pages include GetYourGuide links and a widget, through their direct partner program. The widget loads from GetYourGuide's servers and shows tours with photos, so your browser contacts them and shares your IP address. After a click they may set cookies to attribute the booking to us, under their own privacy policy.", "GetYourGuide : les pages d'activités comportent des liens et un widget GetYourGuide, via leur programme de partenariat direct. Le widget se charge depuis les serveurs de GetYourGuide et affiche des excursions avec photos : votre navigateur les contacte et leur transmet votre adresse IP. Après un clic, ils peuvent déposer des cookies pour nous attribuer la réservation, selon leur propre politique de confidentialité.") if GYG_ID else ""}
 {H("הזכויות שלכם", "Your rights", "Vos droits")}
 {P("לפי חוק הגנת הפרטיות, התשמ״א-1981, אתם יכולים לעיין במידע שנשמר עליכם, לבקש לתקן אותו או למחוק אותו. מבקרים מהאיחוד האירופי זכאים גם, לפי ה-GDPR, לקבל עותק של המידע, להגביל את השימוש בו, להתנגד לשימוש שמבוסס על אינטרס לגיטימי (כולל הסטטיסטיקה) ולחזור בהם מהסכמה. כתבו ל-" + MAIL + " ונענה תוך 30 יום. אפשר גם להתלונן לרשות להגנת הפרטיות בישראל, או לרשות הפיקוח במדינה שלכם באירופה (בצרפת: CNIL).", "Under Israel's Privacy Protection Law 1981 you may access the data we hold about you and ask us to correct or delete it. Visitors from the EU also have the rights under the GDPR to receive a copy of their data (portability), restrict its use, object to processing based on legitimate interest (including statistics) and withdraw consent. Write to " + MAIL + " and we will reply within 30 days. You may also complain to Israel's Privacy Protection Authority or to the supervisory authority in your EU country.", "Selon la loi israélienne de 1981 sur la protection de la vie privée, vous pouvez accéder aux données vous concernant et demander leur rectification ou leur effacement. Les visiteurs de l'UE disposent aussi, en vertu du RGPD, des droits à la portabilité, à la limitation, d'opposition aux traitements fondés sur l'intérêt légitime (y compris la mesure d'audience) et de retrait du consentement. Écrivez à " + MAIL + " : nous répondrons sous 30 jours. Vous pouvez aussi saisir l'Autorité israélienne de protection de la vie privée ou la CNIL (www.cnil.fr).")}
 {P("אין באתר קבלת החלטות אוטומטית או פרופיילינג.", "The site involves no automated decision-making or profiling.", "Le site n'effectue aucune prise de décision automatisée ni aucun profilage.")}
