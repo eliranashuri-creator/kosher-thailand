@@ -592,7 +592,7 @@ UPDATES = json.load(open(os.path.join(ROOT, "data/updates.json"), encoding="utf-
 
 # ---------- attractions pages (Hebrew only for now) ----------
 APAGES = json.load(open(os.path.join(ROOT, "data/attraction_pages.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/attraction_pages.json")) else {}
-HE_ONLY = {"d/%s/attractions/" % k for k in APAGES}
+HE_ONLY = {"d/%s/attractions/" % k for k in APAGES} | {"d/koh-samui/attractions-gyg/"}
 LIC_URL = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
            "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/",
            "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/", "CC0": "https://creativecommons.org/publicdomain/zero/1.0/"}
@@ -607,9 +607,9 @@ def gyg_widget(q, n=3):
     if not GYG_ID: return ""
     return ('<div class="gygw" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" '
             'data-gyg-number-of-items="%d" data-gyg-partner-id="%s" data-gyg-q="%s"></div>' % (n, e(GYG_ID), e(q)))
-def attr_page(slug):
+def attr_page(slug, variant=""):
     A = APAGES[slug]; d = dname(slug); reg = REGIONS[d["region"]] if isinstance(REGIONS, dict) else next(r for r in REGIONS if r["id"] == d["region"])
-    path = "d/%s/attractions/" % slug
+    path = "d/%s/attractions/" % slug if not variant else "d/%s/attractions-%s/" % (slug, variant)
     byid = {a["id"]: a for a in ATTR}
     ttl = A["title"]; seo = A["seo_title"].replace("{Y}", str(YEAR))
     rows = ""; secs = ""; ilist = []
@@ -630,12 +630,18 @@ def attr_page(slug):
             fig = f'<div class="apic anum" aria-hidden="true"><span>{i}</span></div>'
         btns = ""
         kl = klook_activity(kid) if kid else (attr_url({"name": it["h"], "q": q}) if it.get("btn") else "")
-        if GYG_ID and kl:
+        gids = it.get("gyg") or []
+        if GYG_ID and gids and A.get("gyg_loc"):
+            btns += f'<a class="btn pri ic ic-tours" href="https://www.getyourguide.com/he-il/{A["gyg_loc"]}/-t{gids[0]}/?partner_id={GYG_ID}&amp;cmp=kohsher-attr" {SP}>{"להזמנה ב-" if kl else "סיור שעובר כאן ב-"}<bdi>GetYourGuide</bdi></a>'
+            if kl: btns += f'<a class="btn sec2" href="{e(kl)}" {SP}>להשוואה ב-<bdi>Klook</bdi></a>'
+        elif GYG_ID and kl:
             btns += f'<a class="btn pri ic ic-tours" href="{e(gyg_he(it.get("gyg_q") or (q if d["en"].lower() in q.lower() else q + " " + d["en"])))}" {SP}>להזמנה ב-<bdi>GetYourGuide</bdi></a>'
             btns += f'<a class="btn sec2" href="{e(kl)}" {SP}>להשוואה ב-<bdi>Klook</bdi></a>'
         elif kid: btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a>'
         elif it.get("btn"): btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it["btn"]).replace("Klook", "<bdi>Klook</bdi>")}</a>'
         btns += f'<a class="btn sec2" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
+        if variant == "gyg" and GYG_ID and gids:
+            fig = f'<div class="apic gygcard"><div data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" data-gyg-number-of-items="{len(gids)}" data-gyg-partner-id="{e(GYG_ID)}" data-gyg-tour-ids="{",".join(map(str, gids))}"></div></div>'
         secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">
 <h2><span class="ano">{i}.</span> {e(it["h"])}</h2>
 <div class="ameta"><span>איפה: {e(it["area"])}</span><span>משך: {e(it["time"])}</span><span>מתי: {e(it["when"])}</span><span>ילדים: {e(it["kids"])}</span></div>
@@ -682,7 +688,7 @@ def attr_page(slug):
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": ttl, "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(ilist), "itemListElement": ilist},
           faq_ld(A["faq"]), breadcrumb([("בית", ""), (d["name"], "d/%s/" % slug), ("אטרקציות", path)])]
     gscript = ('<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="%s"></script>' % e(GYG_ID)) if GYG_ID else ""
-    write(path.rstrip("/"), page(path, seo, A["desc"], body, active="", jsonld=ld, og_img=d["img"]["u"], scripts=gscript, extra_head='<meta name="robots" content="noindex">' if A.get("draft") else ""))
+    write(path.rstrip("/"), page(path, seo, A["desc"], body, active="", jsonld=ld, og_img=d["img"]["u"], scripts=gscript, extra_head='<meta name="robots" content="noindex">' if (A.get("draft") or variant) else ""))
 
 # ---------- destination page ----------
 KLOOK_CITY = {"bangkok": 4, "phuket": 7, "chiang-mai": 703137, "koh-samui": 702414, "krabi": 702328, "pattaya": 17, "pai": 702661}
@@ -1718,7 +1724,7 @@ def lastmod_for(path, state, today):
 def machine(pub=()):
     _state = json.load(open(LM_FILE, encoding="utf-8")) if os.path.exists(LM_FILE) else {}
     import datetime as _dtm; _today = _dtm.date.today().isoformat()
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + sorted(u for u in HE_ONLY if not APAGES[u.split("/")[1]].get("draft")) + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + sorted(u for u in HE_ONLY if u.endswith("/attractions/") and not APAGES[u.split("/")[1]].get("draft")) + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
@@ -2253,6 +2259,7 @@ if __name__ == "__main__":
     assets(); home()
     for d in DESTS: dest_page(d)
     for _s in APAGES: attr_page(_s)
+    attr_page("koh-samui", "gyg")
     for c in P["chabad"]: chabad_page(c)
     for k in HOLI: holiday_page(k)
     packing_page()
