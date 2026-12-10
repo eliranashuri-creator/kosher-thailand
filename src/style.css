@@ -737,3 +737,11 @@ html[lang=he] .xl-only{display:none}
 .lvl,.fnote,.hph .area{font-size:12px}
 .credit,.hph .credit{font-size:11px}
 .rpill{font-size:12px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.tcard{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.tcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
+.tcard .tt{font-weight:700;padding:10px 12px 0}
+.tcard .tm{font-size:13px;color:var(--ink2);padding:2px 12px 12px}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}.tcard{flex-direction:row}.tcard img{width:120px;aspect-ratio:1/1}.tcard .tt{padding-top:12px}}
+
+@media(max-width:859px){.skitcard{display:none}}

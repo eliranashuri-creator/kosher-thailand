@@ -372,6 +372,7 @@ def write(path, content):
     fp = os.path.join(OUT, path, "index.html") if not path.endswith(".html") else os.path.join(OUT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     content = re.sub(r'<bdi dir="ltr">(\+?[\d][\d \-]{6,}\d)</bdi>', r'<bdi dir="ltr" class="nw">\1</bdi>', content)
+    content = re.sub(r'<title>(.*?) \| KohSher</title>', lambda m: m.group(0) if len(html.unescape(m.group(0)[7:-8])) <= 65 else '<title>%s</title>' % m.group(1), content, count=1)
     open(fp, "w", encoding="utf-8").write(content)
 
 def credit(img):
@@ -716,6 +717,17 @@ def klook_widget(d):
     hide = "<script>(function(){var s=document.getElementById('klook');if(!s)return;var b=s.querySelector('.kwidget');function go(){if(b.dataset.done)return;b.dataset.done=1;var e=document.createElement('script');e.async=true;e.charset='utf-8';e.src=b.dataset.src;b.appendChild(e);setTimeout(function(){var f=s.querySelector('iframe');if(!f||f.getBoundingClientRect().height<50)s.hidden=true;},8000);}if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){if(en.some(function(x){return x.isIntersecting})){o.disconnect();go();}},{rootMargin:'400px'});o.observe(s);}else go();})()</script>"
     return '<div id="klook" class="he-only"><h3 style="margin-top:18px">%s</h3><p class="small">%s</p>%s</div>%s' % (e(h), e(n), he_box, hide)
 
+def attr_teaser(d):
+    """תקציר אטרקציות בדף היעד (עברית בלבד): 3 אטרקציות עם תמונה וקישור לדף האטרקציות."""
+    A = APAGES[d["slug"]]; byid = {a["id"]: a for a in ATTR}; cards = ""; n = 0
+    for it in A["items"]:
+        img = it.get("img") or byid.get(it.get("img_ref", it["ref"]), {}).get("img")
+        if not img: continue
+        n += 1
+        cards += f'<a class="tcard" href="{BASE}/d/{d["slug"]}/attractions/#a-{it["ref"]}"><img src="{e(thumb(img["u"], 500))}" alt="{e(it["h"])}" loading="lazy" decoding="async"><span class="tt">{e(it["h"])}</span><span class="tm">{e(it["time"])}</span></a>'
+        if n == 3: break
+    return (f'<div class="he-only"><div class="tgrid">{cards}</div><p style="margin-top:14px"><a class="btn pri" href="{BASE}/d/{d["slug"]}/attractions/">כל {len(A["items"])} האטרקציות ב{e(d["name"])}, עם מחירים בשקלים ומסלול</a></p></div>')
+
 def dest_page(d):
     slug = d["slug"]
     reg = REGIONS[d["region"]]
@@ -811,6 +823,10 @@ def dest_page(d):
                  L3("בדקנו %d מלונות. הקרוב ביותר: %s (%s)." % (len(hotels), h0["name"], walk_label(h0)), "We checked %d hotels. The closest: %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "en")), "Nous avons vérifié %d hôtels. Le plus proche : %s (%s)." % (len(hotels), h0["name"], TRL(walk_label(h0), "fr"))))
     q_todo = L3("מה עושים ב%s?" % X, "What to do in %s?" % XE, "Que faire à %s ?" % XE)
     btn_todo = f'<a class="btn sec2 ic ic-tours" href="{e(klook_city(XE))}" {SP}>' + L3("סיורים ופעילויות ב-Klook", "Tours and activities on Klook", "Visites et activités sur Klook") + '</a>'
+    _A = APAGES.get(slug, {})
+    if GYG_ID and _A.get("gyg_loc"):
+        btn_todo = ('<span class="he-only"><a class="btn sec2 ic ic-tours" href="%s" %s>סיורים ופעילויות ב-<bdi>GetYourGuide</bdi></a></span>' % (e("https://www.getyourguide.com/he-il/%s/?partner_id=%s&cmp=kohsher-dest" % (_A["gyg_loc"], GYG_ID)), SP)
+                    + '<div class="tr-only" data-tro="1">' + btn_todo + '</div><!--/tro-->')
     q_get = L3("איך מגיעים ל%s ואיך מתניידים?" % X, "How do you get to %s and get around?" % XE, "Comment aller à %s et s'y déplacer ?" % XE)
     upd = [u for u in UPDATES if u.get("dest") == slug and u.get("approved")]
     upd_html = ""
@@ -856,7 +872,7 @@ def dest_page(d):
     israelis = attractions(d)
     israelis += f'<p class="small" style="margin-top:14px">רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d["en"]))}" {SP}>כל הסיורים והפעילויות ב{e(d["name"])} ב-<bdi>Klook</bdi></a>. לפני שמזמינים בודקים אם הארוחה כלולה, ומבקשים להחליף אותה או מביאים אוכל כשר.</p>'
     tu = transfer_url(slug)
-    side_kit = '<div class="card qfacts"><h3>להזמין את הדרך</h3><ul class="skit">'
+    side_kit = '<div class="card qfacts skitcard"><h3>להזמין את הדרך</h3><ul class="skit">'
     side_kit += f'<li><a class="ic ic-flight" {fly_attr(FLY[slug][0])} {SP}>{e(FLY[slug][1])}</a></li>'
     if tu: side_kit += f'<li><a class="ic ic-transfer" href="{e(tu)}" {SP}>הסעה מהשדה למלון</a></li>'
     if slug in CARS: side_kit += f'<li><a class="ic ic-car" href="{e(cars(slug))}" {SP}>השכרת רכב</a></li>'
@@ -886,7 +902,7 @@ def dest_page(d):
 <section class="sec" id="about"><h2>על המקום</h2><p class="lead2">{e(d['intro'])}</p>
 <div class="note" style="margin-top:12px"><b>מתי לנסוע:</b> {e(G['season'])}</div>
 <div class="wx" data-wx="{d['lat']},{d['lon']}"><div class="wxtop"><div class="wxclock"><span class="eyebrow">{e(L3("עכשיו ב%s" % d["name"], "Now in %s" % d["en"], "En ce moment à %s" % d["en"]))}</span><b data-thclock>--:--</b><span class="small muted">{e(L3("שעון תאילנד", "Thailand time", "Heure de Thaïlande"))}</span></div><div class="wxnow"><span class="wxi"></span><b class="wxt">--°</b><span class="wxd small"></span></div></div><div class="wxdays"></div><p class="wxsrc">{e(L3("תחזית: Open-Meteo", "Forecast: Open-Meteo", "Prévisions : Open-Meteo"))}</p></div>
-<p class="small muted he-only" lang="en" dir="ltr" style="text-align:left;margin-top:12px">Kosher {e(d['en'])}: {JE}, kosher restaurants with their certification level, Shabbat times and hotels within walking distance of {JE2}. Verified {UPD}.</p></section>
+</section>
 <section class="sec" id="chabad"><h2>{e(q_ch)}</h2>{qa(e(a_ch), btn_near)}{chabad_html}{osm}
 <h2 style="margin-top:26px">{e(q_sh)}</h2>{qa(e(a_sh), btn_sh)}</section>
 <section class="sec" id="food"><h2>{e(q_food)}</h2>{qa(e(a_food))}
@@ -901,10 +917,11 @@ def dest_page(d):
 <section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>{e(q_hot)}</h2>{qa(e(a_hot), btn_near) if a_hot else ''}<p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
 {DATEBAR}{hotels_html}{support()}</section>
-<section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}{('<p class="he-only"><a class="btn pri" href="%s/d/%s/attractions/">כל %d האטרקציות ב%s, עם טבלה ומסלול</a></p>' % (BASE, slug, len(APAGES[slug]["items"]), e(d["name"]))) if slug in APAGES and not APAGES[slug].get("draft") else ""}{klook_widget(d)}</section>
+<section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{attr_teaser(d) if (slug in APAGES and not APAGES[slug].get('draft')) else ''}{('<div class="tr-only" data-tro="1">' + israelis + klook_widget(d) + '</div><!--/tro-->') if (slug in APAGES and not APAGES[slug].get('draft')) else israelis + klook_widget(d)}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 {reads_html}{cont_html}
 <section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
+<p class="small muted he-only" lang="en" dir="ltr" style="text-align:left;margin-top:28px">Kosher {e(d['en'])}: {JE}, kosher restaurants with their certification level, Shabbat times and hotels within walking distance of {JE2}. Verified {UPD}.</p>
 <div class="sec only-m">{guide_cta}</div>
 <p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
 </div>
@@ -1983,7 +2000,9 @@ def make_en(L="en"):
             pass
         outp = os.path.join(OUT, L, relf)
         os.makedirs(os.path.dirname(outp), exist_ok=True)
-        open(outp, "w", encoding="utf-8").write("<!doctype html>\n" + str(soup.html))
+        _o = "<!doctype html>\n" + str(soup.html)
+        _o = re.sub(r'<title>(.*?) \| KohSher</title>', lambda m: m.group(0) if len(html.unescape(m.group(0)[7:-8])) <= 65 else '<title>%s</title>' % m.group(1), _o, count=1)
+        open(outp, "w", encoding="utf-8").write(_o)
         n += 1
     # llms-full בשפת היעד
     def tr_part(x):
@@ -2212,7 +2231,7 @@ def chabad_page(c):
     full_en = nm_en if XE in nm_en else "%s, %s" % (nm_en, XE)
     full_fr = nm_fr if XE in nm_fr else "%s, %s" % (nm_fr, XE)
     h1 = L3("%s %d" % (full, YEAR), "%s %d" % (full_en, YEAR), "%s %d" % (full_fr, YEAR))
-    ttl = L3("%s %d: שבת, אוכל כשר ומלונות קרובים" % (full, YEAR), "%s %d: Shabbat, kosher food and nearby hotels" % (full_en, YEAR), "%s %d : Chabbat, nourriture casher et hôtels proches" % (full_fr, YEAR))
+    ttl = L3("%s %d: שבת, אוכל כשר ומלונות" % (full, YEAR), "%s %d: Shabbat, kosher food, hotels" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels" % (full_fr, YEAR))
     L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
     REG("<0>/</0><2>%s</2>" % nm_he, "<0>/</0><2>%s</2>" % nm_en, "<0>/</0><2>%s</2>" % nm_fr)
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
@@ -2282,6 +2301,14 @@ if __name__ == "__main__":
     packing_page()
     kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); site_info(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)
     for L in LANGS: make_en(L)
+    # תוכן שנועד רק לגרסאות התרגום (tr-only) יוצא מהעמודים בעברית
+    for _r, _ds, _fs in os.walk(OUT):
+        if os.path.relpath(_r, OUT).split(os.sep)[0] in LANGS: continue
+        for _f in _fs:
+            if _f.endswith(".html"):
+                _p = os.path.join(_r, _f); _t = open(_p, encoding="utf-8").read()
+                if 'data-tro="1"' in _t:
+                    open(_p, "w", encoding="utf-8").write(re.sub(r'<div class="tr-only" data-tro="1">.*?</div><!--/tro-->', "", _t, flags=re.S))
     # ווידג'ט Klook: בצרפתית locale=fr (בעברית ובאנגלית en)
     for _r, _, _fs in os.walk(os.path.join(OUT, "fr")):
         for _f in _fs:
