@@ -601,7 +601,7 @@ def attr_page(slug):
     rows = ""; secs = ""; ilist = []
     for i, it in enumerate(A["items"], 1):
         src = byid.get(it["ref"], {})
-        img = src.get("img")
+        img = it.get("img") or src.get("img")
         ai = os.path.join(ROOT, "src/attr/%s/%s.webp" % (slug, it["ref"]))
         kid = it.get("klook") or src.get("klook")
         q = it.get("q") or src.get("q") or it["h"]

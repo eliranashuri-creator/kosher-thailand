@@ -45,7 +45,13 @@
     "tip": "האתר הוא מקדש פעיל, ושומרי מצוות רבים מסתפקים בתצפית מבחוץ. מי שנכנס צריך כתפיים וברכיים מכוסות ולחלוץ נעליים במדרגות.",
     "q": "Big Buddha Temple Koh Samui",
     "lat": 9.5707,
-    "lon": 100.0602
+    "lon": 100.0602,
+    "img": {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/TH-ko-samui-big-buddha.jpg/500px-TH-ko-samui-big-buddha.jpg",
+     "by": "Balou46",
+     "lic": "CC BY-SA 3.0",
+     "src": "https://commons.wikimedia.org/wiki/File:TH-ko-samui-big-buddha.jpg"
+    }
    },
    {
     "ref": "plai-laem",
@@ -58,7 +64,13 @@
     "tip": "גם זה אתר פולחן. מי שלא נכנס יכול לצלם מהגדה של האגם.",
     "q": "Wat Plai Laem Koh Samui",
     "lat": 9.5716,
-    "lon": 100.0666
+    "lon": 100.0666,
+    "img": {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/12_Armige_Statue.JPG/500px-12_Armige_Statue.JPG",
+     "by": "Gunther Dihlmann",
+     "lic": "CC BY-SA 3.0",
+     "src": "https://commons.wikimedia.org/wiki/File:12_Armige_Statue.JPG"
+    }
    },
    {
     "ref": "samui-hinta",
@@ -88,7 +100,13 @@
     "when": "ערב",
     "kids": "כן",
     "body": "טיילת לאורך החוף עם בתי עץ סיניים ישנים שהפכו לגלריות, חנויות ומסעדות. בערבים האווירה כאן הכי נעימה באי, ובימי שישי בערב מתקיים שוק לילה גדול. בבופוט ובסביבה נמצאים רוב המקומות הכשרים של האי, כך שזה גם המקום הטבעי לארוחת ערב.",
-    "tip": "בכפר עצמו יש מסעדות כשרות, ובהן בארכה וחלתי. אפשר לשלב ארוחה עם הטיול."
+    "tip": "בכפר עצמו יש מסעדות כשרות, ובהן בארכה וחלתי. אפשר לשלב ארוחה עם הטיול.",
+    "img": {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Port_of_Bo_Phut_-_P%C5%99%C3%ADstav_Bo_Phut_-_panoramio.jpg/500px-Port_of_Bo_Phut_-_P%C5%99%C3%ADstav_Bo_Phut_-_panoramio.jpg",
+     "by": "Thajsko",
+     "lic": "CC BY 3.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Port_of_Bo_Phut_-_P%C5%99%C3%ADstav_Bo_Phut_-_panoramio.jpg"
+    }
    },
    {
     "ref": "samui-kotao",
@@ -135,7 +153,13 @@
     "kids": "לא לילדים רגישים",
     "body": "אחד האתרים המוזרים והמפורסמים באי: גופתו החנוטה של הנזיר לואנג פו דאנג, שנפטר ב-1973, מוצגת בתיבת זכוכית לפי בקשתו, כתזכורת לארעיות החיים. המבקרים מתפלאים בעיקר ממשקפי השמש שהניחו על פניו. נמצא על הכביש הראשי, ולכן קל לשלב בדרך למפלי נה מואנג.",
     "tip": "זה מקדש פעיל, ושומרי מצוות רבים מעדיפים לוותר. בכל מקרה, לבוש צנוע.",
-    "q": "Wat Khunaram Koh Samui"
+    "q": "Wat Khunaram Koh Samui",
+    "img": {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Samui_2013_May_-_panoramio_%2879%29.jpg/500px-Samui_2013_May_-_panoramio_%2879%29.jpg",
+     "by": "Roma Neus",
+     "lic": "CC BY 3.0",
+     "src": "https://commons.wikimedia.org/wiki/File:Samui_2013_May_-_panoramio_%2879%29.jpg"
+    }
    },
    {
     "ref": "chaweng-viewpoint",
@@ -146,7 +170,13 @@
     "kids": "כן",
     "body": "צ'אוונג הוא החוף הארוך והמרכזי של קוסמוי: חול לבן, מים רדודים וטיילת עם מסעדות וחנויות. זה גם האזור שבו נמצא בית חב״ד. בקצה הדרומי, על הכביש לכיוון למאי, נמצאת תצפית לאד קו, עצירה קצרה עם נוף פתוח על המפרץ והסלעים.",
     "tip": "החלק הצפוני של צ'אוונג שקט יותר. מי שגר ליד חב״ד נמצא במרחק הליכה מהחוף.",
-    "q": "Lad Koh Viewpoint Koh Samui"
+    "q": "Lad Koh Viewpoint Koh Samui",
+    "img": {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Chaweng_Beach_on_Ko_Samui.JPG/500px-Chaweng_Beach_on_Ko_Samui.JPG",
+     "by": "Wipkinger (Wikivoyage)",
+     "lic": "נחלת הכלל",
+     "src": "https://commons.wikimedia.org/wiki/File:Chaweng_Beach_on_Ko_Samui.JPG"
+    }
    },
    {
     "ref": "elephants",
