@@ -605,7 +605,7 @@ def gyg_he(q):
     return "https://www.getyourguide.com/he-il/s/?q=%s&partner_id=%s&cmp=kohsher-attr" % (quote_plus(q), GYG_ID)
 def gyg_widget(q, n=3):
     if not GYG_ID: return ""
-    return ('<div class="gygw" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" '
+    return ('<div class="gygw" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="he-IL" data-gyg-widget="activities" '
             'data-gyg-number-of-items="%d" data-gyg-partner-id="%s" data-gyg-q="%s"></div>' % (n, e(GYG_ID), e(q)))
 def attr_page(slug, variant=""):
     A = APAGES[slug]; d = dname(slug); reg = REGIONS[d["region"]] if isinstance(REGIONS, dict) else next(r for r in REGIONS if r["id"] == d["region"])
@@ -641,7 +641,7 @@ def attr_page(slug, variant=""):
         elif it.get("btn"): btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it["btn"]).replace("Klook", "<bdi>Klook</bdi>")}</a>'
         btns += f'<a class="btn sec2" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
         if variant == "gyg" and GYG_ID and gids:
-            fig = f'<div class="apic gygcard"><div data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" data-gyg-number-of-items="{len(gids)}" data-gyg-partner-id="{e(GYG_ID)}" data-gyg-tour-ids="{",".join(map(str, gids))}"></div></div>'
+            fig = f'<div class="apic gygcard"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="{gids[0]}" data-gyg-locale-code="he-IL" data-gyg-currency="ILS" data-gyg-widget="availability" data-gyg-variant="vertical" data-gyg-partner-id="{e(GYG_ID)}"></div></div>'
         secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">
 <h2><span class="ano">{i}.</span> {e(it["h"])}</h2>
 <div class="ameta"><span>איפה: {e(it["area"])}</span><span>משך: {e(it["time"])}</span><span>מתי: {e(it["when"])}</span><span>ילדים: {e(it["kids"])}</span></div>
