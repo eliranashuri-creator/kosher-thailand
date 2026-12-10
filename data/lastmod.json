@@ -1,538 +1,538 @@
 {
 "": {
-"d": "2026-12-09",
-"h": "efb15d5f913be81f5097a7dada74f10a"
+"d": "2026-12-10",
+"h": "f7aa3191f36e35e84cc2d35e31ea2882"
 },
 "about/": {
-"d": "2026-12-08",
-"h": "29f767942d562229cc839a31882efdef"
+"d": "2026-12-10",
+"h": "4a29c5bd7d9e59ade9d80d67da0f8ab1"
 },
 "accessibility/": {
-"d": "2026-12-08",
-"h": "c3ea384bfc11b9caa9d8d43e3a31f92d"
+"d": "2026-12-10",
+"h": "a1ad96881f89fada6af72eabafb5791e"
 },
 "blog/": {
-"d": "2026-12-09",
-"h": "0d57720e52de2011e565d74c3e5af720"
+"d": "2026-12-10",
+"h": "a2aa8a6a75d2dec62252f30e3da945a2"
 },
 "chabad/bangkok-even-chen/": {
 "d": "2026-12-10",
-"h": "c1ec1e779cd258652c98dad6ddfa8988"
+"h": "e457fac69bfa813f4cf06050a7b2e5b5"
 },
 "chabad/bangkok-khao-san/": {
 "d": "2026-12-10",
-"h": "63d6dbb410a06d42f41fc25be1b6d787"
+"h": "fb53cf264274395f7e4617b1ff87a924"
 },
 "chabad/bangkok-sukhumvit/": {
 "d": "2026-12-10",
-"h": "4d11f01c737dd19f5d656ae2d2823fa8"
+"h": "ae202e631b01ccba797dc21de2594bb3"
 },
 "chabad/chiang-mai/": {
 "d": "2026-12-10",
-"h": "b6152dbd5308a101fe3557f3eafe76f7"
+"h": "3ad29ccd72c95f29c1c18cb1f455df3b"
 },
 "chabad/koh-phangan/": {
-"d": "2026-12-08",
-"h": "53f80c03add3876e1f9ac4729f9d8d58"
+"d": "2026-12-10",
+"h": "12274442704def78e9a893d87df0a579"
 },
 "chabad/koh-samui/": {
 "d": "2026-12-10",
-"h": "effc27b0844754a2fe4e2472a037f957"
+"h": "82f9df47723f22b0c6821acb1ffd8d5e"
 },
 "chabad/krabi-hillel/": {
-"d": "2026-12-08",
-"h": "c2c503542656174574f01797bee08e63"
+"d": "2026-12-10",
+"h": "f4b05ee8f2e5c13de6688d0c52d74d2e"
 },
 "chabad/pai/": {
-"d": "2026-12-08",
-"h": "c8e355e105402e35388b431b4b737fc6"
+"d": "2026-12-10",
+"h": "aa7c74c9a30862c365ad5d09b043765c"
 },
 "chabad/pattaya/": {
 "d": "2026-12-10",
-"h": "596e89cdbcdfa18f1be50872b010157c"
+"h": "0754a2cd0c1eb493844add159ed425fc"
 },
 "chabad/phuket/": {
 "d": "2026-12-10",
-"h": "05533be38d8b9c9c35ec51f3a5b5c35d"
+"h": "ed7565f37c57f2a4838c510f510b58fe"
 },
 "chanukah/": {
 "d": "2026-12-10",
-"h": "f8a413d0bd32d5b787c58561080c961a"
+"h": "2301a14e8a5f8307e8e59e3f413548e2"
 },
 "d/bangkok/": {
 "d": "2026-12-10",
-"h": "0b9dae1914b13b8144aab98d12add895"
+"h": "0d70e251fbaf4b2255224777fa63ab94"
 },
 "d/chiang-mai/": {
 "d": "2026-12-10",
-"h": "45940e634997294956634faf5555c6af"
+"h": "6a314a8f6849deedd7ab9df20a42efc0"
 },
 "d/koh-phangan/": {
 "d": "2026-12-10",
-"h": "87220933e001ee8e6556c5358cbf51de"
+"h": "5869137373d04abae7336d354254bfb8"
 },
 "d/koh-samui/": {
 "d": "2026-12-10",
-"h": "f002b289c6e384f9ebce6304b928b9ea"
+"h": "dc750fb084432141cabe440c81460cb5"
 },
 "d/krabi/": {
 "d": "2026-12-10",
-"h": "47413067863e5daafb846682fb22e419"
+"h": "3f790fb974ca607ec3225a6940624d00"
 },
 "d/pai/": {
 "d": "2026-12-10",
-"h": "24b085a91556ecadae32a0caf87343fa"
+"h": "09aef6642c4f51ee0468ba578a13ce22"
 },
 "d/pattaya/": {
 "d": "2026-12-10",
-"h": "ca38e8166a7804a6ffbc22b769ecfa0b"
+"h": "9b97a3fd82acea7148b02cf7c9078e6a"
 },
 "d/phuket/": {
 "d": "2026-12-10",
-"h": "34a725b5cde3c9dfea65590c4bb6320f"
+"h": "8f6974eccf7b81a070473327b254c5f3"
 },
 "en/": {
-"d": "2026-12-09",
-"h": "58bc9b5aa56d2c0299dafa6e05ec8c0e"
+"d": "2026-12-10",
+"h": "90fed60fb78abea2c55b9100a2390509"
 },
 "en/about/": {
-"d": "2026-12-08",
-"h": "0616215c80988ebb5b00eab1e40e22a4"
+"d": "2026-12-10",
+"h": "083fea3716f28f9a28987998f49add88"
 },
 "en/accessibility/": {
-"d": "2026-12-08",
-"h": "33fbbba195448723c62aed78cf80ea8e"
+"d": "2026-12-10",
+"h": "151da85c594ca2afd195567a4d1f830b"
 },
 "en/blog/": {
-"d": "2026-12-09",
-"h": "19f6dbc718f132b7f9aebcd20f66a413"
+"d": "2026-12-10",
+"h": "9847463f9f4080fe749cacb46f4a56f1"
 },
 "en/blog/best-time-visit-thailand/": {
 "d": "2026-12-10",
-"h": "04acf8f97e397511a5286d083dfe34d2"
+"h": "f6eb7e1c4782283ac54825d3dfbcbfdc"
 },
 "en/blog/car-scooter-rental-thailand/": {
 "d": "2026-12-10",
-"h": "e21bc693859d2fcb1ea0365463d6c509"
+"h": "2340701e10e2f37436854ce3422a218c"
 },
 "en/blog/chabad-houses-thailand/": {
 "d": "2026-12-10",
-"h": "57175da53ac81bd5bd083d6b4205dca6"
+"h": "6ff4dc0dab9dc03ca83d675fa13f10aa"
 },
 "en/blog/esim-thailand-israelis/": {
 "d": "2026-12-10",
-"h": "ab540c53569094acf63c240b25560449"
+"h": "516cadaf666b26813eb71e18ac6ac544"
 },
 "en/blog/first-shabbat-koh-samui/": {
 "d": "2026-12-10",
-"h": "63ed55249e3f3546f3e88d39ba5f14d2"
+"h": "16ff7209324bc1c650dfb930c8d374d4"
 },
 "en/blog/kashrut-levels-thailand/": {
 "d": "2026-12-10",
-"h": "26dbbbefb57f3d14b2adbf7eed20a45f"
+"h": "67725b2df92c0a1583acc433991a1393"
 },
 "en/blog/kosher-meal-flight-thailand/": {
 "d": "2026-12-10",
-"h": "6166484076f7509a098f7945b72bab29"
+"h": "662b7b266099f72f549cc1f04e4215e1"
 },
 "en/blog/kosher-products-thailand/": {
 "d": "2026-12-10",
-"h": "b19335b7388443fd62a2939b9326168a"
+"h": "2f9d67dbe635598dd4e337773eb83842"
 },
 "en/blog/kosher-restaurants-bangkok/": {
 "d": "2026-12-10",
-"h": "fec79498051c3dab09c0904b3b9f8d90"
+"h": "0e7aa48303b92207db762906f5832d0f"
 },
 "en/blog/kosher-restaurants-koh-samui/": {
 "d": "2026-12-10",
-"h": "6ee6b1d20316a4fd1743d10814256525"
+"h": "09ad6d89c06d315cd9c6ba9f9a64be13"
 },
 "en/blog/kosher-restaurants-thailand/": {
 "d": "2026-12-10",
-"h": "fbae8224edb1c9dca4c48b6578514272"
+"h": "f693664f9ffcf2153df54afe67b9ec0b"
 },
 "en/blog/kosher-trip-thailand-guide/": {
 "d": "2026-12-10",
-"h": "c28f38e3fa6df33ca50564de4e2f15f3"
+"h": "533ba4afce8aa4de5821729c44389f53"
 },
 "en/blog/shabbat-phuket-patong/": {
 "d": "2026-12-10",
-"h": "20130cfffb045e4a0735538c7d515f3e"
+"h": "9f139e51c85b44ebd3bd3525975f71df"
 },
 "en/blog/thailand-etiquette-dos-and-donts/": {
 "d": "2026-12-10",
-"h": "15d2477474db0d36655b74ddd29bf39d"
+"h": "67c457e281a47a07f0a12f1ae7beff7b"
 },
 "en/blog/thailand-tourist-fee-450-baht/": {
 "d": "2026-12-10",
-"h": "806776a5d6515a49cae238e1ad7d692c"
+"h": "2d1871c82b71cdfb6e8d7db186f7bd97"
 },
 "en/blog/visa-30-days-israelis/": {
 "d": "2026-12-10",
-"h": "9bc5b6cb96d1ea52793800045a3b0af7"
+"h": "6e399b6ad3873db27fbe403cd3289c68"
 },
 "en/chabad/bangkok-even-chen/": {
 "d": "2026-12-10",
-"h": "2ff978eafbb9d249f5ac86e00ecdd440"
+"h": "df995edac7a24e94051994fdab5bc98a"
 },
 "en/chabad/bangkok-khao-san/": {
 "d": "2026-12-10",
-"h": "625afae7bbfd6c8a3c126e8829c6f57a"
+"h": "8c0931005adcf1f49cd9c3bc12d96546"
 },
 "en/chabad/bangkok-sukhumvit/": {
 "d": "2026-12-10",
-"h": "69281a234844592679c7e6c8ef324afb"
+"h": "c4506be4e2659082b85be8a23815f281"
 },
 "en/chabad/chiang-mai/": {
 "d": "2026-12-10",
-"h": "5b830cee49c8eb962abb5601ed8c1f96"
+"h": "6b48526d90f5de88055bd4c7845cffe0"
 },
 "en/chabad/koh-phangan/": {
-"d": "2026-12-08",
-"h": "75e5f8dc9f8857d73c1d008c1ac2b286"
+"d": "2026-12-10",
+"h": "055146ae938a36ef0c1c4a92f0f567f8"
 },
 "en/chabad/koh-samui/": {
 "d": "2026-12-10",
-"h": "9329307021a4c8062079c75cc486b8be"
+"h": "7df5fd839989b29e9ecfbefa75ceda25"
 },
 "en/chabad/krabi-hillel/": {
-"d": "2026-12-08",
-"h": "f8b0514c140ffa31f4de58c9754364d4"
+"d": "2026-12-10",
+"h": "dc764b40fe18ad14b9fef7cccd410e88"
 },
 "en/chabad/pai/": {
-"d": "2026-12-08",
-"h": "4ace34302e5126991e73b232bdba44bf"
+"d": "2026-12-10",
+"h": "ee62c4d7394e7c1d957fad2075c13fd9"
 },
 "en/chabad/pattaya/": {
 "d": "2026-12-10",
-"h": "e7b045d77f445d42d9e3974cd32d555b"
+"h": "746bfd530712a7dc188b99a5ba28153b"
 },
 "en/chabad/phuket/": {
 "d": "2026-12-10",
-"h": "a2a8e863512c8cd8e95f63ebd18fa86c"
+"h": "904b2e0563fda03ae2f060a6c0aa9576"
 },
 "en/chanukah/": {
 "d": "2026-12-10",
-"h": "f42b7058672c8b771dfe764119736aa0"
+"h": "7cf098801ae81463979eaeea7f3462e9"
 },
 "en/d/bangkok/": {
 "d": "2026-12-10",
-"h": "e3d7d378aba0aa65f387a94236be97e5"
+"h": "45ece8363a14a3e3aa32169da466948f"
 },
 "en/d/chiang-mai/": {
 "d": "2026-12-10",
-"h": "ff9f736c42fbce4d9d1f8a919e4e6c6e"
+"h": "a0e2aaac3a0447faf0d802d95c091701"
 },
 "en/d/koh-phangan/": {
 "d": "2026-12-10",
-"h": "fcd98d509268f2600364e8078485a554"
+"h": "65abc62675fd719ab17824a8dbb1c9be"
 },
 "en/d/koh-samui/": {
 "d": "2026-12-10",
-"h": "13d7a8e4cc23b4a7d605a8ce79c22477"
+"h": "5da32ced391ff9e74feb9d0484f26b2c"
 },
 "en/d/krabi/": {
 "d": "2026-12-10",
-"h": "2b415d92e2cbb5c9044612ba7e8dec15"
+"h": "06eb8f69ab3f589e7de074849d85acdd"
 },
 "en/d/pai/": {
 "d": "2026-12-10",
-"h": "f86db10874bf01f25e3f5d3b5353a942"
+"h": "c220f9a1cd777b0fca714824dfb3685b"
 },
 "en/d/pattaya/": {
 "d": "2026-12-10",
-"h": "e51aa327a48bfe40c56015296b591152"
+"h": "353548cbef74fc62e8362f02b2cd953f"
 },
 "en/d/phuket/": {
 "d": "2026-12-10",
-"h": "c6aa085c3d1667ee9bf5dae32a6472fe"
+"h": "e6d8f72e4f46a8c8db7a27b196bc6019"
 },
 "en/etiquette/": {
-"d": "2026-12-08",
-"h": "988f8810b772197f18b93e8955155644"
+"d": "2026-12-10",
+"h": "d800fd9d4dca9f4f4612ec03f3f58482"
 },
 "en/info/": {
-"d": "2026-12-08",
-"h": "9c91855a4d1b54e261e198dca60a2bc5"
+"d": "2026-12-10",
+"h": "357f2a4dc4a8e9e8c2110a0d4e9ef910"
 },
 "en/join/": {
-"d": "2026-12-08",
-"h": "b78e2421cc4a8d334c9632ecaa81dd33"
+"d": "2026-12-10",
+"h": "1c2382929ca24124470c22e3a7c64f46"
 },
 "en/kashrut/": {
-"d": "2026-12-08",
-"h": "1c15cc85212c0d3802d67250213dc7c6"
+"d": "2026-12-10",
+"h": "83137bc5fc12c496968c84dd09f04297"
 },
 "en/my-guide/": {
-"d": "2026-12-08",
-"h": "cad586ec10dc8efa177cff04d1917bcc"
+"d": "2026-12-10",
+"h": "3029828ecf8b68729f66698e348c20ce"
 },
 "en/packing-list/": {
-"d": "2026-12-08",
-"h": "08b49644dfcd9e0c883c050516c99787"
+"d": "2026-12-10",
+"h": "8e8342daf92858bb58ab7746bc6df6d8"
 },
 "en/pesach/": {
 "d": "2026-12-10",
-"h": "fc25e38ae2a3d4b9f226983c0b5cc140"
+"h": "82c684d6b222bef607ab98f89f139682"
 },
 "en/privacy/": {
-"d": "2026-12-08",
-"h": "6636cdba86ae97b5db652052f55ff709"
+"d": "2026-12-10",
+"h": "8dbec2b59457cfacdca7c2bacafeb024"
 },
 "en/rosh-hashana/": {
 "d": "2026-12-10",
-"h": "f5eddc0673dc93d85efb79cabbc0360b"
+"h": "18b0bce0b8f11f209887adc73a34ebe8"
 },
 "en/shabbat/": {
-"d": "2026-12-08",
-"h": "3d05209fd5c98c0126f12254db46e9ca"
+"d": "2026-12-10",
+"h": "1c7aa11864f948060eeaffc6ebd02628"
 },
 "en/terms/": {
-"d": "2026-12-08",
-"h": "1e0507a6bc197fcf7fa40197ead8b5d4"
+"d": "2026-12-10",
+"h": "e860652aec4ff19be37510ccfc869f85"
 },
 "etiquette/": {
-"d": "2026-12-08",
-"h": "2b36684e09c7b2344c255c75a063ec99"
+"d": "2026-12-10",
+"h": "4f9afaa19d053741428f7d1ebbb5de79"
 },
 "fr/": {
-"d": "2026-12-09",
-"h": "b8f44ec31892a87d1e74c29033f8535a"
+"d": "2026-12-10",
+"h": "6ede2c1a6069707167c2b45bfde56803"
 },
 "fr/about/": {
-"d": "2026-12-08",
-"h": "0b5e0116b697e923b0fd9b420a8449fb"
+"d": "2026-12-10",
+"h": "7030a727aee8a3f6789ec5134d23a1c7"
 },
 "fr/accessibility/": {
-"d": "2026-12-08",
-"h": "294393e585b03bf4edc155cc996d9096"
+"d": "2026-12-10",
+"h": "32516802a88f2f77633e15041b68e6c1"
 },
 "fr/blog/": {
-"d": "2026-12-09",
-"h": "17ee4b21e92e0fb789989c63886d9f27"
+"d": "2026-12-10",
+"h": "47db5aa25a61f441c438f7d87da02b19"
 },
 "fr/blog/best-time-visit-thailand/": {
 "d": "2026-12-10",
-"h": "3958f05549774020e7ba4d12c41f73e2"
+"h": "483f8e65375c71217d996e757db605ed"
 },
 "fr/blog/car-scooter-rental-thailand/": {
 "d": "2026-12-10",
-"h": "42db0b8d09bb286fed4d54b6230cc871"
+"h": "2af87ceb102ffa3745cc9b7c17a1f28d"
 },
 "fr/blog/chabad-houses-thailand/": {
 "d": "2026-12-10",
-"h": "09c9870f88bd2973200ebca2471995b6"
+"h": "e2466ed27fa550095ce6e67f8602d91c"
 },
 "fr/blog/esim-thailand-israelis/": {
 "d": "2026-12-10",
-"h": "d19bb22f4b6c36c870e91bb3bb64221f"
+"h": "3766aaf230117d9c0dedad835a096608"
 },
 "fr/blog/first-shabbat-koh-samui/": {
 "d": "2026-12-10",
-"h": "f69f4e46521ab238dca4d90e9cea219f"
+"h": "eddfc3f67cdd5736854e7ade933e79f6"
 },
 "fr/blog/kashrut-levels-thailand/": {
 "d": "2026-12-10",
-"h": "e2036f9794d9764a959e69eb2cb16026"
+"h": "c904623ef9dd3fd60d06bec0bc12a135"
 },
 "fr/blog/kosher-meal-flight-thailand/": {
 "d": "2026-12-10",
-"h": "99b8254cf43a28cee8d9a6a7844e0725"
+"h": "1c54196b9cd6cabf75759fe4f0a8d847"
 },
 "fr/blog/kosher-products-thailand/": {
 "d": "2026-12-10",
-"h": "2f272be9119b7e788a8d312c75536e69"
+"h": "441b62c28b2b5f34f2d46ce14df32fc5"
 },
 "fr/blog/kosher-restaurants-bangkok/": {
 "d": "2026-12-10",
-"h": "670d100ca793f180c5028f2b0d822a51"
+"h": "cdfdb1a28effed6356f937df5aeadbaf"
 },
 "fr/blog/kosher-restaurants-koh-samui/": {
 "d": "2026-12-10",
-"h": "c8b78c90526d37223a8d000f7314ad7e"
+"h": "e03bf611054ab1f2748754b8b7f77674"
 },
 "fr/blog/kosher-restaurants-thailand/": {
 "d": "2026-12-10",
-"h": "13db24a9a212b3c43ec154b0242c829e"
+"h": "a027c5dfc88d5c0ec8c136c0c0fae217"
 },
 "fr/blog/kosher-trip-thailand-guide/": {
 "d": "2026-12-10",
-"h": "d36f97872b7b22c32bc400bdff94a1ed"
+"h": "e1b767a4068f04b4b261ffe910f98401"
 },
 "fr/blog/shabbat-phuket-patong/": {
 "d": "2026-12-10",
-"h": "b2e22c9c41d3155286565a75a7676e59"
+"h": "f296d43ed58e4ecd5d9b00895a310395"
 },
 "fr/blog/thailand-etiquette-dos-and-donts/": {
 "d": "2026-12-10",
-"h": "a9fe94a2e89d3002f474883f705eb1da"
+"h": "9a3e9982171f399af848d2f604eedc6c"
 },
 "fr/blog/thailand-tourist-fee-450-baht/": {
 "d": "2026-12-10",
-"h": "1d3d030edd627237a62d8986e22f0b83"
+"h": "2a53f9eb65e2291d842af8958f0ea8da"
 },
 "fr/blog/visa-30-days-israelis/": {
 "d": "2026-12-10",
-"h": "07f39895dabaeb16affeb49d482f6904"
+"h": "622529ada36caf446cf8e789deec30ab"
 },
 "fr/chabad/bangkok-even-chen/": {
 "d": "2026-12-10",
-"h": "a2d426eb068937b107213e4e72cb2282"
+"h": "ae8d9e4036e6f7535a13830414a2619d"
 },
 "fr/chabad/bangkok-khao-san/": {
 "d": "2026-12-10",
-"h": "a34a155b665c075482ff9f178b3c1371"
+"h": "4d336cd2c338a33aac9783d70fb28912"
 },
 "fr/chabad/bangkok-sukhumvit/": {
 "d": "2026-12-10",
-"h": "977b5ef942cb17c3be7f8e0bfea6ce1e"
+"h": "545f8c7fe9a80afb5653d8b3b9b33f22"
 },
 "fr/chabad/chiang-mai/": {
 "d": "2026-12-10",
-"h": "10cf0e27339e2e60d81e222fad00b3d0"
+"h": "9a7a1ef99930698c52527a70a133dab2"
 },
 "fr/chabad/koh-phangan/": {
-"d": "2026-12-08",
-"h": "d2486d74e5eff5b9978bfaf0be64a46a"
+"d": "2026-12-10",
+"h": "81aacc3da3c5f4c7c9ad63d23846f178"
 },
 "fr/chabad/koh-samui/": {
 "d": "2026-12-10",
-"h": "026bb4e467bdb0aed5e97a8fcf492ab1"
+"h": "801bdee041760aecc295a8d3dd6220d7"
 },
 "fr/chabad/krabi-hillel/": {
-"d": "2026-12-08",
-"h": "8639ffca7ddbb1491e1b9fc8fd1c97de"
+"d": "2026-12-10",
+"h": "285180c582ad676ee07ba57814806a59"
 },
 "fr/chabad/pai/": {
-"d": "2026-12-08",
-"h": "36ef6299b6c1d7f6339c620ba1f35741"
+"d": "2026-12-10",
+"h": "735b770de052d01537f36f0f8bc514bd"
 },
 "fr/chabad/pattaya/": {
 "d": "2026-12-10",
-"h": "b22532edff0c1af9f55b8b46f3a7047c"
+"h": "63c2a702537e274834dafb08cbf80227"
 },
 "fr/chabad/phuket/": {
 "d": "2026-12-10",
-"h": "76bc3d673463a5c8cc8063ffc8fd027f"
+"h": "9589b5c0f7b588f75b6d1e323d269861"
 },
 "fr/chanukah/": {
 "d": "2026-12-10",
-"h": "6e29d24ac5aed56812dd748e08ba69e4"
+"h": "7b965326150837a2df22673091a7114c"
 },
 "fr/d/bangkok/": {
 "d": "2026-12-10",
-"h": "111026eebb0c31cb594c43baeb9beb55"
+"h": "9cf8aa55d4a0037ab23df836c74cd420"
 },
 "fr/d/chiang-mai/": {
 "d": "2026-12-10",
-"h": "4160396dfb40f5474e1286918e70a209"
+"h": "9f8a0b58520e73979670f3c392be840d"
 },
 "fr/d/koh-phangan/": {
 "d": "2026-12-10",
-"h": "9daccef97ea3b5426edb671d60aba276"
+"h": "2a0d40bbdcfa88fc592e8fb792725822"
 },
 "fr/d/koh-samui/": {
 "d": "2026-12-10",
-"h": "03360eb483b41d48c238ac88e4347cb6"
+"h": "02c0b61cbe9b8c3b820014d556f71e6e"
 },
 "fr/d/krabi/": {
 "d": "2026-12-10",
-"h": "a7874716a5cdf122acd6630a20dd949e"
+"h": "4539b12c33825eadf1b953a22cc4a9f8"
 },
 "fr/d/pai/": {
 "d": "2026-12-10",
-"h": "d018b5fa6f188b766549c4e456d0fb93"
+"h": "000aeb06eabaddd0efabb1520bf80cd7"
 },
 "fr/d/pattaya/": {
 "d": "2026-12-10",
-"h": "41adda5d767d5330ffd130d0f1a4fdc1"
+"h": "43cda1ed3c4cce60c3377e4f01dad83d"
 },
 "fr/d/phuket/": {
 "d": "2026-12-10",
-"h": "fd347d27b0aa4096e761eb0e7bc8738a"
+"h": "d0f6c66830c043460acef505e862cac1"
 },
 "fr/etiquette/": {
-"d": "2026-12-08",
-"h": "2d12c50dd1113737abb6d88caf858ac3"
+"d": "2026-12-10",
+"h": "fbae4608c9ada090f6d8af974fa74773"
 },
 "fr/info/": {
-"d": "2026-12-08",
-"h": "2079f9963d13c42fc8c2a50b76821502"
+"d": "2026-12-10",
+"h": "566600269050130fd2abefb12328b08d"
 },
 "fr/join/": {
-"d": "2026-12-08",
-"h": "63bd92241fa7b34a1f6c5519e75a8cae"
+"d": "2026-12-10",
+"h": "08ec3fc756c63b1926d629bace6d392f"
 },
 "fr/kashrut/": {
-"d": "2026-12-08",
-"h": "1a1d84a3a082fc035c122b83a76853e0"
+"d": "2026-12-10",
+"h": "46201ecb5cdf93e2b0e33c9f041d0d8e"
 },
 "fr/my-guide/": {
-"d": "2026-12-08",
-"h": "d0348864138f0069a4dd1497a7e9b33a"
+"d": "2026-12-10",
+"h": "0a64fe7e1a20db3a7719ed38c626618c"
 },
 "fr/packing-list/": {
-"d": "2026-12-08",
-"h": "9883db29e1d6c9206996c2804c1aa040"
+"d": "2026-12-10",
+"h": "a09ff2ffc541304461afa48485ea56a4"
 },
 "fr/pesach/": {
 "d": "2026-12-10",
-"h": "15aba51251cf9b6f47e31f6c3d656303"
+"h": "04aead1b1d79ad9221a71056e3c3d6e9"
 },
 "fr/privacy/": {
-"d": "2026-12-08",
-"h": "149181c9049300c91364cd728a49ee61"
+"d": "2026-12-10",
+"h": "54bc0be637469cbe92a21e769a2290bb"
 },
 "fr/rosh-hashana/": {
 "d": "2026-12-10",
-"h": "b9dd80dc5d589b92ae08ff587110ddd9"
+"h": "afd44285a909e31b76a4e612d998e8d8"
 },
 "fr/shabbat/": {
-"d": "2026-12-08",
-"h": "f399575b0283f0f9eb383755e11211f5"
+"d": "2026-12-10",
+"h": "407dd60109007bd9f13f8241559ef307"
 },
 "fr/terms/": {
-"d": "2026-12-08",
-"h": "4effc4bc440335c618352d8d71c6300b"
+"d": "2026-12-10",
+"h": "ccaf4a8479b130634cd83ff54c57d565"
 },
 "info/": {
-"d": "2026-12-08",
-"h": "ec2666a67744907077dfde16b8bdc07c"
+"d": "2026-12-10",
+"h": "f7f7aad017be5f9030b4f35462cc7c1f"
 },
 "join/": {
-"d": "2026-12-08",
-"h": "e19f4b8137b0277b009517cdab2c981e"
+"d": "2026-12-10",
+"h": "39b3140d0efc50395c65fde4dab7bff3"
 },
 "kashrut/": {
-"d": "2026-12-08",
-"h": "14c441c812cd9300778d39cd1b5dcd4b"
+"d": "2026-12-10",
+"h": "5028d398dd6be3e8a0491fea29aa8638"
 },
 "my-guide/": {
-"d": "2026-12-08",
-"h": "58987bdc278252d2a86ecdf62f113241"
+"d": "2026-12-10",
+"h": "bea1a48162c6f70d7b4ddb82c4b6df2b"
 },
 "packing-list/": {
-"d": "2026-12-08",
-"h": "dbcc460106d4c2c8bd68ba396f9241c8"
+"d": "2026-12-10",
+"h": "3c615c3b288121fe0b27b33d0f80343a"
 },
 "pesach/": {
 "d": "2026-12-10",
-"h": "ec77de3d4f809f95d3592d3df3d818d8"
+"h": "670898624a2d5d920e57b8cc458de036"
 },
 "privacy/": {
-"d": "2026-12-08",
-"h": "4ca95b1a32164630fd5fbd85f70a277c"
+"d": "2026-12-10",
+"h": "19204736d55be66ae0de2b40c301f9e4"
 },
 "rosh-hashana/": {
 "d": "2026-12-10",
-"h": "5547e1a3011e63a133fe58bc99526cca"
+"h": "527fa2526b8f532432132d419db47d28"
 },
 "shabbat/": {
-"d": "2026-12-08",
-"h": "b77a20f4d4de41574a2841e17f19725d"
+"d": "2026-12-10",
+"h": "d1aeea4418c4457c3ffcc215c008e59b"
 },
 "terms/": {
-"d": "2026-12-08",
-"h": "1600057579c63db8b3b30c72f95c8411"
+"d": "2026-12-10",
+"h": "c6ccca4c9ba1e95ba34a4ffe3bd9573c"
 }
 }
