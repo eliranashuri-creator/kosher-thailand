@@ -170,6 +170,12 @@
     })});
   }
   function go(m){lib().then(function(){draw(m)}).catch(function(){m.querySelector('.pmbox').style.display='none'})}
+  // באנגלית ובצרפתית המפה נטענת רק אחרי לחיצה (בלי פנייה לשרתים חיצוניים לפני הסכמה)
+  if(document.documentElement.lang!=='he'){maps.forEach(function(m){var box=m.querySelector('.pmbox'),b=document.createElement('button');b.type='button';b.className='btn sec2 pmload';
+    b.textContent=document.documentElement.lang==='fr'?'Afficher la carte':'Show map';var n=document.createElement('p');n.className='small muted pmnote';
+    n.textContent=document.documentElement.lang==='fr'?'La carte est chargée depuis OpenStreetMap et cdnjs, qui reçoivent votre adresse IP.':'The map loads from OpenStreetMap and cdnjs, which receive your IP address.';
+    var w=document.createElement('div');w.className='pmgate';w.appendChild(b);w.appendChild(n);box.appendChild(w);
+    b.addEventListener('click',function(){w.remove();go(m)})});return}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);go(en.target)}})},{rootMargin:'400px'});maps.forEach(function(m){io.observe(m)})}
   else maps.forEach(go);
 })();
