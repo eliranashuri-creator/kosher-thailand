@@ -305,7 +305,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
     bnav = "".join('<a href="%s/%s"%s>%s<span>%s</span></a>' % (BASE, h, ' class="on" aria-current="page"' if active == k else "", icon(ic), t) for k, h, t, ic in bn)
     img = og_img or HERO["u"]
     ROBOTS = "" if "noindex" in extra_head else ('<meta name="robots" content="noindex">' if path == "404.html" else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">')
-    has_en = not (path.startswith("blog/") and path != "blog/" and path not in TR_POSTS)
+    has_en = not (path.startswith("blog/") and path != "blog/" and path not in TR_POSTS) and path not in HE_ONLY
     EN_ALT = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, e(URL + "/" + l + "/" + path)) for l in LANGS) if has_en else ""
     EN_SW = "".join('<a class="langsw" href="%s/%s/%s" hreflang="%s" lang="%s">%s</a>' % (BASE, l, path, l, l, LANGS[l]["label"]) for l in LANGS) if has_en else ""
     return f"""<!doctype html>
@@ -590,6 +590,78 @@ def qa(answer, btn=""):
     return f'<div class="qa"><p class="lead2">{answer}</p>{btn}</div>'
 UPDATES = json.load(open(os.path.join(ROOT, "data/updates.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/updates.json")) else []
 
+# ---------- attractions pages (Hebrew only for now) ----------
+APAGES = json.load(open(os.path.join(ROOT, "data/attraction_pages.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/attraction_pages.json")) else {}
+HE_ONLY = {"d/%s/attractions/" % k for k in APAGES}
+def attr_page(slug):
+    A = APAGES[slug]; d = dname(slug); reg = REGIONS[d["region"]] if isinstance(REGIONS, dict) else next(r for r in REGIONS if r["id"] == d["region"])
+    path = "d/%s/attractions/" % slug
+    byid = {a["id"]: a for a in ATTR}
+    ttl = A["title"]; seo = A["seo_title"].replace("{Y}", str(YEAR))
+    rows = ""; secs = ""; ilist = []
+    for i, it in enumerate(A["items"], 1):
+        src = byid.get(it["ref"], {})
+        img = src.get("img")
+        ai = os.path.join(ROOT, "src/attr/%s/%s.webp" % (slug, it["ref"]))
+        kid = it.get("klook") or src.get("klook")
+        q = it.get("q") or src.get("q") or it["h"]
+        anchor = "a-" + it["ref"]
+        rows += f'<tr><td><a href="#{anchor}">{e(it["h"])}</a></td><td>{e(it["area"])}</td><td>{e(it["time"])}</td><td>{e(it["kids"])}</td></tr>'
+        if img:
+            fig = f'<figure class="apic"><img src="{e(thumb(img["u"], 800))}" alt="{e(it["h"])}" loading="lazy" decoding="async"><figcaption><a href="{e(img["src"])}" {EXT}>צילום: {e(img["by"])} · {e(img["lic"])}</a></figcaption></figure>'
+        elif os.path.exists(ai):
+            fig = f'<figure class="apic"><img src="{BASE}/assets/attr/{slug}/{it["ref"]}.webp" alt="{e(it["h"])} - איור להמחשה" loading="lazy" decoding="async"><figcaption>איור להמחשה (AI), לא צילום של המקום</figcaption></figure>'
+        else:
+            fig = f'<div class="apic anum" aria-hidden="true"><span>{i}</span></div>'
+        btns = ""
+        if kid: btns += f'<a class="btn pri ic ic-tours" href="{e(klook_activity(kid))}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a>'
+        elif it.get("btn"): btns += f'<a class="btn pri ic ic-tours" href="{e(attr_url({"name": it["h"], "q": q}))}" {SP}>{e(it["btn"]).replace("Klook", "<bdi>Klook</bdi>")}</a>'
+        btns += f'<a class="btn sec2" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
+        secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">
+<h2><span class="ano">{i}.</span> {e(it["h"])}</h2>
+<div class="ameta"><span>איפה: {e(it["area"])}</span><span>משך: {e(it["time"])}</span><span>מתי: {e(it["when"])}</span><span>ילדים: {e(it["kids"])}</span></div>
+<p>{e(it["body"])}</p>
+<p class="atip"><b>טיפ כשר:</b> {e(it["tip"])}</p>
+<div class="abtns">{btns}</div></div></section>"""
+        o = {"@type": "ListItem", "position": i, "item": {"@type": "TouristAttraction", "name": it["h"], "description": it["body"], "url": URL + "/" + path + "#" + anchor}}
+        if img: o["item"]["image"] = thumb(img["u"], 800)
+        lat = it.get("lat") or src.get("lat")
+        if lat: o["item"]["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": it.get("lon") or src.get("lon")}
+        ilist.append(o)
+    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in A["facts"])
+    plan = "".join(f'<li><b>{e(k)}</b> {e(v)}</li>' for k, v in A["plan"])
+    toc = "".join(f'<a class="chip" href="#{h}">{t}</a>' for h, t in [("list", "כל האטרקציות"), ("plan", "מסלול מומלץ"), ("kids", "עם ילדים"), ("kosher", "אוכל כשר בדרך"), ("faq", "שאלות")])
+    body = f"""<div class="wrap attrp">
+<nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/d/{slug}/">{e(d['name'])}</a><span>/</span><b>אטרקציות</b></nav>
+<section class="dhero ahero">
+<img src="{e(thumb(d['img']['u'], 960))}" srcset="{e(thumb(d['img']['u'], 640))} 640w, {e(thumb(d['img']['u'], 1280))} 1280w" sizes="100vw" alt="{e(d['img']['alt'])}" fetchpriority="high" decoding="async">
+<div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{e(d['name'])}</span><h1>{e(ttl)}</h1><p>עודכן {UPD_HE} · {len(A['items'])} אטרקציות עם טיפים, מפה וקישורי הזמנה</p></div>
+{credit(d['img'])}
+</section>
+<div class="agrid">
+<div class="qa"><p class="lead2"><b>בקצרה:</b> {e(A['answer'])}</p></div>
+<div class="card qfacts"><h3>מה צריך לדעת</h3><dl>{facts}</dl></div>
+</div>
+<nav class="tabs" aria-label="בעמוד הזה">{toc}</nav>
+<section class="sec" id="list"><h2>{len(A["items"])} האטרקציות המובילות ב{e(d["name"])} - טבלה מהירה</h2>
+<div class="tblw" tabindex="0" role="region" aria-label="טבלת האטרקציות"><table class="atbl"><thead><tr><th scope="col">אטרקציה</th><th scope="col">אזור</th><th scope="col">משך</th><th scope="col">ילדים</th></tr></thead><tbody>{rows}</tbody></table></div>
+</section>
+{secs}
+<p class="small muted">חלק מהאתרים כאן הם מקדשים פעילים. לא כולם נכנסים אליהם, ושומרי מצוות רבים נמנעים מכך מסיבות הלכתיות. מי שמבקר: כתפיים וברכיים מכוסות. דמי כניסה ומחירי סיורים משתנים, ולכן לא ציינו אותם.</p>
+<section class="sec" id="plan"><h2>מסלול מומלץ: {len(A["plan"])} ימים ב{e(d["name"])}</h2><ol class="aplan">{plan}</ol></section>
+<section class="sec" id="kids"><h2>מה עושים ב{e(d["name"])} עם ילדים</h2><p>{e(A['kids'])}</p></section>
+<section class="sec" id="kosher"><h2>אוכל כשר בדרך לאטרקציות</h2>
+<p>כמעט כל הסיורים המאורגנים כוללים ארוחה לא כשרה. לפני שמזמינים בודקים אם אפשר להזמין בלי ארוחה, ומביאים אוכל כשר. בית חב״ד קוסמוי נמצא בצ'אוונג, ובבופוט ובצ'אוונג יש מסעדות ומאפיות כשרות.</p>
+<div class="abtns"><a class="btn sec2" href="{BASE}/d/{slug}/#food">כל האוכל הכשר בקוסמוי</a><a class="btn sec2" href="{BASE}/chabad/{slug}/">בית חב״ד קוסמוי</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a></div>
+</section>
+<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d['en']))}" {SP}>כל הסיורים בקוסמוי ב-<bdi>Klook</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{klook_widget(d)}</section>
+<section class="sec" id="faq"><h2>שאלות נפוצות על אטרקציות ב{e(d["name"])}</h2>{faq_html(A['faq'])}</section>
+<p class="small muted" style="margin-top:24px"><a href="{BASE}/d/{slug}/">← חזרה למדריך הכשר לקוסמוי</a></p>
+</div>"""
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": ttl, "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(ilist), "itemListElement": ilist},
+          faq_ld(A["faq"]), breadcrumb([("בית", ""), (d["name"], "d/%s/" % slug), ("אטרקציות", path)])]
+    write(path.rstrip("/"), page(path, seo, A["desc"], body, active="", jsonld=ld, og_img=d["img"]["u"], extra_head='<meta name="robots" content="noindex">' if A.get("draft") else ""))
+
 # ---------- destination page ----------
 KLOOK_CITY = {"bangkok": 4, "phuket": 7, "chiang-mai": 703137, "koh-samui": 702414, "krabi": 702328, "pattaya": 17, "pai": 702661}
 def klook_widget(d):
@@ -793,7 +865,7 @@ def dest_page(d):
 <section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>{e(q_hot)}</h2>{qa(e(a_hot), btn_near) if a_hot else ''}<p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
 {DATEBAR}{hotels_html}{support()}</section>
-<section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}{klook_widget(d)}</section>
+<section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{israelis}{('<p class="he-only"><a class="btn pri" href="%s/d/%s/attractions/">כל %d האטרקציות ב%s, עם טבלה ומסלול</a></p>' % (BASE, slug, len(APAGES[slug]["items"]), e(d["name"]))) if slug in APAGES and not APAGES[slug].get("draft") else ""}{klook_widget(d)}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 {reads_html}{cont_html}
 <section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
@@ -1591,6 +1663,7 @@ def assets():
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(ROOT, "src/fonts"), os.path.join(a, "fonts"), dirs_exist_ok=True)
+    if os.path.isdir(os.path.join(ROOT, "src/attr")): shutil.copytree(os.path.join(ROOT, "src/attr"), os.path.join(a, "attr"), dirs_exist_ok=True)
     if os.path.exists(os.path.join(ROOT, "src/brand/og.jpg")):
         shutil.copy(os.path.join(ROOT, "src/brand/og.jpg"), os.path.join(a, "og.jpg"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
@@ -1618,14 +1691,14 @@ def lastmod_for(path, state, today):
 def machine(pub=()):
     _state = json.load(open(LM_FILE, encoding="utf-8")) if os.path.exists(LM_FILE) else {}
     import datetime as _dtm; _today = _dtm.date.today().isoformat()
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + sorted(u for u in HE_ONLY if not APAGES[u.split("/")[1]].get("draft")) + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
         return ('<xhtml:link rel="alternate" hreflang="he" href="%s/%s"/>' % (URL, u) + "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s/%s"/>' % (l, URL, l, u) for l in LANGS)
                 + '<xhtml:link rel="alternate" hreflang="x-default" href="%s/%s"/>' % (URL, u))
     for u in urls:
-        bi = u not in lm or u in TR_POSTS
+        bi = (u not in lm or u in TR_POSTS) and u not in HE_ONLY
         sm += "<url><loc>%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, u, lm.get(u) or lastmod_for(u, _state, _today), alt(u) if bi else "")
         if bi:
             for l in LANGS: sm += "<url><loc>%s/%s/%s</loc><lastmod>%s</lastmod>%s</url>\n" % (URL, l, u, lastmod_for(l + "/" + u, _state, _today), alt(u))
@@ -1789,7 +1862,8 @@ def make_en(L="en"):
     for root, dirs, files in os.walk(OUT):
         rel = os.path.relpath(root, OUT)
         if rel.split(os.sep)[0] in LANGS or rel.startswith("assets") or "draft-" in rel or rel.split(os.sep)[0] == "_tr": continue
-        if rel.startswith("blog" + os.sep) or rel == "blog": continue  # הבלוג נבנה בנפרד לכל שפה (_tr)
+        if rel.startswith("blog" + os.sep) or rel == "blog": continue
+        if rel.replace(os.sep, "/") + "/" in HE_ONLY: continue  # הבלוג נבנה בנפרד לכל שפה (_tr)
         for f in files:
             if f.endswith(".html"): pages.append((os.path.join(rel, f), os.path.join(OUT, rel, f)))
     _trd = os.path.join(OUT, "_tr", L)
@@ -2151,6 +2225,7 @@ if __name__ == "__main__":
     os.makedirs(OUT)
     assets(); home()
     for d in DESTS: dest_page(d)
+    for _s in APAGES: attr_page(_s)
     for c in P["chabad"]: chabad_page(c)
     for k in HOLI: holiday_page(k)
     packing_page()
