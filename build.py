@@ -988,6 +988,8 @@ def rec(d):
 <b>{e(d['name'])}</b><small>{reg['name']} · {nc} חב״ד · {nh} מלונות ליד</small>
 <div class="rrow"><span>מקומות אוכל <strong>{nf}</strong></span><span class="rb">{icon('star', 12)} {nm} מהדרין</span></div></a>"""
 
+SEASON_M = {"north": [11, 12, 1, 2], "central": [11, 12, 1, 2, 3], "gulf": [1, 2, 3, 4, 5, 6, 7, 8, 9], "andaman": [11, 12, 1, 2, 3, 4]}
+
 def dest_tile(d):
     nf = len(by_dest("food", d["slug"])); nc = len(by_dest("chabad", d["slug"])); nh = len(by_dest("hotels", d["slug"]))
     reg = REGIONS[d["region"]]
@@ -995,8 +997,24 @@ def dest_tile(d):
     _c = by_dest("chabad", d["slug"]); _isch = any("חב״ד" in c["name"] for c in _c)
     stats += '<span>%s</span>' % (("בית חב״ד" if _isch else ("מרכז יהודי" if d["slug"] == "krabi" else "בית כנסת")) if nc == 1 else "%d בתי כנסת" % nc)
     if nh: stats += '<span>%s</span>' % ("מלון אחד ליד" if nh == 1 else "%d מלונות ליד" % nh)
-    return f"""<a class="tile" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="{e(d['img']['alt'])}" loading="lazy"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span></div>
+    _nm = sum(1 for f in by_dest("food", d["slug"]) if f["level"] == "mehadrin") + (1 if _isch else 0)
+    _tags = "r-%s %s %s" % (d["region"], "meh" if _nm else "", " ".join("m%d" % m for m in SEASON_M[d["region"]]))
+    return f"""<a class="tile" data-tags="{_tags}" href="{BASE}/d/{d['slug']}/"><div class="ph"><img src="{e(thumb(d['img']['u'], 500))}" alt="{e(d['img']['alt'])}" loading="lazy"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span></div>
 <div class="tb"><b>{e(d['name'])}</b><small>{e(d['tagline'])}</small><div class="ts">{stats}</div></div></a>"""
+
+def dest_filter():
+    MON = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+    MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    MON_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    nmeh = sum(1 for d in DESTS if sum(1 for f in by_dest("food", d["slug"]) if f["level"] == "mehadrin") or any("חב״ד" in c["name"] for c in by_dest("chabad", d["slug"])))
+    c = '<div class="dfilt"><div class="chips" data-chips="#dtiles" role="toolbar" aria-label="%s">' % L3("סינון יעדים", "Filter destinations", "Filtrer les destinations")
+    c += '<button class="chip" data-f="all" aria-pressed="true">%s</button>' % L3("כל היעדים", "All destinations", "Toutes les destinations")
+    c += '<button class="chip" data-f="meh" aria-pressed="false">%s</button>' % L3("עם אוכל מהדרין", "With mehadrin food", "Avec repas mehadrin")
+    c += "".join('<button class="chip" data-f="r-%s" aria-pressed="false">%s</button>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
+    c += '</div><label class="monsel">%s <select data-month="#dtiles"><option value="">%s</option>' % (L3("מתי נוסעים?", "When are you going?", "Quand partez-vous ?"), L3("כל השנה", "Any time", "Toute l'année"))
+    c += "".join('<option value="m%d">%s</option>' % (i + 1, L3(MON[i], MON_EN[i], MON_FR[i].capitalize())) for i in range(12))
+    c += '</select></label></div>'
+    return c
 
 def home():
     tot_food = len([x for x in P["food"] if x.get("level") != "verify"]); tot_verify = len(P["food"]) - tot_food; tot_ch = len(P["chabad"]); tot_h = len(P["hotels"])
@@ -1004,7 +1022,7 @@ def home():
     for r in REGION_ORDER:
         R = REGIONS[r]
         pills = "".join('<a href="%s/d/%s/">%s</a>' % (BASE, d["slug"], e(d["name"])) for d in DESTS if d["region"] == r)
-        regions += f"""<div class="rcard2" id="r-{r}" style="--rc:{R['color']}"><h3>{R['name']}</h3><p>{R['blurb']}</p><p class="season">{R['season']}</p><div class="dpills">{pills}</div></div>"""
+        regions += f"""<div class="rcard2" id="r-{r}" style="--rc:{R['color']}"><h3>{R['name']}</h3><p>{R['blurb']}</p><p class="season">{R['season']}</p></div>"""
     try:
         posts = [p for p in load_posts() if p["status"] == "published"][:3]
     except Exception:
@@ -1040,11 +1058,13 @@ def home():
 <a href="{BASE}/blog/chabad-houses-thailand/#hotels"><b>{tot_h}</b><span>{e(L3('מלונות ליד חב״ד', 'Hotels near Chabad', 'Hôtels près de Habad'))}</span><small>{e(L3('במרחק הליכה', 'within walking distance', 'à distance de marche'))}</small></a>
 </nav>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
-<div class="trust"><span><b>{tot_food}</b> מקומות אוכל בתעודה</span><span><b>{tot_ch}</b> בתי חב״ד וקהילות</span><span><b>{tot_h}</b> מלונות שנמדד מרחקם מחב״ד</span><span class="upd">עודכן {UPD_HE}</span><span class="thtime">{e(L3("השעה בתאילנד", "Time in Thailand", "Heure en Thaïlande"))} <b data-thclock>--:--</b></span></div>
+<div class="trust"><span class="upd">עודכן {UPD_HE}</span><span class="thtime">{e(L3("השעה בתאילנד", "Time in Thailand", "Heure en Thaïlande"))} <b data-thclock>--:--</b></span></div>
 {home_bar()}<div class="fr-only" data-fr="home"></div>
 
 <section class="sec" id="destinations"><div class="sh"><div><h2>לאן נוסעים</h2><p class="sub">כל יעד עם בית חב״ד, אוכל כשר, שבת ומלונות קרובים</p></div></div>
-<div class="tiles">{''.join(dest_tile(d) for d in DESTS)}</div></section>
+{dest_filter()}<div class="tiles" id="dtiles">{''.join(dest_tile(d) for d in DESTS)}</div>
+<p class="small muted" id="dnone" hidden>{e(L3("אין יעד שמתאים לסינון הזה.", "No destination matches this filter.", "Aucune destination ne correspond à ce filtre."))}</p>
+<p class="he-only alinks"><b>דפי אטרקציות:</b> {" · ".join('<a href="%s/d/%s/attractions/">%s</a>' % (BASE, d["slug"], e(d["name"])) for d in DESTS if d["slug"] in APAGES and not APAGES[d["slug"]].get("draft"))}</p></section>
 
 <section class="sec mapsec" id="map">
 <div class="card mapcard"><div class="sh"><div><h2>ארבעה אזורים, ארבע עונות</h2><p class="sub">לכל אזור עונה אחרת. מסלול טוב מתחיל בשאלה מתי נוסעים.</p></div></div>{map_block()}</div>
@@ -2108,9 +2128,9 @@ def home_index():
         cols += '<div class="ixcol"><h3><a href="%s/d/%s/">%s</a></h3><ul>%s</ul></div>' % (BASE, sl, e(L3("%s כשר" % d["name"], "Kosher %s" % d["en"], "%s casher" % d["en"])), li)
     guides = [("packing-list/", L3("רשימת ציוד להורדה", "Downloadable packing list", "Liste de bagages à télécharger")), ("kashrut/", "רמות כשרות"), ("shabbat/", "שבת וחגים"), ("chanukah/", L3("חנוכה בתאילנד", "Hanukkah in Thailand", "Hanoucca en Thaïlande")), ("pesach/", L3("פסח בתאילנד", "Passover in Thailand", "Pessa'h en Thaïlande")), ("rosh-hashana/", L3("ראש השנה בתאילנד", "Rosh Hashanah in Thailand", "Roch Hachana en Thaïlande")), ("info/", "ויזה ומידע למטייל"), ("etiquette/", "כללי התנהגות"), ("my-guide/", "המדריך שלי (PDF)"), ("blog/", "בלוג"), ("join/", "הוספת מקום")]
     g = "".join('<li><a href="%s/%s">%s</a></li>' % (BASE, u, t) for u, t in guides)
-    return ('<section class="sec" id="index"><h2>' + L3("כל תאילנד הכשרה במקום אחד", "All of kosher Thailand in one place", "Toute la Thaïlande casher en un seul endroit") + '</h2><p class="sub">'
+    return ('<section class="sec" id="index"><details class="ixdet"><summary><h2>' + L3("כל תאילנד הכשרה במקום אחד", "All of kosher Thailand in one place", "Toute la Thaïlande casher en un seul endroit") + '</h2></summary><p class="sub">'
             + L3("כל היעדים, בתי חב״ד, המסעדות, החנויות, המקוואות והמלונות הקרובים, וכל המדריכים.", "Every destination, Chabad House, restaurant, shop, mikveh and nearby hotel, plus all the guides.", "Toutes les destinations, Beth Habad, restaurants, épiceries, mikvés et hôtels proches, et tous les guides.")
-            + '</p><div class="ixgrid">' + cols + '<div class="ixcol"><h3>' + L3("מדריכים", "Guides", "Guides") + '</h3><ul>' + g + '</ul></div></div></section>')
+            + '</p><div class="ixgrid">' + cols + '<div class="ixcol"><h3>' + L3("מדריכים", "Guides", "Guides") + '</h3><ul>' + g + '</ul></div></div></details></section>')
 
 # ---------- רשימת ציוד ----------
 from packing import PACK

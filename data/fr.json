@@ -1710,5 +1710,6 @@
  "טבלה": "Tableau",
  "<0>לאימות</0> מקורות סותרים": "<0>À vérifier</0> Sources contradictoires",
  "<0>מהדרין - חב״ד</0> ועד הכשרות של חב״ד תאילנד": "<0>Mehadrin - Habad</0> Comité de cacherout du Habad de Thaïlande",
- "<0>רגילה - איגוד הרבנים</0> איגוד הרבנים": "<0>Standard - Igoud HaRabanim</0> Igoud HaRabanim"
+ "<0>רגילה - איגוד הרבנים</0> איגוד הרבנים": "<0>Standard - Igoud HaRabanim</0> Igoud HaRabanim",
+ "<0>עודכן {n0}.{n1}.{n2}</0><2>השעה בתאילנד <3>--:--</3></2>": "<0>Mis à jour le {n0}.{n1}.{n2}</0><2>Heure en Thaïlande <3>--:--</3></2>"
 }

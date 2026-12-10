@@ -72,7 +72,7 @@ Kosher food beyond restaurants: Le Beth Habad gère un restaurant viande, une pi
 -  | , | 30 | best:  | kids:  | : , -1973, , . . , .
 -  | , | 5 | best:  | kids:  | , . , , ' , , , . .
 - ' | , ' |  | best: , | kids:  | ' : , . . , , , .
--  | Le nord de l'île | -4 | best:  | kids:  | Samui Elephant Home, . , , ' . , . .
+-  | Le nord de l'île | -4 | best: Toute l'année | kids:  | Samui Elephant Home, . , , ' . , . .
 - ' |  | -3 | best: , | kids: 6 , | , . , , ' ', Tree Bridge Jungle Cafe, . , , .
 - ' |  | 2-3 | best:  | kids: , | ' , , . , , . , .
 
@@ -204,10 +204,10 @@ Kosher food beyond restaurants: Le Beth Habad gère un restaurant viande, un caf
 - Le Grand Bouddha de Phuket | , ' |  | best:  | kids:  | 45 , , . , ', . .
 - ' | ', | Une heure | best:  | kids:  | . , , , . , .
 -  |  | 30 | best:  | kids:  | - , : , . , . .
--  |  | Une journée | best:  | kids:  | : , , ' . . .
+-  |  | Une journée | best: Toute l'année | kids:  | : , , ' . . .
 - Les plages de Kata et Karon |  |  | best:  | kids:  | , . , . , . .
 - Le cap Promthep |  | Une heure | best:  | kids:  | , . , . .
--  |  | Une demi-journée | best:  | kids:  | -Elephant Jungle Sanctuary, . , . .
+-  |  | Une demi-journée | best: Toute l'année | kids:  | -Elephant Jungle Sanctuary, . , . .
 - ' |  |  | best: , | kids: 6 , | , . , . .
 - ' | , |  | best:  | kids: , | ' , 360 . , . .
 
@@ -257,8 +257,8 @@ Kosher food beyond restaurants: Le Beth Habad a un restaurant viande israélo-th
 - Le Wat Chedi Luang et la vieille ville |  | 3 | best:  | kids:  | , , . , ' , ' -500 , , .
 - Le marché du dimanche et le Night Bazaar | ' | Une soirée | best: , | kids:  | ' , , , . ' , . .
 - , | - | -9 | best: - | kids:  | , , 2,565 . ', , , , , . , -10 .
--  |  | -7 | best:  | kids:  | , '. , , . .
-- La cascade collante de Bua Thong |  | 5 | best:  | kids: 6 | , . , , , . , .
+-  |  | -7 | best: Toute l'année | kids:  | , '. , , . .
+- La cascade collante de Bua Thong |  | 5 | best: Toute l'année | kids: 6 | , . , , , . , .
 - , | , | Une heure | best:  | kids:  | , . , , . , .
 - ' | ' , -3 | -12 | best:  | kids:  | ' . , , '' -90, . , . .
 -  | , | -8 | best: , | kids:  | . ' , , : , , . , , .
@@ -356,7 +356,7 @@ Kosher food beyond restaurants: Le Beth Habad a un restaurant viande et des repa
 - ' | -4 " | Une heure | best:  | kids:  | , . , , , .
 - ( ) | , -2 " | Une heure | best:  | kids:  | , . , . .
 -  | , | -7 | best:  | kids: 6 | . , , . , -Two Huts, .
--  |  | 6-9 ( ) | best:  | kids:  | , . , , Coffee in Love, , . .
+-  |  | 6-9 ( ) | best: Toute l'année | kids:  | , . , , Coffee in Love, , . .
 -  | Centre-ville | Une soirée | best:  | kids:  | , , , . , . .
 
 ### FAQ
@@ -450,7 +450,7 @@ Kosher food beyond restaurants: Le restaurant casher se trouve à l'hôtel Shila
 - () |  | 30 | best:  | kids:  | , : , . , , . .
 - ' |  |  | best:  | kids:  | , . , . .
 -  | ', | Une journée | best:  | kids:  | , , . , , '. .
--  | -25 | Une journée | best:  | kids:  | , , . , , . .
+-  | -25 | Une journée | best: Toute l'année | kids:  | , , . , , . .
 -  | , ' | 2 heures | best:  | kids:  | , , . , . .
 -  | -30 |  | best:  | kids:  | , , , . , .
 

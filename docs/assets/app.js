@@ -18,6 +18,15 @@
     });
   });
 
+  // מצפן עונות: סינון יעדים לפי חודש, בשילוב עם הצ'יפים
+  document.querySelectorAll('[data-month]').forEach(function(sel){
+    var t=document.querySelector(sel.getAttribute('data-month')),bar=document.querySelector('[data-chips="'+sel.getAttribute('data-month')+'"]'),none=document.getElementById('dnone');
+    function run(){var p=bar&&bar.querySelector('.chip[aria-pressed="true"]'),f=p?p.getAttribute('data-f'):'all',m=sel.value,n=0;
+      t.querySelectorAll('[data-tags]').forEach(function(it){var g=' '+it.getAttribute('data-tags')+' ';var ok=(f==='all'||g.indexOf(' '+f+' ')>-1)&&(!m||g.indexOf(' '+m+' ')>-1);it.hidden=!ok;if(ok)n++});
+      if(none)none.hidden=n>0;}
+    sel.addEventListener('change',run);if(bar)bar.addEventListener('click',function(e){if(e.target.closest('.chip'))run()});
+  });
+
   // הצג עוד ברשימת האוכל; בחירת מסנן פותחת את כל הרשימה
   document.querySelectorAll('[data-more]').forEach(function(b){
     var t=document.querySelector(b.getAttribute('data-more'));

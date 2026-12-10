@@ -745,3 +745,15 @@ html[lang=he] .xl-only{display:none}
 @media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}.tcard{flex-direction:row}.tcard img{width:120px;aspect-ratio:1/1}.tcard .tt{padding-top:12px}}
 
 @media(max-width:859px){.skitcard{display:none}}
+.dfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.dfilt .chips{flex:1 1 auto;min-width:0}
+.monsel{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14px}
+.monsel select{height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line,#ddd);background:var(--card);font:inherit;color:inherit}
+.alinks{margin-top:14px;line-height:2}
+.alinks a{display:inline-block;min-height:32px}
+.ixdet>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.ixdet>summary::-webkit-details-marker{display:none}
+.ixdet>summary::after{content:"+";font-size:26px;font-weight:600;color:var(--muted)}
+.ixdet[open]>summary::after{content:"−"}
+.ixdet>summary h2{margin:0}
+@media print{.ixdet>*{display:block}}

@@ -72,7 +72,7 @@ Kosher food beyond restaurants: The Chabad House runs a meat restaurant, a dairy
 -  | , | 30 | best:  | kids:  | : , -1973, , . . , .
 -  | , | 5 | best:  | kids:  | , . , , ' , , , . .
 - ' | , ' |  | best: , | kids:  | ' : , . . , , , .
--  | North of the island | -4 | best:  | kids:  | Samui Elephant Home, . , , ' . , . .
+-  | North of the island | -4 | best: Any time | kids:  | Samui Elephant Home, . , , ' . , . .
 - ' |  | -3 | best: , | kids: 6 , | , . , , ' ', Tree Bridge Jungle Cafe, . , , .
 - ' |  | 2-3 | best:  | kids: , | ' , , . , , . , .
 
@@ -204,10 +204,10 @@ Kosher food beyond restaurants: The Chabad House runs a meat restaurant, a dairy
 - Phuket Big Buddha | , ' |  | best:  | kids:  | 45 , , . , ', . .
 - ' | ', | An hour | best:  | kids:  | . , , , . , .
 -  |  | 30 | best:  | kids:  | - , : , . , . .
--  |  | A day | best:  | kids:  | : , , ' . . .
+-  |  | A day | best: Any time | kids:  | : , , ' . . .
 - Kata and Karon beaches |  |  | best:  | kids:  | , . , . , . .
 - Promthep Cape |  | An hour | best:  | kids:  | , . , . .
--  |  | Half a day | best:  | kids:  | -Elephant Jungle Sanctuary, . , . .
+-  |  | Half a day | best: Any time | kids:  | -Elephant Jungle Sanctuary, . , . .
 - ' |  |  | best: , | kids: 6 , | , . , . .
 - ' | , |  | best:  | kids: , | ' , 360 . , . .
 
@@ -257,8 +257,8 @@ Kosher food beyond restaurants: The Chabad House has an Israeli-Thai meat restau
 - Wat Chedi Luang and the Old City |  | 3 | best:  | kids:  | , , . , ' , ' -500 , , .
 - Sunday Market and the Night Bazaar | ' | An evening | best: , | kids:  | ' , , , . ' , . .
 - , | - | -9 | best: - | kids:  | , , 2,565 . ', , , , , . , -10 .
--  |  | -7 | best:  | kids:  | , '. , , . .
-- Bua Thong Sticky Waterfall |  | 5 | best:  | kids: 6 | , . , , , . , .
+-  |  | -7 | best: Any time | kids:  | , '. , , . .
+- Bua Thong Sticky Waterfall |  | 5 | best: Any time | kids: 6 | , . , , , . , .
 - , | , | An hour | best:  | kids:  | , . , , . , .
 - ' | ' , -3 | -12 | best:  | kids:  | ' . , , '' -90, . , . .
 -  | , | -8 | best: , | kids:  | . ' , , : , , . , , .
@@ -356,7 +356,7 @@ Kosher food beyond restaurants: The Chabad House has a meat restaurant and Shabb
 - ' | -4 " | An hour | best:  | kids:  | , . , , , .
 - ( ) | , -2 " | An hour | best:  | kids:  | , . , . .
 -  | , | -7 | best:  | kids: 6 | . , , . , -Two Huts, .
--  |  | 6-9 ( ) | best:  | kids:  | , . , , Coffee in Love, , . .
+-  |  | 6-9 ( ) | best: Any time | kids:  | , . , , Coffee in Love, , . .
 -  | Town center | An evening | best:  | kids:  | , , , . , . .
 
 ### FAQ
@@ -450,7 +450,7 @@ Kosher food beyond restaurants: The kosher restaurant is at the Shilat Avenue ho
 - () |  | 30 | best:  | kids:  | , : , . , , . .
 - ' |  |  | best:  | kids:  | , . , . .
 -  | ', | A day | best:  | kids:  | , , . , , '. .
--  | -25 | A day | best:  | kids:  | , , . , , . .
+-  | -25 | A day | best: Any time | kids:  | , , . , , . .
 -  | , ' | 2 hours | best:  | kids:  | , , . , . .
 -  | -30 |  | best:  | kids:  | , , , . , .
 
