@@ -688,7 +688,7 @@ def attr_page(slug, variant=""):
 <p>{e(A['kosher'])}</p>
 <div class="abtns"><a class="btn sec2" href="{BASE}/d/{slug}/#food">כל האוכל הכשר ב{e(d['name'])}</a><a class="btn sec2" href="{BASE}/chabad/{A.get('chabad', slug)}/">{e(A.get('chabad_name', 'בית חב״ד ' + d['name']))}</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a></div>
 </section>
-<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(("https://www.getyourguide.com/he-il/" + A["gyg_loc"] + "/?partner_id=" + GYG_ID + "&cmp=kohsher-attr") if (GYG_ID and A.get("gyg_loc")) else klook_city(d['en']))}" {SP}>כל הסיורים ב{e(d['name'])} ב-<bdi>{"GetYourGuide" if (GYG_ID and A.get("gyg_loc")) else "Klook"}</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{gyg_widget(d["en"]) if GYG_ID else klook_widget(d)}</section>
+<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(("https://www.getyourguide.com/he-il/" + A["gyg_loc"] + "/?partner_id=" + GYG_ID + "&cmp=kohsher-attr") if (GYG_ID and A.get("gyg_loc")) else klook_city(d['en']))}" {SP}>כל הסיורים ב{e(d['name'])} ב-<bdi>{"GetYourGuide" if (GYG_ID and A.get("gyg_loc")) else "Klook"}</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{"" if GYG_ID else klook_widget(d)}</section>
 <section class="sec" id="faq"><h2>שאלות נפוצות על אטרקציות ב{e(d["name"])}</h2>{faq_html(A['faq'])}</section>
 <p class="small muted" style="margin-top:24px"><a href="{BASE}/d/{slug}/">← חזרה למדריך הכשר לקוסמוי</a></p>
 </div>"""
