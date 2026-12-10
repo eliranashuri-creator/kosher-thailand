@@ -641,14 +641,20 @@ def attr_page(slug, variant=""):
         elif it.get("btn"): btns += f'<a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it["btn"]).replace("Klook", "<bdi>Klook</bdi>")}</a>'
         if it.get("via"): btns += f'<a class="btn sec2" href="#a-{it["via"]}">בסיור נקודות השיא של האי</a>'
         btns += f'<a class="btn sec2" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
+        maplink = f'<a class="amap" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
+        meta = f'<p class="ameta2"><span>{e(it["area"])}</span><span>{e(it["time"])}</span><span>{e(it["when"])}</span><span>ילדים: {e(it["kids"])}</span>{maplink}</p>'
+        head = f'<h2><span class="ano">{i}.</span> {e(it["h"])}</h2>'
         if GYG_ID and gids:
-            fig = f'<div class="apic gygcard"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="{gids[0]}" data-gyg-locale-code="he-IL" data-gyg-currency="ILS" data-gyg-widget="availability" data-gyg-variant="vertical" data-gyg-partner-id="{e(GYG_ID)}"></div></div>'
-        secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">
-<h2><span class="ano">{i}.</span> {e(it["h"])}</h2>
-<div class="ameta"><span>איפה: {e(it["area"])}</span><span>משך: {e(it["time"])}</span><span>מתי: {e(it["when"])}</span><span>ילדים: {e(it["kids"])}</span></div>
+            gw = f'<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="{gids[0]}" data-gyg-locale-code="he-IL" data-gyg-currency="ILS" data-gyg-widget="availability" data-gyg-variant="horizontal" data-gyg-partner-id="{e(GYG_ID)}"></div></div>'
+            secs += f"""<section class="aitem agyg" id="{anchor}"><div class="abody">{head}{meta}
 <p>{e(it["body"])}</p>
-<p class="atip"><b>טיפ כשר:</b> {e(it["tip"])}</p>
-<div class="abtns">{btns}</div></div></section>"""
+<p class="atip"><b>טיפ כשר:</b> {e(it["tip"])}</p></div>{gw}</section>"""
+        else:
+            via = f'<p class="avia"><a href="#a-{it["via"]}">רוצים לראות את זה בלי לנהוג? בסיור נקודות השיא של האי ↓</a></p>' if it.get("via") else ""
+            kb = f'<div class="abtns"><a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a></div>' if kl else ""
+            secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">{head}{meta}
+<p>{e(it["body"])}</p>
+<p class="atip"><b>טיפ כשר:</b> {e(it["tip"])}</p>{via}{kb}</div></section>"""
         o = {"@type": "ListItem", "position": i, "item": {"@type": "TouristAttraction", "name": it["h"], "description": it["body"], "url": URL + "/" + path + "#" + anchor}}
         if img: o["item"]["image"] = thumb(img["u"], 960)
         lat = it.get("lat") or src.get("lat")

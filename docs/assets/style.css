@@ -722,3 +722,10 @@ html[lang=he] .xl-only{display:none}
 .gygcard{background:transparent;min-height:120px}
 .gygcard>div{min-height:120px}
 @media(max-width:760px){.aitem .gygcard{order:2}.aitem .abody{order:1}}
+/* attractions v2 */
+.ameta2{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--ink2);margin:6px 0 0!important}
+.ameta2 span+span::before,.ameta2 .amap::before{content:"·";margin-inline-end:14px;color:var(--muted)}
+.ameta2 .amap{color:var(--pri);font-weight:600}
+.avia{margin-top:10px!important;font-size:14.5px}.avia a{font-weight:600;color:var(--pri)}
+.aitem.agyg{display:block}
+.aitem.agyg .gygbox{margin-top:14px;min-height:200px}
