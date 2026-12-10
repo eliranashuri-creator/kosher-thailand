@@ -608,7 +608,7 @@ def attr_page(slug):
         anchor = "a-" + it["ref"]
         rows += f'<tr><td><a href="#{anchor}">{e(it["h"])}</a></td><td>{e(it["area"])}</td><td>{e(it["time"])}</td><td>{e(it["kids"])}</td></tr>'
         if img:
-            fig = f'<figure class="apic"><img src="{e(thumb(img["u"], 800))}" alt="{e(it["h"])}" loading="lazy" decoding="async"><figcaption><a href="{e(img["src"])}" {EXT}>צילום: {e(img["by"])} · {e(img["lic"])}</a></figcaption></figure>'
+            fig = f'<figure class="apic"><img src="{e(thumb(img["u"], 960))}" alt="{e(it["h"])}" loading="lazy" decoding="async"><figcaption><a href="{e(img["src"])}" {EXT}>צילום: {e(img["by"])} · {e(img["lic"])}</a></figcaption></figure>'
         elif os.path.exists(ai):
             fig = f'<figure class="apic"><img src="{BASE}/assets/attr/{slug}/{it["ref"]}.webp" alt="{e(it["h"])} - איור להמחשה" loading="lazy" decoding="async"><figcaption>איור להמחשה (AI), לא צילום של המקום</figcaption></figure>'
         else:
@@ -624,7 +624,7 @@ def attr_page(slug):
 <p class="atip"><b>טיפ כשר:</b> {e(it["tip"])}</p>
 <div class="abtns">{btns}</div></div></section>"""
         o = {"@type": "ListItem", "position": i, "item": {"@type": "TouristAttraction", "name": it["h"], "description": it["body"], "url": URL + "/" + path + "#" + anchor}}
-        if img: o["item"]["image"] = thumb(img["u"], 800)
+        if img: o["item"]["image"] = thumb(img["u"], 960)
         lat = it.get("lat") or src.get("lat")
         if lat: o["item"]["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": it.get("lon") or src.get("lon")}
         ilist.append(o)
@@ -639,7 +639,9 @@ def attr_page(slug):
 {credit(d['img'])}
 </section>
 <div class="agrid">
-<div class="qa"><p class="lead2"><b>בקצרה:</b> {e(A['answer'])}</p></div>
+<div class="card qsum"><h2>בקצרה: מה הכי שווה לעשות ב{e(d['name'])}</h2>
+<ol class="qlist">{"".join('<li><a href="#a-%s">%s</a><span>%s</span></li>' % (it["ref"], e(it["h"]), e(it["time"])) for it in A["items"][:8])}</ol>
+<p class="qnote">{e(A['answer_note'])}</p></div>
 <div class="card qfacts"><h3>מה צריך לדעת</h3><dl>{facts}</dl></div>
 </div>
 <nav class="tabs" aria-label="בעמוד הזה">{toc}</nav>

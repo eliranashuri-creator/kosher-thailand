@@ -709,3 +709,13 @@ html[lang=he] .xl-only{display:none}
 .abtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .aplan li{margin:8px 0;line-height:1.7}
 @media(max-width:760px){.attrp .agrid,.aitem{grid-template-columns:minmax(0,1fr)}.anum{aspect-ratio:3/1}.anum span{font-size:44px}}
+.qsum{padding:18px 20px}
+.qsum h2{font-size:19px;margin:0 0 10px}
+.qlist{margin:0;padding:0;list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.qlist li{counter-increment:q;display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.qlist li::before{content:counter(q);flex:none;width:24px;height:24px;border-radius:50%;background:var(--pril);color:var(--pri);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.qlist a{font-weight:700;color:var(--ink);text-decoration:none;flex:1;min-width:0}
+.qlist a:hover{color:var(--pri);text-decoration:underline}
+.qlist span{flex:none;font-size:12.5px;color:var(--muted)}
+.qnote{margin:12px 0 0;font-size:15px;color:var(--ink2)}
+@media(max-width:560px){.qlist{grid-template-columns:minmax(0,1fr)}}
