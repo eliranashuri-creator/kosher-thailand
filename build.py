@@ -650,8 +650,8 @@ def attr_page(slug, variant=""):
 <p>{e(it["body"])}</p>
 <p class="atip"><b>טיפ כשר:</b> {e(it["tip"])}</p></div>{gw}</section>"""
         else:
-            via = f'<p class="avia"><a href="#a-{it["via"]}">רוצים לראות את זה בלי לנהוג? בסיור נקודות השיא של האי ↓</a></p>' if it.get("via") else ""
-            kb = f'<div class="abtns"><a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a></div>' if kl else ""
+            via = f'<p class="avia"><a href="#a-{it["via"]}">{e(it.get("via_text", "רוצים לראות את זה בלי לנהוג? בסיור נקודות השיא של האי"))} ↓</a></p>' if it.get("via") else ""
+            kb = f'<div class="abtns"><a class="btn pri ic ic-tours" href="{e(kl)}" {SP}>{e(it.get("btn") or "לסיור ולכרטיסים ב-Klook").replace("Klook", "<bdi>Klook</bdi>")}</a></div>' if (kl and not it.get("via")) else ""
             secs += f"""<section class="aitem" id="{anchor}">{fig}<div class="abody">{head}{meta}
 <p>{e(it["body"])}</p>
 <p class="atip"><b>טיפ כשר:</b> {e(it["tip"])}</p>{via}{kb}</div></section>"""
@@ -688,7 +688,7 @@ def attr_page(slug, variant=""):
 <p>{e(A['kosher'])}</p>
 <div class="abtns"><a class="btn sec2" href="{BASE}/d/{slug}/#food">כל האוכל הכשר ב{e(d['name'])}</a><a class="btn sec2" href="{BASE}/chabad/{A.get('chabad', slug)}/">{e(A.get('chabad_name', 'בית חב״ד ' + d['name']))}</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a></div>
 </section>
-<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d['en']))}" {SP}>כל הסיורים ב{e(d['name'])} ב-<bdi>Klook</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{gyg_widget(d["en"])}{klook_widget(d)}</section>
+<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(("https://www.getyourguide.com/he-il/" + A["gyg_loc"] + "/?partner_id=" + GYG_ID + "&cmp=kohsher-attr") if (GYG_ID and A.get("gyg_loc")) else klook_city(d['en']))}" {SP}>כל הסיורים ב{e(d['name'])} ב-<bdi>{"GetYourGuide" if (GYG_ID and A.get("gyg_loc")) else "Klook"}</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{gyg_widget(d["en"]) if GYG_ID else klook_widget(d)}</section>
 <section class="sec" id="faq"><h2>שאלות נפוצות על אטרקציות ב{e(d["name"])}</h2>{faq_html(A['faq'])}</section>
 <p class="small muted" style="margin-top:24px"><a href="{BASE}/d/{slug}/">← חזרה למדריך הכשר לקוסמוי</a></p>
 </div>"""
