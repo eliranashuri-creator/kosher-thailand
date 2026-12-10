@@ -593,6 +593,12 @@ UPDATES = json.load(open(os.path.join(ROOT, "data/updates.json"), encoding="utf-
 # ---------- attractions pages (Hebrew only for now) ----------
 APAGES = json.load(open(os.path.join(ROOT, "data/attraction_pages.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/attraction_pages.json")) else {}
 HE_ONLY = {"d/%s/attractions/" % k for k in APAGES}
+LIC_URL = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+           "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+           "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/", "CC0": "https://creativecommons.org/publicdomain/zero/1.0/"}
+def lic_link(l):
+    u = LIC_URL.get(l)
+    return ('<a href="%s" %s rel="license noopener">%s</a>' % (u, 'target="_blank"', e(l))) if u else e(l)
 def attr_page(slug):
     A = APAGES[slug]; d = dname(slug); reg = REGIONS[d["region"]] if isinstance(REGIONS, dict) else next(r for r in REGIONS if r["id"] == d["region"])
     path = "d/%s/attractions/" % slug
@@ -601,16 +607,17 @@ def attr_page(slug):
     rows = ""; secs = ""; ilist = []
     for i, it in enumerate(A["items"], 1):
         src = byid.get(it["ref"], {})
-        img = it.get("img") or src.get("img")
-        ai = os.path.join(ROOT, "src/attr/%s/%s.webp" % (slug, it["ref"]))
+        img = it.get("img") or byid.get(it.get("img_ref", it["ref"]), {}).get("img")
+        aif = it.get("ai", "%s/%s" % (slug, it["ref"]))
+        ai = os.path.join(ROOT, "src/attr/%s.webp" % aif)
         kid = it.get("klook") or src.get("klook")
         q = it.get("q") or src.get("q") or it["h"]
         anchor = "a-" + it["ref"]
         rows += f'<tr><td><a href="#{anchor}">{e(it["h"])}</a></td><td>{e(it["area"])}</td><td>{e(it["time"])}</td><td>{e(it["kids"])}</td></tr>'
         if img:
-            fig = f'<figure class="apic"><img src="{e(thumb(img["u"], 960))}" alt="{e(it["h"])}" loading="lazy" decoding="async"><figcaption><a href="{e(img["src"])}" {EXT}>צילום: {e(img["by"])} · {e(img["lic"])}</a></figcaption></figure>'
+            fig = f'<figure class="apic"><img src="{e(thumb(img["u"], 960))}" alt="{e(it["h"])}" loading="lazy" decoding="async"><figcaption><a href="{e(img["src"])}" {EXT}>צילום: {e(img["by"])}</a> · {lic_link(img["lic"])}</figcaption></figure>'
         elif os.path.exists(ai):
-            fig = f'<figure class="apic"><img src="{BASE}/assets/attr/{slug}/{it["ref"]}.webp" alt="{e(it["h"])} - איור להמחשה" loading="lazy" decoding="async"><figcaption>איור להמחשה (AI), לא צילום של המקום</figcaption></figure>'
+            fig = f'<figure class="apic"><img src="{BASE}/assets/attr/{aif}.webp" alt="{e(it["h"])} - איור להמחשה" loading="lazy" decoding="async"><figcaption>איור להמחשה (AI), לא צילום של המקום</figcaption></figure>'
         else:
             fig = f'<div class="apic anum" aria-hidden="true"><span>{i}</span></div>'
         btns = ""
@@ -649,14 +656,14 @@ def attr_page(slug):
 <div class="tblw" tabindex="0" role="region" aria-label="טבלת האטרקציות"><table class="atbl"><thead><tr><th scope="col">אטרקציה</th><th scope="col">אזור</th><th scope="col">משך</th><th scope="col">ילדים</th></tr></thead><tbody>{rows}</tbody></table></div>
 </section>
 {secs}
-<p class="small muted">חלק מהאתרים כאן הם מקדשים פעילים. לא כולם נכנסים אליהם, ושומרי מצוות רבים נמנעים מכך מסיבות הלכתיות. מי שמבקר: כתפיים וברכיים מכוסות. דמי כניסה ומחירי סיורים משתנים, ולכן לא ציינו אותם.</p>
+<p class="small muted">חלק מהאתרים כאן הם מקדשים פעילים. לא כולם נכנסים אליהם, ושומרי מצוות רבים נמנעים מכך מסיבות הלכתיות. מי שמבקר: כתפיים וברכיים מכוסות. דמי כניסה ומחירי סיורים משתנים, ולכן לא ציינו אותם. לפני שיוצאים בודקים שעות ותנאים מול המפעיל. <a href="{BASE}/terms/">תנאי השימוש</a>.</p>
 <section class="sec" id="plan"><h2>מסלול מומלץ: {len(A["plan"])} ימים ב{e(d["name"])}</h2><ol class="aplan">{plan}</ol></section>
 <section class="sec" id="kids"><h2>מה עושים ב{e(d["name"])} עם ילדים</h2><p>{e(A['kids'])}</p></section>
 <section class="sec" id="kosher"><h2>אוכל כשר בדרך לאטרקציות</h2>
-<p>כמעט כל הסיורים המאורגנים כוללים ארוחה לא כשרה. לפני שמזמינים בודקים אם אפשר להזמין בלי ארוחה, ומביאים אוכל כשר. בית חב״ד קוסמוי נמצא בצ'אוונג, ובבופוט ובצ'אוונג יש מסעדות ומאפיות כשרות.</p>
-<div class="abtns"><a class="btn sec2" href="{BASE}/d/{slug}/#food">כל האוכל הכשר בקוסמוי</a><a class="btn sec2" href="{BASE}/chabad/{slug}/">בית חב״ד קוסמוי</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a></div>
+<p>{e(A['kosher'])}</p>
+<div class="abtns"><a class="btn sec2" href="{BASE}/d/{slug}/#food">כל האוכל הכשר ב{e(d['name'])}</a><a class="btn sec2" href="{BASE}/chabad/{A.get('chabad', slug)}/">{e(A.get('chabad_name', 'בית חב״ד ' + d['name']))}</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a></div>
 </section>
-<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d['en']))}" {SP}>כל הסיורים בקוסמוי ב-<bdi>Klook</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{klook_widget(d)}</section>
+<section class="sec" id="more"><h2>עוד סיורים ופעילויות</h2><p>רוצים עוד רעיונות? <a class="ic ic-tours" href="{e(klook_city(d['en']))}" {SP}>כל הסיורים ב{e(d['name'])} ב-<bdi>Klook</bdi></a>. חלק מהקישורים בעמוד הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.</p>{klook_widget(d)}</section>
 <section class="sec" id="faq"><h2>שאלות נפוצות על אטרקציות ב{e(d["name"])}</h2>{faq_html(A['faq'])}</section>
 <p class="small muted" style="margin-top:24px"><a href="{BASE}/d/{slug}/">← חזרה למדריך הכשר לקוסמוי</a></p>
 </div>"""
@@ -1395,6 +1402,9 @@ def terms():
 <p>אנחנו עושים מאמץ שהמידע יהיה נכון ועדכני, וליד כל עמוד מופיע מתי נבדק. עם זאת, המידע ניתן כמות שהוא (AS IS), וייתכנו בו טעויות או שינויים. כתובות, טלפונים, שעות, מחירים, זמני שבת, מרחקי הליכה וכללי ויזה - כדאי לאמת מול המקור לפני שמסתמכים עליהם. מרחקי ההליכה למלונות הם הערכה לפי קו אווירי ותוספת, ולא מסלול מדויק.</p>
 <h2>הזמנות וקישורים חיצוניים</h2>
 <p>{e(L3("הזמנות של מלונות, טיסות, אטרקציות, הסעות, השכרת קטנועים ו-eSIM מתבצעות באתרים חיצוניים, וכפופות לתנאים ולמחירים שלהם. אנחנו לא צד להזמנה ולא אחראים לביצועה, לביטולה או להחזרים. חלק מהקישורים הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.", "Bookings of hotels, flights, attractions, transfers, scooter rentals and eSIMs are made on outside sites and are subject to their terms and prices. We are not a party to the booking and are not responsible for its fulfilment, cancellation or refunds. Some links are affiliate links, and we may earn a commission at no extra cost to you.", "Les réservations d'hôtels, de vols, d'activités, de transferts, de scooters et d'eSIM se font sur des sites externes et relèvent de leurs conditions et de leurs prix. Nous ne sommes pas partie à la réservation et ne sommes pas responsables de son exécution, de son annulation ni des remboursements. Certains liens sont des liens d'affiliation, et nous pouvons toucher une commission sans surcoût pour vous."))} <a href="{BASE}/about/">{e(L3("פרטים בגילוי הנאות", "Details in our disclosure", "Détails dans notre transparence"))}</a>.</p>
+<h2>{e(L3("אטרקציות, סיורים ופעילויות", "Attractions, tours and activities", "Activités, excursions et visites"))}</h2>
+<p>{e(L3("המידע על אטרקציות נועד לתכנון בלבד. שעות פתיחה, מחירים, דמי כניסה, עונות פעילות, כללי ביקור ומצב המסלולים משתנים, ולכן בודקים אותם מול המפעיל או האתר הרשמי לפני היציאה. שייט, שחייה, טיפוס, הליכה בשטח ונסיעה בכבישים הרריים כרוכים בסיכון: מקפידים על הוראות הבטיחות של המקום ושל המדריך, ומחליטים לפי הכושר והמצב של כל משתתף. אנחנו לא מפעילים אף אטרקציה ולא אחראים לפעילותה. הטיפים לכשרות ולשבת הם המלצות כלליות ולא פסיקת הלכה.", "Information about attractions is for planning only. Opening hours, prices, entrance fees, seasons, visiting rules and trail conditions change, so check them with the operator or official site before you go. Boat trips, swimming, climbing, hiking and driving on mountain roads carry risk: follow the safety instructions of the venue and the guide, and decide according to each participant's fitness and condition. We do not operate any attraction and are not responsible for its activity. Kosher and Shabbat tips are general recommendations, not halachic rulings.", "Les informations sur les activités servent uniquement à la préparation du voyage. Horaires, prix, droits d'entrée, saisons, règles de visite et état des sentiers changent : vérifiez-les auprès de l'opérateur ou du site officiel avant de partir. Les excursions en bateau, la baignade, l'escalade, la randonnée et la conduite sur les routes de montagne comportent des risques : respectez les consignes de sécurité du lieu et du guide, et décidez selon la forme et l'état de chaque participant. Nous n'exploitons aucune activité et n'en sommes pas responsables. Les conseils de cacheroute et de Chabbat sont des recommandations générales, pas des décisions halakhiques."))}</p>
+<p>{e(L3("תמונות שצילמו אחרים מוצגות לפי רישיון Creative Commons או כנחלת הכלל, עם שם הצלם, קישור לקובץ המקור וקישור לרישיון. איורים שנוצרו בבינה מלאכותית מסומנים \"איור להמחשה\", ואינם תיעוד של המקום עצמו.", "Photos taken by others are shown under a Creative Commons licence or as public domain, with the photographer's name, a link to the source file and a link to the licence. AI-generated illustrations are marked \"illustration\" and do not document the place itself.", "Les photos prises par d'autres sont publiées sous licence Creative Commons ou dans le domaine public, avec le nom du photographe, un lien vers le fichier source et un lien vers la licence. Les illustrations générées par IA sont signalées comme \"illustration\" et ne documentent pas le lieu lui-même."))}</p>
 <h2>{e(L3("מפות, מזג אוויר וזמני שבת", "Maps, weather and Shabbat times", "Cartes, météo et horaires de Chabbat"))}</h2>
 <p>{e(L3("המיקומים במפה נלקחו ממקורות ציבוריים ונבדקו לפי שם המקום, אבל הם להמחשה. לפני שיוצאים, מנווטים לכתובת המלאה. תחזית מזג האוויר מגיעה מ-Open-Meteo, וזמני השבת והחגים מ-Hebcal לפי מיקום היעד. בשאלה הלכתית על זמנים פונים לרב המקומי.", "Map locations come from public sources and were checked by place name, but they are for illustration. Before heading out, navigate to the full address. The weather forecast comes from Open-Meteo, and Shabbat and holiday times from Hebcal for the destination's location. For a halachic question about times, ask the local rabbi.", "Les positions sur la carte proviennent de sources publiques et ont été vérifiées d'après le nom du lieu, mais elles sont indicatives. Avant de partir, naviguez vers l'adresse complète. La météo provient d'Open-Meteo, et les horaires de Chabbat et de fêtes de Hebcal selon la position de la destination. Pour une question de halakha sur les horaires, adressez-vous au rav local."))}</p>
 <h2>הגבלת אחריות</h2>
