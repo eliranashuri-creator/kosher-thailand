@@ -1,63 +1,63 @@
 {
-  "site_name": "KohSher",
-  "site_name_en": "KohSher - Kosher Thailand",
-  "base_url": "https://kohsher.com",
-  "base_path": "",
-  "updated": "2026-12-06",
-  "affiliate": {
-    "booking_aid": "",
-    "agoda_cid": "",
-    "klook_aid": "",
-    "gyg_partner_id": "",
-    "twelvego_z": "",
-    "agoda_wrap": "",
-    "_note": "agoda_wrap: CJ deep link template with {url}, e.g. https://www.dpbolvw.net/click-PID-AID?url={url}. When set, Agoda links are wrapped and dates are applied to the inner URL."
-  },
-  "forms": {
-    "join": "https://tally.so/r/8NKooz?lang=he",
-    "report": "https://tally.so/r/db6qqd?lang=he",
-    "i18n": {
-      "8NKooz": {
-        "en": "DqN22N",
-        "fr": "layDDN"
-      },
-      "db6qqd": {
-        "en": "RW0KK4",
-        "fr": "o9y66O"
-      }
-    }
-  },
-  "tagline": "כל מה שכשר בתאילנד, במקום אחד",
-  "contact_email": "contact@kohsher.com",
-  "operator": "צוות KohSher",
-  "travelpayouts": {
-    "marker": "815182",
-    "trs": "612810",
-    "_note": "trs 612810 is the Kohsher project in Travelpayouts, separate from the LinoTrip project.",
-    "klook": {
-      "campaign_id": 137,
-      "p": 4110
-    },
-    "yesim": {
-      "campaign_id": 224,
-      "p": 5998
-    },
-    "aviasales": {
-      "campaign_id": 100,
-      "p": 4114
-    },
-    "kiwitaxi": {
-      "campaign_id": 1,
-      "p": 647
-    },
-    "bikesbooking": {
-      "campaign_id": 57,
-      "p": 1767
-    },
-    "localrent": {
-      "campaign_id": 87,
-      "p": 2043
-    },
-    "_twelvego_note": "When 12Go is approved in Travelpayouts, add 'twelvego': {campaign_id, p} here and every 12Go link switches automatically."
+ "site_name": "KohSher",
+ "site_name_en": "KohSher - Kosher Thailand",
+ "base_url": "https://kohsher.com",
+ "base_path": "",
+ "updated": "2026-12-06",
+ "affiliate": {
+  "booking_aid": "",
+  "agoda_cid": "",
+  "klook_aid": "",
+  "gyg_partner_id": "VADKSUE",
+  "twelvego_z": "",
+  "agoda_wrap": "",
+  "_note": "agoda_wrap: CJ deep link template with {url}, e.g. https://www.dpbolvw.net/click-PID-AID?url={url}. When set, Agoda links are wrapped and dates are applied to the inner URL."
+ },
+ "forms": {
+  "join": "https://tally.so/r/8NKooz?lang=he",
+  "report": "https://tally.so/r/db6qqd?lang=he",
+  "i18n": {
+   "8NKooz": {
+    "en": "DqN22N",
+    "fr": "layDDN"
+   },
+   "db6qqd": {
+    "en": "RW0KK4",
+    "fr": "o9y66O"
+   }
   }
+ },
+ "tagline": "כל מה שכשר בתאילנד, במקום אחד",
+ "contact_email": "contact@kohsher.com",
+ "operator": "צוות KohSher",
+ "travelpayouts": {
+  "marker": "815182",
+  "trs": "612810",
+  "_note": "trs 612810 is the Kohsher project in Travelpayouts, separate from the LinoTrip project.",
+  "klook": {
+   "campaign_id": 137,
+   "p": 4110
+  },
+  "yesim": {
+   "campaign_id": 224,
+   "p": 5998
+  },
+  "aviasales": {
+   "campaign_id": 100,
+   "p": 4114
+  },
+  "kiwitaxi": {
+   "campaign_id": 1,
+   "p": 647
+  },
+  "bikesbooking": {
+   "campaign_id": 57,
+   "p": 1767
+  },
+  "localrent": {
+   "campaign_id": 87,
+   "p": 2043
+  },
+  "_twelvego_note": "When 12Go is approved in Travelpayouts, add 'twelvego': {campaign_id, p} here and every 12Go link switches automatically."
+ }
 }

@@ -605,7 +605,7 @@ def gyg_he(q):
     return "https://www.getyourguide.com/he-il/s/?q=%s&partner_id=%s&cmp=kohsher-attr" % (quote_plus(q), GYG_ID)
 def gyg_widget(q, n=3):
     if not GYG_ID: return ""
-    return ('<div class="gygw" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="he-IL" data-gyg-widget="activities" '
+    return ('<div class="gygw" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" '
             'data-gyg-number-of-items="%d" data-gyg-partner-id="%s" data-gyg-q="%s"></div>' % (n, e(GYG_ID), e(q)))
 def attr_page(slug):
     A = APAGES[slug]; d = dname(slug); reg = REGIONS[d["region"]] if isinstance(REGIONS, dict) else next(r for r in REGIONS if r["id"] == d["region"])
