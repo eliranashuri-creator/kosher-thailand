@@ -10,7 +10,7 @@ Kosher restaurants in Bangkok exist in only two areas, and they are two differen
 ## At a glance
 
 - **4 places in two spots.** Khao San (Chabad House): meat restaurant and dairy cafe. Sukhumvit Soi 20 (Mille Malle, 3rd floor): dairy J Cafe with a kosher shop, and meat J Deli.
-- **All under Chabad supervision.** No Rabbinate Union places and none marked "to verify". On the difference, see the [kashrut levels guide](/en/blog/kashrut-levels-thailand/).
+- **All under Chabad supervision.** No Rabbinate Union places. On the difference, see the [kashrut levels guide](/en/blog/kashrut-levels-thailand/).
 - **Choose your hotel area first.** Bangkok is large and the two spots are not close. If you want kosher at every meal, stay in Khao San or rely on delivery and takeaway.
 - **Friday closes around 15:00.** Order Shabbat food in advance.
 

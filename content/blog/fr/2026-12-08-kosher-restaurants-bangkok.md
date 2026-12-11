@@ -10,7 +10,7 @@ Les restaurants casher de Bangkok se trouvent dans deux quartiers seulement, qui
 ## En bref
 
 - **4 adresses en deux endroits.** Khao San (Beth Habad) : restaurant de viande et café laitier. Sukhumvit Soi 20 (Mille Malle, 3e étage) : J Cafe laitier avec épicerie casher, et J Deli de viande.
-- **Tout sous supervision Chabad.** Aucune adresse de l'Union des rabbins ni « à vérifier ». Sur la différence, voir le [guide des niveaux de cacherout](/fr/blog/kashrut-levels-thailand/).
+- **Tout sous supervision Chabad.** Aucune adresse de l'Union des rabbins. Sur la différence, voir le [guide des niveaux de cacherout](/fr/blog/kashrut-levels-thailand/).
 - **Choisissez d'abord votre quartier.** Bangkok est vaste et les deux endroits ne sont pas proches. Pour manger casher à chaque repas, logez à Khao San ou comptez sur la livraison et les plats à emporter.
 - **Le vendredi, fermeture vers 15 h.** Commandez la nourriture de Shabbat à l'avance.
 

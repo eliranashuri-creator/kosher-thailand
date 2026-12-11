@@ -160,8 +160,7 @@
    "name": "בית הכנסת משה ויוסף",
    "rabbi": null,
    "services": [
-    "בית כנסת ספרדי",
-    "מסעדה כשרה"
+    "בית כנסת ספרדי"
    ],
    "addr": "במלון Shilat Avenue (לשעבר Centara Life Avenue), 198/30 Moo 9",
    "phone": "+66 38 723 900",
@@ -510,19 +509,6 @@
   },
   {
    "dest": "phuket",
-   "name": "Setai Grill Bar",
-   "kind": "בשרי - גריל",
-   "level": "verify",
-   "sup": "מקורות סותרים",
-   "addr": "52/7 Rat Uthit 200 Pee Rd",
-   "phone": "+66 96 776 6054",
-   "hours": "א-ה 12:00-24:00 · ו 11:00-17:00",
-   "lat": 7.90166,
-   "lon": 98.30044,
-   "note": "מקורות סותרים לגבי ההשגחה, כדאי לברר מול בית חב״ד פוקט לפני ההגעה"
-  },
-  {
-   "dest": "phuket",
    "name": "ג'פאניקו פוקט",
    "kind": "אסייתי וסושי",
    "level": "mehadrin",
@@ -556,18 +542,6 @@
    "hours": "א-ה 12:00-24:00 · ו 9:00-16:00",
    "lat": 7.90478,
    "lon": 98.30086
-  },
-  {
-   "dest": "phuket",
-   "name": "שיפודי באבי פוקט",
-   "kind": "בשרי - גריל",
-   "level": "verify",
-   "sup": "מקורות סותרים",
-   "addr": "5/35 Patong",
-   "phone": "+66 94 457 5713",
-   "hours": "א-ה 12:00-24:00",
-   "lat": 7.90007,
-   "lon": 98.29952
   },
   {
    "dest": "phuket",
@@ -626,30 +600,6 @@
    "note": "בשבת המסעדה סגורה, סעודות בהרשמה",
    "lat": 8.03572,
    "lon": 98.83329
-  },
-  {
-   "dest": "krabi",
-   "name": "שניצל חלה",
-   "kind": "בשרי",
-   "level": "verify",
-   "sup": "לא צוין",
-   "addr": "Landmark Night Market 259/31, Ao Nang",
-   "phone": "+66 99 335 8085",
-   "note": "מזומן בלבד",
-   "lat": 8.04319,
-   "lon": 98.81168
-  },
-  {
-   "dest": "pattaya",
-   "name": "ברכת אליהו",
-   "kind": "בשרי",
-   "level": "verify",
-   "sup": "לא צוין",
-   "addr": "מלון Centara Life Avenue",
-   "phone": "+66 38 723 900",
-   "note": "לפי מקור אחד כיום רק ארוחת בוקר",
-   "lat": 12.92911,
-   "lon": 100.8835
   }
  ],
  "hotels": [
@@ -1019,9 +969,9 @@
    "dest": "pattaya",
    "name": "Shilat Avenue Pattaya",
    "tier": "ביניים",
-   "fit": "מלון כשר",
+   "fit": "בית כנסת במלון",
    "walk": "0",
-   "info": "המלון הכשר היחיד בתאילנד: 51 חדרים, בריכת גג, בית כנסת ומסעדה כשרה. (לשעבר Centara Life Avenue)",
+   "info": "מלון עם בית כנסת ספרדי: 51 חדרים ובריכת גג. (לשעבר Centara Life Avenue)",
    "booking_slug": "centra-by-centara-avenue-pattaya",
    "agoda_id": 781815,
    "lat": 12.929112960187853,

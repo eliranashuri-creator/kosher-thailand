@@ -1,23 +1,23 @@
 ---
 title: "Kosher restaurants in Thailand 2027: where to eat in each destination"
-description: 36 restaurants and eateries with verified supervision in 8 destinations in Thailand, plus 4 to verify, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
+description: 36 restaurants and eateries with verified supervision in 7 destinations in Thailand, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
 image_alt: Khao San Road in Bangkok at night, with stalls and lights
-summary: The site lists 36 eateries with verified supervision in Thailand, plus 4 to verify (40 in the database), in 8 destinations. Koh Samui has 22 places, Phuket 8, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
+summary: The site lists 36 eateries with verified supervision in Thailand, in 7 destinations. Koh Samui has 22 places, Phuket 6, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
 ---
 
 Thailand is not Cyprus, and it is not Israel either. Here is the picture: there are destinations where you can eat at a different kosher place every evening, and destinations where the only kosher place is the Chabad House. Anyone planning a route around food saves a lot of frustration.
 
-The site currently lists **40 eateries in 8 destinations**: 36 with verified supervision and 4 more marked "to verify", meaning their supervision has not been verified recently. Here is the overview, by destination.
+The site currently lists **36 eateries with verified supervision in 7 destinations**. A place whose supervision is in doubt is not listed. Here is the overview, by destination.
 
 ## At a glance
 
 | Destination | How many places | What you eat |
 |---|---|---|
 | Koh Samui | 22 | Wide choice: meat, dairy, sushi, pizza, hummus, bakery |
-| Phuket (Patong) | 8 | Grill, Mediterranean, Asian, dairy |
+| Phuket (Patong) | 6 | Grill, Mediterranean, Asian, dairy |
 | Bangkok | 4 | Chabad House at Khao San, plus J Cafe and J Deli on Sukhumvit |
-| Krabi | 2 | Beit Hillel in Ao Nang and one more place to verify |
-| Chiang Mai, Pai, Koh Phangan, Pattaya | 1 each | Chabad House (in Pattaya: a place in a hotel) |
+| Krabi | 1 | Beit Hillel in Ao Nang |
+| Chiang Mai, Pai, Koh Phangan | 1 each | Chabad House |
 
 The numbers change, and a restaurant that opens or closes is not always updated immediately. That is why the full, up-to-date list is on the site, and this overview should be read as a general map.
 
@@ -29,7 +29,7 @@ The simplest way to get oriented is to choose first where you sleep, because eve
 
 ## Phuket: Patong
 
-Almost all the kosher places are on one street, Rat-U-Thit 200 Pee, in Patong. Here you will find The Kosher Place (meat, including delivery and Shabbat food), J Cafe, Za'atar and more. Two places, Babi Skewers Phuket and Setai Grill Bar, are marked "to verify", meaning we could not confirm current supervision and the sources conflict, so check with Chabad Phuket before you go. Read more in the [Phuket guide](/d/phuket/) and in [Shabbat in Patong](/blog/shabbat-phuket-patong/).
+Almost all the kosher places are on one street, Rat-U-Thit 200 Pee, in Patong. Here you will find The Kosher Place (meat, including delivery and Shabbat food), J Cafe, Za'atar and more. Read more in the [Phuket guide](/d/phuket/) and in [Shabbat in Patong](/blog/shabbat-phuket-patong/).
 
 ## Bangkok: few places, focused
 
@@ -39,14 +39,14 @@ In the capital there are two spots: the Chabad House in the Khao San area (a mea
 
 - **Chiang Mai and Pai:** a Chabad House with a restaurant in each. In Pai it is the only kosher place.
 - **Koh Phangan:** Chabad's Israeli House at Haad Rin, meat and a grocery.
-- **Krabi (Ao Nang):** Beit Hillel, supervised by Igud HaRabanim, closed on Shabbat (meals by registration). One more place is marked to verify.
-- **Pattaya:** one place in a hotel, and according to one source currently only breakfast. Check first.
+- **Krabi (Ao Nang):** Beit Hillel, supervised by Igud HaRabanim, closed on Shabbat (meals by registration).
+- **Pattaya:** no kosher restaurant is listed on the site. There is a Sephardi synagogue at the Shilat Avenue hotel.
 
 Anyone planning the whole trip, not just the meals, will find everything in the [kosher trip to Thailand guide](/blog/kosher-trip-thailand-guide/).
 
 ## How to read the markings
 
-On the site the green marking is **Mehadrin - Chabad**, and the blue is **Igud HaRabanim**, which is lenient on non-Jewish milk. The full detail on the difference is in the [kashrut levels guide](/blog/kashrut-levels-thailand/). A place marked "to verify" appears in the sources but its supervision has not been verified recently. Those who are strict call before going.
+On the site the green marking is **Mehadrin - Chabad**, and the blue is **Igud HaRabanim**, which is lenient on non-Jewish milk. The full detail on the difference is in the [kashrut levels guide](/blog/kashrut-levels-thailand/). Those who are strict call before going.
 
 > **Tip:** before any Friday night meal, call or write on WhatsApp. Some kosher places are closed on Shabbat or work by registration only, and the phone numbers also appear on every restaurant card on the site.
 
@@ -89,12 +89,10 @@ More about the destination: [Koh Samui guide](/d/koh-samui/)
 |---|---|---|---|
 | [The Kosher Place](https://www.google.com/maps/search/?api=1&query=7.90441,98.30128) | Meat | Mehadrin - Chabad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Sun-Thu 12:00-21:30 · Fri 10:30-14:30 · delivery and Shabbat food · Directions: [Waze](https://waze.com/ul?ll=7.90441,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90441,98.30128) |
 | [J Cafe Phuket](https://www.google.com/maps/search/?api=1&query=7.90446,98.30128) | Dairy | Mehadrin - Chabad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Sun-Thu 9:00-22:30 · Fri 10:00-14:30 · Directions: [Waze](https://waze.com/ul?ll=7.90446,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90446,98.30128) |
-| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | Meat - grill | To verify | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · Sun-Thu 12:00-24:00 · Fri 11:00-17:00 · Directions: [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
 | [Japanico Phuket](https://www.google.com/maps/search/?api=1&query=7.89574,98.29648) | Asian and sushi | Mehadrin - Chabad | 162/7 Thaweewong Rd · [+66 62 973 0267](tel:+66629730267) · Sun-Thu 12:00-24:00 · Fri 12:00-15:30 · Directions: [Waze](https://waze.com/ul?ll=7.89574,98.29648&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.89574,98.29648) |
 | [Pistuk's House](https://www.google.com/maps/search/?api=1&query=7.9048,98.30104) | Mediterranean meat | Mehadrin - Chabad | 9 Rat Uthit 200 Pee Rd · [+66 98 247 8555](tel:+66982478555) · Sun-Thu 11:00-23:45 · Fri 10:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=7.9048,98.30104&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.9048,98.30104) |
 | [Za'atar](https://www.google.com/maps/search/?api=1&query=7.90478,98.30086) | Dairy | Mehadrin - Chabad | 18/3 Rat Uthit 200 Pee Rd · [+66 93 278 2378](tel:+66932782378) · Sun-Thu 12:00-24:00 · Fri 9:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=7.90478,98.30086&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90478,98.30086) |
 | [Hallelujah](https://www.google.com/maps/search/?api=1&query=7.90443,98.30109) | Israeli and pizza | Igud HaRabanim | 11 Rat Uthit 200 Pee Rd · [+66 83 508 0200](tel:+66835080200) · Sun-Thu 10:00-23:00 · Fri 9:00-18:00 · Directions: [Waze](https://waze.com/ul?ll=7.90443,98.30109&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90443,98.30109) |
-| [Shipudei Babi Phuket](https://www.google.com/maps/search/?api=1&query=7.90007,98.29952) | Meat - grill | To verify | 5/35 Patong · [+66 94 457 5713](tel:+66944575713) · Sun-Thu 12:00-24:00 · Directions: [Waze](https://waze.com/ul?ll=7.90007,98.29952&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90007,98.29952) |
 
 More about the destination: [Phuket guide](/d/phuket/)
 
@@ -138,17 +136,9 @@ More about the destination: [Koh Phangan guide](/d/koh-phangan/)
 | Place | Type | Supervision | Details |
 |---|---|---|---|
 | [Hillel House](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | Meat | Igud HaRabanim | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · closed on Shabbat, meals by registration · Directions: [Waze](https://waze.com/ul?ll=8.03572,98.83329&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.03572,98.83329) |
-| [Schnitzel Challah](https://www.google.com/maps/search/?api=1&query=8.04319,98.81168) | Meat | To verify | Landmark Night Market 259/31, Ao Nang · [+66 99 335 8085](tel:+66993358085) · cash only · Directions: [Waze](https://waze.com/ul?ll=8.04319,98.81168&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.04319,98.81168) |
 
 More about the destination: [Krabi guide](/d/krabi/)
 
-### Pattaya
-
-| Place | Type | Supervision | Details |
-|---|---|---|---|
-| [Birkat Eliyahu](https://www.google.com/maps/search/?api=1&query=12.92911,100.8835) | Meat | To verify | Centara Life Avenue hotel · [+66 38 723 900](tel:+6638723900) · according to one source currently breakfast only · Directions: [Waze](https://waze.com/ul?ll=12.92911,100.8835&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=12.92911,100.8835) |
-
-More about the destination: [Pattaya guide](/d/pattaya/)
 
 ## And what about everything else?
 
@@ -162,7 +152,7 @@ For Chabad houses, prayer times and Shabbat meals: [Chabad houses in Thailand by
 
 ### Where are there the most kosher restaurants in Thailand?
 
-In Koh Samui, with 22 places: 12 supervised by the Chabad Kashrut Committee and 10 by Igud HaRabanim. Next comes Phuket (Patong) with 8 places.
+In Koh Samui, with 22 places: 12 supervised by the Chabad Kashrut Committee and 10 by Igud HaRabanim. Next comes Phuket (Patong) with 6 places.
 
 ### Is there kosher food in Bangkok?
 
@@ -179,4 +169,4 @@ In each of these destinations there is one Chabad House with a restaurant or gro
 ## Sources
 
 - [Chabad Thailand Kashrut Committee (Thai Kashrut Services)](https://www.thaikashrut.com) - list of supervised places
-- The restaurant data on the site was checked on 6 December 2026 against public sources. A place marked "to verify" has not been verified recently.
+- The restaurant data on the site was checked on 6 December 2026 against public sources. A place whose supervision is in doubt is not listed.

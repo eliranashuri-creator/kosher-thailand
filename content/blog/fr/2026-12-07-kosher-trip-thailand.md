@@ -1,21 +1,21 @@
 ---
 title: "Voyage casher en Thaïlande 2027 : le guide complet repas, Chabbat et préparation"
-description: "Voyage casher en Thaïlande : 40 adresses casher dans 8 destinations, où passer Chabbat, comment choisir sa destination et quoi régler avant le vol. Mis à jour en décembre 2026."
+description: "Voyage casher en Thaïlande : 36 adresses casher dans 7 destinations, où passer Chabbat, comment choisir sa destination et quoi régler avant le vol. Mis à jour en décembre 2026."
 image_alt: Plage de Chaweng Noi à Koh Samui
-summary: Un voyage casher en Thaïlande fonctionne surtout dans les destinations dotées d'une maison Habad. La plupart ont au moins une adresse casher, avec 22 à Koh Samui, 8 à Phuket et 4 à Bangkok, et une maison Habad dans les petites destinations. Construisez l'itinéraire autour du lieu de Chabbat, réservez les repas de Chabbat et emportez des produits emballés pour les jours de route.
+summary: Un voyage casher en Thaïlande fonctionne surtout dans les destinations dotées d'une maison Habad. La plupart ont au moins une adresse casher, avec 22 à Koh Samui, 6 à Phuket et 4 à Bangkok, et une maison Habad dans les petites destinations. Construisez l'itinéraire autour du lieu de Chabbat, réservez les repas de Chabbat et emportez des produits emballés pour les jours de route.
 ---
 
-Un voyage casher en Thaïlande est possible, et pas seulement à Bangkok : dans certaines destinations on mange chaque soir dans une adresse casher différente, et dans d'autres la seule option est la maison Habad. KohSher recense aujourd'hui **40 adresses dans 8 destinations** (37 avec surveillance vérifiée et 3 à vérifier), 10 maisons Habad et synagogues et 8 boutiques. Le secret : choisir la destination selon ce qu'on veut manger et le lieu de Chabbat, puis construire le reste de l'itinéraire.
+Un voyage casher en Thaïlande est possible, et pas seulement à Bangkok : dans certaines destinations on mange chaque soir dans une adresse casher différente, et dans d'autres la seule option est la maison Habad. KohSher recense aujourd'hui **36 adresses sous surveillance vérifiée dans 7 destinations**, 10 maisons Habad et synagogues et 8 boutiques. Le secret : choisir la destination selon ce qu'on veut manger et le lieu de Chabbat, puis construire le reste de l'itinéraire.
 
 ## Voyage casher en Thaïlande en un coup d'œil
 
 | Destination | Cuisine casher | Pour qui |
 |---|---|---|
 | [Koh Samui](/d/koh-samui/) | 22 adresses : viande, laitier, sushi, pizza et boulangerie | Familles et couples en quête de vacances casher tranquilles |
-| [Phuket (Patong)](/d/phuket/) | 8 adresses, presque toutes dans la même rue | Plages et vie nocturne avec du casher à pied |
+| [Phuket (Patong)](/d/phuket/) | 6 adresses, presque toutes dans la même rue | Plages et vie nocturne avec du casher à pied |
 | [Bangkok](/d/bangkok/) | 4 adresses, maisons Habad et synagogues | Arrivée, départ et deux jours en ville |
-| [Krabi (Ao Nang)](/d/krabi/) | Hillel House et une adresse à vérifier | Nature, bateaux et plages |
-| [Chiang Mai](/d/chiang-mai/), [Pai](/d/pai/), [Koh Phangan](/d/koh-phangan/), [Pattaya](/d/pattaya/) | Une maison Habad dans chacune | Le nord, une petite île, voyageurs satisfaits d'une maison Habad |
+| [Krabi (Ao Nang)](/d/krabi/) | Hillel House | Nature, bateaux et plages |
+| [Chiang Mai](/d/chiang-mai/), [Pai](/d/pai/), [Koh Phangan](/d/koh-phangan/)| Une maison Habad dans chacune | Le nord, une petite île, voyageurs satisfaits d'une maison Habad |
 
 ## Comment choisir sa destination pour un voyage casher
 
@@ -33,7 +33,7 @@ La règle pratique : ne mangez pas dans un restaurant thaï ordinaire, même si 
 ## Restaurants casher en Thaïlande : ce que propose chaque destination
 
 - **Koh Samui :** 12 adresses sous surveillance Habad et 10 sous Igud HaRabbanim, à Chaweng, Bo Phut et Fisherman's Village.
-- **Phuket :** 8 adresses, la plupart sur Rat Uthit 200 Pee Road à Patong.
+- **Phuket :** 6 adresses, la plupart sur Rat Uthit 200 Pee Road à Patong.
 - **Bangkok :** un restaurant de viande et un café laitier à la maison Habad de Khao San, et J Cafe et J Deli à Sukhumvit.
 - **Autres destinations :** une maison Habad, parfois avec une épicerie.
 
@@ -72,7 +72,7 @@ Pour les maisons Habad, horaires de prière et repas de Chabbat : [maisons Habad
 Oui, surtout dans les destinations dotées d'une maison Habad et d'adresses surveillées, comme Koh Samui, Phuket et Bangkok. Dans les petites destinations il y a une maison Habad, il faut donc préparer les repas à l'avance.
 
 ### Où un voyage casher en Thaïlande est-il le plus simple ?
-À Koh Samui, avec 22 adresses casher, puis à Phuket avec 8.
+À Koh Samui, avec 22 adresses casher, puis à Phuket avec 6.
 
 ### Où manger casher à Bangkok ?
 À la maison Habad près de Khao San (restaurant de viande et café laitier) et dans le complexe Mille Malle à Sukhumvit, avec J Cafe et J Deli.
@@ -87,4 +87,4 @@ Aller dans une destination avec maison Habad, réserver les repas à l'avance et
 
 - [Comité de cacheroute de Habad Thaïlande (Thai Kashrut Services)](https://www.thaikashrut.com) - adresses surveillées et liste de produits
 - [TDAC - site d'immigration de Thaïlande](https://tdac.immigration.go.th)
-- Les données des adresses ont été vérifiées le 7 décembre 2026 d'après des sources publiques. Une adresse marquée « à vérifier » n'a pas été confirmée récemment.
+- Les données des adresses ont été vérifiées le 7 décembre 2026 d'après des sources publiques. Une adresse dont la surveillance est douteuse n'est pas publiée.

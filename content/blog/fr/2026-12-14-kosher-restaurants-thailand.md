@@ -1,23 +1,23 @@
 ---
 title: "Restaurants casher en Thaïlande 2027 : où manger dans chaque destination"
-description: 36 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 4 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
+description: 36 restaurants et lieux de restauration sous surveillance vérifiée dans 7 destinations de Thaïlande, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
-summary: Le site recense 36 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 4 à vérifier (40 dans la base), dans 8 destinations. Koh Samui compte 22 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
+summary: Le site recense 36 lieux de restauration sous surveillance vérifiée en Thaïlande, dans 7 destinations. Koh Samui compte 22 lieux, Phuket 6, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
 ---
 
 La Thaïlande n'est ni Chypre, ni Israël. Voici le tableau : il y a des destinations où l'on peut manger chaque soir dans un lieu casher différent, et des destinations où le seul lieu casher est le Beth Habad. Qui planifie son itinéraire en fonction de la nourriture s'évite beaucoup de frustration.
 
-Le site recense actuellement **40 lieux de restauration dans 8 destinations** : 36 sous surveillance vérifiée et 4 autres marqués « à vérifier », c'est-à-dire dont la surveillance n'a pas été vérifiée récemment. Voici l'aperçu, par destination.
+Le site recense actuellement **36 lieux de restauration sous surveillance vérifiée dans 7 destinations**. Un lieu dont la surveillance est douteuse n'est pas publié. Voici l'aperçu, par destination.
 
 ## En un coup d'œil
 
 | Destination | Nombre de lieux | Ce qu'on mange |
 |---|---|---|
 | Koh Samui | 22 | Large choix : viande, lacté, sushi, pizza, houmous, boulangerie |
-| Phuket (Patong) | 8 | Grill, méditerranéen, asiatique, lacté |
+| Phuket (Patong) | 6 | Grill, méditerranéen, asiatique, lacté |
 | Bangkok | 4 | Beth Habad à Khao San, plus J Cafe et J Deli à Sukhumvit |
-| Krabi | 2 | Beit Hillel à Ao Nang et un autre lieu à vérifier |
-| Chiang Mai, Pai, Koh Phangan, Pattaya | 1 chacun | Beth Habad (à Pattaya : un lieu dans un hôtel) |
+| Krabi | 1 | Beit Hillel à Ao Nang |
+| Chiang Mai, Pai, Koh Phangan | 1 chacun | Beth Habad |
 
 Les chiffres évoluent, et un restaurant qui ouvre ou ferme n'est pas toujours mis à jour immédiatement. C'est pourquoi la liste complète et à jour se trouve sur le site, et cet aperçu se lit comme une carte générale.
 
@@ -29,7 +29,7 @@ Le plus simple pour s'orienter est de choisir d'abord où l'on dort, car tout es
 
 ## Phuket : Patong
 
-Presque tous les lieux casher sont dans une seule rue, Rat-U-Thit 200 Pee, à Patong. On y trouve The Kosher Place (viande, avec livraison et repas de Chabbat), J Cafe, Za'atar et d'autres. Deux lieux, Babi Skewers Phuket et Setai Grill Bar, sont marqués « à vérifier » : nous n'avons pas pu confirmer une surveillance actuelle et les sources se contredisent, renseignez-vous donc auprès de la Beth Habad de Phuket avant d'y aller. Plus de détails dans le [guide de Phuket](/d/phuket/) et dans [Chabbat à Patong](/blog/shabbat-phuket-patong/).
+Presque tous les lieux casher sont dans une seule rue, Rat-U-Thit 200 Pee, à Patong. On y trouve The Kosher Place (viande, avec livraison et repas de Chabbat), J Cafe, Za'atar et d'autres. Plus de détails dans le [guide de Phuket](/d/phuket/) et dans [Chabbat à Patong](/blog/shabbat-phuket-patong/).
 
 ## Bangkok : peu de lieux, bien ciblés
 
@@ -39,14 +39,14 @@ Dans la capitale, il y a deux pôles : le Beth Habad dans le quartier de Khao Sa
 
 - **Chiang Mai et Pai :** un Beth Habad avec restaurant dans chacune. À Pai, c'est le seul lieu casher.
 - **Koh Phangan :** la Maison israélienne de Habad à Haad Rin, viande et épicerie.
-- **Krabi (Ao Nang) :** Beit Hillel, sous la surveillance de l'Igud HaRabanim, fermé le Chabbat (repas sur inscription). Un autre lieu est marqué à vérifier.
-- **Pattaya :** un lieu dans un hôtel, et selon une source, actuellement uniquement le petit-déjeuner. Vérifiez avant.
+- **Krabi (Ao Nang) :** Beit Hillel, sous la surveillance de l'Igud HaRabanim, fermé le Chabbat (repas sur inscription).
+- **Pattaya :** aucun restaurant casher n'est recensé sur le site. Il y a une synagogue séfarade à l'hôtel Shilat Avenue.
 
 Pour planifier tout le voyage, et pas seulement les repas, consultez le [guide du voyage casher en Thaïlande](/blog/kosher-trip-thailand-guide/).
 
 ## Comment lire les indications
 
-Sur le site, l'indication verte est **Mehadrin - Habad**, et la bleue **Igoud HaRabanim**, plus souple sur le lait non juif. Le détail complet de la différence se trouve dans le [guide des niveaux de cacherout](/blog/kashrut-levels-thailand/). Un lieu marqué « à vérifier » apparaît dans les sources mais sa surveillance n'a pas été vérifiée récemment. Les plus rigoureux appellent avant d'y aller.
+Sur le site, l'indication verte est **Mehadrin - Habad**, et la bleue **Igoud HaRabanim**, plus souple sur le lait non juif. Le détail complet de la différence se trouve dans le [guide des niveaux de cacherout](/blog/kashrut-levels-thailand/). Les plus rigoureux appellent avant d'y aller.
 
 > **Conseil :** avant tout repas du vendredi soir, appelez ou écrivez sur WhatsApp. Certains lieux casher sont fermés le Chabbat ou fonctionnent uniquement sur inscription, et les numéros de téléphone figurent aussi sur chaque fiche de restaurant du site.
 
@@ -89,12 +89,10 @@ Plus sur la destination : [guide Koh Samui](/d/koh-samui/)
 |---|---|---|---|
 | [The Kosher Place](https://www.google.com/maps/search/?api=1&query=7.90441,98.30128) | Viande | Mehadrin - Habad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Dim-jeu 12:00-21:30 · Ven 10:30-14:30 · livraison et repas de Chabbat · Itinéraire : [Waze](https://waze.com/ul?ll=7.90441,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90441,98.30128) |
 | [J Cafe Phuket](https://www.google.com/maps/search/?api=1&query=7.90446,98.30128) | Lacté | Mehadrin - Habad | 9/7 Rat Uthit 200 Pee Rd, Patong · [+66 76 602 816](tel:+6676602816) · Dim-jeu 9:00-22:30 · Ven 10:00-14:30 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90446,98.30128&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90446,98.30128) |
-| [Setai Grill Bar](https://www.google.com/maps/search/?api=1&query=7.90166,98.30044) | Viande - grill | À vérifier | 52/7 Rat Uthit 200 Pee Rd · [+66 96 776 6054](tel:+66967766054) · Dim-jeu 12:00-24:00 · Ven 11:00-17:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90166,98.30044&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90166,98.30044) |
 | [Japanico Phuket](https://www.google.com/maps/search/?api=1&query=7.89574,98.29648) | Asiatique et sushis | Mehadrin - Habad | 162/7 Thaweewong Rd · [+66 62 973 0267](tel:+66629730267) · Dim-jeu 12:00-24:00 · Ven 12:00-15:30 · Itinéraire : [Waze](https://waze.com/ul?ll=7.89574,98.29648&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.89574,98.29648) |
 | [La maison de Pistouk](https://www.google.com/maps/search/?api=1&query=7.9048,98.30104) | Méditerranéen viande | Mehadrin - Habad | 9 Rat Uthit 200 Pee Rd · [+66 98 247 8555](tel:+66982478555) · Dim-jeu 11:00-23:45 · Ven 10:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.9048,98.30104&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.9048,98.30104) |
 | [Zaatar](https://www.google.com/maps/search/?api=1&query=7.90478,98.30086) | Lacté | Mehadrin - Habad | 18/3 Rat Uthit 200 Pee Rd · [+66 93 278 2378](tel:+66932782378) · Dim-jeu 12:00-24:00 · Ven 9:00-16:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90478,98.30086&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90478,98.30086) |
 | [Hallelouya](https://www.google.com/maps/search/?api=1&query=7.90443,98.30109) | Israélien et pizzas | Igoud HaRabanim | 11 Rat Uthit 200 Pee Rd · [+66 83 508 0200](tel:+66835080200) · Dim-jeu 10:00-23:00 · Ven 9:00-18:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90443,98.30109&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90443,98.30109) |
-| [Shipoudei Babi Phuket](https://www.google.com/maps/search/?api=1&query=7.90007,98.29952) | Viande - grill | À vérifier | 5/35 Patong · [+66 94 457 5713](tel:+66944575713) · Dim-jeu 12:00-24:00 · Itinéraire : [Waze](https://waze.com/ul?ll=7.90007,98.29952&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=7.90007,98.29952) |
 
 Plus sur la destination : [guide Phuket](/d/phuket/)
 
@@ -138,17 +136,9 @@ Plus sur la destination : [guide Koh Phangan](/d/koh-phangan/)
 | Lieu | Type | Surveillance | Détails |
 |---|---|---|---|
 | [Beth Hillel](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | Viande | Igoud HaRabanim | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · fermé le Chabbat, repas sur inscription · Itinéraire : [Waze](https://waze.com/ul?ll=8.03572,98.83329&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.03572,98.83329) |
-| [Schnitzel Halla](https://www.google.com/maps/search/?api=1&query=8.04319,98.81168) | Viande | À vérifier | Landmark Night Market 259/31, Ao Nang · [+66 99 335 8085](tel:+66993358085) · espèces uniquement · Itinéraire : [Waze](https://waze.com/ul?ll=8.04319,98.81168&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.04319,98.81168) |
 
 Plus sur la destination : [guide Krabi](/d/krabi/)
 
-### Pattaya
-
-| Lieu | Type | Surveillance | Détails |
-|---|---|---|---|
-| [Birkat Eliyahou](https://www.google.com/maps/search/?api=1&query=12.92911,100.8835) | Viande | À vérifier | hôtel Centara Life Avenue · [+66 38 723 900](tel:+6638723900) · selon une source, uniquement petit-déjeuner actuellement · Itinéraire : [Waze](https://waze.com/ul?ll=12.92911,100.8835&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=12.92911,100.8835) |
-
-Plus sur la destination : [guide Pattaya](/d/pattaya/)
 
 ## Et pour tout le reste ?
 
@@ -162,7 +152,7 @@ Pour les maisons Habad, horaires de prière et repas de Chabbat : [maisons Habad
 
 ### Où y a-t-il le plus de restaurants casher en Thaïlande ?
 
-À Koh Samui, avec 22 lieux : 12 sous la surveillance du comité de cacherout de Habad et 10 sous celle de l'Igud HaRabanim. Suit Phuket (Patong) avec 8 lieux.
+À Koh Samui, avec 22 lieux : 12 sous la surveillance du comité de cacherout de Habad et 10 sous celle de l'Igud HaRabanim. Suit Phuket (Patong) avec 6 lieux.
 
 ### Y a-t-il de la nourriture casher à Bangkok ?
 
@@ -179,4 +169,4 @@ Dans chacune de ces destinations, il y a un Beth Habad avec un restaurant ou une
 ## Sources
 
 - [Comité de cacherout de Habad Thaïlande (Thai Kashrut Services)](https://www.thaikashrut.com) - liste des lieux surveillés
-- Les données sur les restaurants du site ont été vérifiées le 6 décembre 2026 auprès de sources publiques. Un lieu marqué « à vérifier » n'a pas été vérifié récemment.
+- Les données sur les restaurants du site ont été vérifiées le 6 décembre 2026 auprès de sources publiques. Un lieu dont la surveillance est douteuse n'est pas publié.
