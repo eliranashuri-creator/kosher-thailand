@@ -420,7 +420,8 @@ footer.site{background:var(--card);margin-top:56px;padding:36px 0 28px;border-to
 .legal h2{margin-top:28px}.legal li{margin:6px 0}
 .mapimg{position:relative;background:#F3EBD8}
 .mapimg img{display:block;width:100%;height:auto}
-.mpin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%}
+.mpin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%}
+.mp-koh-phangan{transform:translateY(-9px)}.mp-koh-samui{transform:translateY(9px)}.mp-phuket{transform:translateX(-5px)}.mp-krabi{transform:translateX(5px)}.mp-pai{transform:translate(-6px,-6px)}.mp-chiang-mai{transform:translate(6px,6px)}
 .mpin::after{content:"";position:absolute;inset:5px;border-radius:50%;box-shadow:0 0 0 0 rgba(6,111,93,.5);transition:box-shadow .2s}
 .mpin:hover::after,.mpin:focus-visible::after{box-shadow:0 0 0 8px rgba(6,111,93,.28)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -621,6 +622,7 @@ html[lang=he] .xl-only{display:none}
 .btn.btn2::before{align-self:center;flex:none}
 .btn2 .bt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .btn2 .bn{white-space:nowrap}
+@media(max-width:380px){.btn2 .bn{white-space:normal}.btn2{max-width:100%}}
 .btn2 .bsub{font-size:13px;font-weight:400;white-space:nowrap}
 .btn.pri.btn2 .bsub{opacity:1;color:rgba(255,255,255,.85)}
 .homebar .btn2,.bkbar .btn2{flex:1 1 auto}

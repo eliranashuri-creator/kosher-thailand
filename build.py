@@ -267,8 +267,8 @@ MAP_PTS = {"pai": (21.32, 16.81), "chiang-mai": (26.56, 20.35), "bangkok": (41.6
 
 def map_block():
     """מפה מאוירת (תמונה) עם נקודות לחיצות. השמות צרובים בתמונה, ולכן כל נקודה נושאת גם טקסט לקורא מסך ולגוגל."""
-    pins = "".join('<a class="mpin" href="%s/d/%s/" style="left:%.2f%%;top:%.2f%%"><span class="vh">%s - אוכל כשר, %s ושבת</span></a>'
-                   % (BASE, d["slug"], MAP_PTS[d["slug"]][0], MAP_PTS[d["slug"]][1], e(d["name"]), "חב״ד" if any("חב״ד" in c["name"] for c in by_dest("chabad", d["slug"])) else "בית כנסת") for d in DESTS)
+    pins = "".join('<a class="mpin mp-%s" href="%s/d/%s/" style="left:%.2f%%;top:%.2f%%"><span class="vh">%s - אוכל כשר, %s ושבת</span></a>'
+                   % (d["slug"], BASE, d["slug"], MAP_PTS[d["slug"]][0], MAP_PTS[d["slug"]][1], e(d["name"]), "חב״ד" if any("חב״ד" in c["name"] for c in by_dest("chabad", d["slug"])) else "בית כנסת") for d in DESTS)
     return ('<div class="mapbox mapimg"><picture><source srcset="%s/assets/thailand-map.webp" type="image/webp">'
             '<img src="%s/assets/thailand-map.jpg" width="989" height="1591" loading="lazy" alt="מפה מאוירת של תאילנד עם שמונת היעדים: פאי, צ\'יאנג מאי, בנגקוק, פטאיה, קופנגן, קוסמוי, קראבי ופוקט"></picture>%s</div>') % (BASE, BASE, pins)
 
@@ -1332,6 +1332,7 @@ def accessibility():
 <p style="font-size:19px">אנחנו רוצים שכל מטייל, כולל אנשים עם מוגבלות, יוכל להשתמש ב-KohSher בקלות ובעצמאות. השקענו בהנגשת האתר ואנחנו ממשיכים לשפר אותו.</p>
 <h2>רמת הנגישות</h2>
 <p>האתר הותאם לדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, ולתקן הישראלי ת״י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+<p>{e(L3("מעבר לדרישת התקן, האתר נבדק גם מול הגרסאות העדכניות של ההנחיות, WCAG 2.1 ו-WCAG 2.2, ברמה AA. זה הרף שעליו מבוסס גם חוק הנגישות האירופי (EAA).", "Beyond the standard's requirement, the site was also tested against the latest versions of the guidelines, WCAG 2.1 and WCAG 2.2, at level AA. This is also the benchmark behind the European Accessibility Act (EAA).", "Au-delà de l'exigence de la norme, le site a aussi été testé selon les versions les plus récentes des règles, WCAG 2.1 et WCAG 2.2, niveau AA. C'est aussi la référence de l'Acte européen sur l'accessibilité (EAA)."))}</p>
 <h2>מה עשינו באתר</h2>
 <ul>
 <li>מבנה עמודים עם כותרות מסודרות, אזורי ניווט מסומנים וקישור "דילוג לתוכן" בתחילת כל עמוד.</li>
@@ -1341,6 +1342,8 @@ def accessibility():
 <li>ניגודיות צבעים מספקת וטקסט שאפשר להגדיל בדפדפן עד 200% בלי לאבד תוכן.</li>
 <li>האתר מותאם לטלפונים, לטאבלטים ולמחשבים.</li>
 <li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
+<li>{e(L3("אזורי לחיצה בגודל של 24 פיקסלים לפחות, ו-44 פיקסלים לכפתורים ולקישורים המרכזיים בטלפון, עם מרווח שמונע לחיצה בטעות.", "Tap targets of at least 24 pixels, and 44 pixels for the main buttons and links on phones, with spacing that prevents accidental taps.", "Zones cliquables d'au moins 24 pixels, et de 44 pixels pour les principaux boutons et liens sur téléphone, avec un espacement qui évite les erreurs."))}</li>
+<li>{e(L3("תצוגה ברוחב 320 פיקסלים, שווה ערך להגדלה של 400%, בלי גלילה הצידה ובלי לאבד תוכן.", "Display at 320 pixels wide, equivalent to 400% zoom, without horizontal scrolling or loss of content.", "Affichage sur 320 pixels de large, soit un zoom de 400 %, sans défilement horizontal ni perte de contenu."))}</li>
 
 </ul>
 <h2>מגבלות ידועות</h2>
@@ -1350,12 +1353,12 @@ def accessibility():
 <li>{e(L3("קובץ ה-PDF לנייד של המדריך האישי נוצר כתמונה בדפדפן ואינו נגיש לקוראי מסך. גרסת ההדפסה בנויה מטקסט, וכל התוכן מופיע גם בעמודי האתר.", "The mobile PDF of My Guide is generated as an image in the browser and is not accessible to screen readers. The print version is built from text, and all the content also appears on the site's pages.", "Le PDF mobile de Mon guide est généré sous forme d'image dans le navigateur et n'est pas accessible aux lecteurs d'écran. La version imprimable est composée de texte, et tout le contenu figure aussi sur les pages du site."))}</li>
 </ul>
 <h2>{L3("איך נבדק האתר", "How the site was tested", "Comment le site a été testé")}</h2>
-<p>{e(L3('האתר נבדק ב-10 בדצמבר 2026 בכלי הבדיקה האוטומטי axe-core לפי WCAG 2.0 ברמות A ו-AA, בכל העמודים ובשלוש השפות, במחשב ובטלפון, בלי הפרות. בנוסף נבדקו ניווט במקלדת עם סימון פוקוס נראה, קישור הדילוג לתוכן ותצוגה ברוחב 320 פיקסלים בלי גלילה הצידה. בדיקה עם קורא מסך מלא על ידי מורשה נגישות עדיין לא בוצעה.', 'On 10 December 2026 the site was tested with the automated tool axe-core against WCAG 2.0 levels A and AA, on every page and in all three languages, on desktop and mobile, with no violations. Keyboard navigation with a visible focus indicator, the skip link and display at 320 pixels wide without horizontal scrolling were also checked. A full screen-reader review by a certified accessibility consultant has not yet been carried out.', "Le 10 décembre 2026, le site a été testé avec l'outil automatique axe-core selon les WCAG 2.0 niveaux A et AA, sur toutes les pages et dans les trois langues, sur ordinateur et sur mobile, sans aucune non-conformité. La navigation au clavier avec un focus visible, le lien d'évitement et l'affichage sur 320 pixels de large sans défilement horizontal ont aussi été vérifiés. Un audit complet avec lecteur d'écran par un expert certifié n'a pas encore été réalisé."))}</p>
+<p>{e(L3('האתר נבדק ב-11 בדצמבר 2026 בכלי הבדיקה האוטומטי axe-core לפי WCAG 2.0, 2.1 ו-2.2 ברמות A ו-AA, בכל העמודים ובשלוש השפות, במחשב, בטלפון וברוחב 320 פיקסלים, בלי הפרות. בנוסף נבדקו ניווט במקלדת עם סימון פוקוס נראה, קישור הדילוג לתוכן בכל עמוד, שפת העמוד, אפשרות הגדלה בטלפון והתאמה להגדרת הפחתת תנועה. בדיקה עם קורא מסך מלא על ידי מורשה נגישות עדיין לא בוצעה.', 'On 11 December 2026 the site was tested with the automated tool axe-core against WCAG 2.0, 2.1 and 2.2 levels A and AA, on every page and in all three languages, on desktop, on mobile and at 320 pixels wide, with no violations. Keyboard navigation with a visible focus indicator, the skip link on every page, the page language, pinch-zoom on phones and support for the reduce-motion setting were also checked. A full screen-reader review by a certified accessibility consultant has not yet been carried out.', "Le 11 décembre 2026, le site a été testé avec l'outil automatique axe-core selon les WCAG 2.0, 2.1 et 2.2 niveaux A et AA, sur toutes les pages et dans les trois langues, sur ordinateur, sur mobile et sur 320 pixels de large, sans aucune non-conformité. La navigation au clavier avec un focus visible, le lien d'évitement sur chaque page, la langue de la page, le zoom sur téléphone et la prise en compte du réglage de réduction des animations ont aussi été vérifiés. Un audit complet avec lecteur d'écran par un expert certifié n'a pas encore été réalisé."))}</p>
 <h2>נתקלתם בבעיה?</h2>
 <p>אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. כתבו לרכז הנגישות, <a href="{BASE}/site-info/">{e(L3(CFG.get('operator', ''), 'the KohSher team', 'l’équipe KohSher'))}</a>, בכתובת {MAILA}, ופרטו את העמוד, את הבעיה ואת הדפדפן או הטכנולוגיה המסייעת שבה השתמשתם. נחזור אליכם בהקדם.</p>
 <p class="muted">הצהרה זו עודכנה ב-{UPD_HE}.</p>
 </div>"""
-    write("accessibility", page("accessibility/", "הצהרת נגישות", "הצהרת הנגישות של KohSher: התאמות לפי ת״י 5568 ו-WCAG 2.0 AA, מגבלות ידועות ודרך ליצור קשר עם רכז הנגישות.", body, active=""))
+    write("accessibility", page("accessibility/", "הצהרת נגישות", "הצהרת הנגישות של KohSher: התאמות לפי ת״י 5568 ו-WCAG 2.2 AA, מגבלות ידועות ודרך ליצור קשר עם רכז הנגישות.", body, active=""))
 
 import base64 as _b64
 def _obf(he, en, fr):
