@@ -1,5 +1,5 @@
 ---
-title: Restaurants casher en Thaïlande : où manger dans chaque destination
+title: "Restaurants casher en Thaïlande 2027 : où manger dans chaque destination"
 description: 36 restaurants et lieux de restauration sous surveillance vérifiée dans 8 destinations de Thaïlande, plus 4 à vérifier, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
 summary: Le site recense 36 lieux de restauration sous surveillance vérifiée en Thaïlande, plus 4 à vérifier (40 dans la base), dans 8 destinations. Koh Samui compte 22 lieux, Phuket 8, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.

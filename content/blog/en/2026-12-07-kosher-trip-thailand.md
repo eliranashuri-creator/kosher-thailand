@@ -1,5 +1,5 @@
 ---
-title: "Kosher trip to Thailand: the complete guide to food, Shabbat and planning (2026)"
+title: "Kosher trip to Thailand 2027: the complete guide to food, Shabbat and planning"
 description: "A kosher trip to Thailand: 40 kosher eateries in 8 destinations, where to spend Shabbat, how to pick a destination and what to sort out before the flight. Updated December 2026."
 image_alt: Chaweng Noi beach on Koh Samui
 summary: A kosher trip to Thailand works best in destinations with a Chabad house. Most have at least one kosher eatery, with 22 on Koh Samui, 8 in Phuket and 4 in Bangkok, and one Chabad house in the smaller destinations. Build the route around where you spend Shabbat, book Shabbat meals in advance and bring packaged products from home for travel days.

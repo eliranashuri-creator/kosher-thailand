@@ -1,5 +1,5 @@
 ---
-title: "eSIM pour la Thaïlande : laquelle choisir, le prix et l'activation (2026)"
+title: "eSIM pour la Thaïlande 2027 : laquelle choisir, le prix et l'activation"
 description: Une eSIM pour la Thaïlande s'installe chez soi et fonctionne dès l'atterrissage, sans file au comptoir de l'aéroport ni passeport à présenter. Pour qui, comparaison avec une SIM locale, les étapes et que faire avant le Chabbat.
 image_alt: Coucher de soleil sur le temple Wat Arun à Bangkok
 summary: Une eSIM pour la Thaïlande s'installe à la maison et s'active à l'atterrissage, sans passer par les comptoirs AIS, TrueMove ou dtac de l'aéroport. Selon Thaiger (mars 2026), une SIM locale coûte 299 bahts pour 8 jours avec 15 Go chez AIS, et 449 bahts pour 8 jours de données illimitées chez TrueMove H et dtac. L'eSIM convient aux téléphones récents et doit être installée en Wi-Fi avant le vol.

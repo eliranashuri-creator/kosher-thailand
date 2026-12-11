@@ -1,5 +1,5 @@
 ---
-title: Kosher restaurants in Thailand: where to eat in each destination
+title: "Kosher restaurants in Thailand 2027: where to eat in each destination"
 description: 36 restaurants and eateries with verified supervision in 8 destinations in Thailand, plus 4 to verify, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
 image_alt: Khao San Road in Bangkok at night, with stalls and lights
 summary: The site lists 36 eateries with verified supervision in Thailand, plus 4 to verify (40 in the database), in 8 destinations. Koh Samui has 22 places, Phuket 8, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.

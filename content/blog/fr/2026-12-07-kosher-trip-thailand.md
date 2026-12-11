@@ -1,5 +1,5 @@
 ---
-title: "Voyage casher en Thaïlande : le guide complet repas, Chabbat et préparation (2026)"
+title: "Voyage casher en Thaïlande 2027 : le guide complet repas, Chabbat et préparation"
 description: "Voyage casher en Thaïlande : 40 adresses casher dans 8 destinations, où passer Chabbat, comment choisir sa destination et quoi régler avant le vol. Mis à jour en décembre 2026."
 image_alt: Plage de Chaweng Noi à Koh Samui
 summary: Un voyage casher en Thaïlande fonctionne surtout dans les destinations dotées d'une maison Habad. La plupart ont au moins une adresse casher, avec 22 à Koh Samui, 8 à Phuket et 4 à Bangkok, et une maison Habad dans les petites destinations. Construisez l'itinéraire autour du lieu de Chabbat, réservez les repas de Chabbat et emportez des produits emballés pour les jours de route.

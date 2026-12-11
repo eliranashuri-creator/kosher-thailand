@@ -1,5 +1,5 @@
 ---
-title: "eSIM for Thailand: which one, what it costs and how to activate it (2026)"
+title: "eSIM for Thailand 2027: which one, what it costs and how to activate it"
 description: A Thailand eSIM is installed at home and connects the moment you land, with no queue at the airport counter and no passport at the till. Who needs one, how it compares to a local SIM, the steps and what to do before Shabbat.
 image_alt: Sunset over Wat Arun temple in Bangkok
 summary: A Thailand eSIM can be installed at home and switched on at landing, skipping the AIS, TrueMove and dtac counters at the airport. According to Thaiger (March 2026) a local SIM costs 299 baht for 8 days with 15 GB on AIS, and 449 baht for 8 days of unlimited data on TrueMove H and dtac. An eSIM suits newer phones and should be installed on home Wi-Fi before the flight.

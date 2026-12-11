@@ -2258,7 +2258,7 @@ def chabad_page(c):
     full_en = nm_en if XE in nm_en else "%s, %s" % (nm_en, XE)
     full_fr = nm_fr if XE in nm_fr else "%s, %s" % (nm_fr, XE)
     h1 = L3("%s %d" % (full, YEAR), "%s %d" % (full_en, YEAR), "%s %d" % (full_fr, YEAR))
-    ttl = L3("%s %d: שבת, אוכל כשר ומלונות" % (full, YEAR), "%s %d: Shabbat, kosher food, hotels" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels" % (full_fr, YEAR))
+    ttl = L3("%s %d: שבת, אוכל כשר ומלונות" % (re.sub(r" \([A-Za-z ]+\)", "", full), YEAR), "%s %d: Shabbat, kosher food, hotels" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels" % (full_fr, YEAR))
     L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
     REG("<0>/</0><2>%s</2>" % nm_he, "<0>/</0><2>%s</2>" % nm_en, "<0>/</0><2>%s</2>" % nm_fr)
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)

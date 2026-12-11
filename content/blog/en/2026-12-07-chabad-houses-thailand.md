@@ -1,5 +1,5 @@
 ---
-title: "Chabad houses in Thailand: full list by destination (2026)"
+title: "Chabad houses in Thailand 2027: full list by destination"
 description: "Chabad houses in Thailand by destination: Bangkok, Koh Samui, Phuket, Chiang Mai, Pai and Koh Phangan. Addresses, Shabbat meals, prayers, mikveh and restaurants. Updated December 2026."
 image_alt: Illustration of a Chabad House in Thailand
 summary: According to the official Chabad Thailand site, Chabad houses operate in Bangkok, Koh Samui, Phuket, Chiang Mai, Pai and Koh Phangan, plus synagogues in Bangkok at Sukhumvit and Silom. Each offers prayers and most hold Shabbat meals by advance registration. Mikveh and restaurant services differ, so call before you arrive. Krabi and Pattaya have synagogues that are not Chabad.
