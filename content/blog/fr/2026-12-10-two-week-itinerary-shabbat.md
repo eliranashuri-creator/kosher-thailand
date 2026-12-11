@@ -5,7 +5,9 @@ image_alt: Illustration des transports en Thaïlande entre les destinations
 summary: Un itinéraire d'hiver de deux semaines en Thaïlande (décembre à février) compte trois étapes - 3 nuits à Bangkok, 4 à Chiang Mai avec un Chabbat près du Beth Habad du Night Bazaar, et 6 à Phuket avec un Chabbat à Patong. Le vol Bangkok-Chiang Mai dure environ une heure et quart, et un vol direct d'environ deux heures relie Chiang Mai à Phuket, sans repasser par Bangkok.
 ---
 
-Vous êtes dans l'avion pour Bangkok, avec deux semaines devant vous et deux Chabbat au milieu. Un itinéraire de deux semaines en Thaïlande en hiver fonctionne le mieux en trois étapes : **Bangkok (3 nuits), Chiang Mai (4 nuits, avec un Chabbat) et Phuket (6 nuits, avec le second)**. De décembre à février, c'est aussi la bonne combinaison pour la météo : le nord et la côte d'Andaman sont en saison sèche, tandis que Koh Samui et Koh Phangan sont encore sous la pluie.
+Vendredi, une heure de l'après-midi, aéroport de Chiang Mai. Le tableau affiche « Delayed », et Chabbat entre dans quatre heures et demie. Qui l'a vécu une fois ne refait pas l'erreur. C'est de là qu'est né cet itinéraire.
+
+Un itinéraire de deux semaines en Thaïlande en hiver fonctionne le mieux en trois étapes : **Bangkok (3 nuits), Chiang Mai (4 nuits, avec un Chabbat) et Phuket (6 nuits, avec le second)**. De décembre à février, c'est aussi la bonne combinaison pour la météo : le nord et la côte d'Andaman sont en saison sèche, tandis que Koh Samui et Koh Phangan sont encore sous la pluie.
 
 Le secret de cet itinéraire, ce ne sont pas les visites. C'est la logistique du jeudi : arriver dans chaque destination de Chabbat au moins un jour avant, dormir à distance de marche du Beth Habad, et s'inscrire aux repas à l'avance.
 

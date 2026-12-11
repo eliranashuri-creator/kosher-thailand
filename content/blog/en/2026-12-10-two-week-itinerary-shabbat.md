@@ -5,7 +5,9 @@ image_alt: Illustration of transport in Thailand between destinations
 summary: A two-week winter itinerary for Thailand (December to February) has three stops - 3 nights in Bangkok, 4 in Chiang Mai with a Shabbat near the Chabad House by the Night Bazaar, and 6 in Phuket with a Shabbat in Patong. The flight from Bangkok to Chiang Mai takes about an hour and a quarter, and there is a direct flight of about two hours from Chiang Mai to Phuket, so there is no need to go back through Bangkok.
 ---
 
-You are on the plane to Bangkok with two weeks ahead of you and two Shabbats in the middle. A two-week Thailand itinerary in winter works best in three stops: **Bangkok (3 nights), Chiang Mai (4 nights, with one Shabbat) and Phuket (6 nights, with the second)**. From December to February it is also the right combination for the weather: the north and the Andaman coast are in their dry season, while Koh Samui and Koh Phangan are still in the rains.
+Friday, one in the afternoon, Chiang Mai airport. The board flashes "Delayed", and Shabbat comes in four and a half hours from now. Anyone who has been there once never repeats the mistake. That is where this route comes from.
+
+A two-week Thailand itinerary in winter works best in three stops: **Bangkok (3 nights), Chiang Mai (4 nights, with one Shabbat) and Phuket (6 nights, with the second)**. From December to February it is also the right combination for the weather: the north and the Andaman coast are in their dry season, while Koh Samui and Koh Phangan are still in the rains.
 
 The secret of this route is not the sights. It is the Thursday logistics: reach each Shabbat destination at least a day early, sleep within walking distance of Chabad, and register for the meals ahead of time.
 
