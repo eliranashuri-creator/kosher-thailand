@@ -9,7 +9,7 @@ dest: chiang-mai
 image: https://kohsher.com/assets/illus/ill-market.webp
 image_alt: איור של שוק לילה תאילנדי עם דוכנים ופנסים
 summary: שבת בצ'יאנג מאי מתרכזת בבית חב״ד ברחוב צ'אנג קלאן, ליד הבזאר הלילי: תפילות, סעודות שבת בהרשמה מראש ומקווה בתיאום. המלונות הקרובים נמצאים 3-10 דקות הליכה ממנו. בדצמבר הדלקת נרות בעיר בסביבות 17:30 וצאת השבת בסביבות 18:25.
-status: draft
+status: published
 draft_key: mtex
 ---
 
