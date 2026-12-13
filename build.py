@@ -474,7 +474,7 @@ def hotel_card(h, dest):
     fit = '<div class="meta" style="margin-top:6px;font-weight:700;color:var(--mehadrin)">%s</div>' % e(h["fit"]) if h.get("fit") else ""
     btns = ""
     nm = e(h["name"])
-    if h.get("booking_slug"): btns += '<a class="btn pri block" href="%s" %s aria-label="מחירים וזמינות של %s ב-Booking">מחירים וזמינות ב-<bdi>Booking</bdi></a>' % (booking_hotel(h["booking_slug"]), SP, nm)
+    if h.get("booking_slug"): btns += '<a class="btn pri block" href="%s" %s aria-label="מחירים וזמינות ב-Booking: %s">מחירים וזמינות ב-<bdi>Booking</bdi></a>' % (booking_hotel(h["booking_slug"]), SP, nm)
     ar = AREAS.get(h.get("area") or "")
     if h.get("photo"):
         ph = '<div class="hph"><img src="%s" alt="%s" loading="lazy"></div>' % (e(h["photo"]), e(h["name"]))
@@ -2043,6 +2043,23 @@ def make_en(L="en"):
             pass
         outp = os.path.join(OUT, L, relf)
         os.makedirs(os.path.dirname(outp), exist_ok=True)
+        def _trim(t, n, title=False):
+            t = " ".join(t.split())
+            if len(t) <= n: return t
+            c = t[:n]
+            for sep in ([":", " - ", ","] if title else [". ", "; ", ", "]):
+                i = c.rfind(sep)
+                if i >= (30 if title else 90): return c[:i].rstrip(" .,;:-") + ("" if title or sep == ". " else "…") + ("." if (not title and sep == ". ") else "")
+            i = c.rfind(" ")
+            return c[:i].rstrip(" .,;:-") + "…"
+        _tt = soup.find("title")
+        if _tt and _tt.string:
+            _tx = _tt.string
+            if len(_tx) > 70 and _tx.endswith(" | KohSher"): _tx = _tx[:-10]
+            _tt.string = _trim(_tx, 70, True)
+        for _m in soup.find_all("meta"):
+            if (_m.get("name") in ("description", "twitter:description") or _m.get("property") == "og:description") and _m.get("content"):
+                _m["content"] = _trim(_m["content"], 160)
         _o = "<!doctype html>\n" + str(soup.html)
         _o = re.sub(r'<title>(.*?) \| KohSher</title>', lambda m: m.group(0) if len(html.unescape(m.group(0)[7:-8])) <= 65 else '<title>%s</title>' % m.group(1), _o, count=1)
         open(outp, "w", encoding="utf-8").write(_o)
