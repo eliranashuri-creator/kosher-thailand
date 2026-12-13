@@ -99,7 +99,7 @@ h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;font-weight:700}
 .star{color:#F5A524;display:inline-flex}
 .pimg{position:relative;margin:16px 0 0;border-radius:var(--r);overflow:hidden;height:250px;box-shadow:var(--sh);background:var(--soft)}
 .pimg img{width:100%;height:100%;object-fit:cover}
-.credit{position:absolute;bottom:8px;left:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:8px;text-decoration:none}
+.credit{font-family:system-ui,-apple-system,Arial,sans-serif;white-space:nowrap;position:absolute;bottom:8px;left:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:8px;text-decoration:none}
 .loc{display:flex;align-items:center;gap:4px;color:var(--ink2);font-weight:600;margin:8px 0 0;font-size:14px}
 .loc svg{color:var(--pri)}
 .card p{color:var(--ink2)}

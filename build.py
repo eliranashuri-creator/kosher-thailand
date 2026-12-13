@@ -1639,7 +1639,13 @@ def blog():
             img = ""
             if p.get("image"):
                 cr = '<a class="credit" href="%s" %s>%s: %s · %s</a>' % (e(p.get("image_src", "")), EXT, S["photo"], e(p.get("image_by", "")), e(p.get("image_lic", ""))) if p.get("image_by") else ""
-                img = '<figure class="pimg">%s<img src="%s" alt="%s">%s</figure>' % ("", e(p["image"]), e(v.get("image_alt", v["title"])), cr)
+                iu = p["image"]
+                if "/thumb/" in iu and re.search(r"/\d+px-", iu):
+                    sa = ' srcset="%s 640w, %s 960w" sizes="(max-width:700px) 100vw, 960px"' % (e(thumb(iu, 640)), e(thumb(iu, 960)))
+                    iu = thumb(iu, 960)
+                else:
+                    sa = ""
+                img = '<figure class="pimg">%s<img src="%s"%s alt="%s" fetchpriority="high" decoding="async">%s</figure>' % ("", e(iu), sa, e(v.get("image_alt", v["title"])), cr)
             body = f"""<div class="wrap">
 <div class="apphead"><a class="iconbtn" href="{BASE}/blog/" aria-label="{S['back']}">{icon('back')}</a><span class="muted">{e(cats.get(p.get('category'), S['blog']))}</span><span style="width:44px"></span></div>
 {banner}
