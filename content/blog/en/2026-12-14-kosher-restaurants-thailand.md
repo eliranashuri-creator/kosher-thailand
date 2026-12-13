@@ -1,13 +1,13 @@
 ---
 title: "Kosher restaurants in Thailand 2027: where to eat in each destination"
-description: 36 restaurants and eateries with verified supervision in 7 destinations in Thailand, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
+description: 35 restaurants and eateries with verified supervision in 7 destinations in Thailand, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
 image_alt: Khao San Road in Bangkok at night, with stalls and lights
-summary: The site lists 36 eateries with verified supervision in Thailand, in 7 destinations. Koh Samui has 22 places, Phuket 6, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
+summary: The site lists 35 eateries with verified supervision in Thailand, in 7 destinations. Koh Samui has 22 places, Phuket 6, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
 ---
 
 Thailand is not Cyprus, and it is not Israel either. Here is the picture: there are destinations where you can eat at a different kosher place every evening, and destinations where the only kosher place is the Chabad House. Anyone planning a route around food saves a lot of frustration.
 
-The site currently lists **36 eateries with verified supervision in 7 destinations**. A place whose supervision is in doubt is not listed. Here is the overview, by destination.
+The site currently lists **35 eateries with verified supervision in 7 destinations**. A place whose supervision was not recently verified is marked "To verify", like Hillel House in Krabi. Here is the overview, by destination.
 
 ## At a glance
 
@@ -39,7 +39,7 @@ In the capital there are two spots: the Chabad House in the Khao San area (a mea
 
 - **Chiang Mai and Pai:** a Chabad House with a restaurant in each. In Pai it is the only kosher place.
 - **Koh Phangan:** Chabad's Israeli House at Haad Rin, meat and a grocery.
-- **Krabi (Ao Nang):** Beit Hillel, supervised by Igud HaRabanim, closed on Shabbat (meals by registration).
+- **Krabi (Ao Nang):** Beit Hillel, inspected by the authorities at the end of September 2026. Marked "To verify": confirm by WhatsApp that it is open and what the supervision is today.
 - **Pattaya:** no kosher restaurant is listed on the site. There is a Sephardi synagogue at the Shilat Avenue hotel.
 
 Anyone planning the whole trip, not just the meals, will find everything in the [kosher trip to Thailand guide](/blog/kosher-trip-thailand-guide/).
@@ -135,7 +135,7 @@ More about the destination: [Koh Phangan guide](/d/koh-phangan/)
 
 | Place | Type | Supervision | Details |
 |---|---|---|---|
-| [Hillel House](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | Meat | Igud HaRabanim | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · closed on Shabbat, meals by registration · Directions: [Waze](https://waze.com/ul?ll=8.03572,98.83329&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.03572,98.83329) |
+| [Hillel House](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | Meat | To verify | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · closed on Shabbat, meals by registration · Directions: [Waze](https://waze.com/ul?ll=8.03572,98.83329&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.03572,98.83329) |
 
 More about the destination: [Krabi guide](/d/krabi/)
 

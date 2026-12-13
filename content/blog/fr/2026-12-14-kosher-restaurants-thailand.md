@@ -1,13 +1,13 @@
 ---
 title: "Restaurants casher en Thaïlande 2027 : où manger dans chaque destination"
-description: 36 restaurants et lieux de restauration sous surveillance vérifiée dans 7 destinations de Thaïlande, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
+description: 35 restaurants et lieux de restauration sous surveillance vérifiée dans 7 destinations de Thaïlande, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
-summary: Le site recense 36 lieux de restauration sous surveillance vérifiée en Thaïlande, dans 7 destinations. Koh Samui compte 22 lieux, Phuket 6, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
+summary: Le site recense 35 lieux de restauration sous surveillance vérifiée en Thaïlande, dans 7 destinations. Koh Samui compte 22 lieux, Phuket 6, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
 ---
 
 La Thaïlande n'est ni Chypre, ni Israël. Voici le tableau : il y a des destinations où l'on peut manger chaque soir dans un lieu casher différent, et des destinations où le seul lieu casher est le Beth Habad. Qui planifie son itinéraire en fonction de la nourriture s'évite beaucoup de frustration.
 
-Le site recense actuellement **36 lieux de restauration sous surveillance vérifiée dans 7 destinations**. Un lieu dont la surveillance est douteuse n'est pas publié. Voici l'aperçu, par destination.
+Le site recense actuellement **35 lieux de restauration sous surveillance vérifiée dans 7 destinations**. Un lieu dont la surveillance n'a pas été vérifiée récemment est marqué « À vérifier », comme Beth Hillel à Krabi. Voici l'aperçu, par destination.
 
 ## En un coup d'œil
 
@@ -39,7 +39,7 @@ Dans la capitale, il y a deux pôles : le Beth Habad dans le quartier de Khao Sa
 
 - **Chiang Mai et Pai :** un Beth Habad avec restaurant dans chacune. À Pai, c'est le seul lieu casher.
 - **Koh Phangan :** la Maison israélienne de Habad à Haad Rin, viande et épicerie.
-- **Krabi (Ao Nang) :** Beit Hillel, sous la surveillance de l'Igud HaRabanim, fermé le Chabbat (repas sur inscription).
+- **Krabi (Ao Nang) :** Beit Hillel, inspecté par les autorités fin septembre 2026. Marqué « À vérifier » : confirmez par WhatsApp qu'il est ouvert et quelle est la surveillance aujourd'hui.
 - **Pattaya :** aucun restaurant casher n'est recensé sur le site. Il y a une synagogue séfarade à l'hôtel Shilat Avenue.
 
 Pour planifier tout le voyage, et pas seulement les repas, consultez le [guide du voyage casher en Thaïlande](/blog/kosher-trip-thailand-guide/).
@@ -135,7 +135,7 @@ Plus sur la destination : [guide Koh Phangan](/d/koh-phangan/)
 
 | Lieu | Type | Surveillance | Détails |
 |---|---|---|---|
-| [Beth Hillel](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | Viande | Igoud HaRabanim | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · fermé le Chabbat, repas sur inscription · Itinéraire : [Waze](https://waze.com/ul?ll=8.03572,98.83329&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.03572,98.83329) |
+| [Beth Hillel](https://www.google.com/maps/search/?api=1&query=8.03572,98.83329) | Viande | À vérifier | 85/10 Moo 2, Ao Nang · [+66 80 434 7455](tel:+66804347455) · fermé le Chabbat, repas sur inscription · Itinéraire : [Waze](https://waze.com/ul?ll=8.03572,98.83329&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=8.03572,98.83329) |
 
 Plus sur la destination : [guide Krabi](/d/krabi/)
 

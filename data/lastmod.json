@@ -1,7 +1,7 @@
 {
 "": {
 "d": "2026-12-13",
-"h": "466a150a8cd5bf8ca77835f73c697d3e"
+"h": "81373ff83000d180535d608ea6b9e7e3"
 },
 "about/": {
 "d": "2026-12-13",
@@ -13,7 +13,7 @@
 },
 "blog/": {
 "d": "2026-12-13",
-"h": "f868899f01d5a2e98c181aa5a930e0fa"
+"h": "70fb5bb6b96e9a37cae117b41cedccff"
 },
 "chabad/bangkok-even-chen/": {
 "d": "2026-12-11",
@@ -40,8 +40,8 @@
 "h": "90e937391c95a52474af1c844548048b"
 },
 "chabad/krabi-hillel/": {
-"d": "2026-12-12",
-"h": "9f7d3e1ad630465f8142ded7edc85d83"
+"d": "2026-12-13",
+"h": "61361e2ed36279cc86643e567a1009ef"
 },
 "chabad/pai/": {
 "d": "2026-12-11",
@@ -93,7 +93,7 @@
 },
 "d/krabi/": {
 "d": "2026-12-13",
-"h": "ff72faf3382e546b1e85fa61834ccabd"
+"h": "3aeed6c93be86e9d32bf8b9594310983"
 },
 "d/krabi/attractions/": {
 "d": "2026-12-13",
@@ -125,7 +125,7 @@
 },
 "en/": {
 "d": "2026-12-13",
-"h": "1d6ae6b9adef39c0cc13531321fa982a"
+"h": "1b814beb298ae390df6a213c140c5dbe"
 },
 "en/about/": {
 "d": "2026-12-13",
@@ -137,7 +137,7 @@
 },
 "en/blog/": {
 "d": "2026-12-13",
-"h": "0c8b5247d0a67b10d868a6536106d6c4"
+"h": "cd6bc41de4dd438b267975ebc42da19a"
 },
 "en/blog/best-time-visit-thailand/": {
 "d": "2026-12-13",
@@ -149,7 +149,7 @@
 },
 "en/blog/chabad-houses-thailand/": {
 "d": "2026-12-13",
-"h": "dbc1c4249d239f6b0fb38dc78d264036"
+"h": "40423a1601f46036deb4c618513c2269"
 },
 "en/blog/esim-thailand-israelis/": {
 "d": "2026-12-13",
@@ -193,7 +193,7 @@
 },
 "en/blog/kosher-restaurants-thailand/": {
 "d": "2026-12-13",
-"h": "5471c04e748471a1828ac6dd9773dff6"
+"h": "d329784866be4860165bdac30d2deb7e"
 },
 "en/blog/kosher-trip-thailand-guide/": {
 "d": "2026-12-13",
@@ -248,8 +248,8 @@
 "h": "30c1a04bb79afe3e34bae55d1f5f8df1"
 },
 "en/chabad/krabi-hillel/": {
-"d": "2026-12-12",
-"h": "628cba2e29af3b2ac000e97eea67fcfd"
+"d": "2026-12-13",
+"h": "d4e979be6d77d2883c9829e301c5a03f"
 },
 "en/chabad/pai/": {
 "d": "2026-12-11",
@@ -285,7 +285,7 @@
 },
 "en/d/krabi/": {
 "d": "2026-12-13",
-"h": "4cd8036a15efe6c2cf95148d1a32e06e"
+"h": "1b80711372fcbcdf1f1e12039191cd6b"
 },
 "en/d/pai/": {
 "d": "2026-12-13",
@@ -336,8 +336,8 @@
 "h": "608bcc24214352508d88577352346562"
 },
 "en/shabbat/": {
-"d": "2026-12-11",
-"h": "1c7aa11864f948060eeaffc6ebd02628"
+"d": "2026-12-13",
+"h": "d21bdac4e304a4f238fe8fb058e292d7"
 },
 "en/terms/": {
 "d": "2026-12-11",
@@ -349,7 +349,7 @@
 },
 "fr/": {
 "d": "2026-12-13",
-"h": "833a60dd28e992fec8c94e1ef13d933a"
+"h": "32a77d658ef58475389ce8d5b445bae3"
 },
 "fr/about/": {
 "d": "2026-12-13",
@@ -361,7 +361,7 @@
 },
 "fr/blog/": {
 "d": "2026-12-13",
-"h": "43f3f4da25e8605935899f2c82e392fe"
+"h": "de69e2cc9306be9261fa22db814b70c2"
 },
 "fr/blog/best-time-visit-thailand/": {
 "d": "2026-12-13",
@@ -373,7 +373,7 @@
 },
 "fr/blog/chabad-houses-thailand/": {
 "d": "2026-12-13",
-"h": "d4966c0e44503a9f07a2d91a535aff56"
+"h": "9af5541949a74b00a78e271024433444"
 },
 "fr/blog/esim-thailand-israelis/": {
 "d": "2026-12-13",
@@ -417,7 +417,7 @@
 },
 "fr/blog/kosher-restaurants-thailand/": {
 "d": "2026-12-13",
-"h": "45328af4d7818a4fd678f83a93dce521"
+"h": "1d2f0f0de3ba374670b364c9cfd00a09"
 },
 "fr/blog/kosher-trip-thailand-guide/": {
 "d": "2026-12-13",
@@ -472,8 +472,8 @@
 "h": "0857e20c509d63c281cfe5795fa099b9"
 },
 "fr/chabad/krabi-hillel/": {
-"d": "2026-12-12",
-"h": "f93befb778667dad0d8db1725e677db0"
+"d": "2026-12-13",
+"h": "67e70a5df1d55ce2edd615f3ce9cb403"
 },
 "fr/chabad/pai/": {
 "d": "2026-12-11",
@@ -509,7 +509,7 @@
 },
 "fr/d/krabi/": {
 "d": "2026-12-13",
-"h": "6bc6611f08970012704090c0704b9f81"
+"h": "ed62845684325bd5755e3785186a384e"
 },
 "fr/d/pai/": {
 "d": "2026-12-13",
@@ -560,8 +560,8 @@
 "h": "595d2036c51e85b7e7cd1e3523b59b1b"
 },
 "fr/shabbat/": {
-"d": "2026-12-11",
-"h": "f693f4ce2bcc3385d7f3d3acc476d696"
+"d": "2026-12-13",
+"h": "57e42fc6cfe5855f011428dbf9e0462b"
 },
 "fr/terms/": {
 "d": "2026-12-11",
@@ -600,8 +600,8 @@
 "h": "527fa2526b8f532432132d419db47d28"
 },
 "shabbat/": {
-"d": "2026-12-10",
-"h": "d1aeea4418c4457c3ffcc215c008e59b"
+"d": "2026-12-13",
+"h": "21c630e72f2665dce420757c47d956a2"
 },
 "terms/": {
 "d": "2026-12-13",
