@@ -2,7 +2,7 @@
 title: Kosher Krabi: what is going on at Hillel House in Ao Nang and how to plan
 description: Kosher Krabi today: no Chabad House, Hillel House in Ao Nang was inspected by the Thai authorities at the end of September 2026, and what to check before you travel. Includes getting to Ao Nang and Railay.
 image_alt: Longtail boats and limestone cliffs at West Railay beach, Krabi
-summary: Krabi has no Chabad House. The only Jewish address is Hillel House in Ao Nang, with a minyan, a restaurant and Shabbat meals by registration. At the end of September 2026 the Thai authorities inspected the place over suspected hidden foreign ownership and imports without approval, and the inquiry has not concluded. So confirm by WhatsApp that it is open and what the supervision is before planning around it.
+summary: Krabi has no Chabad House. The only Jewish address is Hillel House in Ao Nang, with a minyan, a restaurant and Shabbat meals by registration. At the end of September 2026 the Thai authorities inspected the place and, according to reports, looked into questions of ownership and product imports. No finding has been presented and the inquiry has not concluded. So confirm by WhatsApp that it is open and what the supervision is before planning around it.
 ---
 
 Krabi is where the sea meets limestone cliffs, and boats leave the beach for Railay and the islands. For someone who keeps kosher there is one thing worth knowing before you buy a ticket: the kosher infrastructure here is small, and right now it carries a question mark.
@@ -17,11 +17,11 @@ The only Jewish address listed in Ao Nang is **Hillel House**: a minyan, a meat 
 
 According to Thai and Israeli media reports, the Krabi governor and the provincial police inspected Hillel House at the end of September 2026. What was reported:
 
-- Some products, which arrived from Bangkok and Surat Thani, were not registered with the Thai food authority and had not gone through import procedures, and were seized for examination.
-- Authorities checked whether the business is in practice held by foreigners through formal Thai ownership.
+- According to the reports, some products, which arrived from Bangkok and Surat Thani, were not registered with the Thai food authority and had not gone through import procedures, and were seized for examination.
+- Authorities checked (no finding was made) whether the business is in practice held by foreigners through formal Thai ownership.
 - A prayer room was found, and the restaurant operated inside the building.
 
-What is still unknown: there is no report that the inquiry has ended, no finding has been made, and no report on whether the restaurant is open or closed. The authorities themselves said the inquiry was at an early stage.
+What is still unknown: there is no report that the inquiry has ended, no finding has been made, and no report on whether the restaurant is open or closed. The authorities themselves said the inquiry was at an early stage. If you have an update from the place itself, write to us and we will update this page.
 
 > **The key tip:** do not arrive in Krabi with a meal plan built on Hillel House without confirming by WhatsApp, days before you fly, that it is open and what the supervision is today.
 

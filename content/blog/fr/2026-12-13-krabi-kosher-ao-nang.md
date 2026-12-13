@@ -2,7 +2,7 @@
 title: Krabi casher : où en est Beth Hillel à Ao Nang et comment planifier
 description: Krabi casher aujourd'hui : pas de maison Habad, Beth Hillel à Ao Nang a été inspecté par les autorités thaïlandaises fin septembre 2026, et ce qu'il faut vérifier avant de partir. Avec le trajet vers Ao Nang et Railay.
 image_alt: Bateaux longtail et falaises calcaires sur la plage de West Railay, Krabi
-summary: Krabi n'a pas de maison Habad. La seule adresse juive est Beth Hillel à Ao Nang, avec un minyan, un restaurant et des repas de Chabbat sur inscription. Fin septembre 2026, les autorités thaïlandaises ont inspecté le lieu en raison d'une possible détention étrangère dissimulée et d'importations sans autorisation, et l'enquête n'est pas terminée. Confirmez donc par WhatsApp qu'il est ouvert et quelle est la surveillance avant de planifier autour.
+summary: Krabi n'a pas de maison Habad. La seule adresse juive est Beth Hillel à Ao Nang, avec un minyan, un restaurant et des repas de Chabbat sur inscription. Fin septembre 2026, les autorités thaïlandaises ont inspecté le lieu et, selon des articles, des questions de propriété et d'importation de produits ont été examinées. Aucune conclusion n'a été présentée et l'enquête n'est pas terminée. Confirmez donc par WhatsApp qu'il est ouvert et quelle est la surveillance avant de planifier autour.
 ---
 
 Krabi, c'est l'endroit où la mer rencontre les falaises calcaires, et où les bateaux partent de la plage vers Railay et les îles. Pour qui mange casher, une chose mérite d'être connue avant d'acheter un billet : l'infrastructure casher y est modeste, et elle est aujourd'hui assortie d'un point d'interrogation.
@@ -17,11 +17,11 @@ La seule adresse juive répertoriée à Ao Nang est **Beth Hillel** : un minyan,
 
 Selon des articles de la presse thaïlandaise et israélienne, le gouverneur de Krabi et la police provinciale ont inspecté Beth Hillel fin septembre 2026. Ce qui a été rapporté :
 
-- Certains produits, arrivés de Bangkok et de Surat Thani, n'étaient pas enregistrés auprès de l'autorité alimentaire thaïlandaise et n'avaient pas suivi la procédure d'importation ; ils ont été saisis pour examen.
-- Les autorités ont vérifié si l'établissement était en pratique détenu par des étrangers via une propriété thaïlandaise officielle.
+- Selon les articles, certains produits, arrivés de Bangkok et de Surat Thani, n'étaient pas enregistrés auprès de l'autorité alimentaire thaïlandaise et n'avaient pas suivi la procédure d'importation ; ils ont été saisis pour examen.
+- Les autorités ont vérifié (sans conclusion) si l'établissement était en pratique détenu par des étrangers via une propriété thaïlandaise officielle.
 - Une salle de prière a été trouvée, et le restaurant fonctionnait dans le bâtiment.
 
-Ce qui reste inconnu : aucune fin d'enquête n'est annoncée, aucune conclusion n'a été établie, et rien n'indique si le restaurant est ouvert ou fermé. Les autorités elles-mêmes ont dit que l'enquête n'en était qu'à un stade précoce.
+Ce qui reste inconnu : aucune fin d'enquête n'est annoncée, aucune conclusion n'a été établie, et rien n'indique si le restaurant est ouvert ou fermé. Les autorités elles-mêmes ont dit que l'enquête n'en était qu'à un stade précoce. Si vous avez une information venant du lieu lui-même, écrivez-nous et nous mettrons la page à jour.
 
 > **Le conseil essentiel :** ne venez pas à Krabi avec un plan de repas fondé sur Beth Hillel sans confirmer par WhatsApp, quelques jours avant le départ, qu'il est ouvert et quelle est la surveillance aujourd'hui.
 
