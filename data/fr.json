@@ -723,7 +723,7 @@
  "בית הלל (Hillel House)": "Beth Hillel (Hillel House)",
  "הרב שאול הלל ביטון · {n0}/{n1} Moo {n2}, Ao Nang": "Rav Shaoul Hillel Biton · {n0}/{n1} Moo {n2}, Ao Nang",
  "<0>{n0} תפילות ביום</0><2>מסעדה (איגוד הרבנים)</2><4>סעודות שבת בתשלום</4><6>משלוחים למלונות</6>": "<0>{n0} offices par jour</0><2>Restaurant (Igoud HaRabanim)</2><4>Repas de Chabbat payants</4><6>Livraison dans les hôtels</6>",
- "אינו בית חב״ד": "Ce n'est pas un Beth Habad",
+ "אינו בית חב״ד": "N'est pas une maison Habad",
  "אוכל כשר בקראבי": "Restaurants casher (cacher) à Krabi",
  "בית הלל": "Beth Hillel",
  "בשרי<0>בשבת המסעדה סגורה, סעודות בהרשמה</0>": "Viande<0>Fermé pendant Chabbat, repas sur inscription</0>",
@@ -1753,5 +1753,10 @@
  "לא. באאו נאנג פועל בית הלל, עם מניין וסעודות שבת בהרשמה ובתשלום. המקום נבדק על ידי הרשויות בסוף ספטמבר {n0}, ולכן כדאי לוודא בוואטסאפ שהוא פתוח.": "Non. À Ao Nang se trouve Beth Hillel, avec un minyan et des repas de Chabbat sur inscription et payants. Le lieu a été inspecté par les autorités fin septembre {n0} : mieux vaut confirmer par WhatsApp qu'il est ouvert.",
  "לבדיקה": "À vérifier",
  "קראבי היא אחד האזורים היפים בתאילנד: צוקים ענקיים שיוצאים מהים, איים קטנים וחופים לבנים. אין בה בית חב״ד, אבל באאו נאנג פועל בית הלל, עם מניין, מסעדה וסעודות שבת בתשלום ובהרשמה. בסוף ספטמבר {n0} המקום נבדק על ידי הרשויות התאילנדיות, ולכן מוודאים מראש בוואטסאפ שהוא פתוח ומה ההשגחה היום. יש גם כמה מקומות קטנים בלי תעודה מוכרת.": "Krabi est l'une des plus belles régions de Thaïlande : d'immenses falaises calcaires qui sortent de la mer, de petites îles et des plages blanches. Il n'y a pas de maison Habad, mais Ao Nang a Beth Hillel, avec un minyan, un restaurant et des repas de Chabbat payants sur inscription. Fin septembre {n0}, les autorités thaïlandaises ont inspecté le lieu : confirmez à l'avance par WhatsApp qu'il est ouvert et quelle est la surveillance aujourd'hui. Il y a aussi quelques petits lieux sans certificat reconnu.",
- "קראבי כשר: בית הלל, סעודות שבת, זמני שבת, איפה לישון ליד בית הלל ושאלות נפוצות.": "Krabi casher : Beth Hillel, repas de Chabbat, horaires de Chabbat, où dormir près de Beth Hillel et FAQ."
+ "קראבי כשר: בית הלל, סעודות שבת, זמני שבת, איפה לישון ליד בית הלל ושאלות נפוצות.": "Krabi casher : Beth Hillel, repas de Chabbat, horaires de Chabbat, où dormir près de Beth Hillel et FAQ.",
+ "קראבי היא אחד האזורים היפים בתאילנד: צוקים ענקיים שיוצאים מהים, איים קטנים וחופים לבנים. אין בה בית חב״ד, אבל באאו נאנג פועל בית הלל, עם מניין, מסעדה וסעודות שבת בתשלום ובהרשמה. יש גם כמה מקומות קטנים בלי תעודה מוכרת.": "Krabi est l'une des plus belles régions de Thaïlande : d'immenses falaises calcaires qui sortent de la mer, de petites îles et des plages blanches. Il n'y a pas de maison Habad, mais Ao Nang a Beth Hillel, avec un minyan, un restaurant et des repas de Chabbat payants sur inscription. Il y a aussi quelques petits lieux sans certificat reconnu.",
+ "בית הלל באאו נאנג - סעודות שבת בהרשמה ובתשלום.": "Beth Hillel à Ao Nang - repas de Chabbat sur inscription et payants.",
+ "בבית הלל באאו נאנג יש מסעדה ומשלוחים למלונות. המקום הוצג כמסעדה בהשגחת איגוד הרבנים. אין כרגע בית חב״ד בקראבי.": "Beth Hillel à Ao Nang a un restaurant et livre aux hôtels. Il était présenté comme sous la surveillance de l'Igoud HaRabanim. Il n'y a pour l'instant pas de maison Habad à Krabi.",
+ "לא. באאו נאנג פועל בית הלל, עם מניין וסעודות שבת בהרשמה ובתשלום.": "Non. À Ao Nang se trouve Beth Hillel, avec un minyan et des repas de Chabbat sur inscription et payants.",
+ "לא שידוע לנו. המסעדה בבית הלל הוצגה כמסעדה בהשגחת איגוד הרבנים. מבררים בוואטסאפ ומבקשים תעודה בתוקף.": "Pas à notre connaissance. Le restaurant de Beth Hillel était présenté comme sous la surveillance de l'Igoud HaRabanim. Demandez par WhatsApp et exigez un certificat valide."
 }

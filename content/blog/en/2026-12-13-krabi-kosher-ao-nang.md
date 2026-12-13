@@ -1,8 +1,8 @@
 ---
-title: Kosher Krabi: what is going on at Hillel House in Ao Nang and how to plan
-description: Kosher Krabi today: no Chabad House, Hillel House in Ao Nang was inspected by the Thai authorities at the end of September 2026, and what to check before you travel. Includes getting to Ao Nang and Railay.
+title: Kosher Krabi: what there is, what to check and how to get to Ao Nang
+description: Kosher Krabi today: no Chabad House, Hillel House in Ao Nang is marked "to verify", and what to check before you travel. Includes getting to Ao Nang and Railay.
 image_alt: Longtail boats and limestone cliffs at West Railay beach, Krabi
-summary: Krabi has no Chabad House. The only Jewish address is Hillel House in Ao Nang, with a minyan, a restaurant and Shabbat meals by registration. At the end of September 2026 the Thai authorities inspected the place and, according to reports, looked into questions of ownership and product imports. No finding has been presented and the inquiry has not concluded. So confirm by WhatsApp that it is open and what the supervision is before planning around it.
+summary: Krabi has no Chabad House. The only Jewish address is Hillel House in Ao Nang, with a minyan, a restaurant and Shabbat meals by registration, and we mark it "to verify". So confirm by WhatsApp that it is open and what the supervision is before planning around it.
 ---
 
 Krabi is where the sea meets limestone cliffs, and boats leave the beach for Railay and the islands. For someone who keeps kosher there is one thing worth knowing before you buy a ticket: the kosher infrastructure here is small, and right now it carries a question mark.
@@ -13,17 +13,7 @@ There is no Chabad House in Krabi. There is no kosher bakery and no kosher shop.
 
 The only Jewish address listed in Ao Nang is **Hillel House**: a minyan, a meat restaurant, delivery to hotels and Shabbat meals by registration for a fee. It is not a Chabad house and it stands on its own.
 
-## What happened at the end of September
-
-According to Thai and Israeli media reports, the Krabi governor and the provincial police inspected Hillel House at the end of September 2026. What was reported:
-
-- According to the reports, some products, which arrived from Bangkok and Surat Thani, were not registered with the Thai food authority and had not gone through import procedures, and were seized for examination.
-- Authorities checked (no finding was made) whether the business is in practice held by foreigners through formal Thai ownership.
-- A prayer room was found, and the restaurant operated inside the building.
-
-What is still unknown: there is no report that the inquiry has ended, no finding has been made, and no report on whether the restaurant is open or closed. The authorities themselves said the inquiry was at an early stage. If you have an update from the place itself, write to us and we will update this page.
-
-> **The key tip:** do not arrive in Krabi with a meal plan built on Hillel House without confirming by WhatsApp, days before you fly, that it is open and what the supervision is today.
+> **The key tip:** we mark Hillel House "to verify". Do not arrive in Krabi with a meal plan built on it without confirming by WhatsApp, days before you fly, that it is open and what the supervision is today.
 
 ## What to check before you plan
 
@@ -65,7 +55,7 @@ No. Ao Nang has Hillel House, which is not a Chabad house, with a minyan and a r
 
 ### Is Hillel House in Krabi open?
 
-We cannot know. The place was inspected by the authorities at the end of September 2026, and there is no report on whether it closed or carried on. Confirm by WhatsApp.
+We cannot know. We mark it "to verify". Confirm by WhatsApp.
 
 ### How do I get from the airport to Ao Nang?
 
@@ -77,8 +67,5 @@ No. There is no kosher food in Railay or on boat tours, so bring food.
 
 ## Sources
 
-- [Thaiger - Krabi kosher restaurant raided over suspected nominee ownership (30.9.2026)](https://thethaiger.com/news/krabi/krabi-kosher-restaurant-raided-over-suspected-nominee-ownership)
-- [ASEAN NOW - Krabi kosher restaurant investigated over alleged nominee owner (2.10.2026)](https://aseannow.com/thailand-news/krabi-kosher-restaurant-investigated-over-alleged-nominee-owner-r4025/)
-- [Ynetnews - Thailand raids another Jewish venue, probes foreign ownership and religious activity (2.10.2026)](https://www.ynetnews.com/jewish-world/article/hk9lik2cgx)
 - [Visit Thailand Today - Krabi Airport to Ao Nang (updated 4.12.2026)](https://www.visitthailandtoday.com/guides/krabi-airport-to-ao-nang) - distance, travel times and approximate prices.
 - Hillel House details (85/10 Moo 2, Ao Nang) and distances come from the KohSher database and were checked on 13.12.2026. [Sources and method](/en/about/)

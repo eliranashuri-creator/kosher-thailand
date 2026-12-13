@@ -39,7 +39,7 @@ Dans la capitale, il y a deux pôles : le Beth Habad dans le quartier de Khao Sa
 
 - **Chiang Mai et Pai :** un Beth Habad avec restaurant dans chacune. À Pai, c'est le seul lieu casher.
 - **Koh Phangan :** la Maison israélienne de Habad à Haad Rin, viande et épicerie.
-- **Krabi (Ao Nang) :** Beit Hillel, inspecté par les autorités fin septembre 2026. Marqué « À vérifier » : confirmez par WhatsApp qu'il est ouvert et quelle est la surveillance aujourd'hui.
+- **Krabi (Ao Nang) :** Beit Hillel. Marqué « À vérifier » : confirmez par WhatsApp qu'il est ouvert et quelle est la surveillance aujourd'hui.
 - **Pattaya :** aucun restaurant casher n'est recensé sur le site. Il y a une synagogue séfarade à l'hôtel Shilat Avenue.
 
 Pour planifier tout le voyage, et pas seulement les repas, consultez le [guide du voyage casher en Thaïlande](/blog/kosher-trip-thailand-guide/).

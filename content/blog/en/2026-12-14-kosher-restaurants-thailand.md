@@ -39,7 +39,7 @@ In the capital there are two spots: the Chabad House in the Khao San area (a mea
 
 - **Chiang Mai and Pai:** a Chabad House with a restaurant in each. In Pai it is the only kosher place.
 - **Koh Phangan:** Chabad's Israeli House at Haad Rin, meat and a grocery.
-- **Krabi (Ao Nang):** Beit Hillel, inspected by the authorities at the end of September 2026. Marked "To verify": confirm by WhatsApp that it is open and what the supervision is today.
+- **Krabi (Ao Nang):** Beit Hillel. Marked "To verify": confirm by WhatsApp that it is open and what the supervision is today.
 - **Pattaya:** no kosher restaurant is listed on the site. There is a Sephardi synagogue at the Shilat Avenue hotel.
 
 Anyone planning the whole trip, not just the meals, will find everything in the [kosher trip to Thailand guide](/blog/kosher-trip-thailand-guide/).

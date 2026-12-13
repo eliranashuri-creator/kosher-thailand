@@ -50,7 +50,7 @@ La maison est au 200 Pee Road, Rat-U-Thit, à Patong, au coeur du quartier des r
 
 ## Lieux qui ne sont pas des maisons Habad
 
-- **Krabi (Ao Nang) :** [Hillel House](/chabad/krabi-hillel/) n'est pas une maison Habad. On y trouve des prières, un restaurant et des repas de Chabbat payants. Les autorités ont inspecté le lieu fin septembre 2026 : confirmez par WhatsApp qu'il est ouvert.
+- **Krabi (Ao Nang) :** [Hillel House](/chabad/krabi-hillel/) n'est pas une maison Habad. On y trouve des prières, un restaurant et des repas de Chabbat payants. Marqué « À vérifier » : confirmez par WhatsApp qu'il est ouvert.
 - **Pattaya :** la [synagogue Moïse et Yossef](/chabad/pattaya/), synagogue séfarade à l'hôtel Shilat Avenue.
 
 <h2 id="hotels">Hôtels près des maisons Habad en Thaïlande</h2>
@@ -96,7 +96,7 @@ Contactez la maison Habad avant Chabbat par téléphone, WhatsApp ou le formulai
 Oui, à Koh Samui, Phuket et Chiang Mai, uniquement sur rendez-vous selon le site officiel.
 
 ### Y a-t-il une maison Habad à Krabi ?
-Non. Krabi a Hillel House, qui n'est pas une maison Habad, avec un minyan et un restaurant. Les autorités ont inspecté le lieu fin septembre 2026 : confirmez par WhatsApp à l'avance.
+Non. Krabi a Hillel House, qui n'est pas une maison Habad, avec un minyan et un restaurant. Marqué « À vérifier » : confirmez par WhatsApp à l'avance.
 
 ## Sources
 
