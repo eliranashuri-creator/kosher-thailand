@@ -421,7 +421,7 @@ footer.site{background:var(--card);margin-top:56px;padding:36px 0 28px;border-to
 .mapimg{position:relative;background:#F3EBD8}
 .mapimg img{display:block;width:100%;height:auto}
 .mpin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%}
-.mp-koh-phangan{transform:translateY(-9px)}.mp-koh-samui{transform:translateY(9px)}.mp-phuket{transform:translateX(-5px)}.mp-krabi{transform:translateX(5px)}.mp-pai{transform:translate(-6px,-6px)}.mp-chiang-mai{transform:translate(6px,6px)}
+.mp-koh-phangan{transform:translateY(-9px)}.mp-koh-samui{transform:translateY(9px)}.mp-phuket{transform:translateX(-5px)}.mp-krabi{transform:translateX(5px)}.mp-pai{transform:translate(-6px,-6px)}.mp-chiang-mai{transform:translate(6px,6px)}.mp-bangkok{transform:translate(-4px,-4px)}.mp-pattaya{transform:translate(4px,4px)}
 .mpin::after{content:"";position:absolute;inset:5px;border-radius:50%;box-shadow:0 0 0 0 rgba(6,111,93,.5);transition:box-shadow .2s}
 .mpin:hover::after,.mpin:focus-visible::after{box-shadow:0 0 0 8px rgba(6,111,93,.28)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
