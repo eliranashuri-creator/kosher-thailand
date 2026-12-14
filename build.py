@@ -889,7 +889,7 @@ def dest_page(d):
 <div class="apphead"><a class="iconbtn" href="{BASE}/" aria-label="חזרה לדף הבית">{icon('back')}</a><span class="muted">{reg['name']}</span><a class="iconbtn" href="{BASE}/my-guide/?d={slug}" aria-label="הוספה למדריך שלי">{icon('heart')}</a></div>
 <nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/#r-{d['region']}">{reg['name']}</a><span>/</span><b>{e(d['name'])}</b></nav>
 <section class="dhero">
-<img src="{e(thumb(d['img']['u'], 960))}" srcset="{e(thumb(d['img']['u'], 640))} 640w, {e(thumb(d['img']['u'], 960))} 960w" sizes="100vw" alt="{e(d['img']['alt'])}" fetchpriority="high" decoding="async">
+<img src="{e(thumb(d['img']['u'], 960))}" srcset="{e(thumb(d['img']['u'], 480))} 480w, {e(thumb(d['img']['u'], 720))} 720w, {e(thumb(d['img']['u'], 960))} 960w" sizes="100vw" alt="{e(d['img']['alt'])}" fetchpriority="high" decoding="async">
 <div class="dcap"><span class="rpill" style="--rc:{reg['color']}">{reg['name']}</span><h1>{e(d['name'])} כשר {YEAR} <span dir="ltr">{e(d['en'])}</span></h1><p>{e(d['tagline'])}</p>
 <div class="dstats">{('<span><b>%d</b> %s</span>' % (nfc, 'מקום אוכל בתעודה' if nfc == 1 else 'מקומות אוכל בתעודה')) if nfc else ''}{('<span><b>%d</b> בבדיקה</span>' % nvf) if nvf else ''}<span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else JL}</span>{('<span><b>%d</b> %s</span>' % (len(hotels), 'מלון ליד' if len(hotels) == 1 else 'מלונות ליד')) if hotels else ''}</div></div>
 {credit(d['img'])}
@@ -1041,7 +1041,7 @@ def home():
     regchips = "".join('<a href="#r-%s">%s</a>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
     body = f"""<div class="wrap">
 <section class="hero2">
-<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 640))} 640w, {e(thumb(HERO['u'], 960))} 960w" sizes="(max-width:700px) 100vw, 960px" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
+<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 480))} 480w, {e(thumb(HERO['u'], 720))} 720w, {e(thumb(HERO['u'], 960))} 960w" sizes="(max-width:700px) 100vw, 960px" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
 <div class="hcap">
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
 <h1>{e(L3("תאילנד כשר %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
@@ -1114,7 +1114,7 @@ def home():
     }]
     _t = L3("תאילנד כשר %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher (kasher) %d : Beth Habad, restaurants, Chabbat et hôtels" % YEAR)
     L3(_t + " | KohSher", AUTO[_t][0] + " | KohSher", AUTO[_t][1] + " | KohSher")
-    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 640w, %s 960w, %s 1280w," imagesizes="(max-width:700px) 100vw, 960px">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 640)), e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 1280)))) ))
+    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 480w, %s 720w, %s 960w" imagesizes="(max-width:700px) 100vw, 960px">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 480)), e(thumb(HERO['u'], 720)), e(thumb(HERO['u'], 960)))) ))
 
 # ---------- static content pages ----------
 def kashrut():
@@ -1642,7 +1642,7 @@ def blog():
                 cr = '<a class="credit" href="%s" %s>%s: %s · %s</a>' % (e(p.get("image_src", "")), EXT, S["photo"], e(p.get("image_by", "")), e(p.get("image_lic", ""))) if p.get("image_by") else ""
                 iu = p["image"]
                 if "/thumb/" in iu and re.search(r"/\d+px-", iu):
-                    sa = ' srcset="%s 640w, %s 960w" sizes="(max-width:700px) 100vw, 960px"' % (e(thumb(iu, 640)), e(thumb(iu, 960)))
+                    sa = ' srcset="%s 480w, %s 720w, %s 960w" sizes="(max-width:700px) 100vw, 960px"' % (e(thumb(iu, 480)), e(thumb(iu, 720)), e(thumb(iu, 960)))
                     iu = thumb(iu, 960)
                 else:
                     sa = ""
