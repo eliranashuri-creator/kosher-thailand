@@ -26,7 +26,7 @@ A kosher trip to Thailand is possible, and not only in Bangkok: in some destinat
 
 ## Kosher food in Thailand: how it works
 
-Kosher food in Thailand rests on two main supervision bodies: the **Chabad Thailand Kashrut Committee** (mehadrin, with Israeli milk and an on-site mashgiach) and the **Igud HaRabbanim**, which is more lenient on non-Jewish milk. The full difference is in the [kashrut levels guide](/blog/kashrut-levels-thailand/), and for halachic questions ask your own rabbi.
+Kosher food in Thailand rests on two main supervision bodies: the **Chabad Thailand Kashrut Committee** (mehadrin, with Israeli milk and an on-site mashgiach) and the **Igud HaRabbanim**, which is more lenient on non-Jewish milk. The full difference is in the [kashrut levels guide](/blog/kashrut-levels-thailand/), and for halachic questions ask your own rabbi. On Israeli milk and dairy cafes: [kosher milk in Thailand](/blog/kosher-milk-thailand/).
 
 The practical rule: do not eat at a regular Thai restaurant, even if the menu looks vegetarian, because kashrut is not decided by ingredients. Eat at places with a certificate, and where there are none, rely on whole fruit and vegetables with their peel and packaged products with supervision. The Chabad kashrut committee published a list of 131 products, detailed in the [kosher products guide](/blog/kosher-products-thailand/).
 

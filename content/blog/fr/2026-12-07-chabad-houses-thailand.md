@@ -26,7 +26,7 @@ Les services varient selon les maisons. Les informations viennent des pages dest
 
 - **Prières :** une synagogue avec offices en semaine et à Chabbat. À Koh Samui, selon le site officiel, Min'ha est à 18 h et Arvit à 19 h. À Phuket, Chaharit est à 9 h 30, Min'ha à 18 h 15 et Arvit à 19 h 15 (confirmer les horaires exacts sur WhatsApp).
 - **Repas de Chabbat :** sur inscription dans chaque maison, le vendredi soir après l'office et le samedi midi.
-- **Nourriture casher :** un restaurant de viande dans les grandes destinations, et parfois un café laitier, une pizzeria, une boulangerie ou une épicerie. Panorama complet dans [restaurants casher en Thaïlande](/blog/kosher-restaurants-thailand/).
+- **Nourriture casher :** un restaurant de viande dans les grandes destinations, et parfois un café laitier, une pizzeria, une boulangerie ou une épicerie. Panorama complet dans [restaurants casher en Thaïlande](/blog/kosher-restaurants-thailand/), et sur le lait israélien dans [lait casher en Thaïlande](/blog/kosher-milk-thailand/).
 - **Mikvé :** à Koh Samui, Phuket et Chiang Mai selon le site officiel, uniquement sur rendez-vous.
 - **Informations aux voyageurs :** organisation des repas de Chabbat, conseils d'hôtels proches et mises à jour de cacheroute.
 

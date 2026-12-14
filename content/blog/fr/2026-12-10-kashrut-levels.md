@@ -30,7 +30,7 @@ Un restaurant avec un menu en hébreu, sans porc ni fruits de mer, n'est pas pou
 ## Se nourrir sans restaurant
 
 - **Fruits.** Les fruits entiers avec leur peau, comme la mangue, le ramboutan et le mangoustan, n'ont pas besoin de surveillance. Pour les fruits coupés sur un étal, la question est de savoir avec quel couteau. Demandez qu'on les coupe devant vous ou achetez-les entiers.
-- **Produits emballés.** Les grands supermarchés proposent des produits importés avec un sigle casher connu. Le comité de cacherout de Habad Thaïlande publie aussi une [liste de produits casher en Thaïlande](https://www.thaikashrut.com/category/kosher-product-list.html).
+- **Produits emballés.** Les grands supermarchés proposent des produits importés avec un sigle casher connu. Le comité de cacherout de Habad Thaïlande publie aussi une [liste de produits casher en Thaïlande](https://www.thaikashrut.com/category/kosher-product-list.html). Pour le lait israélien et les cafés laitiers : [lait casher en Thaïlande](/blog/kosher-milk-thailand/).
 - **Vols.** Sur un vol depuis Israël avec une compagnie étrangère, commandez un repas casher (KSML) à l'avance, en général jusqu'à 48 heures avant. Sur les vols intérieurs en Thaïlande, il n'y a pas de repas casher ; apportez donc de la nourriture.
 - **Livraison.** À Bangkok, Koh Samui et Phuket, les Beth Habad et certains restaurants casher livrent à l'hôtel.
 

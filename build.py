@@ -1112,7 +1112,7 @@ def home():
         "@context": "https://schema.org", "@type": "ItemList", "name": "יעדים כשרים בתאילנד",
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": URL + "/d/%s/" % d["slug"], "name": d["name"] + " כשר"} for i, d in enumerate(DESTS)]
     }]
-    _t = L3("תאילנד כשר %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher (kasher) %d : Beth Habad, restaurants, Chabbat et hôtels" % YEAR)
+    _t = L3("כשר בתאילנד %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher (kasher) %d : Beth Habad, restaurants, Chabbat et hôtels" % YEAR)
     L3(_t + " | KohSher", AUTO[_t][0] + " | KohSher", AUTO[_t][1] + " | KohSher")
     write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 480w, %s 720w, %s 960w" imagesizes="(max-width:700px) 100vw, 960px">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 480)), e(thumb(HERO['u'], 720)), e(thumb(HERO['u'], 960)))) ))
 

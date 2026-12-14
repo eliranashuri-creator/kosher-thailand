@@ -26,7 +26,7 @@ Un voyage casher en Thaïlande est possible, et pas seulement à Bangkok : dans 
 
 ## Nourriture casher en Thaïlande : comment ça marche
 
-La cacheroute en Thaïlande repose sur deux organismes : le **comité de cacheroute de Habad Thaïlande** (mehadrin, avec lait israélien et surveillant sur place) et l'**Igud HaRabbanim**, plus indulgent sur le lait non juif. La différence complète est dans le [guide des niveaux de cacheroute](/blog/kashrut-levels-thailand/) ; pour une question halakhique, demandez à votre rabbin.
+La cacheroute en Thaïlande repose sur deux organismes : le **comité de cacheroute de Habad Thaïlande** (mehadrin, avec lait israélien et surveillant sur place) et l'**Igud HaRabbanim**, plus indulgent sur le lait non juif. La différence complète est dans le [guide des niveaux de cacheroute](/blog/kashrut-levels-thailand/) ; pour une question halakhique, demandez à votre rabbin. Sur le lait israélien et les cafés laitiers : [lait casher en Thaïlande](/blog/kosher-milk-thailand/).
 
 La règle pratique : ne mangez pas dans un restaurant thaï ordinaire, même si le menu semble végétarien, car la cacheroute ne dépend pas des ingrédients. Mangez dans des adresses certifiées, et à défaut : fruits et légumes entiers avec leur peau et produits emballés sous surveillance. Le comité Habad a publié une liste de 131 produits, détaillée dans le [guide des produits casher](/blog/kosher-products-thailand/).
 

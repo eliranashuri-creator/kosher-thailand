@@ -26,7 +26,7 @@ Services differ between houses. The details come from the destination pages of t
 
 - **Prayers:** a synagogue with weekday and Shabbat services. On Koh Samui, per the official site, Mincha is at 6:00 PM and Maariv at 7:00 PM. In Phuket, Shacharit is at 9:30 AM, Mincha at 6:15 PM and Maariv at 7:15 PM (confirm exact times on WhatsApp).
 - **Shabbat meals:** by advance registration at every house, on Friday night after services and on Shabbat at midday.
-- **Kosher food:** a meat restaurant in the larger destinations, and in some a dairy cafe, pizzeria, bakery or grocery. Full overview in [kosher restaurants in Thailand](/blog/kosher-restaurants-thailand/).
+- **Kosher food:** a meat restaurant in the larger destinations, and in some a dairy cafe, pizzeria, bakery or grocery. Full overview in [kosher restaurants in Thailand](/blog/kosher-restaurants-thailand/), and on Israeli milk in [kosher milk in Thailand](/blog/kosher-milk-thailand/).
 - **Mikveh:** on Koh Samui, in Phuket and in Chiang Mai per the official site, by appointment only.
 - **Traveler information:** Shabbat food arrangements, nearby hotel tips and kashrut updates.
 

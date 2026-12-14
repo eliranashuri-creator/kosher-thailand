@@ -1,6 +1,6 @@
 ---
 title: "Restaurants casher en Thaïlande 2027 : où manger dans chaque destination"
-description: 35 restaurants et lieux de restauration sous surveillance vérifiée dans 7 destinations de Thaïlande, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
+description: Restaurants casher en Thaïlande : 35 lieux sous surveillance vérifiée dans 7 destinations, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
 summary: Le site recense 35 lieux de restauration sous surveillance vérifiée en Thaïlande, dans 7 destinations. Koh Samui compte 22 lieux, Phuket 6, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
 ---
@@ -46,7 +46,7 @@ Pour planifier tout le voyage, et pas seulement les repas, consultez le [guide d
 
 ## Comment lire les indications
 
-Sur le site, l'indication verte est **Mehadrin - Habad**, et la bleue **Igoud HaRabanim**, plus souple sur le lait non juif. Le détail complet de la différence se trouve dans le [guide des niveaux de cacherout](/blog/kashrut-levels-thailand/). Les plus rigoureux appellent avant d'y aller.
+Sur le site, l'indication verte est **Mehadrin - Habad**, et la bleue **Igoud HaRabanim**, plus souple sur le lait non juif. Le détail complet de la différence se trouve dans le [guide des niveaux de cacherout](/blog/kashrut-levels-thailand/). Les plus rigoureux appellent avant d'y aller. Plus de détails sur le [lait casher en Thaïlande](/blog/kosher-milk-thailand/) : où trouver du lait israélien et des cafés laitiers sous surveillance.
 
 > **Conseil :** avant tout repas du vendredi soir, appelez ou écrivez sur WhatsApp. Certains lieux casher sont fermés le Chabbat ou fonctionnent uniquement sur inscription, et les numéros de téléphone figurent aussi sur chaque fiche de restaurant du site.
 
