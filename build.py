@@ -331,6 +331,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <link rel="icon" href="{BASE}/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="{BASE}/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{BASE}/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="{BASE}/assets/fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{BASE}/assets/fonts/fonts.css">
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}">
@@ -356,10 +357,10 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <footer class="site"><div class="wrap fgrid">
 <div class="fbrand"><a class="brand" href="{BASE}/"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"></a><p class="tagl">{e(CFG['tagline'])}</p>
 <p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
-<div><h4>יעדים</h4>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
-<div><h4>מידע</h4><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
-<div><h4>אתרים נוספים שלנו</h4><a href="https://greekosher.com/">GreeKosher - כשר ביוון</a><a href="https://linotrip.com/">LinoTrip - מתכנן טיול לווייטנאם</a></div>
-<div><h4>האתר</h4><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
+<div><h2>יעדים</h2>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
+<div><h2>מידע</h2><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
+<div><h2>אתרים נוספים שלנו</h2><a href="https://greekosher.com/">GreeKosher - כשר ביוון</a><a href="https://linotrip.com/">LinoTrip - מתכנן טיול לווייטנאם</a></div>
+<div><h2>האתר</h2><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
 </div>
 <div class="wrap legalbar"><a href="{BASE}/accessibility/">הצהרת נגישות</a><a href="{BASE}/privacy/">מדיניות פרטיות</a><a href="{BASE}/terms/">תנאי שימוש</a><a href="{BASE}/site-info/">{L3("פרטי מפעיל", "Legal notice", "Mentions légales")}</a><span>© 2026 KohSher</span></div></footer>
 <nav class="bnav no-print" aria-label="ניווט תחתון">{bnav}</nav>
@@ -425,7 +426,7 @@ def chabad_block(c, dest):
     note = '<p class="note" style="margin-top:12px">%s</p>' % e(c["note"]) if c.get("note") else ""
     return f"""<div class="panel" style="margin-top:12px">
 <div class="eyebrow" style="color:var(--stamp)">העוגן היהודי</div>
-<h3 style="font-size:24px;margin-top:4px">{('<a href="%s/chabad/%s/">%s</a>' % (BASE, c["slug"], e(c["name"]))) if c.get("slug") else e(c["name"])}</h3>
+<h2 style="font-size:24px;margin-top:4px">{('<a href="%s/chabad/%s/">%s</a>' % (BASE, c["slug"], e(c["name"]))) if c.get("slug") else e(c["name"])}</h2>
 <p class="muted" style="margin:4px 0 0">{e(c.get('rabbi') or '')}{' · ' if c.get('rabbi') else ''}{e(c['addr'])}</p>
 <div class="svc">{svc}</div>
 <div class="item" style="border:0;padding:8px 0 0"><div class="links">{links}</div></div>
@@ -1114,7 +1115,7 @@ def home():
     }]
     _t = L3("כשר בתאילנד %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher (kasher) %d : Beth Habad, restaurants, Chabbat et hôtels" % YEAR)
     L3(_t + " | KohSher", AUTO[_t][0] + " | KohSher", AUTO[_t][1] + " | KohSher")
-    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 480w, %s 720w, %s 960w" imagesizes="(max-width:700px) 100vw, 960px">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 480)), e(thumb(HERO['u'], 720)), e(thumb(HERO['u'], 960)))) ))
+    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org"><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 480w, %s 720w, %s 960w" imagesizes="(max-width:700px) 100vw, 960px">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 480)), e(thumb(HERO['u'], 720)), e(thumb(HERO['u'], 960)))) ))
 
 # ---------- static content pages ----------
 def kashrut():
@@ -1228,6 +1229,7 @@ def shabbat():
 {ill("shabbat", "שולחן שבת עם נרות, חלה וגביע מול מפרץ טרופי בשקיעה", "ill hero-ill")}
 <div class="eyebrow" style="margin-top:10px">שבת וחגים</div><h1 style="font-size:40px">שבת בתאילנד</h1>
 <p style="font-size:19px">זמני השבת הקרובה בכל יעד, ואיפה עושים סעודות. ההרשמה לסעודות נסגרת בדרך כלל ביום חמישי, ובחגים מוקדם יותר.</p>
+<h2>{e(L3("זמני שבת לפי יעד", "Shabbat times by destination", "Horaires du Chabbat par destination"))}</h2>
 {cards}
 <h2>חגים</h2>
 <p>בפסח, ראש השנה וסוכות בתי חב״ד בתאילנד מארחים סדרים וסעודות לאלפי מטיילים. ההרשמה נפתחת שבועות מראש, דרך בית חב״ד של היעד. במדריך האישי מופיעים החגים שנופלים בתאריכים שלכם.</p>

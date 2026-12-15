@@ -276,7 +276,7 @@ h1,h2,h3{font-family:var(--sans);line-height:1.2;margin:0;font-weight:700}
 /* footer */
 footer.site{background:var(--card);margin-top:56px;padding:36px 0 28px;border-top:1px solid var(--line)}
 .fgrid{display:grid;gap:24px}
-.fgrid h4{font-size:14px;margin:0 0 10px;color:var(--ink)}
+.fgrid h2{font-size:14px;margin:0 0 10px;color:var(--ink);font-weight:700}
 .fgrid a{display:block;text-decoration:none;color:var(--muted);padding:4px 0;font-size:14px}
 .fgrid a:hover{color:var(--pri)}
 .fbrand .brand{display:inline-flex;padding:0}
@@ -284,7 +284,7 @@ footer.site{background:var(--card);margin-top:56px;padding:36px 0 28px;border-to
 .fbrand p{font-size:14px;color:var(--muted);margin:12px 0 0;max-width:360px}
 .fbrand .upd{color:var(--mehadrin);font-weight:600}
 .fgrid>div:not(.fbrand){display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
-.fgrid>div:not(.fbrand) h4{grid-column:1/-1}
+.fgrid>div:not(.fbrand) h2{grid-column:1/-1}
 
 @media (min-width:640px){
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
