@@ -1,6 +1,6 @@
 ---
-title: "Kosher meal on a flight to Thailand: how to order, deadlines and domestic flights"
-description: "Kosher meals on flights to Thailand: on El Al and Arkia the food is kosher, on foreign airlines you order KSML in advance (Etihad: 72 hours), and on domestic flights and ferries you bring food."
+title: "How to order kosher food on a flight to Thailand: deadlines by airline"
+description: "How to order kosher food on a flight to Thailand: on El Al and Arkia the food is kosher, on foreign airlines you order KSML in advance (Etihad: 72 hours), and on domestic flights and ferries you bring food."
 summary: On El Al flights all food is kosher, and a mehadrin meal under the Badatz Edah HaChareidit can be ordered up to 12 hours before a Monday-Friday departure from Tel Aviv. On foreign airlines you order KSML: at least 72 hours ahead on Etihad, at least 24 hours on Bangkok Airways, and on its domestic routes the KSML is whole fruit only.
 image_alt: Illustration of a plane over islands and a longtail boat in Thailand
 ---
@@ -56,7 +56,7 @@ One more thing: don't plan a domestic flight or ferry on Friday afternoon. A two
 
 ## FAQ
 
-### How do I order a kosher meal on a flight?
+### How do I order kosher food on a flight (kosher meal)?
 On the airline's website under Manage booking, or by calling the call center, request a special meal with the code KSML. Then check that the code appears on every leg of the flight.
 
 ### How long before the flight do I need to order a kosher meal?

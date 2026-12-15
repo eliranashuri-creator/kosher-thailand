@@ -1,6 +1,6 @@
 ---
-title: "Repas casher en vol vers la Thaïlande : comment commander, délais et vols intérieurs"
-description: "Repas casher en vol vers la Thaïlande : chez El Al et Arkia la nourriture est casher, sur une compagnie étrangère on commande un KSML à l'avance (Etihad : 72 heures), et sur les vols intérieurs et ferries on apporte à manger."
+title: "Comment commander un repas casher en vol vers la Thaïlande : délais"
+description: "Comment commander un repas casher en vol vers la Thaïlande : chez El Al et Arkia la nourriture est casher, sur une compagnie étrangère on commande un KSML à l'avance (Etihad : 72 heures), et sur les vols intérieurs et ferries on apporte à manger."
 summary: Sur les vols El Al, toute la nourriture est casher, et un repas mehadrin sous la surveillance du Badatz de l'Edah HaHaredit se commande jusqu'à 12 heures avant un départ de Tel-Aviv du lundi au vendredi. Sur une compagnie étrangère, on commande un KSML : au moins 72 heures avant chez Etihad, au moins 24 heures chez Bangkok Airways, et sur ses lignes intérieures le KSML se limite à un fruit entier.
 image_alt: Illustration d'un avion au-dessus des îles et d'un bateau longtail en Thaïlande
 ---
@@ -56,7 +56,7 @@ Encore une chose : ne prévoyez pas de vol intérieur ni de ferry le vendredi ap
 
 ## Questions fréquentes
 
-### Comment commander un repas casher dans l'avion ?
+### Comment commander de la nourriture casher en vol (repas casher) ?
 Sur le site de la compagnie, dans Manage booking, ou par téléphone au centre d'appels, demandez un repas spécial avec le code KSML. Vérifiez ensuite que le code figure sur chaque tronçon du vol.
 
 ### Combien de temps avant le vol faut-il commander un repas casher ?
