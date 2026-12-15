@@ -73,6 +73,44 @@ HERO = {
     "src": "https://commons.wikimedia.org/wiki/File:Railay,_Krabi,_Boat,_Thailand.jpg",
 }
 
+def _wm_name(u):
+    return hashlib.sha1(u.encode()).hexdigest()[:16] + ".webp"
+
+def localize_wm_images():
+    """תמונות ויקימדיה שכבר הורדו ל-src/wm (ב-GitHub Actions) מוגשות מהאתר עצמו כ-WebP.
+    מחליף רק src/srcset של תמונות; og:image ו-JSON-LD נשארים עם הכתובת המקורית."""
+    src = os.path.join(ROOT, "src", "wm")
+    if not os.path.isdir(src) or os.environ.get("WM_LOCAL") == "0":
+        return
+    have = set(os.listdir(src))
+    shutil.copytree(src, os.path.join(OUT, "assets", "wm"), dirs_exist_ok=True)
+    attr = re.compile(r'\b(src|srcset)="([^"]+)"')
+    def fix_val(v):
+        parts = []
+        for part in v.split(","):
+            bits = part.strip().split(" ", 1)
+            u = bits[0].replace("&amp;", "&")
+            if u.startswith("https://upload.wikimedia.org/") and _wm_name(u) in have:
+                bits[0] = "%s/assets/wm/%s" % (BASE, _wm_name(u))
+            parts.append(" ".join(bits))
+        return ", ".join(parts)
+    n = 0
+    for r, _, fs in os.walk(OUT):
+        for f in fs:
+            if not f.endswith(".html"):
+                continue
+            p = os.path.join(r, f)
+            t = open(p, encoding="utf-8").read()
+            if "upload.wikimedia.org" not in t:
+                continue
+            t2 = attr.sub(lambda m: '%s="%s"' % (m.group(1), fix_val(m.group(2))), t)
+            if t2 != t:
+                if "upload.wikimedia.org/wikipedia" not in re.sub(r'<meta[^>]*>|<script type="application/ld\+json">.*?</script>', "", t2, flags=re.S):
+                    t2 = t2.replace('<link rel="preconnect" href="https://upload.wikimedia.org">\n', "")
+                open(p, "w", encoding="utf-8").write(t2)
+                n += 1
+    print("localized Wikimedia images in", n, "pages")
+
 def thumb(u, w):
     """Wikimedia thumbnail URL ברוחב אחר. upload.wikimedia.org מגיש thumbnails."""
     u = u.replace("://thumb.wikimedia.org/", "://upload.wikimedia.org/")
@@ -2391,6 +2429,7 @@ if __name__ == "__main__":
                 _p = os.path.join(_r, _f); _t = open(_p, encoding="utf-8").read()
                 if "tpscr.com/content" in _t:
                     open(_p, "w", encoding="utf-8").write(_t.replace("&amp;locale=en&amp;city_id=", "&amp;locale=fr&amp;city_id="))
+    localize_wm_images()
     machine(pub)  # שוב אחרי שכל גרסאות השפה נכתבו, כדי ש-lastmod ייגזר מהתוכן הסופי
     shutil.rmtree(os.path.join(OUT, "_tr"), ignore_errors=True)
     n = sum(len(f) for _, _, f in os.walk(OUT))
