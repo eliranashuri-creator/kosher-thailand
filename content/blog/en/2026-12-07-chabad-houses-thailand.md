@@ -98,6 +98,15 @@ Yes, on Koh Samui, in Phuket and in Chiang Mai, by appointment only per the offi
 ### Is there a Chabad house in Krabi?
 No. Krabi has Hillel House, which is not a Chabad house, with a minyan and a restaurant. Marked "To verify", so confirm by WhatsApp in advance.
 
+### Is there a Chabad house in Pattaya?
+No. Pattaya has no Chabad house. There is a Sephardi synagogue and a restaurant at the Shilat Avenue hotel, marked "To verify" on our site. Details in [kosher Pattaya](/blog/pattaya-kosher/).
+
+### Where is the Chabad house in Chiang Mai, Pai and Koh Phangan?
+Each of these destinations has a Chabad house with a meat restaurant and Shabbat meals. Address, phone and services are on the pages for [Chiang Mai](/chabad/chiang-mai/), [Pai](/chabad/pai/) and [Koh Phangan](/chabad/koh-phangan/).
+
+### How do I contact a Chabad house before the trip?
+By phone or WhatsApp. The number for each house is on its page, and it is best to ask ahead about Shabbat meals and the mikveh.
+
 ## Sources
 
 - [Chabad Thailand - Bangkok](https://www.jewishthailand.com/templates/articlecco_cdo/aid/913059/jewish/Bangkok.htm)

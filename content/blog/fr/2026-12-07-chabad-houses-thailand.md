@@ -98,6 +98,15 @@ Oui, à Koh Samui, Phuket et Chiang Mai, uniquement sur rendez-vous selon le sit
 ### Y a-t-il une maison Habad à Krabi ?
 Non. Krabi a Hillel House, qui n'est pas une maison Habad, avec un minyan et un restaurant. Marqué « À vérifier » : confirmez par WhatsApp à l'avance.
 
+### Y a-t-il un Beth Habad à Pattaya ?
+Non. Pattaya n'a pas de Beth Habad. Il y a une synagogue séfarade et un restaurant à l'hôtel Shilat Avenue, marqués « À vérifier » sur notre site. Détails dans [Pattaya casher](/blog/pattaya-kosher/).
+
+### Où est le Beth Habad à Chiang Mai, Pai et Koh Phangan ?
+Chacune de ces destinations a un Beth Habad avec un restaurant de viande et des repas de Chabbat. L'adresse, le téléphone et les services sont sur les pages de [Chiang Mai](/chabad/chiang-mai/), [Pai](/chabad/pai/) et [Koh Phangan](/chabad/koh-phangan/).
+
+### Comment contacter un Beth Habad avant le voyage ?
+Par téléphone ou WhatsApp. Le numéro de chaque maison est sur sa page, et il vaut mieux demander à l'avance pour les repas de Chabbat et le mikvé.
+
 ## Sources
 
 - [Habad Thaïlande - Bangkok](https://www.jewishthailand.com/templates/articlecco_cdo/aid/913059/jewish/Bangkok.htm)
