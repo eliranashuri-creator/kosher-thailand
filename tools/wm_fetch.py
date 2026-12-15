@@ -1,7 +1,7 @@
 """Downloads the Wikimedia images listed in tools/wm_images.json and saves each as WebP in src/wm/.
 Runs in GitHub Actions (the build machine has no access to Wikimedia). Skips files that already exist.
 Images keep their Wikimedia licence; the site keeps showing the credit next to each one."""
-import hashlib, io, json, os, sys, time, urllib.request
+import hashlib, io, json, os, re, sys, time, urllib.request
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,14 +18,20 @@ for u in urls:
     dst = os.path.join(OUT, name(u))
     if os.path.exists(dst):
         continue
-    for attempt in range(3):
+    m = re.search(r"/(\d+)px-", u)
+    want = int(m.group(1)) if m else None
+    # Wikimedia serves only standard thumbnail widths; for others fetch 960/1280 and resize here.
+    srcs = [u] + ([re.sub(r"/\d+px-", "/%dpx-" % w, u) for w in (960, 1280) if w > want] if want else [])
+    for attempt in range(len(srcs) + 1):
+        src = srcs[min(attempt, len(srcs) - 1)]
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": UA})
+            req = urllib.request.Request(src, headers={"User-Agent": UA})
             data = urllib.request.urlopen(req, timeout=60).read()
             im = Image.open(io.BytesIO(data))
             im = im.convert("RGB")
-            if im.width > 1280:
-                im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
+            target = min(want or im.width, 1280)
+            if im.width > target:
+                im = im.resize((target, round(im.height * target / im.width)), Image.LANCZOS)
             im.save(dst, "WEBP", quality=72, method=6)
             done += 1
             break
