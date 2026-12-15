@@ -963,7 +963,7 @@ def dest_page(d):
     _k = "%s <0>%s</0>" % (d["name"], d["en"])
     REG("%s כשר {n0} <0>%s</0>" % (d["name"], d["en"]), *[(("Kosher " + _TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"]))) if L == "en" else (_TBL[L].get(_k, "%s <0>%s</0>" % (d["en"], d["en"])).replace(" <0>", " casher <0>", 1))).replace(" <0>", " {n0} <0>", 1) for L in ("en", "fr")])
     JSE = {"חב״ד": ("Chabad", "Beth Habad"), "בית הלל": ("Hillel House", "Maison Hillel"), "בית כנסת": ("synagogue", "synagogue")}[JS]
-    ttl = L3("%s כשר %d: %s, מסעדות ומלונות | KohSher" % (d["name"], YEAR, JS), "Kosher %s %d: %s, restaurants and hotels | KohSher" % (d["en"], YEAR, JSE[0]), "Restaurants casher (cacher) à %s %d : %s, hôtels | KohSher" % (d["en"], YEAR, JSE[1])) if (food or isch) else L3("%s כשר %d: %s, שבת ומלונות | KohSher" % (d["name"], YEAR, JS), "Kosher %s %d: %s, Shabbat and hotels | KohSher" % (d["en"], YEAR, JSE[0]), "%s casher %d : %s, Chabbat et hôtels | KohSher" % (d["en"], YEAR, JSE[1]))
+    ttl = L3("%s כשר %d: %s %s, מסעדות ומלונות | KohSher" % (d["name"], YEAR, ("בית " + JS) if JS == "חב״ד" else JS, d["name"]), "Kosher %s %d: %s, restaurants and hotels | KohSher" % (d["en"], YEAR, JSE[0]), "Restaurants casher (cacher) à %s %d : %s, hôtels | KohSher" % (d["en"], YEAR, JSE[1])) if (food or isch) else L3("%s כשר %d: %s %s, שבת ומלונות | KohSher" % (d["name"], YEAR, ("בית " + JS) if JS == "חב״ד" else JS, d["name"]), "Kosher %s %d: %s, Shabbat and hotels | KohSher" % (d["en"], YEAR, JSE[0]), "%s casher %d : %s, Chabbat et hôtels | KohSher" % (d["en"], YEAR, JSE[1]))
     write("d/" + slug, page("d/%s/" % slug, ttl[:-len(" | KohSher")], desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
 def breadcrumb(items):
@@ -1044,7 +1044,7 @@ def home():
 <img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 480))} 480w, {e(thumb(HERO['u'], 720))} 720w, {e(thumb(HERO['u'], 960))} 960w" sizes="(max-width:700px) 100vw, 960px" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
 <div class="hcap">
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
-<h1>{e(L3("תאילנד כשר %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
+<h1>{e(L3("כשר בתאילנד %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
 <p>בתי חב״ד, מסעדות בתעודה עם רמת הכשרות של כל אחת, זמני שבת ומלונות במרחק הליכה. שמונה יעדים, מידע שנבדק.</p>
 <form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן? קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn pri">חיפוש</button></form>
 <div class="quick">{regchips}</div>
