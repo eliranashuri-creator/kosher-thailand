@@ -1253,6 +1253,23 @@ def shabbat():
              L3("בעמוד של כל יעד יש רשימת מלונות שמדדנו את מרחק ההליכה שלהם מבית חב״ד, וכפתור לחיפוש כל המלונות עד קילומטר.", "Each destination page lists hotels with their measured walking distance from Chabad, plus a button to search every hotel within a kilometer.", "Chaque page de destination liste les hôtels avec leur distance à pied mesurée jusqu'au Beth Habad, et un bouton pour chercher tous les hôtels à moins d'un kilomètre.")),
             (L3("יש מקווה בתאילנד?", "Is there a mikveh in Thailand?", "Y a-t-il un mikvé en Thaïlande ?"),
              L3("כן. יש מקוואות בבתי חב״ד בבנגקוק, בקוסמוי, בפוקט ובצ'יאנג מאי, בתיאום מראש.", "Yes. There are mikvaot at the Chabad Houses in Bangkok, Koh Samui, Phuket and Chiang Mai, by appointment.", "Oui. Il y a des mikvés dans les Beth Habad de Bangkok, Koh Samui, Phuket et Chiang Mai, sur rendez-vous."))]
+    DD = {d["slug"]: d for d in DESTS}
+    LIVE = [("koh-samui", "out", L3("מתי יוצא שבת בקוסמוי?", "When does Shabbat end on Koh Samui?", "Quand se termine le Chabbat à Koh Samui ?"),
+             L3("השבוע השבת בקוסמוי יוצאת ב-", "This week Shabbat on Koh Samui ends at ", "Cette semaine, le Chabbat à Koh Samui se termine à "),
+             L3("לאורך השנה צאת השבת בקוסמוי נעה בערך בין 18:30 ל-19:20. נרות מדליקים השבוע ב-", "Through the year, Shabbat on Koh Samui ends roughly between 18:30 and 19:20. Candle lighting this week is at ", "Au fil de l'année, le Chabbat à Koh Samui se termine entre 18h30 et 19h20 environ. Allumage des bougies cette semaine à "),
+             L3("צאת השבת בקוסמוי נעה לאורך השנה בערך בין 18:30 ל-19:20, לפי העונה. הזמן המדויק של השבוע הקרוב מופיע בעמוד זמני השבת.", "Shabbat on Koh Samui ends roughly between 18:30 and 19:20 through the year, depending on the season. This week's exact time is on the Shabbat times page.", "À Koh Samui, le Chabbat se termine entre 18h30 et 19h20 environ selon la saison. L'heure exacte de cette semaine est sur la page des horaires.")),
+            ("bangkok", "in", L3("מתי נכנסת שבת בבנגקוק?", "When does Shabbat start in Bangkok?", "Quand commence le Chabbat à Bangkok ?"),
+             L3("השבוע השבת בבנגקוק נכנסת ב-", "This week Shabbat in Bangkok starts at ", "Cette semaine, le Chabbat à Bangkok commence à "),
+             L3("לאורך השנה כניסת השבת בבנגקוק נעה בערך בין 17:30 ל-18:30. צאת השבת השבוע ב-", "Through the year, Shabbat in Bangkok starts roughly between 17:30 and 18:30. Shabbat ends this week at ", "Au fil de l'année, le Chabbat à Bangkok commence entre 17h30 et 18h30 environ. Fin du Chabbat cette semaine à "),
+             L3("כניסת השבת בבנגקוק נעה לאורך השנה בערך בין 17:30 ל-18:30, לפי העונה. הזמן המדויק של השבוע הקרוב מופיע בעמוד זמני השבת.", "Shabbat in Bangkok starts roughly between 17:30 and 18:30 through the year, depending on the season. This week's exact time is on the Shabbat times page.", "À Bangkok, le Chabbat commence entre 17h30 et 18h30 environ selon la saison. L'heure exacte de cette semaine est sur la page des horaires."))]
+    live_faq = '<div class="faq">'
+    for sl, which, q, a1, a2, a_static in LIVE:
+        dd = DD.get(sl)
+        if not dd: continue
+        first, second = ("sh-out", "sh-in") if which == "out" else ("sh-in", "sh-out")
+        live_faq += f'<details open><summary>{e(q)}</summary><p data-shabbat="{dd["lat"]},{dd["lon"]}">{e(a1)}<b class="{first}">--:--</b>. {e(a2)}<b class="{second}">--:--</b>. <span class="sh-par" hidden></span></p></details>'
+        SFAQ.append((q, a_static))
+    live_faq += '</div>'
     cards = ""
     for d in DESTS:
         ch = by_dest("chabad", d["slug"])
@@ -1272,7 +1289,7 @@ def shabbat():
 <h2>חגים</h2>
 <p>בפסח, ראש השנה וסוכות בתי חב״ד בתאילנד מארחים סדרים וסעודות לאלפי מטיילים. ההרשמה נפתחת שבועות מראש, דרך בית חב״ד של היעד. במדריך האישי מופיעים החגים שנופלים בתאריכים שלכם.</p>
 <a class="btn pri" href="{BASE}/my-guide/">להכין מדריך עם זמני שבת לתאריכים שלי</a>
-<h2>{e(L3("שאלות נפוצות על שבת בתאילנד", "Shabbat in Thailand: FAQ", "Chabbat en Thaïlande : questions fréquentes"))}</h2>{faq_html(SFAQ)}
+<h2>{e(L3("שאלות נפוצות על שבת בתאילנד", "Shabbat in Thailand: FAQ", "Chabbat en Thaïlande : questions fréquentes"))}</h2>{live_faq}{faq_html(SFAQ[:-2])}
 </div>"""
     write("shabbat", page("shabbat/", YT("זמני שבת בתאילנד וסעודות בבתי חב״ד"), "זמני כניסת ויציאת שבת בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, קופנגן, פאי, קראבי ופטאיה, והרשמה לסעודות שבת בבתי חב״ד.", body, active="shabbat", jsonld=[faq_ld(SFAQ)]))
 
@@ -1725,7 +1742,7 @@ def blog():
             }, breadcrumb([(S["blog"] if L != "he" else "בית", ""), (S["blog"], "blog/"), (v["title"], post_url(p))] if L == "he" else [("Home" if L == "en" else "Accueil", ""), (S["blog"], "blog/"), (v["title"], post_url(p))])]
             if L == "he" and ld: ld[-1] = breadcrumb([("בית", ""), ("בלוג", "blog/"), (p["title"], post_url(p))])
             if not draft:
-                fq = re.search(r"<h2>(?:שאלות נפוצות|Frequently asked questions|Questions fréquentes)</h2>(.*?)(?=<h2>|\Z)", v["body"], re.S)
+                fq = re.search(r"<h2>(?:שאלות נפוצות|Frequently asked questions|FAQ|Questions fréquentes|FAQ)</h2>(.*?)(?=<h2>|\Z)", v["body"], re.S)
                 if fq:
                     qa = [(re.sub(r"<[^>]+>", "", a).strip(), re.sub(r"<[^>]+>", " ", b).strip()) for a, b in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", fq.group(1), re.S)]
                     if qa: ld.append(faq_ld(qa))
@@ -2335,6 +2352,8 @@ def chabad_page(c):
     L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
     REG("<0>/</0><2>%s</2>" % nm_he, "<0>/</0><2>%s</2>" % nm_en, "<0>/</0><2>%s</2>" % nm_fr)
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
+    if slug == "chiang-mai":
+        desc = L3("בית חב״ד צ'יאנג מאי (יש שכותבים גם בית חב״ד צ'אנג מאי): כתובת, טלפון, סעודות שבת, מקווה, זמני שבת ומלונות במרחק הליכה.", "Chabad Chiang Mai: address, phone, Shabbat meals, mikveh, Shabbat times and hotels within walking distance.", "Beth Habad Chiang Mai : adresse, téléphone, repas de Chabbat, mikvé, horaires de Chabbat et hôtels à distance de marche.")
     tu = transfer_url(d["slug"])
     bar = '<div class="bkbar">'
     bar += f'<a class="btn pri btn2" href="{booking_near(c["lat"], c["lon"])}" {SP}>' + bk(("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"), hotel_why(c["name"])) + '</a>'
@@ -2359,7 +2378,18 @@ def chabad_page(c):
                L3("לא ידוע לנו על מקווה ביעד. המקוואות הקרובים נמצאים בבתי חב״ד הגדולים.", "We don't know of a mikveh here. The nearest are at the larger Chabad Houses.", "Nous ne connaissons pas de mikvé ici. Les plus proches sont dans les grands Beth Habad.")))
     qs.append((L3("איפה לישון קרוב ל%s?" % nm_he, "Where to stay near %s?" % nm_en, "Où dormir près de %s ?" % nm_fr),
                L3("בשבת מרחק הליכה קובע. למטה המלונות שבדקנו ממוינים לפי המרחק, וכפתור לחיפוש כל המלונות עד קילומטר.", "On Shabbat, walking distance is what matters. Below are the hotels we checked, sorted by distance, plus a search for every hotel within a kilometer.", "Le Chabbat, c'est la distance à pied qui compte. Ci-dessous, les hôtels vérifiés triés par distance, et une recherche de tous les hôtels à moins d'un kilomètre.")))
-    qa_html = "".join('<h2>%s</h2>%s' % (e(q), qa(e(a))) for q, a in qs[:3])
+    extra = []
+    if slug == "chiang-mai":
+        extra.append((L3("איפה נמצא בית חב״ד צ'אנג מאי?", "Where is Chabad Chiang Mai?", "Où se trouve le Beth Habad de Chiang Mai ?"),
+                      L3("בית חב״ד צ'אנג מאי, שנכתב גם צ'יאנג מאי, נמצא ברחוב Chang Klan, ליד הבזאר הלילי. יש בו מסעדה בשרית, סעודות שבת בהרשמה ומקווה בתיאום מראש.", "Chabad Chiang Mai is on Chang Klan Road, near the Night Bazaar. It has a meat restaurant, Shabbat meals by registration and a mikveh by appointment.", "Le Beth Habad de Chiang Mai se trouve sur Chang Klan Road, près du Night Bazaar. Il propose un restaurant de viande, des repas de Chabbat sur inscription et un mikvé sur rendez-vous.")))
+    if slug == "pai":
+        extra.append((L3("מה יש בבית חב״ד פאי?", "What does Chabad Pai offer?", "Que propose le Beth Habad de Pai ?"),
+                      L3("בית חב״ד פאי הוא הכתובת הכשרה היחידה בעיירה: בית כנסת, מסעדה בשרית וסעודות שבת בהרשמה בוואטסאפ עד יום חמישי. אין בפאי חנות כשרה ואין מקווה, ולכן מביאים אוכל ארוז מצ'יאנג מאי.", "Chabad Pai is the only kosher address in town: a synagogue, a meat restaurant and Shabbat meals by WhatsApp registration by Thursday. Pai has no kosher shop and no mikveh, so bring packed food from Chiang Mai.", "Le Beth Habad de Pai est la seule adresse casher de la ville : une synagogue, un restaurant de viande et des repas de Chabbat sur inscription WhatsApp avant jeudi. Pai n'a ni épicerie casher ni mikvé : apportez des produits emballés de Chiang Mai.")))
+        extra.append((L3("איך מגיעים לבית חב״ד פאי?", "How do you get to Chabad Pai?", "Comment rejoindre le Beth Habad de Pai ?"),
+                      L3("בית חב״ד נמצא על Rural Rd 4024 בוויאנג טאי, קצת מחוץ למרכז העיירה. מהרחוב הראשי מגיעים בהליכה קצרה או בקטנוע, ובשבת כדאי לישון במרחק הליכה. הדרך לפאי מצ'יאנג מאי היא כ-130 ק״מ, כארבע שעות במיניוואן.", "Chabad Pai is on Rural Rd 4024 in Wiang Tai, a little outside the town center. It is a short walk or scooter ride from the main street, and on Shabbat it is best to stay within walking distance. Pai is about 130 km from Chiang Mai, roughly four hours by minivan.", "Le Beth Habad de Pai se trouve sur Rural Rd 4024 à Wiang Tai, un peu à l'écart du centre. On y va à pied ou en scooter depuis la rue principale, et le Chabbat mieux vaut dormir à distance de marche. Pai est à environ 130 km de Chiang Mai, soit quatre heures en minivan.")))
+        extra.append((L3("איפה אוכלים כשר מחוץ לבית חב״ד בפאי?", "Where can you eat kosher in Pai outside Chabad?", "Où manger casher à Pai en dehors du Beth Habad ?"),
+                      L3("מחוץ לבית חב״ד אין בפאי אוכל כשר, גם לא במפלים, בתצפיות ובמערות שבעמק. בטיולי יום יוצאים עם אוכל ארוז או חוזרים לארוחה בבית חב״ד.", "Outside Chabad there is no kosher food in Pai, including at the waterfalls, viewpoints and caves in the valley. On day trips, take packed food or come back to Chabad for a meal.", "En dehors du Beth Habad, il n'y a pas de nourriture casher à Pai, ni aux cascades, points de vue et grottes de la vallée. En excursion, emportez des produits emballés ou revenez manger au Beth Habad.")))
+    qa_html = "".join('<h2>%s</h2>%s' % (e(q), qa(e(a))) for q, a in extra + qs[:3])
     # מלונות לפי מרחק מהמקום הזה
     hs = [h for h in P["hotels"] if h["dest"] == d["slug"] and h.get("lat")]
     hs.sort(key=lambda h: dist_m(h["lat"], h["lon"], c["lat"], c["lon"]))
@@ -2391,7 +2421,7 @@ def chabad_page(c):
     ld = [{"@context": "https://schema.org", "@type": ["PlaceOfWorship", "Synagogue"], "name": nm_he, "url": URL + "/chabad/%s/" % slug,
            "address": {"@type": "PostalAddress", "streetAddress": c["addr"], "addressLocality": XE, "addressCountry": "TH"},
            "geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}, **({"telephone": c["phone"]} if c.get("phone") else {})},
-          faq_ld(qs), breadcrumb([("בית", ""), (X, "d/%s/" % d["slug"]), (nm_he, "chabad/%s/" % slug)])]
+          faq_ld(extra + qs), breadcrumb([("בית", ""), (X, "d/%s/" % d["slug"]), (nm_he, "chabad/%s/" % slug)])]
     write("chabad/" + slug, page("chabad/%s/" % slug, ttl, desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
 if __name__ == "__main__":
