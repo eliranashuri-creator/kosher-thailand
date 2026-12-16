@@ -180,3 +180,28 @@
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);go(en.target)}})},{rootMargin:'400px'});maps.forEach(function(m){io.observe(m)})}
   else maps.forEach(go);
 })();
+
+// קונספט מלונות: סינון, ומלונות נוספים מ-Stay22 רק אחרי בחירת תאריכים
+(function(){
+  document.querySelectorAll('.hconcept').forEach(function(w){
+    var B=w.querySelectorAll('[data-hf]'),L=w.querySelectorAll('.hcl .hc'),E=w.querySelector('.hc-empty');
+    B.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-hf'),n=0;
+      B.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+      L.forEach(function(li){var ok=f==='all'||li.classList.contains(f.charAt(0)==='t'?f:'f-'+f);li.hidden=!ok;if(ok)n++});if(E)E.hidden=n>0})})
+  });
+  document.querySelectorAll('[data-hmore]').forEach(function(box){
+    var go=box.querySelector('[data-s22go]'),res=box.querySelector('.hm-res'),fr=box.querySelector('.s22box'),msg=box.querySelector('.dmsg'),v='listview',L=document.documentElement.lang||'he';
+    function val(n){var e=box.querySelector('[name='+n+']');return e?e.value:''}
+    function url(){var la=+box.getAttribute('data-lat'),ln=+box.getAttribute('data-lng'),nr=val('near');if(nr){var p=nr.split(',');la=+p[0];ln=+p[1]}
+      var q={aid:'kosherguides',campaign:'kohsher-list',lat:la,lng:ln,nelat:(la+.009).toFixed(5),nelng:(ln+.009).toFixed(5),swlat:(la-.009).toFixed(5),swlng:(ln-.009).toFixed(5),checkin:val('ci'),checkout:val('co'),adults:val('ad'),showhotels:'true',maincolor:'0b6e5b',hidesearchbar:'true',hidelanguage:'true',hidepriceper:'true',hidemodeswitcher:'true',viewmode:v,ljs:L==='fr'?'fr':'en'};
+      if(L==='he')q.currency='ILS';if(v==='map')q.zoom=15;return 'https://www.stay22.com/embed/gm?'+new URLSearchParams(q)}
+    function fit(){box.style.width='';var r=box.getBoundingClientRect(),rtl=getComputedStyle(box).direction==='rtl',room=rtl?r.right-16:innerWidth-16-r.left;box.style.width=Math.max(r.width,Math.min(1212,room))+'px'}
+    function show(){var ci=val('ci'),co=val('co');if(!ci||!co||co<=ci){msg.textContent=msg.getAttribute('data-msg');box.querySelector('[name=ci]').focus();return}
+      res.hidden=false;var f=document.createElement('iframe');f.title=go.getAttribute('data-title');f.referrerPolicy='strict-origin-when-cross-origin';f.src=url();fr.innerHTML='';fr.appendChild(f);fit();go.textContent=go.getAttribute('data-again');res.scrollIntoView({behavior:'smooth',block:'start'})}
+    go.addEventListener('click',show);addEventListener('resize',function(){if(!res.hidden)fit()});
+    box.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){v=b.getAttribute('data-v');box.querySelectorAll('[data-v]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});var f=fr.querySelector('iframe');if(f)f.src=url()})});
+    var nr=box.querySelector('[name=near]');if(nr)nr.addEventListener('change',function(){var f=fr.querySelector('iframe');if(f)f.src=url()});
+  });
+})();
+// לחיצה על מספר בסרגל ההליכה קופצת למלון (קיצור דרך לעכבר ולמגע; הרשימה עצמה נגישה רגיל)
+document.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('.wr-dot[data-to]');if(!d)return;var t=document.getElementById(d.getAttribute('data-to'));if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hc-flash');setTimeout(function(){t.classList.remove('hc-flash')},1600)}});

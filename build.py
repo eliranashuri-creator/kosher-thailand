@@ -540,6 +540,140 @@ def hotel_card(h, dest):
 {('<p class="small muted" style="margin:0 0 8px">' + e(h['flag']) + '</p>') if h.get('flag') else ''}{btns}
 </article>"""
 
+# ---------- קונספט מלונות: סרגל הליכה, אייקונים, סינון, ומלונות נוספים לפי תאריכים ----------
+HC_ICONS = {
+ 'shabbat': '<path d="M8 21h8M9 21v-9h6v9M10 12V9.5M14 12V9.5"/><path d="M10 7.5c0-1 .9-1.6 0-3-.9 1.4 0 2 0 3zM14 7.5c0-1 .9-1.6 0-3-.9 1.4 0 2 0 3z"/>',
+ 'key': '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+ 'kosher': '<path d="M5 3v8a2 2 0 0 0 2 2v8M5 7h4M9 3v8a2 2 0 0 1-2 2M17 21V3c-2 1.5-3 4-3 7h3"/>',
+ 'beach': '<path d="M3 18c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M12 14V7M7 9a5 5 0 0 1 10 0z"/>',
+ 'pool': '<path d="M7 18V5a2 2 0 0 1 4 0M13 18V5a2 2 0 0 1 4 0M7 9h6M7 13h6"/><path d="M3 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/>',
+ 'family': '<circle cx="8" cy="6" r="2.2"/><circle cx="16" cy="8" r="1.8"/><path d="M4.5 20v-5.5a3.5 3.5 0 0 1 7 0V20M13.5 20v-4a2.5 2.5 0 0 1 5 0v4"/>',
+ 'adults': '<circle cx="12" cy="12" r="9"/><path d="M8 9.5l1.5-1V16M13.5 12a1.6 1.6 0 1 1 0-3.4 1.6 1.6 0 0 1 0 3.4zm0 0a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8z"/>',
+ 'spa': '<path d="M12 20c-4 0-7-3-7-7 3 0 5.5 1.3 7 4 1.5-2.7 4-4 7-4 0 4-3 7-7 7zM12 17c-1.6-2-1.6-6 0-9 1.6 3 1.6 7 0 9z"/>',
+ 'walk': '<circle cx="13" cy="4.5" r="1.8"/><path d="M11 21l2-6-2.5-2.5 1-4.5 3 3 2.5 1M10.5 8.5 7 10v3M13 15l2 6"/>',
+ 'star': '<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
+}
+def hc_ic(k, lbl=""):
+    a = ' role="img" aria-label="%s"' % e(lbl) if lbl else ' aria-hidden="true"'
+    return '<svg class="ico" viewBox="0 0 24 24"%s>%s</svg>' % (a, HC_ICONS[k])
+HC_FEAT = [('shabbat', L3("מתאים לשומרי שבת", "Suits Shabbat observers", "Adapté aux pratiquants du Chabbat")),
+           ('key', L3("מפתח רגיל או מפתח לשבת", "Regular key or Shabbat key", "Clé classique ou clé pour Chabbat")),
+           ('kosher', L3("אפשרות לאוכל כשר במלון", "Kosher food option at the hotel", "Option casher à l'hôtel")),
+           ('beach', L3("על החוף", "On the beach", "Sur la plage")),
+           ('pool', L3("בריכה", "Pool", "Piscine")),
+           ('family', L3("מתאים למשפחות", "Family-friendly", "Adapté aux familles")),
+           ('adults', L3("למבוגרים בלבד", "Adults only", "Réservé aux adultes")),
+           ('spa', L3("ספא", "Spa", "Spa"))]
+HC_TIER = {"תקציבי": 1, "ביניים": 2, "יוקרה": 3}
+def hc_feats(h):
+    t = h["info"] + " " + h.get("flag", ""); f = set()
+    if h["fit"] == "שומרי שבת": f.add("shabbat")
+    if "מפתח" in t: f.add("key")
+    if "כשר" in t or h["fit"] in ("ארוחת בוקר כשרה", "ידידותי לכשרות"): f.add("kosher")
+    if "חוף" in t: f.add("beach")
+    if "בריכ" in t: f.add("pool")
+    if ("משפחות" in t and "לא מתאים למשפחות" not in t) or "מועדון ילדים" in t or "ילדים" in t and "לא מתאים" not in t: f.add("family")
+    if "למבוגרים" in t or "מגיל 12" in t or "מגיל 18" in t: f.add("adults")
+    if "ספא" in t: f.add("spa")
+    if "adults" in f: f.discard("family")
+    return f
+def hc_dist(h, anchor=None):
+    """מרחק הליכה משוער במטרים (כולל תוספת לרחובות)."""
+    if anchor: return dist_m(h["lat"], h["lon"], anchor["lat"], anchor["lon"]) * 1.3
+    n = nearest(h); return n[0] if n else None
+def hc_walk(m):
+    if m is None: return (L3("לבדיקה", "To check", "À vérifier"), "")
+    if m < 25: return (L3("באותו בניין", "Same building", "Même bâtiment"), "")
+    if m > 2500: return (L3("ברכב", "By car", "En voiture"), "%.1f ק״מ" % (m / 1000))
+    return ("%d דק'" % max(1, round(m / 80)), "%d מ'" % (int(round(m / 10.0) * 10)))
+L3("5 דק'", "5 min", "5 min"); L3("50 מ'", "50 m", "50 m"); L3("2.5 ק״מ", "2.5 km", "2,5 km")
+L3("200 מ' · 3 דק'", "200 m · 3 min", "200 m · 3 min")
+def ruler_levels(ps, gap=4.2):
+    """לכל נקודה על הסרגל: גובה (0-2) כך שמספרים קרובים לא יעלו זה על זה."""
+    out, placed = [], []
+    for x in ps:
+        for lv in range(3):
+            if all(abs(x - px) >= gap for px, pl in placed if pl == lv): break
+        out.append(lv); placed.append((x, lv))
+    return out
+
+def hotel_concept(hs, d, anchors, uid, ruler=True, tools=True):
+    """hs: מלונות. anchors: בתי חב״ד (הראשון הוא נקודת הסרגל). מחזיר HTML."""
+    if not hs: return ""
+    A = anchors[0] if anchors else None
+    one = len(anchors) <= 1
+    rows = []
+    for h in hs:
+        m = hc_dist(h, A if one else None)
+        rows.append((m if m is not None else 9e9, h))
+    rows.sort(key=lambda r: r[0])
+    rec = {}
+    if rows and rows[0][0] < 1500: rec[rows[0][1]["name"]] = L3("הכי קרוב לבית חב״ד", "Closest to Chabad", "Le plus proche du Beth Habad")
+    for lab, cond in [(L3("הכי קרוב למשפחות", "Closest for families", "Le plus proche pour les familles"), lambda h: "family" in hc_feats(h)),
+                      (L3("הכי קרוב ביוקרה", "Closest luxury option", "Le plus proche en luxe"), lambda h: h["tier"] == "יוקרה"),
+                      (L3("הכי קרוב עם בריכה", "Closest with a pool", "Le plus proche avec piscine"), lambda h: "pool" in hc_feats(h))]:
+        for m, h in rows:
+            if m > 1500: break
+            if cond(h):
+                if h["name"] not in rec: rec[h["name"]] = lab
+                break
+    near = [(m, h) for m, h in rows if m <= 1500]
+    rl = ""
+    if ruler and A and one and len(near) >= 2:
+        mx = max(900, max(m for m, h in near) * 1.08)
+        lv = ruler_levels([m / mx * 100 for m, h in near])
+        dots = "".join('<span class="wr-dot l%d" data-to="%s-%d" style="inset-inline-start:%.1f%%" title="%s"><span>%d</span></span>' % (lv[k], uid, k + 1, m / mx * 100, e(h["name"]), k + 1) for k, (m, h) in enumerate(near))
+        ticks = "".join('<div class="wr-tick" style="inset-inline-start:%.1f%%">%d מ\' · %d דק\'</div>' % (t / mx * 100, t, round(t / 80)) for t in (200, 400, 600, 800, 1000, 1200) if t < mx)
+        rl = ('<div class="wruler"><div class="wr-head icm icm-walk"><div class="wr-t">%s</div><div class="wr-s">%s</div></div><div class="wr-track" aria-hidden="true"><span class="wr-ch" aria-hidden="true">✡</span><span class="wr-line"></span>%s%s</div></div>'
+              % (e(L3("סרגל הליכה מבית חב״ד", "Walking scale from Chabad", "Échelle de marche depuis le Beth Habad")),
+                 e(L3("כל מספר הוא מלון ברשימה שלמטה.", "Each number is a hotel on the list below.", "Chaque numéro correspond à un hôtel de la liste ci-dessous.")), ticks, dots))
+    bar = ""
+    if tools and len(rows) >= 4:
+        have = set().union(*[hc_feats(h) for m, h in rows]); tiers = {HC_TIER.get(h["tier"], 2) for m, h in rows}
+        chips = [("all", L3("הכל", "All", "Tous"))] + [(k, l) for k, l in [("shabbat", L3("שומרי שבת", "Shabbat", "Chabbat")), ("family", L3("משפחות", "Families", "Familles")), ("beach", L3("על החוף", "On the beach", "Sur la plage")), ("pool", L3("בריכה", "Pool", "Piscine"))] if k in have]
+        chips += [(k, l) for k, l, t in [("t1", L3("תקציבי", "Budget", "Économique"), 1), ("t3", L3("יוקרה", "Luxury", "Luxe"), 3)] if t in tiers]
+        filt = '<div class="hfilt" role="group" aria-label="%s">' % e(L3("סינון מלונות", "Filter hotels", "Filtrer les hôtels")) + "".join(
+            '<button type="button" data-hf="%s" aria-pressed="%s" class="%s%s">%s</button>' % (k, "true" if k == "all" else "false", "on " if k == "all" else "", ("icm icm-" + k) if k in HC_ICONS else "", e(l)) for k, l in chips) + "</div>"
+        leg = '<details class="hleg"><summary>%s</summary><ul>' % e(L3("מה אומר כל אייקון?", "What does each icon mean?", "Que signifie chaque icône ?")) + "".join(
+            '<li class="icm icm-%s">%s</li>' % (k, e(l)) for k, l in HC_FEAT) + '<li class="hleg-t">%s</li></ul></details>' % e(L3("₪ תקציבי · ₪₪ ביניים · ₪₪₪ יוקרה", "₪ budget · ₪₪ mid-range · ₪₪₪ luxury", "₪ économique · ₪₪ intermédiaire · ₪₪₪ luxe"))
+        bar = '<div class="hbar">%s%s</div>' % (filt, leg)
+    lis = ""
+    for k, (m, h) in enumerate(rows):
+        f = hc_feats(h); t = HC_TIER.get(h["tier"], 2)
+        a, b = hc_walk(None if m >= 9e9 else m)
+        hid = "%s-%d" % (uid, k + 1)
+        btn = ('<a class="hc-btn" href="%s" %s aria-describedby="%s-n">%s</a>' % (booking_hotel(h["booking_slug"]), SP, hid, e(L3("מחירים", "Prices", "Prix")))) if h.get("booking_slug") else ""
+        tier = '<span class="tierx" role="img" aria-label="%s"><b>%s</b>%s</span>' % (e(h["tier"]), "₪" * t, "₪" * (3 - t))
+        fe = "".join(hc_ic(kk, l) for kk, l in HC_FEAT if kk in f)
+        r = rec.get(h["name"])
+        frm = ('<div class="hc-from">%s</div>' % e(walk_from(h))) if not one and "·" in walk_from(h) else ""
+        flag = ('<p class="hc-flag">%s</p>' % e(h["flag"])) if h.get("flag") else ""
+        cls = " ".join(["hc"] + ["f-" + x for x in sorted(f)] + ["t%d" % t])
+        lis += ('<li class="%s" id="%s">%s<div class="hc-n" aria-hidden="true">%d</div><div class="hc-d"><div class="hc-w">%s</div><div class="hc-mm">%s</div></div>'
+                '<div class="hc-m"><div class="hc-t"><h3 id="%s-n">%s</h3>%s</div>%s<div class="hc-f">%s</div><p>%s</p>%s</div><div class="hc-c">%s</div></li>') % (
+            cls, hid, ('<div class="hc-rec icm icm-star">%s</div>' % e(r)) if r else "", k + 1, e(a), e(b), hid, e(h["name"]), tier, frm, fe, e(h["info"]), flag, btn)
+    empty = '<p class="hc-empty" hidden>%s</p>' % e(L3("אין מלון ברשימה שעונה על הסינון. נסו סינון אחר, או מלונות נוספים למטה.", "No hotel on the list matches this filter. Try another filter, or more hotels below.", "Aucun hôtel de la liste ne correspond à ce filtre. Essayez un autre filtre, ou d'autres hôtels plus bas."))
+    return '<div class="hconcept">%s%s<ol class="hcl">%s</ol>%s</div>' % (rl, bar, lis, empty)
+
+def hotel_more(anchors, d):
+    """קופסת 'מלונות נוספים': בוחרים תאריכים ורק אז נטענת רשימת Stay22."""
+    if not anchors: return DATEBAR
+    a0 = anchors[0]
+    sel = ""
+    if len(anchors) > 1:
+        sel = '<label>%s<select name="near">%s</select></label>' % (e(L3("ליד", "Near", "Près de")), "".join(
+            '<option value="%.6f,%.6f">%s</option>' % (c["lat"], c["lon"], e(L3(c["name"].split(" (")[0], TRL(c["name"], "en").split(" (")[0], TRL(c["name"], "fr").split(" (")[0]))) for c in anchors))
+    nm = a0["name"].split(" (")[0]
+    title = L3("מלונות נוספים עד קילומטר מבית חב״ד", "More hotels within 1 km of Chabad", "Plus d'hôtels à moins d'1 km du Beth Habad")
+    return f"""<div class="hmore card" data-dates data-hmore data-lat="{a0['lat']:.6f}" data-lng="{a0['lon']:.6f}"><h3>{e(title)}</h3>
+<p class="hm-sub">{e(L3("בוחרים תאריכים ורואים מלונות פנויים, עם תמונות ומחירים לתאריכים שלכם.", "Pick your dates to see available hotels, with photos and prices for your stay.", "Choisissez vos dates pour voir les hôtels disponibles, avec photos et prix pour votre séjour."))}</p>
+<div class="dgrid"><label>הגעה<input type="date" name="ci"></label><label>עזיבה<input type="date" name="co"></label><label>מבוגרים<select name="ad">{"".join('<option%s>%d</option>' % (" selected" if i == 2 else "", i) for i in range(1, 7))}</select></label>{sel}</div>
+<p class="dmsg" aria-live="polite" data-msg="{e(L3("בחרו תאריך הגעה ותאריך עזיבה, ואז לחצו שוב.", "Choose a check-in and check-out date, then tap again.", "Choisissez une date d'arrivée et de départ, puis touchez à nouveau."))}"></p>
+<button type="button" class="btn pri hm-go" data-s22go data-title="{e(L3("מלונות פנויים ליד בית חב״ד (Stay22)", "Available hotels near Chabad (Stay22)", "Hôtels disponibles près du Beth Habad (Stay22)"))}" data-again="{e(L3("עדכון התוצאות לתאריכים", "Update results for these dates", "Mettre à jour pour ces dates"))}">{e(L3("הצגת מלונות פנויים", "Show available hotels", "Voir les hôtels disponibles"))}</button>
+<div class="hm-res" hidden><div class="s22tabs" role="group" aria-label="{e(L3("תצוגת המלונות", "Hotel view", "Affichage des hôtels"))}"><button type="button" class="on" aria-pressed="true" data-v="listview">{e(L3("תמונות", "Photos", "Photos"))}</button><button type="button" aria-pressed="false" data-v="map">{e(L3("מפה", "Map", "Carte"))}</button></div>
+<div class="s22box"></div><p class="s22n">{e(L3("קישורי שותפים דרך Stay22 · ההזמנה לא עולה לכם יותר", "Affiliate links via Stay22 · booking costs you nothing extra", "Liens affiliés via Stay22 · la réservation ne vous coûte rien de plus"))}</p></div>
+<a class="hm-alt" href="{booking_near(a0['lat'], a0['lon'])}" {SP}>{e(L3("או לחפש ישר ב-Booking", "Or search directly on Booking", "Ou chercher directement sur Booking"))}</a></div>"""
+
 def shabbat_card(d):
     return f"""<div class="accent" data-shabbat="{d['lat']},{d['lon']}" id="shabbat">
 <div class="eyebrow">השבת הקרובה ב{e(d['name'])}</div>
@@ -820,15 +954,7 @@ def dest_page(d):
         shops_html = '<div class="fgrid2">' + "".join(food_item(f) for f in shops) + "</div>"
     else:
         shops_html = '<p class="note">לא מצאנו כאן חנות כשרה או סופר עם מחלקה כשרה. מוצרים ארוזים בהכשר מוכר אפשר למצוא לפעמים בסופרים הגדולים, אבל ההיצע משתנה. כדאי להצטייד בבנגקוק או לשאול את %s.</p>' % JW
-    if hotels:
-        hotels_html = '<div class="rail">' + "".join(hotel_card(h, d) for h in hotels) + "</div>"
-    else:
-        hotels_html = ""
-    for c in ch:
-        short = c["name"].split(" (")[0]
-        hotels_html += f"""<div class="panel" style="margin-top:12px"><h3 style="font-size:18px">כל המלונות עד ק״מ מ{e(short)}</h3>
-<p style="margin:6px 0 12px">החיפוש נפתח בנקודה המדויקת של {e(short)}, מסונן לעד קילומטר הליכה וממוין מהקרוב לרחוק. בשבת, מרחק הליכה הוא מה שקובע.</p>
-<a class="btn pri block" href="{booking_near(c['lat'], c['lon'])}" {SP}>למלונות הקרובים ב-<bdi>Booking</bdi></a></div>"""
+    hotels_html = hotel_concept(hotels, d, ch, "h-" + d["slug"])
 
     # ---- כותרות-שאלה ותשובות קצרות (SEO) ----
     X, XE = d["name"], d["en"]
@@ -965,7 +1091,7 @@ def dest_page(d):
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
 <section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>{e(q_hot)}</h2>{qa(e(a_hot), btn_near) if a_hot else ''}<p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
-{DATEBAR}{hotels_html}{support()}</section>
+{hotels_html}{hotel_more(ch, d)}{support()}</section>
 <section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{attr_teaser(d) if (slug in APAGES and not APAGES[slug].get('draft')) else ''}{('<div class="tr-only" data-tro="1">' + israelis + klook_widget(d) + '</div><!--/tro-->') if (slug in APAGES and not APAGES[slug].get('draft')) else israelis + klook_widget(d)}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 {reads_html}{cont_html}
@@ -1515,7 +1641,7 @@ def privacy():
 {P("כדי להציג את האתר אנחנו טוענים תוכן משירותים חיצוניים, ולכן הדפדפן שלכם פונה אליהם ישירות ומעביר להם כתובת IP: Wikimedia Commons (תמונות), OpenStreetMap (אריחי המפה), Open-Meteo (תחזית מזג אוויר), Hebcal (זמני שבת וחגים) ו-cdnjs (ספריות המפה וה-PDF). המיקום שנשלח למזג האוויר ולזמני השבת הוא מיקום היעד, לא המיקום שלכם. לכל אחד מהשירותים מדיניות פרטיות משלו.", "To display the site we load content from outside services, so your browser contacts them directly and shares your IP address: Wikimedia Commons (photos), OpenStreetMap (map tiles), Open-Meteo (weather forecast), Hebcal (Shabbat and holiday times) and cdnjs (map and PDF libraries). The location sent for weather and Shabbat times is the destination's, not yours. Each service has its own privacy policy.", "Pour afficher le site, nous chargeons du contenu depuis des services externes : votre navigateur les contacte directement et leur transmet votre adresse IP. Wikimedia Commons (photos), OpenStreetMap (fond de carte), Open-Meteo (météo), Hebcal (horaires de Chabbat et de fêtes) et cdnjs (bibliothèques de la carte et du PDF). La position envoyée pour la météo et les horaires est celle de la destination, pas la vôtre. Chaque service a sa propre politique de confidentialité.")}
 {TRO(P("הבסיס החוקי: האינטרס הלגיטימי שלנו להציג תמונות, מפה, מזג אוויר וזמני שבת (סעיף 6(1)(f) ל-GDPR). אף אחד מהשירותים האלה לא שומר עוגיות דרך העמודים שלנו, והם לא מקבלים מאיתנו שום פרט מזהה מלבד כתובת ה-IP שהדפדפן שולח בכל בקשה. Wikimedia ו-Hebcal נמצאים בארצות הברית, OpenStreetMap בבריטניה, Open-Meteo בשווייץ, ו-cdnjs מוגש על ידי Cloudflare, שמאושרת במסגרת ה-Data Privacy Framework. בעמודים באנגלית ובצרפתית המפה נטענת רק אחרי לחיצה על \"הצגת המפה\".", "Legal basis: our legitimate interest in showing photos, a map, the weather and Shabbat times (GDPR art. 6(1)(f)). None of these services sets cookies through our pages, and they receive nothing that identifies you except the IP address your browser sends with any request. Wikimedia and Hebcal are based in the United States, OpenStreetMap in the United Kingdom and Open-Meteo in Switzerland; cdnjs is served by Cloudflare, which is certified under the EU-US Data Privacy Framework. On our English and French pages the map loads only after you click \"Show map\".", "Base légale : notre intérêt légitime à afficher des photos, une carte, la météo et les horaires de Chabbat (RGPD art. 6.1.f). Aucun de ces services ne dépose de cookies via nos pages, et ils ne reçoivent rien qui vous identifie, hormis l'adresse IP envoyée par votre navigateur à chaque requête. Wikimedia et Hebcal sont établis aux États-Unis, OpenStreetMap au Royaume-Uni et Open-Meteo en Suisse ; cdnjs est servi par Cloudflare, certifiée dans le cadre du Data Privacy Framework UE-États-Unis. Sur nos pages en anglais et en français, la carte ne se charge qu'après un clic sur « Afficher la carte »."))}
 {H("קישורי שותפים ועוגיות של אתרים אחרים", "Affiliate links and other sites' cookies", "Liens affiliés et cookies d'autres sites")}
-{P("בעמודי היעדים בעברית מוצג רכיב \"חוויות פופולריות\" של Klook. הוא נטען רק כשגוללים אליו, ו-Klook עשויה לשמור בו עוגיות משלה, לפי מדיניות הפרטיות שלה. זה הרכיב היחיד באתר שעשוי לשמור עוגיות.", "Our English pages contain no third-party widgets that set cookies.", "Nos pages en français ne contiennent aucun module tiers déposant des cookies.")}
+{P("בעמודי היעדים בעברית מוצג רכיב \"חוויות פופולריות\" של Klook. הוא נטען רק כשגוללים אליו, ו-Klook עשויה לשמור בו עוגיות משלה, לפי מדיניות הפרטיות שלה. בנוסף, בעמודי היעדים ובתי חב״ד יש רשימת מלונות של Stay22, שנטענת רק אחרי שבוחרים תאריכים ולוחצים \"הצגת מלונות פנויים\". ברגע הזה הדפדפן פונה ל-Stay22 (חברה קנדית) ומעביר לה כתובת IP ואת התאריכים שבחרתם, ו-Stay22 עשויה לשמור עוגיות משלה, לפי מדיניות הפרטיות שלה. אלה שני הרכיבים היחידים באתר שעשויים לשמור עוגיות.", "Destination and Chabad House pages include a Stay22 hotel list that loads only after you choose dates and tap \"Show available hotels\". At that point your browser contacts Stay22 (a Canadian company) and shares your IP address and chosen dates, and Stay22 may set its own cookies under its privacy policy. It is the only third-party component on our English pages that may set cookies.", "Les pages destinations et Beth Habad proposent une liste d'hôtels Stay22, chargée seulement après avoir choisi vos dates et touché « Voir les hôtels disponibles ». Votre navigateur contacte alors Stay22 (société canadienne) et lui transmet votre adresse IP et les dates choisies ; Stay22 peut déposer ses propres cookies selon sa politique de confidentialité. C'est le seul module tiers de nos pages en français susceptible de déposer des cookies.")}
 {P("חלק מהקישורים מובילים לאתרי הזמנה: Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim ו-12Go. קישורי Booking עוברים דרך פלטפורמת השותפים Stay22, וחלק מהאחרים דרך פלטפורמת השותפים Travelpayouts. אנחנו עשויים לקבל עמלה על הזמנה, בלי תוספת למחיר שלכם. ברגע שלחצתם, אתם באתר שלהם, והם עשויים לשמור עוגיות כדי לשייך את ההזמנה אלינו. השימוש שלהם במידע כפוף למדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם את הפרטים האישיים שלכם או את פרטי ההזמנה.", "Some links lead to booking sites: Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim and 12Go. Booking links pass through the Stay22 affiliate platform, and some others through the Travelpayouts affiliate platform. We may earn a commission on a booking, at no extra cost to you. Once you click, you are on their site, and they may set cookies to attribute the booking to us. Their use of data is governed by their own privacy policies. We do not receive your personal details or booking details from them.", "Certains liens mènent à des sites de réservation : Booking, Klook, Aviasales, Kiwitaxi, BikesBooking, Localrent, Yesim et 12Go. Les liens Booking passent par la plateforme d'affiliation Stay22, et certains autres par la plateforme d'affiliation Travelpayouts. Nous pouvons toucher une commission sur une réservation, sans surcoût pour vous. Une fois le lien ouvert, vous êtes sur leur site, qui peut déposer des cookies pour nous attribuer la réservation. Leur utilisation des données relève de leur propre politique de confidentialité. Nous ne recevons ni vos données personnelles ni les détails de votre réservation.")}
 {P("GetYourGuide: בעמודי האטרקציות יש קישורים ווידג'ט של GetYourGuide, דרך תוכנית השותפים הישירה שלהם. הווידג'ט נטען מהשרתים של GetYourGuide ומציג סיורים עם תמונות, ולכן הדפדפן פונה אליהם ומעביר כתובת IP. אחרי לחיצה הם עשויים לשמור עוגיות כדי לשייך את ההזמנה אלינו, לפי מדיניות הפרטיות שלהם.", "GetYourGuide: attraction pages include GetYourGuide links and a widget, through their direct partner program. The widget loads from GetYourGuide's servers and shows tours with photos, so your browser contacts them and shares your IP address. After a click they may set cookies to attribute the booking to us, under their own privacy policy.", "GetYourGuide : les pages d'activités comportent des liens et un widget GetYourGuide, via leur programme de partenariat direct. Le widget se charge depuis les serveurs de GetYourGuide et affiche des excursions avec photos : votre navigateur les contacte et leur transmet votre adresse IP. Après un clic, ils peuvent déposer des cookies pour nous attribuer la réservation, selon leur propre politique de confidentialité.") if GYG_ID else ""}
 {H("הזכויות שלכם", "Your rights", "Vos droits")}
@@ -1526,7 +1652,7 @@ def privacy():
 {P("האתר מוגש רק בחיבור מוצפן (HTTPS), וגם הסטטיסטיקה נשלחת בחיבור מוצפן. פניות במייל נשמרות רק כל עוד הן נחוצות.", "The site is served only over an encrypted connection (HTTPS), and statistics are also sent encrypted. Emails are kept only as long as needed.", "Le site est servi uniquement en connexion chiffrée (HTTPS), et les statistiques sont aussi transmises chiffrées. Les e-mails ne sont conservés que le temps nécessaire.")}
 {H("עדכונים", "Changes", "Mises à jour")}
 {P("אם נשנה את המדיניות, הגרסה העדכנית תופיע כאן עם תאריך העדכון.", "If we change this policy, the current version will appear here with its date.", "Si nous modifions cette politique, la version à jour figurera ici avec sa date.")}
-<p class="muted">עודכן ב-{UPD_HE}.</p>
+<p class="muted">עודכן ב-17.12.2026.</p>
 </div>"""
     write("privacy", page("privacy/", "מדיניות פרטיות", "מדיניות הפרטיות של KohSher: בלי הרשמה ובלי עוגיות, סטטיסטיקה אנונימית שאפשר לבטל, מה נשמר בדפדפן, ספקי שירות, קישורי שותפים והזכויות שלכם.", body, active=""))
 
@@ -2327,7 +2453,7 @@ def holiday_page(key):
     hot = ""
     for sl in ("bangkok", "koh-samui", "phuket", "chiang-mai"):
         hs = sorted(by_dest("hotels", sl), key=lambda h: (nearest(h) or (9e9,))[0])[:3]
-        if hs: hot += '<h3 style="margin-top:16px">' + e(dname(sl)["name"]) + '</h3><div class="rail">' + "".join(hotel_card(h, dname(sl)) for h in hs) + '</div>'
+        if hs: hot += '<h3 style="margin-top:16px">' + e(dname(sl)["name"]) + '</h3>' + hotel_concept(hs, dname(sl), [x for x in P["chabad"] if x["dest"] == sl], "hh-" + sl, ruler=False, tools=False)
     tips = "".join('<h3>%s</h3><p>%s</p>' % (e(L3(t[0], t[1], t[2])), e(L3(t[3], t[4], t[5]))) for t in H["tips"])
     qs = [(L3("איפה חוגגים %s בתאילנד?" % H["he"], "Where to celebrate %s in Thailand?" % H["en"], "Où fêter %s en Thaïlande ?" % H["fr"]),
            L3("בבתי חב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי, פאי וקופנגן, ובבית הלל בקראבי. נרשמים מראש בוואטסאפ לבית של היעד.", "At the Chabad Houses in Bangkok, Koh Samui, Phuket, Chiang Mai, Pai and Koh Phangan, and at Hillel House in Krabi. Sign up in advance on WhatsApp with the local house.", "Dans les Beth Habad de Bangkok, Koh Samui, Phuket, Chiang Mai, Pai et Koh Phangan, et à la Maison Hillel de Krabi. Inscrivez-vous à l'avance sur WhatsApp auprès de la maison locale.")),
@@ -2403,7 +2529,7 @@ def chabad_page(c):
     # מלונות לפי מרחק מהמקום הזה
     hs = [h for h in P["hotels"] if h["dest"] == d["slug"] and h.get("lat")]
     hs.sort(key=lambda h: dist_m(h["lat"], h["lon"], c["lat"], c["lon"]))
-    hotels_html = ('<div class="rail">' + "".join(hotel_card(h, d) for h in hs[:8]) + "</div>") if hs else ""
+    hotels_html = hotel_concept(hs[:8], d, [c], "h-" + slug)
     others = [x for x in P["chabad"] if x["dest"] == d["slug"] and x is not c]
     oth = ("<h2>" + L3("עוד בתי כנסת ב%s" % X, "More synagogues in %s" % XE, "Autres synagogues à %s" % XE) + "</h2><ul>" + "".join('<li><a href="%s/chabad/%s/">%s</a></li>' % (BASE, x["slug"], e(x["name"])) for x in others) + "</ul>") if others else ""
     nf = sum(1 for x in by_dest("food", d["slug"]) if x.get("level") != "verify")
@@ -2423,7 +2549,7 @@ def chabad_page(c):
 <section class="sec">{chabad_block(c, d)}{osm}</section>
 <section class="sec">{qa_html}</section>
 <section class="sec">{shabbat_card(d)}</section>
-<section class="sec" id="hotels"><h2>{e(qs[3][0])}</h2>{qa(e(qs[3][1]), '<a class="btn pri" href="%s" %s>%s</a>' % (booking_near(c["lat"], c["lon"]), SP, L3("כל המלונות עד ק״מ ב-Booking", "All hotels within 1 km on Booking", "Tous les hôtels à moins d'1 km sur Booking")))}{DATEBAR}{hotels_html}{support()}</section>
+<section class="sec" id="hotels"><h2>{e(qs[3][0])}</h2>{qa(e(qs[3][1]))}{hotels_html}{hotel_more([c], d)}{support()}</section>
 <section class="sec"><h2>{e(food_h)}</h2><p>{e(food_line)}</p><a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
 <section class="sec">{oth}<p><a href="{BASE}/d/{d['slug']}/">{e(L3("המדריך המלא ל%s הכשרה" % X, "The full guide to kosher %s" % XE, "Le guide complet de %s casher" % XE))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p></section>
 <p class="small muted">{e(L3("נבדק לאחרונה", "Last checked", "Dernière vérification"))}: {UPD_HE}</p>
