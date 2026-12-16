@@ -131,7 +131,7 @@
 function url(){var ci=box.querySelector('[name=ci]').value,co=box.querySelector('[name=co]').value,ad=box.querySelector('[name=ad]').value,la=+go.dataset.lat,ln=+go.dataset.lng;
 var q={aid:'kosherguides',campaign:'kohsher-list',lat:la,lng:ln,nelat:(la+.009).toFixed(5),nelng:(ln+.009).toFixed(5),swlat:(la-.009).toFixed(5),swlng:(ln-.009).toFixed(5),checkin:ci,checkout:co,adults:ad,showhotels:'true',maincolor:'2e6b5e',hidesearchbar:'true',hidelanguage:'true',hidepriceper:'true',hidemodeswitcher:'true',currency:'ILS',viewmode:v,customfontlink:'https://fonts.googleapis.com/css2?family=Heebo:wght@400;700',customfont:'Heebo'};if(v==='map')q.zoom=15;
 return 'https://www.stay22.com/embed/gm?'+new URLSearchParams(q)}
-function fit(){var r=box.getBoundingClientRect();fr.style.width=Math.max(r.width-36,Math.min(1180,r.right-16-18))+'px'}
+function fit(){box.style.width='';var r=box.getBoundingClientRect();box.style.width=Math.max(r.width,Math.min(1212,r.right-16))+'px'}
 function show(){var ci=box.querySelector('[name=ci]').value,co=box.querySelector('[name=co]').value;if(!ci||!co||co<=ci){msg.textContent='בחרו תאריך הגעה ותאריך עזיבה, ואז לחצו שוב.';box.querySelector('[name=ci]').focus();return}
 res.hidden=false;fr.innerHTML='<iframe title="מלונות פנויים עד קילומטר מבית חב״ד קוסמוי (Stay22)" referrerpolicy="strict-origin-when-cross-origin"></iframe>';fr.firstChild.src=url();fit();go.textContent='עדכון התוצאות לתאריכים';res.scrollIntoView({behavior:'smooth',block:'start'})}
 go.addEventListener('click',show);addEventListener('resize',function(){if(!res.hidden)fit()});
