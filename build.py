@@ -621,8 +621,8 @@ def hotel_concept(hs, d, anchors, uid, ruler=True, tools=True):
     rl = ""
     if ruler and A and one and len(near) >= 2:
         mx = max(900, max(m for m, h in near) * 1.08)
-        lv = ruler_levels([m / mx * 100 for m, h in near])
-        dots = "".join('<span class="wr-dot l%d" data-to="%s-%d" style="inset-inline-start:%.1f%%" title="%s"><span>%d</span></span>' % (lv[k], uid, k + 1, m / mx * 100, e(h["name"]), k + 1) for k, (m, h) in enumerate(near))
+        px = [max(4.5, m / mx * 100) for m, h in near]; lv = ruler_levels(px)
+        dots = "".join('<span class="wr-dot l%d" data-to="%s-%d" style="inset-inline-start:%.1f%%" title="%s"><span>%d</span></span>' % (lv[k], uid, k + 1, px[k], e(h["name"]), k + 1) for k, (m, h) in enumerate(near))
         ticks = "".join('<div class="wr-tick" style="inset-inline-start:%.1f%%">%d מ\' · %d דק\'</div>' % (t / mx * 100, t, round(t / 80)) for t in (200, 400, 600, 800, 1000, 1200) if t < mx)
         rl = ('<div class="wruler"><div class="wr-head icm icm-walk"><div class="wr-t">%s</div><div class="wr-s">%s</div></div><div class="wr-track" aria-hidden="true"><span class="wr-ch" aria-hidden="true">✡</span><span class="wr-line"></span>%s%s</div></div>'
               % (e(L3("סרגל הליכה מבית חב״ד", "Walking scale from Chabad", "Échelle de marche depuis le Beth Habad")),
