@@ -13,7 +13,7 @@ Koh Samui is probably the most convenient place in Thailand to keep Shabbat. But
 **Chabad House Koh Samui** is in the heart of Chaweng (39/8 Moo 3, Bophut - Chaweng Beach), run by Rabbi Mendy and Sarale Goldschmidt. It has a daily minyan, a mikveh, a meat restaurant, a dairy pizzeria, a bakery and a minimarket. On busy Shabbatot hundreds of guests come to the meals.
 
 - **Registration:** in advance, usually until Thursday. On holiday Shabbatot and in the high season (December-January, Pesach, August) it is worth registering even before you land.
-- **How:** by WhatsApp or phone, +66 80 009 5052. [All the details on the Koh Samui page](/d/koh-samui/#chabad)
+- **How:** by WhatsApp or phone, +66 80 009 5052. [All the details on the Kosher Koh Samui page](/d/koh-samui/#chabad)
 - **Mikveh:** by prior arrangement with Sarale, +66 80 145 6849.
 
 > What surprises most first-time visitors: Shabbat comes in early. Thailand is close to the equator, so candle-lighting in Koh Samui is roughly between 5:30 and 6:25 pm all year round, without the winter-summer difference we are used to.

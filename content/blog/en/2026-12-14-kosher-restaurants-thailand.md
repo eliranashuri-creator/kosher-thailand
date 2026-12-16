@@ -81,7 +81,7 @@ Every place has navigation links to Waze and Google Maps, and clicking the name 
 | [Oriya Falafel](https://www.google.com/maps/search/?api=1&query=9.52293,100.0577) | Meat - snack bar | Igud HaRabanim | Banana Market, Bo Put · Sun-Thu 12:00-00:00 · Fri 11:00-16:00 · Directions: [Waze](https://waze.com/ul?ll=9.52293,100.0577&navigate=yes) · [Google Maps](https://www.google.com/maps/dir/?api=1&destination=9.52293,100.0577) |
 | Chipsamui | Meat - late-night snack bar | Igud HaRabanim | Chaweng · [+66 64 758 8421](tel:+66647588421) · Sun-Thu 20:00-05:00 |
 
-More about the destination: [Koh Samui guide](/d/koh-samui/)
+More about the destination: [Kosher Koh Samui](/d/koh-samui/)
 
 ### Phuket
 

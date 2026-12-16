@@ -37,7 +37,7 @@ The practical rule: do not eat at a regular Thai restaurant, even if the menu lo
 - **Bangkok:** a meat restaurant and a dairy cafe at the Chabad house in Khao San, and J Cafe and J Deli in Sukhumvit.
 - **Other destinations:** one Chabad house, sometimes with a grocery.
 
-The full list with addresses, phones and hours is in the [kosher restaurants in Thailand guide](/blog/kosher-restaurants-thailand/), and Koh Samui has its own [restaurant list](/blog/kosher-restaurants-koh-samui/).
+The full list with addresses, phones and hours is in the [kosher restaurants in Thailand guide](/blog/kosher-restaurants-thailand/), and the island has its own [Kosher Koh Samui guide](/d/koh-samui/) and [restaurant list](/blog/kosher-restaurants-koh-samui/).
 
 ## Shabbat on the trip: book ahead
 

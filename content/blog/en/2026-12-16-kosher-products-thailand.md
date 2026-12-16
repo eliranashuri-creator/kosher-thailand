@@ -40,7 +40,7 @@ At chains like Villa Market and Rimping we found a selection of imported product
 
 1. A well-known kosher symbol, in Hebrew or English (OK, Chabad Thailand, and others).
 2. The product name and packaging are identical to what is on the list.
-3. When in doubt, ask at the Chabad House. The phone numbers are in the table above, and more details in the [Koh Samui guide](/d/koh-samui/).
+3. When in doubt, ask at the Chabad House. The phone numbers are in the table above, and more details in the [Kosher Koh Samui guide](/d/koh-samui/).
 
 ## Frequently asked questions
 

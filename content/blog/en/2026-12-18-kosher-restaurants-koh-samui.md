@@ -55,7 +55,7 @@ Clicking a place name opens it on the map, and each row has directions for Waze 
 
 ### Where is the best place to stay in Koh Samui if you keep Shabbat?
 
-In Chaweng, a few minutes' walk from the Chabad House. The list in the [Koh Samui guide](/d/koh-samui/#hotels) has hotels by distance.
+In Chaweng, a few minutes' walk from the Chabad House. The list in the [Kosher Koh Samui guide](/d/koh-samui/#hotels) has hotels by distance.
 
 ### Is there a kosher bakery in Koh Samui?
 

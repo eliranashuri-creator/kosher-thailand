@@ -1159,7 +1159,7 @@ def home():
 def kashrut():
     body = f"""<div class="wrap prose">
 {ill("food", "שקשוקה, חומוס, פיתות וסלט לצד קארי ירוק תאילנדי ומנגו", "ill hero-ill")}
-<div class="eyebrow" style="margin-top:10px">רמות כשרות</div><h1 style="font-size:40px">מה אומר כל סימון</h1>
+<div class="eyebrow" style="margin-top:10px">רמות כשרות</div><h1 style="font-size:40px">{L3("כשרות בתאילנד: מה אומר כל סימון", "Kashrut in Thailand: what each label means", "Cacherout en Thaïlande : ce que signifie chaque label")}</h1>
 <p style="font-size:19px">בתאילנד פועלים כמה גופי כשרות, ולא כולם מחזיקים באותה רמה. אנחנו לא פוסקים ולא ממליצים על רמה. אנחנו מסמנים כל מקום לפי מי שמשגיח עליו, כדי שתוכלו להחליט בעצמכם.</p>
 <h2>{lvl_badge('mehadrin')} ועד הכשרות של חב״ד תאילנד</h2>
 <p>מקומות בהשגחת ועד הכשרות של חב״ד תאילנד (Thai Kashrut Services), בראשות הרב יוסף חיים קנטור, ובהשגחת שלוחי חב״ד המקומיים. חלב ישראל, בשר חלק, משגיח בשטח. זו הרמה שמקובלת על רוב שומרי הכשרות המחמירים.</p>
@@ -1181,7 +1181,7 @@ def kashrut():
          "acceptedAnswer": {"@type": "Answer", "text": "ועד הכשרות של חב״ד תאילנד משגיח ברמת מהדרין עם חלב ישראל. איגוד הרבנים הוא גוף ישראלי פרטי שמקל בחלב נכרי."}},
         {"@type": "Question", "name": "האם מסעדה ישראלית בתאילנד היא מסעדה כשרה?",
          "acceptedAnswer": {"@type": "Answer", "text": "לא בהכרח. מסעדה ישראלית בלי תעודת כשרות בתוקף איננה כשרה. מבקשים לראות תעודה."}}]}
-    write("kashrut", page("kashrut/", YT("רמות כשרות בתאילנד: חב״ד, איגוד הרבנים ומה ביניהם"), "ההבדל בין כשרות מהדרין של ועד הכשרות חב״ד תאילנד לבין איגוד הרבנים, מה המצב כרגע, ואיך מסתדרים עם אוכל בלי מסעדה.", body, active="", jsonld=[faq]))
+    write("kashrut", page("kashrut/", YT("רמות כשרות בתאילנד: חב״ד, איגוד הרבנים ומה ביניהם"), L3("כשרות בתאילנד: ההבדל בין כשרות מהדרין של ועד הכשרות חב״ד תאילנד לבין איגוד הרבנים, ואיך מסתדרים עם אוכל בלי מסעדה.", "Kashrut in Thailand: the difference between the mehadrin kashrut of the Chabad Thailand committee and Igud HaRabanim, and how to manage food without a restaurant.", "Cacherout en Thaïlande : la différence entre la cacherout mehadrin du comité Habad Thaïlande et Igoud HaRabanim, et comment manger sans restaurant."), body, active="", jsonld=[faq]))
 
 def ill(name, alt, cls="ill"):
     """איור בסגנון האתר (צבעי מים, רקע שקוף)."""
@@ -2368,6 +2368,10 @@ def chabad_page(c):
     oth = ("<h2>" + L3("עוד בתי כנסת ב%s" % X, "More synagogues in %s" % XE, "Autres synagogues à %s" % XE) + "</h2><ul>" + "".join('<li><a href="%s/chabad/%s/">%s</a></li>' % (BASE, x["slug"], e(x["name"])) for x in others) + "</ul>") if others else ""
     nf = sum(1 for x in by_dest("food", d["slug"]) if x.get("level") != "verify")
     food_line = L3(("ב%s יש מקום אוכל אחד בתעודה, עם רמת הכשרות שלו." % X if nf == 1 else "ב%s יש %d מקומות אוכל בתעודה, עם רמת הכשרות של כל אחד." % (X, nf)), ("%s has 1 certified kosher place to eat, with its kashrut level." % XE if nf == 1 else "%s has %d certified kosher places to eat, each with its kashrut level." % (XE, nf)), ("%s compte 1 adresse certifiée casher, avec son niveau de cacherout." % XE if nf == 1 else "%s compte %d adresses certifiées casher, chacune avec son niveau de cacherout." % (XE, nf))) if nf else L3("האוכל הכשר ב%s עובר דרך %s." % (X, JWh), "Kosher food in %s goes through %s." % (XE, JWe[0]), "À %s, la nourriture casher passe par %s." % (XE, JWe[1]))
+    food_h = L3("אוכל כשר ב%s" % X, "Kosher food in %s" % XE, "Nourriture casher à %s" % XE)
+    if slug == "krabi-hillel":
+        food_h = L3("מסעדת בית הלל קראבי", "The Hillel House restaurant in Krabi", "Le restaurant de la Maison Hillel à Krabi")
+        food_line = L3("בבית הלל באאו נאנג (יש שכותבים גם \"בית הילל קראבי\") פועלת מסעדה, ויש משלוחים למלונות. לפני שמגיעים שולחים הודעת וואטסאפ, בודקים את שעות הפתיחה ומבקשים לראות תעודת כשרות בתוקף.", "Hillel House in Ao Nang (also written Beit Hillel Krabi) has a restaurant and delivers to hotels. Before you go, send a WhatsApp message, check the opening hours and ask to see a valid kashrut certificate.", "La Maison Hillel à Ao Nang (aussi appelée Beit Hillel Krabi) a un restaurant et livre aux hôtels. Avant d'y aller, envoyez un message WhatsApp, vérifiez les horaires et demandez à voir un certificat de cacherout en cours de validité.")
     bbox = "%f,%f,%f,%f" % (c["lon"] - .006, c["lat"] - .004, c["lon"] + .006, c["lat"] + .004)
     osm = poi_map(d, [c], by_dest("food", d["slug"]), by_dest("shops", d["slug"]), hs, (c["lat"], c["lon"]))
     body = f"""<div class="wrap">
@@ -2380,7 +2384,7 @@ def chabad_page(c):
 <section class="sec">{qa_html}</section>
 <section class="sec">{shabbat_card(d)}</section>
 <section class="sec" id="hotels"><h2>{e(qs[3][0])}</h2>{qa(e(qs[3][1]), '<a class="btn pri" href="%s" %s>%s</a>' % (booking_near(c["lat"], c["lon"]), SP, L3("כל המלונות עד ק״מ ב-Booking", "All hotels within 1 km on Booking", "Tous les hôtels à moins d'1 km sur Booking")))}{DATEBAR}{hotels_html}{support()}</section>
-<section class="sec"><h2>{e(L3("אוכל כשר ב%s" % X, "Kosher food in %s" % XE, "Nourriture casher à %s" % XE))}</h2><p>{e(food_line)}</p><a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
+<section class="sec"><h2>{e(food_h)}</h2><p>{e(food_line)}</p><a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
 <section class="sec">{oth}<p><a href="{BASE}/d/{d['slug']}/">{e(L3("המדריך המלא ל%s הכשרה" % X, "The full guide to kosher %s" % XE, "Le guide complet de %s casher" % XE))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p></section>
 <p class="small muted">{e(L3("נבדק לאחרונה", "Last checked", "Dernière vérification"))}: {UPD_HE}</p>
 </div></div></div>"""
