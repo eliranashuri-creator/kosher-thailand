@@ -11,7 +11,9 @@
   "gyg_partner_id": "VADKSUE",
   "twelvego_z": "",
   "agoda_wrap": "",
-  "_note": "agoda_wrap: CJ deep link template with {url}, e.g. https://www.dpbolvw.net/click-PID-AID?url={url}. When set, Agoda links are wrapped and dates are applied to the inner URL."
+  "_note": "agoda_wrap: CJ deep link template with {url}, e.g. https://www.dpbolvw.net/click-PID-AID?url={url}. When set, Agoda links are wrapped and dates are applied to the inner URL.",
+  "stay22_aid": "kosherguides",
+  "_stay22_note": "Booking.com links are wrapped with Stay22 Allez (https://www.stay22.com/allez/booking?aid=..&link=..). JS keeps adding dates to the inner link via data-raw/data-wrap."
  },
  "forms": {
   "join": "https://tally.so/r/8NKooz?lang=he",

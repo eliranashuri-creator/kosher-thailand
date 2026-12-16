@@ -55,6 +55,7 @@
   function getD(){try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(e){return null}}
   function setD(v){try{localStorage.setItem(DK,JSON.stringify(v))}catch(e){}}
   function nights(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+  window.KT_s22=function(u,dd){if(!/^https:\/\/www\.booking\.com\//.test(u))return u;var x=new URL('https://www.stay22.com/allez/booking?aid=kosherguides&campaign=kohsher');x.searchParams.set('lang',document.documentElement.lang||'he');if(dd&&dd.ci&&dd.co){x.searchParams.set('checkin',dd.ci);x.searchParams.set('checkout',dd.co);x.searchParams.set('adults',String(dd.ad||2))}x.searchParams.set('link',u);return x.toString()};
   window.KT_withDates=function(href,dd){
     dd=dd||getD();if(!dd||!dd.ci||!dd.co||nights(dd.ci,dd.co)<1)return href;
     var u;try{u=new URL(href)}catch(e){return href}
@@ -106,7 +107,7 @@
     var a=e.target.closest&&e.target.closest('a[href*="booking.com"],a[href*="agoda.com"],a[data-raw]');
     if(!a)return;
     var raw=a.getAttribute('data-raw');
-    if(raw){a.href=a.getAttribute('data-wrap').replace('{url}',encodeURIComponent(window.KT_withDates(raw)))}
+    if(raw){var w=a.getAttribute('data-wrap');a.href=w.replace('{url}',encodeURIComponent(window.KT_withDates(raw)));if(w.indexOf('stay22.com')>-1){var dd=getD();if(dd&&dd.ci&&dd.co&&nights(dd.ci,dd.co)>0){var x=new URL(a.href);x.searchParams.set('checkin',dd.ci);x.searchParams.set('checkout',dd.co);x.searchParams.set('adults',String(dd.ad||2));a.href=x.toString()}}}
     else{a.href=window.KT_withDates(a.href)}
   },true);
 
