@@ -73,9 +73,11 @@
   // טיסות (Aviasales): בונים את החיפוש לפי התאריכים שנבחרו, או בעוד 30 יום כברירת מחדל
   function plusD(base,n){var t=base?new Date(base):new Date();t.setDate(t.getDate()+n);return t.toISOString().slice(0,10)}
   function dm(x){return x.slice(8,10)+x.slice(5,7)}
+  // ברירת מחדל: בעוד 30 יום, ואם זה שישי או שבת - יום ראשון
+  function def30(){var t=new Date();t.setDate(t.getDate()+30);while(t.getDay()==5||t.getDay()==6)t.setDate(t.getDate()+1);return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
   function setFly(a){
     var r=a.getAttribute('data-fly').split('-'),dd=getD()||{},ad=String(dd.ad||2);
-    var ci=dd.ci&&dd.ci>=today?dd.ci:plusD(null,30),co=dd.co&&dd.co>ci?dd.co:plusD(ci,14);
+    var ci=dd.ci&&dd.ci>=today?dd.ci:def30(),co=dd.co&&dd.co>ci?dd.co:plusD(ci,14);
     var path=r[0]+dm(ci)+r[1]+(r[2]?dm(co):'')+ad;
     a.href=a.getAttribute('data-tpl').replace('{url}',encodeURIComponent('https://www.aviasales.com/search/'+path));
   }
@@ -83,8 +85,8 @@
   allFly();
   // חיפוש טיסות פנים
   document.querySelectorAll('[data-flysearch]').forEach(function(f){
-    var d=f.querySelector('[name=d]');d.min=today;var dd=getD();d.value=(dd&&dd.ci&&dd.ci>=today)?dd.ci:plusD(null,30);
-    f.addEventListener('submit',function(ev){ev.preventDefault();var fr=f.f.value,to=f.t.value;if(fr===to)return;var dt=d.value||plusD(null,30);
+    var d=f.querySelector('[name=d]');d.min=today;var dd=getD();d.value=(dd&&dd.ci&&dd.ci>=today)?dd.ci:def30();
+    f.addEventListener('submit',function(ev){ev.preventDefault();var fr=f.f.value,to=f.t.value;if(fr===to)return;var dt=d.value||def30();
       var u=f.getAttribute('data-tpl').replace('{url}',encodeURIComponent('https://www.aviasales.com/search/'+fr+dm(dt)+to+f.a.value));window.open(u,'_blank','noopener')});
   });
   document.querySelectorAll('[data-dates]').forEach(function(bar){

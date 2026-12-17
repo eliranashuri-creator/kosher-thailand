@@ -172,7 +172,9 @@ def tp_tpl(prog):
 def flights(route):
     """route: 'TLV-BKK-r' (הלוך-חזור) או 'BKK-HKT' (כיוון אחד). ה-href הבסיסי נפתח בעוד 30 יום; ה-JS מחליף לתאריכים שנבחרו."""
     import datetime
-    p = route.split("-"); t = datetime.date.fromisoformat(UPD) + datetime.timedelta(days=30); r = t + datetime.timedelta(days=14)
+    p = route.split("-"); t = datetime.date.fromisoformat(UPD) + datetime.timedelta(days=30)
+    while t.weekday() in (4, 5): t += datetime.timedelta(days=1)  # לא בשישי או בשבת
+    r = t + datetime.timedelta(days=14)
     path = p[0] + t.strftime("%d%m") + p[1] + (r.strftime("%d%m") if len(p) > 2 else "") + "2"
     return tp("aviasales", "https://www.aviasales.com/search/" + path)
 KIWI = {"bangkok": "suvarnabhumi-airport", "pattaya": "suvarnabhumi-airport", "phuket": "phuket/routes", "krabi": "krabi/routes",
