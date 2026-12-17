@@ -26,7 +26,7 @@ If you keep pas Yisrael (bread baked with a Jew's participation), you need a bak
 
 Opening hours change, and on holidays and busy weeks the bakeries may close earlier. Call before making a special trip.
 
-> **Tip:** a dairy café sometimes bakes dairy bread too. If you are buying bread to eat with meat, ask whether it is pareve.
+> **Tip:** a dairy café sometimes bakes dairy bread too. If you are buying bread to eat with meat, ask whether it is pareve. And what about milk for coffee and cereal? We cover that in a separate guide: [kosher milk in Thailand](/blog/kosher-milk-thailand/).
 
 ## Challah for Shabbat
 

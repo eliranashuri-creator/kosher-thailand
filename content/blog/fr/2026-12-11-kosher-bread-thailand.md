@@ -26,7 +26,7 @@ Si vous respectez le pat Israël (pain cuit avec la participation d'un Juif), il
 
 Les horaires changent, et pendant les fêtes et les semaines chargées les boulangeries peuvent fermer plus tôt. Appelez avant de vous déplacer exprès.
 
-> **Conseil :** un café lacté cuit parfois aussi du pain lacté. Si vous achetez du pain pour le manger avec de la viande, demandez s'il est parvé.
+> **Conseil :** un café lacté cuit parfois aussi du pain lacté. Si vous achetez du pain pour le manger avec de la viande, demandez s'il est parvé. Et le lait pour le café et les céréales ? Nous en parlons dans un guide à part : [lait casher en Thaïlande](/blog/kosher-milk-thailand/).
 
 ## Les 'hallot de Chabbat
 

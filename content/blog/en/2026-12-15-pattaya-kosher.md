@@ -16,7 +16,7 @@ You landed in Bangkok after a long flight, and you want the sea quickly. Pattaya
 
 The question for kosher travellers is food and Shabbat. The short answer: there is no Chabad House, but there is one address in a hotel, and it pays to know what to check before you arrive.
 
-## What Pattaya has
+## Kosher restaurants in Pattaya: what the city has
 
 - **No Chabad House.** According to the Chabad Thailand list, Chabad Houses operate in Bangkok, Koh Samui, Phuket, Chiang Mai, Koh Phangan and Pai. Pattaya is not among them.
 - **A Sephardi synagogue in a hotel.** It is called "Moshe VeYosef" and operates at the Shilat Avenue hotel, formerly Centara Life Avenue.
@@ -71,7 +71,7 @@ If you do not want to depend on one restaurant, bring packaged food for a few da
 
 No. According to Chabad Thailand, Chabad Houses operate in Bangkok, Koh Samui, Phuket, Chiang Mai, Koh Phangan and Pai.
 
-### Is there a kosher restaurant in Pattaya?
+### Are there kosher restaurants in Pattaya?
 
 The Shilat Avenue hotel's site lists a kosher restaurant called "Birkat Eliyahu". The supervising body is not stated, so we mark it "To verify". Call before you go.
 

@@ -1303,6 +1303,7 @@ def kashrut():
 <p>מקומות בהשגחת ועד הכשרות של חב״ד תאילנד (Thai Kashrut Services), בראשות הרב יוסף חיים קנטור, ובהשגחת שלוחי חב״ד המקומיים. חלב ישראל, בשר חלק, משגיח בשטח. זו הרמה שמקובלת על רוב שומרי הכשרות המחמירים.</p>
 <h2>{lvl_badge('igud')} איגוד הרבנים</h2>
 <p>איגוד הרבנים הוא גוף כשרות ישראלי פרטי שמשגיח על חלק גדול מהמסעדות הישראליות בתאילנד. ההבדל המרכזי: האיגוד מקל בחלב נכרי (חלב ללא השגחה על החליבה). מי שמקפיד על חלב ישראל צריך לשים לב במיוחד במקומות חלביים.</p>
+<p><a href="{BASE}/blog/kosher-milk-thailand/">{e(L3("חלב כשר בתאילנד: איפה קונים חלב ומוצרי חלב בהשגחה", "Kosher milk in Thailand: where to buy supervised milk and dairy", "Lait casher en Thaïlande : où acheter du lait et des produits laitiers surveillés"))}</a></p>
 <h2><span class="lvl none">ללא תעודה</span> מסעדות ישראליות בלי השגחה</h2>
 <p>מסעדה עם תפריט בעברית ושקשוקה היא לא מסעדה כשרה. לפני שמזמינים מבקשים לראות תעודה בתוקף, עם שם המקום ותאריך.</p>
 <h2>אוכל בלי מסעדה</h2>
@@ -2388,7 +2389,9 @@ def packing_page():
             li += f'<li class="pk{" warn" if it[6] else ""}"><label><input type="checkbox" data-id="{k}{n}"><span><b>{e(nm)}</b>{("<small>" + e(note) + "</small>") if note else ""}</span></label>{extra}</li>'
         more = ('<p class="note">' + e(L3("מוצרים ארוזים קונים גם במקום:", "You can also buy packaged products locally:", "On trouve aussi des produits emballés sur place :")) + ' <a href="%s" target="_blank" rel="noopener">' % "https://www.thaikashrut.com/category/kosher-product-list.html" + e(L3("רשימת המוצרים הכשרים בתאילנד של ועד הכשרות", "Thai Kashrut Services kosher product list", "Liste des produits casher de Thai Kashrut Services")) + '</a></p>') if k == "kosher" else ""
         secs += f'<section class="pksec" data-t="{t or ""}"><h2>{e(L3(*g))}</h2><ul class="pklist">{li}</ul>{more}</section>'
-    qs = [(L3("מה לארוז לטיול בתאילנד?", "What should I pack for Thailand?", "Que mettre dans sa valise pour la Thaïlande ?"),
+    qs = [(L3("מה צריך להיות ברשימת ציוד לתאילנד?", "What belongs on a packing list for Thailand?", "Que mettre sur une liste de bagages pour la Thaïlande ?"),
+           L3("מסמכים (דרכון בתוקף לחצי שנה לפחות ואישור כניסה), ביטוח, ביגוד קל ולבוש צנוע למקדשים, ציוד לשבת, אוכל כשר ארוז לימים בלי חב״ד, ותרופות קבועות עם מרשם. ברשימה למעלה הכל מחולק לפי נושאים, עם אזהרות על מה שאסור להכניס.", "Documents (a passport valid for at least six months and entry approval), insurance, light clothes and modest wear for temples, Shabbat gear, packaged kosher food for days without Chabad, and regular medication with a prescription. The list above is split by topic, with warnings about what you may not bring.", "Documents (passeport valable au moins six mois et autorisation d'entrée), assurance, vêtements légers et tenue correcte pour les temples, matériel de Chabbat, nourriture casher emballée pour les jours sans Beth Habad, et médicaments habituels avec ordonnance. La liste ci-dessus est classée par thème, avec des avertissements sur ce qui est interdit.")),
+          (L3("מה לארוז לטיול בתאילנד?", "What should I pack for Thailand?", "Que mettre dans sa valise pour la Thaïlande ?"),
            L3("בגדים קלים, לבוש שמכסה כתפיים וברכיים לארמון ולמקדשים (למי שמבקר), סוודר דק למזגנים, קרם הגנה ודוחה יתושים, מתאם חשמל ותרופות קבועות עם מרשם. בצפון בחורף צריך גם פליז ללילות.", "Light clothes, something covering shoulders and knees for the palace and temples (if you visit), a thin sweater for air conditioning, sunscreen and mosquito repellent, a plug adapter and regular medication with a prescription. In the north in winter, add a fleece for the nights.", "Des vêtements légers, une tenue couvrant épaules et genoux pour le palais et les temples (si vous les visitez), un pull léger pour la climatisation, crème solaire et anti-moustiques, un adaptateur et vos médicaments avec ordonnance. Dans le nord en hiver, une polaire pour les nuits.")),
           (L3("איזה אוכל כשר לקחת לתאילנד?", "What kosher food should I take to Thailand?", "Quelle nourriture casher emporter en Thaïlande ?"),
            L3("חטיפים וקרקרים בהכשר, טונה, מנות חמות מוכנות ויין או מיץ ענבים לקידוש, לימים שאין בהם אוכל כשר בדרך. בשר לא מביאים, ואת רוב הארוחות אפשר לאכול בבתי חב״ד ובמסעדות בתעודה.", "Certified snacks and crackers, tuna, ready-to-eat hot meals and wine or grape juice for Kiddush, for days without kosher food on the way. Don't bring meat; most meals can be eaten at Chabad and certified restaurants.", "En-cas et crackers certifiés, thon, plats chauds prêts à manger et vin ou jus de raisin pour le Kiddouch, pour les jours sans nourriture casher. Pas de viande ; la plupart des repas se prennent au Beth Habad et dans les restaurants certifiés.")),
@@ -2399,6 +2402,7 @@ def packing_page():
 <div class="pkhead print-only"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"><span>kohsher.com/packing-list</span></div>
 <div class="eyebrow" style="margin-top:10px">{e(L3("בונוס להורדה", "Free download", "Bonus à télécharger"))}</div><h1 style="font-size:38px">{e(ttl)}</h1>
 <p style="font-size:19px">{e(desc)}</p>
+<p>{e(L3("רשימת ציוד לתאילנד צריכה להתאים לטיול: חוף בדרום, צפון קריר בחורף, שבת באמצע הדרך או חג. לכן הרשימה מחולקת לפי נושאים, ואפשר לסנן רק את מה שרלוונטי לכם, לסמן תוך כדי אריזה ולשמור כ-PDF.", "A packing list for Thailand has to fit your trip: beaches in the south, a cool north in winter, a Shabbat on the way or a holiday. So the list is split by topic, and you can filter only what's relevant, tick as you pack and save it as a PDF.", "Une liste de bagages pour la Thaïlande doit coller à votre voyage : plages au sud, nord frais en hiver, un Chabbat en route ou une fête. La liste est donc classée par thème : filtrez ce qui vous concerne, cochez en faisant vos bagages et enregistrez-la en PDF."))}</p>
 <div class="bkbar no-print"><button class="btn pri" type="button" data-pkpdf>{e(L3("להורדה כ-PDF", "Download as PDF", "Télécharger en PDF"))}</button><button class="btn sec2" type="button" onclick="window.print()">{e(L3("הדפסה", "Print", "Imprimer"))}</button><button class="btn sec2" type="button" data-pkreset>{e(L3("לנקות סימונים", "Clear ticks", "Effacer les coches"))}</button></div>
 <p class="small muted no-print">{e(L3("מה שתסמנו נשמר בדפדפן שלכם. ה-PDF כולל את הסימונים ואת הסינון שבחרתם. מסננים לפי סוג הטיול:", "Your ticks are saved in your browser. The PDF reflects your ticks and filter. Filter by trip type:", "Vos coches sont enregistrées dans votre navigateur. Le PDF reprend vos coches et votre filtre. Filtrez selon votre voyage :"))}</p>
 {chips}
@@ -2478,6 +2482,9 @@ def holiday_page(key):
     write(key, page(key + "/", ttl, lead, body, active="", jsonld=[faq_ld(qs)]))
 
 # ---------- עמוד לכל בית חב״ד / בית כנסת ----------
+JW_IS_CHABAD = lambda n: "חב״ד" in n
+
+
 def chabad_page(c):
     d = dname(c["dest"]); slug = c["slug"]
     X, XE = d["name"], d["en"]
@@ -2486,7 +2493,11 @@ def chabad_page(c):
     full_en = nm_en if XE in nm_en else "%s, %s" % (nm_en, XE)
     full_fr = nm_fr if XE in nm_fr else "%s, %s" % (nm_fr, XE)
     h1 = L3("%s %d" % (full, YEAR), "%s %d" % (full_en, YEAR), "%s %d" % (full_fr, YEAR))
-    ttl = L3("%s %d: שבת, אוכל כשר ומלונות" % (re.sub(r" \([A-Za-z ]+\)", "", full), YEAR), "%s %d: Shabbat, kosher food, hotels" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels" % (full_fr, YEAR))
+    _hs = any(h["dest"] == d["slug"] and h.get("lat") for h in P["hotels"])
+    if _hs and JW_IS_CHABAD(nm_he):
+        ttl = L3("%s %d: שבת, אוכל כשר ומלונות ליד בית חב״ד" % (re.sub(r" \([A-Za-z ]+\)", "", full), YEAR), "%s %d: Shabbat, kosher food, hotels near Chabad" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels près du Beth Habad" % (full_fr, YEAR))
+    else:
+        ttl = L3("%s %d: שבת, אוכל כשר ומלונות" % (re.sub(r" \([A-Za-z ]+\)", "", full), YEAR), "%s %d: Shabbat, kosher food, hotels" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels" % (full_fr, YEAR))
     L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
     REG("<0>/</0><2>%s</2>" % nm_he, "<0>/</0><2>%s</2>" % nm_en, "<0>/</0><2>%s</2>" % nm_fr)
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
@@ -2520,6 +2531,9 @@ def chabad_page(c):
     if slug == "chiang-mai":
         extra.append((L3("איפה נמצא בית חב״ד צ'אנג מאי?", "Where is Chabad Chiang Mai?", "Où se trouve le Beth Habad de Chiang Mai ?"),
                       L3("בית חב״ד צ'אנג מאי, שנכתב גם צ'יאנג מאי, נמצא ברחוב Chang Klan, ליד הבזאר הלילי. יש בו מסעדה בשרית, סעודות שבת בהרשמה ומקווה בתיאום מראש.", "Chabad Chiang Mai is on Chang Klan Road, near the Night Bazaar. It has a meat restaurant, Shabbat meals by registration and a mikveh by appointment.", "Le Beth Habad de Chiang Mai se trouve sur Chang Klan Road, près du Night Bazaar. Il propose un restaurant de viande, des repas de Chabbat sur inscription et un mikvé sur rendez-vous.")))
+    if slug == "krabi-hillel":
+        extra.append((L3("יש בית חב״ד בקראבי?", "Is there a Chabad in Krabi?", "Y a-t-il un Beth Habad à Krabi ?"),
+                      L3("בקראבי אין בית חב״ד. המרכז היהודי באזור הוא בית הלל באאו נאנג, עם שלוש תפילות ביום, סעודות שבת בתשלום, מסעדה ומשלוחים למלונות. לפני שמגיעים שולחים הודעת וואטסאפ ומוודאים שעות.", "There is no Chabad House in Krabi. The Jewish center in the area is Hillel House in Ao Nang, with three daily prayers, paid Shabbat meals, a restaurant and delivery to hotels. Send a WhatsApp message before you go to confirm the hours.", "Il n'y a pas de Beth Habad à Krabi. Le centre juif de la région est la Maison Hillel à Ao Nang, avec trois offices par jour, des repas de Chabbat payants, un restaurant et des livraisons aux hôtels. Envoyez un message WhatsApp avant d'y aller pour vérifier les horaires.")))
     if slug == "pai":
         extra.append((L3("מה יש בבית חב״ד פאי?", "What does Chabad Pai offer?", "Que propose le Beth Habad de Pai ?"),
                       L3("בית חב״ד פאי הוא הכתובת הכשרה היחידה בעיירה: בית כנסת, מסעדה בשרית וסעודות שבת בהרשמה בוואטסאפ עד יום חמישי. אין בפאי חנות כשרה ואין מקווה, ולכן מביאים אוכל ארוז מצ'יאנג מאי.", "Chabad Pai is the only kosher address in town: a synagogue, a meat restaurant and Shabbat meals by WhatsApp registration by Thursday. Pai has no kosher shop and no mikveh, so bring packed food from Chiang Mai.", "Le Beth Habad de Pai est la seule adresse casher de la ville : une synagogue, un restaurant de viande et des repas de Chabbat sur inscription WhatsApp avant jeudi. Pai n'a ni épicerie casher ni mikvé : apportez des produits emballés de Chiang Mai.")))
@@ -2532,6 +2546,8 @@ def chabad_page(c):
     hs = [h for h in P["hotels"] if h["dest"] == d["slug"] and h.get("lat")]
     hs.sort(key=lambda h: dist_m(h["lat"], h["lon"], c["lat"], c["lon"]))
     hotels_html = hotel_concept(hs[:8], d, [c], "h-" + slug)
+    _short = re.sub(r" \([A-Za-z ]+\)", "", nm_he)
+    hotels_h = L3("מלונות ליד %s" % _short, "Hotels near %s" % nm_en, "Hôtels près de %s" % nm_fr) if hs else qs[3][0]
     others = [x for x in P["chabad"] if x["dest"] == d["slug"] and x is not c]
     oth = ("<h2>" + L3("עוד בתי כנסת ב%s" % X, "More synagogues in %s" % XE, "Autres synagogues à %s" % XE) + "</h2><ul>" + "".join('<li><a href="%s/chabad/%s/">%s</a></li>' % (BASE, x["slug"], e(x["name"])) for x in others) + "</ul>") if others else ""
     nf = sum(1 for x in by_dest("food", d["slug"]) if x.get("level") != "verify")
@@ -2551,7 +2567,7 @@ def chabad_page(c):
 <section class="sec">{chabad_block(c, d)}{osm}</section>
 <section class="sec">{qa_html}</section>
 <section class="sec">{shabbat_card(d)}</section>
-<section class="sec" id="hotels"><h2>{e(qs[3][0])}</h2>{qa(e(qs[3][1]))}{hotels_html}{hotel_more([c], d)}{support()}</section>
+<section class="sec" id="hotels"><h2>{e(hotels_h)}</h2>{qa(e(qs[3][1]))}{hotels_html}{hotel_more([c], d)}{support()}</section>
 <section class="sec"><h2>{e(food_h)}</h2><p>{e(food_line)}</p><a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
 <section class="sec">{oth}<p><a href="{BASE}/d/{d['slug']}/">{e(L3("המדריך המלא ל%s הכשרה" % X, "The full guide to kosher %s" % XE, "Le guide complet de %s casher" % XE))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p></section>
 <p class="small muted">{e(L3("נבדק לאחרונה", "Last checked", "Dernière vérification"))}: {UPD_HE}</p>

@@ -16,7 +16,7 @@ Vous avez atterri à Bangkok après un long vol et vous voulez la mer vite. Patt
 
 La question pour le voyageur casher : la nourriture et le Chabbat. La réponse courte : il n'y a pas de Beth Habad, mais il y a une adresse dans un hôtel, et il faut savoir quoi vérifier avant d'arriver.
 
-## Ce qu'il y a à Pattaya
+## Restaurants casher à Pattaya : ce qu'il y a
 
 - **Pas de Beth Habad.** Selon la liste de Habad Thaïlande, des Beth Habad existent à Bangkok, Koh Samui, Phuket, Chiang Mai, Koh Phangan et Pai. Pattaya n'en fait pas partie.
 - **Une synagogue séfarade dans un hôtel.** Elle s'appelle « Moshé VeYossef » et se trouve à l'hôtel Shilat Avenue, anciennement Centara Life Avenue.
@@ -71,7 +71,7 @@ Si vous ne voulez pas dépendre d'un seul restaurant, apportez d'Israël des pro
 
 Non. Selon Habad Thaïlande, des Beth Habad existent à Bangkok, Koh Samui, Phuket, Chiang Mai, Koh Phangan et Pai.
 
-### Y a-t-il un restaurant casher à Pattaya ?
+### Y a-t-il des restaurants casher à Pattaya ?
 
 Le site de l'hôtel Shilat Avenue mentionne un restaurant casher appelé « Birkat Eliyahou ». L'organisme de surveillance n'est pas indiqué, nous le marquons donc « À vérifier ». Appelez avant d'y aller.
 
