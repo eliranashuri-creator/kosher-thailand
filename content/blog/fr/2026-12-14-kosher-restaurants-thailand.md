@@ -1,5 +1,5 @@
 ---
-title: "Restaurants casher en Thaïlande 2027 : où manger dans chaque destination"
+title: "Restaurants casher en Thaïlande 2027 : les 35 adresses par destination"
 description: Restaurants casher en Thaïlande : 35 lieux sous surveillance vérifiée dans 7 destinations, par destination et par organisme de surveillance. Où il y a du choix, où il n'y a qu'un Beth Habad, et que vérifier avant d'y aller.
 image_alt: La rue Khao San à Bangkok la nuit, avec étals et lumières
 summary: Le site recense 35 lieux de restauration sous surveillance vérifiée en Thaïlande, dans 7 destinations. Koh Samui compte 22 lieux, Phuket 6, Bangkok 4, et un Beth Habad à Chiang Mai, Pai et Koh Phangan. Mehadrin désigne le comité de cacherout de Habad ; l'Igud HaRabanim est plus souple sur le lait non juif.
@@ -150,9 +150,17 @@ Pour les maisons Habad, horaires de prière et repas de Chabbat : [maisons Habad
 
 ## Questions fréquentes
 
+### Combien de restaurants casher y a-t-il en Thaïlande ?
+
+35 adresses sous surveillance vérifiée dans 7 destinations : 22 à Koh Samui, 6 à Phuket, 4 à Bangkok, et une à Chiang Mai, à Pai et à Koh Phangan. 24 sont sous la surveillance du comité de cacherout Habad Thaïlande (mehadrin) et 11 sous l'Igud HaRabanim. La Maison Hillel à Krabi est à vérifier.
+
 ### Où y a-t-il le plus de restaurants casher en Thaïlande ?
 
 À Koh Samui, avec 22 lieux : 12 sous la surveillance du comité de cacherout de Habad et 10 sous celle de l'Igud HaRabanim. Suit Phuket (Patong) avec 6 lieux.
+
+### Y a-t-il des restaurants casher à Phuket ?
+
+Oui, 6 adresses, presque toutes rue Rat-U-Thit à Patong, près du Beth Habad : viande, lait, sushis, méditerranéen et pizza. 5 sont sous surveillance Habad et une sous l'Igud HaRabanim.
 
 ### Y a-t-il de la nourriture casher à Bangkok ?
 
@@ -165,6 +173,14 @@ Le mehadrin Habad est le comité de cacherout de Habad Thaïlande, avec 'halav I
 ### Peut-on trouver de la nourriture casher à Chiang Mai, Pai et Koh Phangan ?
 
 Dans chacune de ces destinations, il y a un Beth Habad avec un restaurant ou une épicerie. Si vous arrivez le Chabbat, appelez à l'avance.
+
+### Y a-t-il un restaurant casher à Pattaya ?
+
+Aucun restaurant casher n'est recensé à Pattaya. Il y a une synagogue séfarade à l'hôtel Shilat Avenue : apportez de la nourriture casher ou commandez-la à l'avance.
+
+### Les restaurants casher de Thaïlande sont-ils ouverts le Chabbat ?
+
+Non. Ils sont fermés le Chabbat et ferment le vendredi vers midi. Les repas de Chabbat sont servis dans les Beth Habad sur inscription, et certaines adresses vendent des plats de Chabbat à emporter, comme The Kosher Place à Phuket et J Cafe à Bangkok.
 
 ## Sources
 

@@ -988,7 +988,7 @@ def dest_page(d):
     btn_sh = (f'<a class="btn pri wabtn" href="{wa_link(cw["phone"], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ")}" {EXT}>{WA_ICON} ' + L3("הרשמה בוואטסאפ", "Sign up on WhatsApp", "S'inscrire sur WhatsApp") + '</a>') if cw else ""
     q_food = L3("איפה אוכלים כשר ב%s?" % X, "Where can you eat kosher in %s?" % XE, "Où manger casher à %s ?" % XE)
     if food:
-        a_food = L3("יש ב%s מקום אוכל אחד בתעודה" % X, "%s has 1 certified kosher place to eat" % XE, "%s compte 1 adresse certifiée casher" % XE) if nfc == 1 else L3("יש ב%s %d מקומות אוכל בתעודה" % (X, nfc), "%s has %d certified kosher places to eat" % (XE, nfc), "%s compte %d adresses certifiées casher" % (XE, nfc))
+        a_food = L3("מסעדות כשרות ב%s: מקום אחד בתעודה" % X, "Kosher restaurants in %s: 1 certified place" % XE, "Restaurants casher à %s : 1 adresse certifiée" % XE) if nfc == 1 else L3("מסעדות כשרות ב%s: %d מקומות בתעודה" % (X, nfc), "Kosher restaurants in %s: %d certified places" % (XE, nfc), "Restaurants casher à %s : %d adresses certifiées" % (XE, nfc))
         a_food = L3J([a_food, L3(", %d מהם בהשגחת מהדרין" % nm, ", %d of them mehadrin" % nm, ", dont %d mehadrin" % nm) if nm else "", "."], "")
     else:
         a_food = L3("האוכל הכשר ב%s עובר דרך %s." % (X, JW), "Kosher food in %s goes through %s." % (XE, JWE[0]), "À %s, la nourriture casher passe par %s." % (XE, JWE[1])) if isch else L3("באתר לא מופיעה מסעדה כשרה ב%s. כדאי להגיע עם אוכל ארוז ולקנות מוצרים עם הכשר מוכר." % X, "No kosher restaurant is listed in %s. Bring packed food and buy products with a recognized hechsher." % XE, "Aucun restaurant casher n'est recensé à %s. Apportez des repas emballés et achetez des produits avec un hechsher reconnu." % XE)
@@ -1012,6 +1012,11 @@ def dest_page(d):
     exp_url = (CFG["forms"]["report"] + "&ref=" + slug) if CFG["forms"]["report"] else BASE + "/join/"
     exp_btn = f'<div class="expbox"><p>' + L3("הייתם ב%s לאחרונה? ספרו לנו מה חוויתם, מה השתנה או מה חסר כאן. כל עדכון נבדק ומתפרסם עם תאריך." % X, "Been to %s lately? Tell us what you experienced, what changed or what's missing here. Every update is checked and published with a date." % XE, "Vous êtes allés à %s récemment ? Racontez-nous votre expérience, ce qui a changé ou ce qui manque ici. Chaque mise à jour est vérifiée et publiée avec sa date." % XE) + f'</p><a class="btn sec2" href="{e(exp_url)}" {EXT}>' + L3("ספרו לנו", "Tell us", "Racontez-nous") + '</a></div>'
     cont = continue_block(d)
+    _rp = {"bangkok": "kosher-restaurants-bangkok", "koh-samui": "kosher-restaurants-koh-samui", "phuket": "kosher-restaurants-phuket"}.get(slug)
+    _rl = []
+    if _rp: _rl.append('<a href="%s/blog/%s/">%s</a>' % (BASE, _rp, e(L3("כל המסעדות הכשרות ב%s, עם שעות וטלפונים" % X, "All kosher restaurants in %s, with hours and phones" % XE, "Tous les restaurants casher à %s, avec horaires et téléphones" % XE))))
+    _rl.append('<a href="%s/blog/kosher-restaurants-thailand/">%s</a>' % (BASE, e(L3("מסעדות כשרות בתאילנד, לפי יעד", "Kosher restaurants in Thailand, by destination", "Restaurants casher en Thaïlande, par destination"))))
+    rest_links = '<p class="small" style="margin-top:12px">' + " · ".join(_rl) + "</p>"
     _pub = [x for x in load_posts() if x["status"] == "published"]
     _sel = [x for x in _pub if x.get("dest") == d["slug"]]
     for _sl in ("best-time-visit-thailand", "kosher-trip-thailand-guide") + (("car-scooter-rental-thailand",) if d["slug"] in CARS or d["slug"] in BIKES else ()):
@@ -1084,7 +1089,7 @@ def dest_page(d):
 <h2 style="margin-top:26px">{e(q_sh)}</h2>{qa(e(a_sh), btn_sh)}</section>
 <section class="sec" id="food"><h2>{e(q_food)}</h2>{qa(e(a_food))}
 {'<p class="sub">כל מקום מסומן ברמת הכשרות שלו. <a href="' + BASE + '/kashrut/">מה ההבדל בין הרמות?</a></p>' if food else ''}
-{food_html}
+{food_html}{rest_links}
 <div class="panel" style="margin-top:14px"><h3 style="font-size:18px">אוכל כשר מעבר למסעדות</h3><p style="margin:6px 0 0">{e(G['food'])}</p></div>
 {upd_html}{exp_btn}</section>
 <section class="sec" id="shops">{ill("shop", "פינת מכולת כשרה עם מדפים, חלה, יין ונרות שבת", "ill sec-ill")}<h2>{e(L3("איפה קונים מוצרים כשרים ב%s?" % X, "Where to buy kosher products in %s?" % XE, "Où acheter des produits casher à %s ?" % XE))}</h2>

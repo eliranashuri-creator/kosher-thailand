@@ -1,5 +1,5 @@
 ---
-title: "Kosher restaurants in Thailand 2027: where to eat in each destination"
+title: "Kosher restaurants in Thailand 2027: all 35 places by destination"
 description: Kosher restaurants in Thailand: 35 eateries with verified supervision in 7 destinations, by destination and by supervising body. Where there is a choice, where there is only a Chabad House, and what to check before you go.
 image_alt: Khao San Road in Bangkok at night, with stalls and lights
 summary: The site lists 35 eateries with verified supervision in Thailand, in 7 destinations. Koh Samui has 22 places, Phuket 6, Bangkok 4, and one Chabad House each in Chiang Mai, Pai and Koh Phangan. Mehadrin is the Chabad kashrut committee, and Igud HaRabanim is lenient on non-Jewish milk.
@@ -150,9 +150,17 @@ For Chabad houses, prayer times and Shabbat meals: [Chabad houses in Thailand by
 
 ## Frequently asked questions
 
+### How many kosher restaurants are there in Thailand?
+
+35 places with verified supervision in 7 destinations: 22 in Koh Samui, 6 in Phuket, 4 in Bangkok, and one each in Chiang Mai, Pai and Koh Phangan. 24 are supervised by the Chabad Thailand Kashrut Committee (mehadrin) and 11 by Igud HaRabanim. Hillel House in Krabi is marked for checking.
+
 ### Where are there the most kosher restaurants in Thailand?
 
 In Koh Samui, with 22 places: 12 supervised by the Chabad Kashrut Committee and 10 by Igud HaRabanim. Next comes Phuket (Patong) with 6 places.
+
+### Are there kosher restaurants in Phuket?
+
+Yes, 6 places, almost all on Rat-U-Thit Road in Patong near the Chabad House: meat, dairy, sushi, Mediterranean and pizza. 5 are under Chabad supervision and one under Igud HaRabanim.
 
 ### Is there kosher food in Bangkok?
 
@@ -165,6 +173,14 @@ Chabad mehadrin is the Chabad Thailand Kashrut Committee, with chalav Yisrael an
 ### Can you find kosher food in Chiang Mai, Pai and Koh Phangan?
 
 In each of these destinations there is one Chabad House with a restaurant or grocery. If you arrive on Shabbat, call in advance.
+
+### Is there a kosher restaurant in Pattaya?
+
+No kosher restaurant is listed in Pattaya. There is a Sephardi synagogue at the Shilat Avenue hotel, so bring kosher food or order it in advance.
+
+### Are kosher restaurants in Thailand open on Shabbat?
+
+No. They are closed on Shabbat and close on Friday around midday. Shabbat meals are served at Chabad Houses by advance registration, and some places sell Shabbat food to take away, such as The Kosher Place in Phuket and J Cafe in Bangkok.
 
 ## Sources
 
