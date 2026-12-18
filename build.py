@@ -829,7 +829,8 @@ def attr_page(slug, variant=""):
         btns += f'<a class="btn sec2" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
         maplink = f'<a class="amap" href="{e(gmaps(q + " " + d["en"] + " Thailand"))}" {EXT}>ניווט במפה</a>'
         meta = f'<p class="ameta2"><span>{e(it["area"])}</span><span>{e(it["time"])}</span><span>{e(it["when"])}</span><span>ילדים: {e(it["kids"])}</span>{maplink}</p>'
-        head = f'<h2><span class="ano">{i}.</span> {e(it["h"])}</h2>'
+        _du = adet_url(slug, it["ref"]) if 'adet_url' in globals() else ''
+        head = f'<h2><span class="ano">{i}.</span> ' + (f'<a href="{_du}">{e(it["h"])}</a>' if _du else e(it["h"])) + '</h2>' + (f'<p class="amore"><a href="{_du}">למדריך המלא: {e(it["h"])} ←</a></p>' if _du else '')
         if GYG_ID and gids:
             gw = f'<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="{gids[0]}" data-gyg-locale-code="he-IL" data-gyg-currency="ILS" data-gyg-widget="availability" data-gyg-variant="horizontal" data-gyg-partner-id="{e(GYG_ID)}"></div></div>'
             secs += f"""<section class="aitem agyg" id="{anchor}"><div class="abody">{head}{meta}
@@ -882,6 +883,119 @@ def attr_page(slug, variant=""):
           faq_ld(A["faq"]), breadcrumb([("בית", ""), (d["name"], "d/%s/" % slug), ("אטרקציות", path)])]
     gscript = ('<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="%s"></script>' % e(GYG_ID)) if GYG_ID else ""
     write(path.rstrip("/"), page(path, seo, A["desc"], body, active="", jsonld=ld, og_img=d["img"]["u"], scripts=gscript, extra_head='<meta name="robots" content="noindex">' if (A.get("draft") or variant) else ""))
+
+# ---------- attraction detail pages + airport transfer pages (Hebrew only) ----------
+ADET = {}
+for _f in ("attraction_detail_bkk_hkt.json", "attraction_detail_cnx_usm.json"):
+    _p = os.path.join(ROOT, "data", _f)
+    if os.path.exists(_p):
+        for _k, _v in json.load(open(_p, encoding="utf-8")).items(): ADET.setdefault(_k, {}).update(_v)
+def adet_url(slug, ref):
+    x = ADET.get(slug, {}).get(ref)
+    return ("%s/d/%s/attractions/%s/" % (BASE, slug, x["s"])) if x else ""
+for _k, _v in ADET.items():
+    for _r, _x in _v.items(): HE_ONLY.add("d/%s/attractions/%s/" % (_k, _x["s"]))
+AIRP = {
+ "bangkok": {"code": "BKK", "ap": "נמל התעופה סוברנבהומי", "apen": "Suvarnabhumi Airport", "t": "הסעה משדה התעופה בבנגקוק (סוברנבהומי) למלון",
+  "d": "איך מגיעים משדה התעופה סוברנבהומי לקאו סאן, סוקומוויט וסילום: הסעה פרטית עם נהג ושלט, מונית, Grab ורכבת Airport Rail Link. זמני נסיעה וטיפים לנחיתה מישראל.",
+  "lead": "נוחתים בבנגקוק אחרי טיסת לילה? נהג שמחכה לכם באולם הנוסעים עם שלט, במחיר קבוע מראש, מביא אתכם ישר למלון - בלי תור למוניות ובלי מיקוח.",
+  "dist": "כ-30 ק״מ", "time": "40-75 דקות", "area": "מרכז העיר",
+  "opts": [["הסעה פרטית מוזמנת מראש", "נהג עם שלט באולם הנוסעים, מעקב אחרי הטיסה, עזרה עם המזוודות ומחיר קבוע עד דלת המלון. האפשרות הכי נוחה למשפחות, לזוגות ולנחיתות לילה."], ["מונית מהדלפק", "תור המוניות הרשמי נמצא בקומה התחתונה. משלמים לפי מונה, בתוספת עמלת שדה ואגרות כביש."], ["Grab", "זמין עם אינטרנט בטלפון. נקודת האיסוף מסומנת, ולפעמים צריך ללכת אליה."], ["רכבת Airport Rail Link", "רכבת מהירה וזולה למרכז העיר, עם מעבר לרכבות ה-BTS וה-MRT. פחות נוחה עם הרבה מזוודות."]],
+  "tips": ["מפעילים eSIM עוד בארץ כדי לקבל את הודעת הנהג בנחיתה.", "לקאו סאן אין רכבת ישירה - מונית או הסעה נוחות יותר.", "בשעות העומס הנסיעה למרכז מתארכת משמעותית.", "שומרים את כתובת המלון בתאית בטלפון."],
+  "faq": [["כמה זמן הנסיעה מסוברנבהומי לקאו סאן?", "בערך 45-75 דקות, תלוי בשעה ובתנועה."], ["האם הנהג מחכה אם הטיסה מתעכבת?", "בהסעה מוזמנת מראש כן - הנהג עוקב אחרי מספר הטיסה."], ["יש טיסות ישירות מישראל לבנגקוק?", "כן, כמה חברות טסות ישירות מתל אביב לסוברנבהומי. כדאי לבדוק את מה שזמין בתאריכים שלכם."], ["איך מגיעים מסוברנבהומי לפטאיה?", "בהסעה פרטית או במונית, כשעה וחצי, או באוטובוס ישיר מהשדה."]]},
+ "phuket": {"code": "HKT", "ap": "נמל התעופה של פוקט", "apen": "Phuket International Airport", "t": "הסעה משדה התעופה בפוקט למלון: פטונג, קטה וקרון",
+  "d": "איך מגיעים משדה התעופה של פוקט לפטונג, קטה, קרון וחופי הצפון: הסעה פרטית עם נהג ושלט, מונית, אוטובוס השדה ו-Grab. זמני נסיעה וטיפים.",
+  "lead": "שדה התעופה של פוקט נמצא בצפון האי, והחופים הפופולריים רחוקים ממנו. הסעה פרטית שהוזמנה מראש חוסכת תור ומיקוח, ומביאה אתכם עד המלון.",
+  "dist": "30-45 ק״מ", "time": "45-75 דקות", "area": "פטונג וקטה",
+  "opts": [["הסעה פרטית מוזמנת מראש", "נהג עם שלט, מעקב אחרי הטיסה ומחיר קבוע עד המלון. הכי נוח למשפחות ולנחיתות מאוחרות."], ["מונית מהדלפק", "יש דלפק מוניות רשמי ביציאה, עם מחירים קבועים לפי אזור."], ["אוטובוס השדה", "אוטובוס כתום זול לפוקט טאון ולחלק מהחופים, עם החלפה."], ["Grab", "זמין בשדה, עם נקודת איסוף מסומנת."]],
+  "tips": ["בודקים מראש כמה זמן הנסיעה לחוף שלכם - הצפון קרוב, הדרום רחוק.", "מפעילים eSIM עוד בארץ.", "מי שממשיך למעבורת לאיים מתאם את ההסעה מראש.", "בעונה העמוסה התורים למוניות ארוכים."],
+  "faq": [["כמה זמן הנסיעה משדה התעופה לפטונג?", "בערך 45-60 דקות."], ["כמה זמן לקטה ולקרון?", "בערך שעה עד שעה ורבע."], ["יש טיסות ישירות מישראל לפוקט?", "בעונות מסוימות יש טיסות ישירות מתל אביב. כדאי לבדוק את הטיסות לתאריכים שלכם."]]},
+}
+for _k in AIRP: HE_ONLY.add("d/%s/airport-transfer/" % _k)
+def land_block(slug, here=False):
+    a = AIRP.get(slug)
+    if not a: return ""
+    return (f'<aside class="landblk he-only"><p class="lk">נוחתים ב{e(dname(slug)["name"])}?</p><h2>מהשדה למלון, בלי לחץ</h2>'
+            f'<p>נהג מחכה לכם באולם הנוסעים עם שלט בשמכם, עוקב אחרי הטיסה אם היא מתעכבת, ומביא אתכם עד דלת המלון במחיר קבוע מראש.</p>'
+            f'<div class="abtns">{"" if here else f"""<a class="btn pri" href="{BASE}/d/{slug}/airport-transfer/">כל האפשרויות מ{e(a["ap"])}</a>"""}'
+            f'<a class="btn {"pri" if here else "sec2"}" href="{e(transfer_url(slug))}" {SP}>להזמנת הסעה במחיר קבוע</a></div></aside>')
+def attr_detail_pages():
+    byid = {a["id"]: a for a in ATTR}
+    for slug, D_ in ADET.items():
+        A = APAGES[slug]; d = dname(slug); items = {it["ref"]: it for it in A["items"]}
+        refs = [r for r in D_ if r in items]
+        for ref in refs:
+            it = items[ref]; x = D_[ref]; src = byid.get(ref, {})
+            path = "d/%s/attractions/%s/" % (slug, x["s"])
+            img = it.get("img") or byid.get(it.get("img_ref", ref), {}).get("img")
+            aif = it.get("ai", "%s/%s" % (slug, ref)); ai = os.path.exists(os.path.join(ROOT, "src/attr/%s.webp" % aif))
+            if img:
+                fig = f'<figure class="dpic"><img src="{e(thumb(img["u"], 1280))}" srcset="{e(thumb(img["u"], 640))} 640w, {e(thumb(img["u"], 960))} 960w, {e(thumb(img["u"], 1280))} 1280w" sizes="(max-width:900px) 100vw, 900px" alt="{e(it["h"])}" fetchpriority="high" decoding="async"><figcaption><a href="{e(img["src"])}" {EXT}>צילום: {e(img["by"])}</a> · {lic_link(img["lic"])} · Wikimedia Commons</figcaption></figure>'
+                og = thumb(img["u"], 1280)
+            elif ai:
+                fig = f'<figure class="dpic"><img src="{BASE}/assets/attr/{aif}.webp" alt="{e(it["h"])} - איור להמחשה" fetchpriority="high" decoding="async"><figcaption>איור להמחשה (AI), לא צילום של המקום</figcaption></figure>'
+                og = URL + "/assets/attr/%s.webp" % aif
+            else:
+                fig = ""; og = d["img"]["u"]
+            q = it.get("q") or src.get("q") or it["h"]
+            kid = it.get("klook") or src.get("klook")
+            kl = klook_activity(kid) if kid else ""
+            gids = it.get("gyg") or []
+            if GYG_ID and gids and A.get("gyg_loc"):
+                main = "https://www.getyourguide.com/he-il/%s/-t%s/?partner_id=%s&cmp=kohsher-attr-detail" % (A["gyg_loc"], gids[0], GYG_ID); mainlab = "GetYourGuide"
+            elif GYG_ID:
+                main = gyg_he(it.get("gyg_q") or (q if d["en"].lower() in q.lower() else q + " " + d["en"])); mainlab = "GetYourGuide"
+            else:
+                main = kl or klook_city(d["en"]); mainlab = "Klook"
+            widget = (f'<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="{gids[0]}" data-gyg-locale-code="he-IL" data-gyg-currency="ILS" data-gyg-widget="availability" data-gyg-variant="horizontal" data-gyg-partner-id="{e(GYG_ID)}"></div></div>'
+                      if (GYG_ID and gids) else (gyg_widget(it.get("gyg_q") or q + " " + d["en"], 3) if GYG_ID else ""))
+            btns = f'<a class="btn pri ic ic-tours" href="{e(main)}" {SP}>לבדוק מחיר וזמינות ב-<bdi>{mainlab}</bdi></a>' + (f'<a class="btn sec2" href="{e(kl)}" {SP}>להשוואה ב-<bdi>Klook</bdi></a>' if (kl and mainlab != "Klook") else "")
+            sib = [r for r in refs if r != ref]
+            sibs = "".join(f'<li><a href="{BASE}/d/{slug}/attractions/{D_[r]["s"]}/"><b>{e(items[r]["h"])}</b><span>{e(items[r]["time"])} · {e(items[r]["area"])}</span></a></li>' for r in sib)
+            gm = gmaps(q + " " + d["en"] + " Thailand")
+            body = f"""<div class="wrap attrp adet">
+<nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/d/{slug}/">{e(d['name'])}</a><span>/</span><a href="{BASE}/d/{slug}/attractions/">אטרקציות</a><span>/</span><b>{e(it['h'])}</b></nav>
+{fig}
+<header class="dethead"><h1>{e(it['h'])}</h1><p class="lead2">{e(it['body'])}</p>
+<dl class="dfacts"><div><dt>אזור</dt><dd>{e(it['area'])}</dd></div><div><dt>משך</dt><dd>{e(it['time'])}</dd></div><div><dt>מתי</dt><dd>{e(it['when'])}</dd></div><div><dt>עם ילדים</dt><dd>{e(it['kids'])}</dd></div></dl>
+<div class="abtns">{btns}<a class="btn sec2" href="{e(gm)}" {EXT}>ניווט במפה</a></div></header>
+<section class="sec"><h2>מה רואים</h2><div class="dsee">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in x['see'])}</div></section>
+<section class="sec"><h2>איך מגיעים</h2><p>{e(x['how'])}</p><h3>מתי הכי כדאי</h3><p>{e(x['when'])}</p></section>
+<section class="sec" id="book"><h2>כרטיסים וסיורים</h2><p>{e(x['tix'])}</p>{widget}<div class="abtns">{btns}</div>
+<p class="small muted">חלק מהקישורים הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם. המחיר והתנאים המחייבים הם אלה שמופיעים אצל הספק. <a href="{BASE}/about/">גילוי נאות</a></p></section>
+<section class="sec"><h2>טיפים</h2><ul class="dtips">{"".join('<li>%s</li>' % e(t) for t in x['tips'])}</ul><p class="atip"><b>טיפ כשר:</b> {e(it['tip'])}</p>
+<div class="abtns"><a class="btn sec2" href="{BASE}/d/{slug}/#food">אוכל כשר ב{e(d['name'])}</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a></div></section>
+{land_block(slug)}
+<section class="sec" id="faq"><h2>שאלות נפוצות על {e(it['h'])}</h2>{faq_html(x['faq'])}</section>
+<section class="sec"><h2>עוד אטרקציות ב{e(d['name'])}</h2><ul class="dsib">{sibs}<li><a href="{BASE}/d/{slug}/attractions/"><b>כל האטרקציות ב{e(d['name'])}</b><span>טבלה, מסלול מומלץ ועם ילדים</span></a></li></ul></section>
+<p class="small muted">דמי כניסה, שעות ותנאים משתנים, ולכן בודקים אותם מול המפעיל לפני היציאה. <a href="{BASE}/terms/">תנאי השימוש</a>.</p>
+<div class="stickcta"><a href="{e(main)}" {SP}>מחיר וזמינות: {e(it['h'])}</a></div>
+</div>"""
+            ta = {"@context": "https://schema.org", "@type": "TouristAttraction", "name": it["h"], "description": x["d"], "url": URL + "/" + path, "image": og, "containedInPlace": {"@type": "City", "name": d["name"]}}
+            lat = it.get("lat") or src.get("lat")
+            if lat: ta["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": it.get("lon") or src.get("lon")}
+            ld = [ta, faq_ld(x["faq"]), breadcrumb([("בית", ""), (d["name"], "d/%s/" % slug), ("אטרקציות", "d/%s/attractions/" % slug), (it["h"], path)])]
+            gscript = ('<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="%s"></script>' % e(GYG_ID)) if GYG_ID else ""
+            write(path.rstrip("/"), page(path, x["t"], x["d"], body, active="", jsonld=ld, og_img=og, scripts=gscript))
+def transfer_pages():
+    for slug, a in AIRP.items():
+        d = dname(slug); path = "d/%s/airport-transfer/" % slug; book = transfer_url(slug)
+        top = [x for x in APAGES.get(slug, {}).get("items", []) if x["ref"] in ADET.get(slug, {})]
+        body = f"""<div class="wrap attrp adet">
+<nav class="crumbs" aria-label="פירורי לחם"><a href="{BASE}/">בית</a><span>/</span><a href="{BASE}/d/{slug}/">{e(d['name'])}</a><span>/</span><b>הסעה משדה התעופה</b></nav>
+<section class="dhero ahero"><img src="{e(thumb(d['img']['u'], 960))}" alt="{e(d['img']['alt'])}" fetchpriority="high" decoding="async"><div class="dcap"><span class="rpill">{e(a['ap'])} · {a['code']}</span><h1>{e(a['t'])}</h1><p>{e(a['lead'])}</p></div>{credit(d['img'])}</section>
+<dl class="dfacts"><div><dt>מרחק</dt><dd>{e(a['dist'])}</dd></div><div><dt>זמן נסיעה ל{e(a['area'])}</dt><dd>{e(a['time'])}</dd></div><div><dt>שירות</dt><dd>נהג עם שלט</dd></div><div><dt>מחיר</dt><dd>קבוע מראש</dd></div></dl>
+<div class="abtns"><a class="btn pri" href="{e(book)}" {SP}>להזמנת הסעה במחיר קבוע</a><a class="btn sec2" href="{e(kiwitaxi(slug) if slug in KIWI else book)}" {SP}>להשוואה ב-<bdi>Kiwitaxi</bdi></a></div>
+<section class="sec"><h2>איך זה עובד</h2><div class="dsee"><div class="card"><h3>1. מזמינים מראש</h3><p>בוחרים רכב לפי מספר הנוסעים והמזוודות, ומוסרים מספר טיסה וכתובת מלון.</p></div><div class="card"><h3>2. הנהג עוקב אחרי הטיסה</h3><p>אם הטיסה מתעכבת, שעת האיסוף מתעדכנת.</p></div><div class="card"><h3>3. מחכים לכם עם שלט</h3><p>ביציאה מאולם הנוסעים מחכה נהג עם שלט בשמכם.</p></div><div class="card"><h3>4. עד דלת המלון</h3><p>בלי מיקוח ובלי מזומן מקומי אחרי טיסה ארוכה.</p></div></div></section>
+<section class="sec"><h2>כל הדרכים להגיע מ{e(a['ap'])}</h2><div class="dsee">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in a['opts'])}</div>
+<div class="abtns"><a class="btn pri" href="{e(book)}" {SP}>לבדוק מחיר להסעה פרטית</a></div><p class="small muted">חלק מהקישורים הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם. <a href="{BASE}/about/">גילוי נאות</a></p></section>
+<section class="sec"><h2>טיפים לנחיתה</h2><ul class="dtips">{"".join('<li>%s</li>' % e(t) for t in a['tips'])}</ul><div class="abtns"><a class="btn sec2" href="{e(YESIM)}" {SP}>eSIM לתאילנד</a><a class="btn sec2" href="{BASE}/d/{slug}/#hotels">מלונות ליד חב״ד</a><a class="btn sec2" href="{BASE}/info/">מידע למטייל</a></div></section>
+<section class="sec" id="faq"><h2>שאלות נפוצות</h2>{faq_html(a['faq'])}</section>
+{('<section class="sec"><h2>מה עושים ב%s</h2><ul class="dsib">%s</ul></section>' % (e(d['name']), "".join('<li><a href="%s/d/%s/attractions/%s/"><b>%s</b><span>%s</span></a></li>' % (BASE, slug, ADET[slug][x["ref"]]["s"], e(x["h"]), e(x["time"])) for x in top))) if top else ""}
+<div class="stickcta"><a href="{e(book)}" {SP}>הסעה מהשדה במחיר קבוע</a></div>
+</div>"""
+        ld = [faq_ld(a["faq"]), {"@context": "https://schema.org", "@type": "Airport", "name": a["apen"], "iataCode": a["code"]}, breadcrumb([("בית", ""), (d["name"], "d/%s/" % slug), ("הסעה משדה התעופה", path)])]
+        write(path.rstrip("/"), page(path, a["t"], a["d"], body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
 # ---------- destination page ----------
 KLOOK_CITY = {"bangkok": 4, "phuket": 7, "chiang-mai": 703137, "koh-samui": 702414, "krabi": 702328, "pattaya": 17, "pai": 702661}
@@ -1076,6 +1190,7 @@ def dest_page(d):
 <div class="dstats">{('<span><b>%d</b> %s</span>' % (nfc, 'מקום אוכל בתעודה' if nfc == 1 else 'מקומות אוכל בתעודה')) if nfc else ''}{('<span><b>%d</b> בבדיקה</span>' % nvf) if nvf else ''}<span><b>{len(ch)}</b> {'בתי כנסת' if len(ch) != 1 else JL}</span>{('<span><b>%d</b> %s</span>' % (len(hotels), 'מלון ליד' if len(hotels) == 1 else 'מלונות ליד')) if hotels else ''}</div></div>
 {credit(d['img'])}
 </section>
+{land_block(slug)}
 <nav class="tabs" aria-label="בעמוד הזה">
 <a class="chip" href="#about">על המקום</a><a class="chip" href="#chabad">{JS}</a><a class="chip" href="#food">אוכל כשר</a><a class="chip" href="#shops">חנויות</a><a class="chip" href="#shabbat">שבת</a><a class="chip" href="#hotels">לינה</a><a class="chip" href="#todo">אטרקציות</a><a class="chip" href="#getting">הגעה</a><a class="chip" href="#faq">שאלות</a>
 </nav>
@@ -1997,7 +2112,7 @@ def _pl(n, one, many=None):
 def machine(pub=()):
     _state = json.load(open(LM_FILE, encoding="utf-8")) if os.path.exists(LM_FILE) else {}
     import datetime as _dtm; _today = _dtm.date.today().isoformat()
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + sorted(u for u in HE_ONLY if u.endswith("/attractions/") and not APAGES[u.split("/")[1]].get("draft")) + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + sorted(u for u in HE_ONLY if u.endswith("/attractions/") and not APAGES[u.split("/")[1]].get("draft")) + sorted(u for u in HE_ONLY if u.count("/") == 4 and "/attractions/" in u) + sorted(u for u in HE_ONLY if u.endswith("/airport-transfer/")) + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
@@ -2589,6 +2704,7 @@ if __name__ == "__main__":
     assets(); home()
     for d in DESTS: dest_page(d)
     for _s in APAGES: attr_page(_s)
+    attr_detail_pages(); transfer_pages()
     for c in P["chabad"]: chabad_page(c)
     for k in HOLI: holiday_page(k)
     packing_page()
