@@ -61,23 +61,91 @@
 },
 "d/bangkok/": {
 "d": "2026-12-18",
-"h": "0b81a21e7a45544a85c47fe47e0e5781"
+"h": "036162aa0420597c08d9a261b8f926e6"
+},
+"d/bangkok/airport-transfer/": {
+"d": "2026-12-18",
+"h": "48e9731414c2924401b88965a58f211d"
 },
 "d/bangkok/attractions/": {
 "d": "2026-12-18",
-"h": "88ad59165420a1fee528584e8a71e109"
+"h": "6f94a5a3bdc2d4e54e6c05d34ba978a9"
+},
+"d/bangkok/attractions/chatuchak-market/": {
+"d": "2026-12-18",
+"h": "0a6b3e1375018198375fae3c22ba8330"
+},
+"d/bangkok/attractions/chinatown-yaowarat/": {
+"d": "2026-12-18",
+"h": "1f59e2f9f809806b4314142dabe67f28"
+},
+"d/bangkok/attractions/floating-market/": {
+"d": "2026-12-18",
+"h": "503f6cdcffd68ccb6891003f2c860814"
+},
+"d/bangkok/attractions/grand-palace/": {
+"d": "2026-12-18",
+"h": "34534ad6730731d8bb8237584decbe57"
+},
+"d/bangkok/attractions/jim-thompson-house/": {
+"d": "2026-12-18",
+"h": "360c7d73326f375a31ba2a8b7c539c8c"
+},
+"d/bangkok/attractions/klong-boat-tour/": {
+"d": "2026-12-18",
+"h": "1c805f288f57d6f66760cd1cb5d7903c"
+},
+"d/bangkok/attractions/mahanakhon-skywalk/": {
+"d": "2026-12-18",
+"h": "0656c107243e455a50b1b819210df79c"
+},
+"d/bangkok/attractions/wat-pho/": {
+"d": "2026-12-18",
+"h": "feab66e987933656712e42a4fe021de1"
 },
 "d/chiang-mai/": {
 "d": "2026-12-18",
-"h": "001c28ff7a6ab093c8db0a1fbdfed6e5"
+"h": "9ed478e59fc837625f30da3594d721be"
 },
 "d/chiang-mai/attractions/": {
 "d": "2026-12-18",
-"h": "af0bbf0d1ef03574dab5a78893db03d7"
+"h": "d04d6d204cb5c129a2e0d2de4b0b1957"
+},
+"d/chiang-mai/attractions/doi-inthanon/": {
+"d": "2026-12-18",
+"h": "189370ab9ef856d647b9b8d828012bd6"
+},
+"d/chiang-mai/attractions/doi-suthep/": {
+"d": "2026-12-18",
+"h": "2636dd1abbc0969894a1a22073935c2f"
+},
+"d/chiang-mai/attractions/ethical-elephant-sanctuary/": {
+"d": "2026-12-18",
+"h": "fe279e3dee24e7fdd99d842c39c75c26"
+},
+"d/chiang-mai/attractions/mae-kampong-village/": {
+"d": "2026-12-18",
+"h": "3727bdfa1d416feb3039f5adea5fbe4e"
+},
+"d/chiang-mai/attractions/night-markets/": {
+"d": "2026-12-18",
+"h": "0a287067b041506cfa0d9c8e0f96e50e"
+},
+"d/chiang-mai/attractions/old-city-chedi-luang/": {
+"d": "2026-12-18",
+"h": "bed43b42aff9602377f727b3b16b024c"
+},
+"d/chiang-mai/attractions/sticky-waterfall/": {
+"d": "2026-12-18",
+"h": "3b9b3c92aa7bee1b3158e6fedd4d890b"
+},
+"d/chiang-mai/attractions/white-temple-chiang-rai/": {
+"d": "2026-12-18",
+"h": "bf8cf9c2fe1d5a95add97d8b9ae1db5f"
 },
 "d/koh-phangan/": {
 "d": "2026-12-18",
-"h": "479fa70b79796eae2a7b8654e387352b"
+"h": "7dcaa483082318a9202d64673c2acdf2"
 },
 "d/koh-phangan/attractions/": {
 "d": "2026-12-18",
@@ -85,15 +153,47 @@
 },
 "d/koh-samui/": {
 "d": "2026-12-18",
-"h": "3aec04c4fa62625eaf6caf17cfb0ff4a"
+"h": "6b9b27b1f7d3246ee893aa4f498f2d09"
 },
 "d/koh-samui/attractions/": {
 "d": "2026-12-18",
-"h": "147239d029358c05ef0f3295f8e0e481"
+"h": "66c41a78cd260c728b6bd97e106d4d90"
+},
+"d/koh-samui/attractions/ang-thong-marine-park/": {
+"d": "2026-12-18",
+"h": "4214632d60a2cb2a76ded403ae6212bd"
+},
+"d/koh-samui/attractions/big-buddha-samui/": {
+"d": "2026-12-18",
+"h": "aa3d1526317e93ffa9896e27b68d2832"
+},
+"d/koh-samui/attractions/chaweng-beach-lad-koh-viewpoint/": {
+"d": "2026-12-18",
+"h": "10857cf1db0fa28142f8b3aecb1c0553"
+},
+"d/koh-samui/attractions/fishermans-village-bophut/": {
+"d": "2026-12-18",
+"h": "080dadd1e406fb91acc337258f1f5ae0"
+},
+"d/koh-samui/attractions/hin-ta-hin-yai/": {
+"d": "2026-12-18",
+"h": "a9f16a33aa597c5819e87fe9a541252c"
+},
+"d/koh-samui/attractions/koh-tao-nang-yuan-day-trip/": {
+"d": "2026-12-18",
+"h": "eb0a5f66f3f1f72900960ecf06b2cf48"
+},
+"d/koh-samui/attractions/na-muang-waterfalls/": {
+"d": "2026-12-18",
+"h": "4bce5cccd55afde94dfdf484fbff2c01"
+},
+"d/koh-samui/attractions/pig-island-koh-madsum/": {
+"d": "2026-12-18",
+"h": "d6321544b060192b9d0aaeafae9718ba"
 },
 "d/krabi/": {
 "d": "2026-12-18",
-"h": "f2e97c3e47ef20c6b2e7abf65914a3e7"
+"h": "fce32735ae37443ab5f85336ec10c0c1"
 },
 "d/krabi/attractions/": {
 "d": "2026-12-18",
@@ -101,7 +201,7 @@
 },
 "d/pai/": {
 "d": "2026-12-18",
-"h": "dc5706d91db9c97e3bb3862f750780d7"
+"h": "decda243d31c26b53709f2b443c63a87"
 },
 "d/pai/attractions/": {
 "d": "2026-12-18",
@@ -109,7 +209,7 @@
 },
 "d/pattaya/": {
 "d": "2026-12-18",
-"h": "1ffb5d63ae1cc87cb7d40a860a3b89bf"
+"h": "6cf6669ea7d632434c8a5a5bfc8e1043"
 },
 "d/pattaya/attractions/": {
 "d": "2026-12-18",
@@ -117,11 +217,47 @@
 },
 "d/phuket/": {
 "d": "2026-12-18",
-"h": "693b3b0c8078e53b241370cd3da0799d"
+"h": "bb84071b70764c4c41844741231e949c"
+},
+"d/phuket/airport-transfer/": {
+"d": "2026-12-18",
+"h": "2dcda6eb00a9d91263e7fd7a5db27b8c"
 },
 "d/phuket/attractions/": {
 "d": "2026-12-18",
-"h": "b770fd9086beb8a850263a78cb087dd1"
+"h": "617ea3afe7437ff0882c7a1e7cc2c2f6"
+},
+"d/phuket/attractions/big-buddha/": {
+"d": "2026-12-18",
+"h": "a8c7da271cab8fd98fd34e88b8315aca"
+},
+"d/phuket/attractions/coral-island/": {
+"d": "2026-12-18",
+"h": "2b1b1ca9e810570a9d04311957d37ded"
+},
+"d/phuket/attractions/karon-viewpoint/": {
+"d": "2026-12-18",
+"h": "223106477dd4391acf8655a12a693d97"
+},
+"d/phuket/attractions/phang-nga-bay/": {
+"d": "2026-12-18",
+"h": "3c9c02defb8606a98414a0abd0a31cdd"
+},
+"d/phuket/attractions/phi-phi-islands/": {
+"d": "2026-12-18",
+"h": "401753f17896300eb97f3f969d749154"
+},
+"d/phuket/attractions/phuket-old-town/": {
+"d": "2026-12-18",
+"h": "4dc03e68bd937e7bdee84a0276d55194"
+},
+"d/phuket/attractions/promthep-cape/": {
+"d": "2026-12-18",
+"h": "5e92e972d453fbdb86348a4be71adb21"
+},
+"d/phuket/attractions/similan-islands/": {
+"d": "2026-12-18",
+"h": "89fa30f41824a97e6d94d0dc6a7b4148"
 },
 "en/": {
 "d": "2026-12-17",
@@ -285,7 +421,7 @@
 },
 "en/d/bangkok/": {
 "d": "2026-12-18",
-"h": "de5c138640613e52c0107510539ab61c"
+"h": "b9606397a1c30402de889ea97dbc090e"
 },
 "en/d/chiang-mai/": {
 "d": "2026-12-18",
@@ -313,7 +449,7 @@
 },
 "en/d/phuket/": {
 "d": "2026-12-18",
-"h": "ca873cbd46ce37d8cdf0faa0fef91eb5"
+"h": "d16bcde24cb887d209ec7e5efd505ed6"
 },
 "en/etiquette/": {
 "d": "2026-12-16",
@@ -525,7 +661,7 @@
 },
 "fr/d/bangkok/": {
 "d": "2026-12-18",
-"h": "c4f4bc2bfa5a63e997be1a22d5bf4c84"
+"h": "c2ee8cfb31af25c16ebae19011e247f7"
 },
 "fr/d/chiang-mai/": {
 "d": "2026-12-18",
@@ -553,7 +689,7 @@
 },
 "fr/d/phuket/": {
 "d": "2026-12-18",
-"h": "9381b229a8150aab9d22a7b3901e5ec3"
+"h": "9433c556d24b8df3199d4c1c9a714dc9"
 },
 "fr/etiquette/": {
 "d": "2026-12-16",
