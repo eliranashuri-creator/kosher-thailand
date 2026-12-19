@@ -400,7 +400,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <div><h2>יעדים</h2>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
 <div><h2>מידע</h2><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
 <div><h2>אתרים נוספים שלנו</h2><a href="https://greekosher.com/">GreeKosher - כשר ביוון</a><a href="https://linotrip.com/">LinoTrip - מתכנן טיול לווייטנאם</a></div>
-<div><h2>האתר</h2><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a></div>
+<div><h2>האתר</h2><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a><a href="https://www.facebook.com/profile.php?id=61597067770450" rel="me noopener">{L3("עקבו אחרינו בפייסבוק", "Follow us on Facebook", "Suivez-nous sur Facebook")}</a></div>
 </div>
 <div class="wrap legalbar"><a href="{BASE}/accessibility/">הצהרת נגישות</a><a href="{BASE}/privacy/">מדיניות פרטיות</a><a href="{BASE}/terms/">תנאי שימוש</a><a href="{BASE}/site-info/">{L3("פרטי מפעיל", "Legal notice", "Mentions légales")}</a><span>© 2026 KohSher</span></div></footer>
 <nav class="bnav no-print" aria-label="ניווט תחתון">{bnav}</nav>
