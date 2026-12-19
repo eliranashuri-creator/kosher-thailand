@@ -1,6 +1,6 @@
 {
 "": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "52df35fa62a92a2d36f359158b432d79"
 },
 "about/": {
@@ -12,71 +12,71 @@
 "h": "561abee584d242db8a48b6592af10486"
 },
 "blog/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "ce0972f1ee8c23a529d7c65b1ae315b7"
 },
 "chabad/bangkok-even-chen/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "b827f4af29b61c400af08fc153175152"
 },
 "chabad/bangkok-khao-san/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "84d684e6abbc844307999e276c41f1b3"
 },
 "chabad/bangkok-sukhumvit/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "3c3e36b5e1fedf39459f75dbff0855f8"
 },
 "chabad/chiang-mai/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "8beacf4632c937a2b5d88bd581124f2e"
 },
 "chabad/koh-phangan/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "63c7a600e8b0c277734822749c16dbff"
 },
 "chabad/koh-samui/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "963119317c5fc4474750d0320d2e23f1"
 },
 "chabad/krabi-hillel/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "0759544e611c68537ade19126efcb79e"
 },
 "chabad/pai/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "f7dae0eba079d97b1144527ca5fed933"
 },
 "chabad/pattaya/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "8542e98dc8660994f1f7bdb7f1b01d58"
 },
 "chabad/phuket/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "4784196f5d7465b4ee4fbf3f6a908908"
 },
 "chanukah/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "8e0dd3fa4a2271ebf677265c9e004f5b"
 },
 "d/bangkok/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "036162aa0420597c08d9a261b8f926e6"
 },
 "d/bangkok/airport-transfer/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "48e9731414c2924401b88965a58f211d"
 },
 "d/bangkok/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "6f94a5a3bdc2d4e54e6c05d34ba978a9"
 },
 "d/bangkok/attractions/chatuchak-market/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "0a6b3e1375018198375fae3c22ba8330"
 },
 "d/bangkok/attractions/chinatown-yaowarat/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "1f59e2f9f809806b4314142dabe67f28"
 },
 "d/bangkok/attractions/floating-market/": {
@@ -100,15 +100,15 @@
 "h": "0656c107243e455a50b1b819210df79c"
 },
 "d/bangkok/attractions/wat-pho/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "feab66e987933656712e42a4fe021de1"
 },
 "d/chiang-mai/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "9ed478e59fc837625f30da3594d721be"
 },
 "d/chiang-mai/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "d04d6d204cb5c129a2e0d2de4b0b1957"
 },
 "d/chiang-mai/attractions/doi-inthanon/": {
@@ -128,7 +128,7 @@
 "h": "3727bdfa1d416feb3039f5adea5fbe4e"
 },
 "d/chiang-mai/attractions/night-markets/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "0a287067b041506cfa0d9c8e0f96e50e"
 },
 "d/chiang-mai/attractions/old-city-chedi-luang/": {
@@ -144,19 +144,19 @@
 "h": "bf8cf9c2fe1d5a95add97d8b9ae1db5f"
 },
 "d/koh-phangan/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "7dcaa483082318a9202d64673c2acdf2"
 },
 "d/koh-phangan/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "fa1efed936ed98ede0d3d875883e6072"
 },
 "d/koh-samui/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "6b9b27b1f7d3246ee893aa4f498f2d09"
 },
 "d/koh-samui/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "66c41a78cd260c728b6bd97e106d4d90"
 },
 "d/koh-samui/attractions/ang-thong-marine-park/": {
@@ -164,19 +164,19 @@
 "h": "4214632d60a2cb2a76ded403ae6212bd"
 },
 "d/koh-samui/attractions/big-buddha-samui/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "aa3d1526317e93ffa9896e27b68d2832"
 },
 "d/koh-samui/attractions/chaweng-beach-lad-koh-viewpoint/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "10857cf1db0fa28142f8b3aecb1c0553"
 },
 "d/koh-samui/attractions/fishermans-village-bophut/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "080dadd1e406fb91acc337258f1f5ae0"
 },
 "d/koh-samui/attractions/hin-ta-hin-yai/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "a9f16a33aa597c5819e87fe9a541252c"
 },
 "d/koh-samui/attractions/koh-tao-nang-yuan-day-trip/": {
@@ -184,7 +184,7 @@
 "h": "eb0a5f66f3f1f72900960ecf06b2cf48"
 },
 "d/koh-samui/attractions/na-muang-waterfalls/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "4bce5cccd55afde94dfdf484fbff2c01"
 },
 "d/koh-samui/attractions/pig-island-koh-madsum/": {
@@ -192,43 +192,43 @@
 "h": "d6321544b060192b9d0aaeafae9718ba"
 },
 "d/krabi/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "fce32735ae37443ab5f85336ec10c0c1"
 },
 "d/krabi/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "c41c4bfea053f0edda79c5d71413c12d"
 },
 "d/pai/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "decda243d31c26b53709f2b443c63a87"
 },
 "d/pai/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "3c76342e8c1080e5d2d2e57cfb2349e4"
 },
 "d/pattaya/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "6cf6669ea7d632434c8a5a5bfc8e1043"
 },
 "d/pattaya/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "b580fff187a32dc3325760453e0e6909"
 },
 "d/phuket/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "bb84071b70764c4c41844741231e949c"
 },
 "d/phuket/airport-transfer/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "2dcda6eb00a9d91263e7fd7a5db27b8c"
 },
 "d/phuket/attractions/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "617ea3afe7437ff0882c7a1e7cc2c2f6"
 },
 "d/phuket/attractions/big-buddha/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "a8c7da271cab8fd98fd34e88b8315aca"
 },
 "d/phuket/attractions/coral-island/": {
@@ -236,7 +236,7 @@
 "h": "2b1b1ca9e810570a9d04311957d37ded"
 },
 "d/phuket/attractions/karon-viewpoint/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "223106477dd4391acf8655a12a693d97"
 },
 "d/phuket/attractions/phang-nga-bay/": {
@@ -248,11 +248,11 @@
 "h": "401753f17896300eb97f3f969d749154"
 },
 "d/phuket/attractions/phuket-old-town/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "4dc03e68bd937e7bdee84a0276d55194"
 },
 "d/phuket/attractions/promthep-cape/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "5e92e972d453fbdb86348a4be71adb21"
 },
 "d/phuket/attractions/similan-islands/": {
@@ -756,15 +756,15 @@
 "h": "bac91f7122c8066183479df0885046fe"
 },
 "pesach/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "cbfaf7299f671933adb1f4d88f27ae4f"
 },
 "privacy/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "f25f3aa4ce1ee955f01cddc3e3c3026f"
 },
 "rosh-hashana/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "e6a5063633028d18b26e19558a63ce73"
 },
 "shabbat/": {
@@ -772,7 +772,7 @@
 "h": "73b7013e94af246681bb46f02673adfa"
 },
 "terms/": {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "h": "3b6f571dcc0902b959a27c1657952ad6"
 }
 }
