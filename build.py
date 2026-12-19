@@ -886,7 +886,7 @@ def attr_page(slug, variant=""):
 
 # ---------- attraction detail pages + airport transfer pages (Hebrew only) ----------
 ADET = {}
-for _f in ("attraction_detail_bkk_hkt.json", "attraction_detail_cnx_usm.json"):
+for _f in ("attraction_detail_bkk_hkt.json", "attraction_detail_cnx_usm.json", "attraction_detail_kbi.json"):
     _p = os.path.join(ROOT, "data", _f)
     if os.path.exists(_p):
         for _k, _v in json.load(open(_p, encoding="utf-8")).items(): ADET.setdefault(_k, {}).update(_v)
