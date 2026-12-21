@@ -1785,5 +1785,10 @@
  "מחירים וזמינות ב-Booking: Shilat Avenue Pattaya": "Prices and availability on Booking: Shilat Avenue Pattaya",
  "א-ה {n0}:{n1}-{n2}:{n3}<0/>ו {n4}:{n5}-{n6}:{n7}<1/>מוצ״ש {n8}:{n9}-{n10}:{n11}": "Sun-Thu {n0}:{n1}-{n2}:{n3}<0/>Fri {n4}:{n5}-{n6}:{n7}<1/>Sat night {n8}:{n9}-{n10}:{n11}",
  "א-ה {n0}:{n1}-{n2}:{n3}<0/>ו {n4}:{n5}-{n6}:{n7}<1/>מוצ״ש וחג {n8}:{n9}-{n10}:{n11}": "Sun-Thu {n0}:{n1}-{n2}:{n3}<0/>Fri {n4}:{n5}-{n6}:{n7}<1/>Sat night and after holidays {n8}:{n9}-{n10}:{n11}",
- "בית חב״ד פתוח כל יום {n0}:{n1}-{n2}:{n3}. במהלך השבוע יש שיעורים לגברים ולנשים, ערב פתוח לצעירים בימי חמישי על הגג והתוועדות אחרי ארוחת שישי. בערבים א-ה פועלים על הגג דוכני סושי, בננה רוטי וגלידת קוקוס.": "The Chabad House is open daily {n0}:{n1}-{n2}:{n3}. During the week there are classes for men and women, an open evening for young people on Thursdays on the roof, and a farbrengen after Friday night dinner. Sunday to Thursday evenings, the roof has sushi, banana roti and coconut ice cream stalls."
+ "בית חב״ד פתוח כל יום {n0}:{n1}-{n2}:{n3}. במהלך השבוע יש שיעורים לגברים ולנשים, ערב פתוח לצעירים בימי חמישי על הגג והתוועדות אחרי ארוחת שישי. בערבים א-ה פועלים על הגג דוכני סושי, בננה רוטי וגלידת קוקוס.": "The Chabad House is open daily {n0}:{n1}-{n2}:{n3}. During the week there are classes for men and women, an open evening for young people on Thursdays on the roof, and a farbrengen after Friday night dinner. Sunday to Thursday evenings, the roof has sushi, banana roti and coconut ice cream stalls.",
+ "בית הכנסת אבן חן (ספרדי), בנגקוק": "Even Chen Synagogue (Sephardi), Bangkok",
+ "בית הכנסת בית אלישבע (סוקומוויט), בנגקוק": "Beit Elisheva Synagogue (Sukhumvit), Bangkok",
+ "בית הכנסת משה ויוסף, פטאיה": "Moshe ve-Yosef Synagogue, Pattaya",
+ "בית הלל (Hillel House), קראבי": "Hillel House (Beit Hillel), Krabi",
+ "בית חב״ד אור מנחם (קאו סאן), בנגקוק": "Chabad Or Menachem (Khao San), Bangkok"
 }
