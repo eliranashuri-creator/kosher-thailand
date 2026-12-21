@@ -17,15 +17,15 @@
 },
 "chabad/bangkok-even-chen/": {
 "d": "2026-12-21",
-"h": "1a83c821d8b57f7f935d70ff0416908a"
+"h": "60ffa3f0a4c308c4c7c4e4eca82eceae"
 },
 "chabad/bangkok-khao-san/": {
 "d": "2026-12-21",
-"h": "0ccf2d0ab664c3856d636c9f0eada0e1"
+"h": "ae680d06a0569c75a5bdb627ed9d888a"
 },
 "chabad/bangkok-sukhumvit/": {
 "d": "2026-12-21",
-"h": "0b7a059e81118fba7931dbd254958b2e"
+"h": "92f1b215ce752538bbb9fc9bfe7867b1"
 },
 "chabad/chiang-mai/": {
 "d": "2026-12-21",
@@ -57,11 +57,11 @@
 },
 "chanukah/": {
 "d": "2026-12-21",
-"h": "b3b03858a8752f35c7af052c09783c44"
+"h": "2389e8ab4c9ea36dbad7d85520218f86"
 },
 "d/bangkok/": {
 "d": "2026-12-21",
-"h": "1a5306c5c86b07b9bcfc8b38dc64bc9a"
+"h": "d51204e28a4ec2f89557ff8518e918a6"
 },
 "d/bangkok/airport-transfer/": {
 "d": "2026-12-21",
@@ -389,15 +389,15 @@
 },
 "en/chabad/bangkok-even-chen/": {
 "d": "2026-12-21",
-"h": "eca73a4ca26b06a5e83433b1d48b97a2"
+"h": "83e485537c7ebd3823db8a37f7f909ff"
 },
 "en/chabad/bangkok-khao-san/": {
 "d": "2026-12-21",
-"h": "9b97b94381d659572b1ebb517e5cbcef"
+"h": "6c6c203424a596391a27621f7e36ed26"
 },
 "en/chabad/bangkok-sukhumvit/": {
 "d": "2026-12-21",
-"h": "dbc6c47b82480c52a34f0bc510f56a9d"
+"h": "54f21cfb3413b59b131741a630f4c3c5"
 },
 "en/chabad/chiang-mai/": {
 "d": "2026-12-21",
@@ -428,12 +428,12 @@
 "h": "7db3c07fcea87285e32f990feba4aa81"
 },
 "en/chanukah/": {
-"d": "2026-12-19",
-"h": "062cd2d30cb950dc5747ff8048cf4158"
+"d": "2026-12-21",
+"h": "28e25b8ddebb025b3afcc62e120214ac"
 },
 "en/d/bangkok/": {
-"d": "2026-12-19",
-"h": "a1fd754f2cfd698357375abe97ff466e"
+"d": "2026-12-21",
+"h": "622ad6337806c21d9edf61bf93859751"
 },
 "en/d/chiang-mai/": {
 "d": "2026-12-19",
@@ -488,16 +488,16 @@
 "h": "25c7326c707d0df2b4ead6c57b7bac7a"
 },
 "en/pesach/": {
-"d": "2026-12-19",
-"h": "45474795071038f698325f06a2f29bf8"
+"d": "2026-12-21",
+"h": "6ebd0a18dca49708e3dfee72e3868148"
 },
 "en/privacy/": {
 "d": "2026-12-19",
 "h": "17072a512f1a626aa95ede1cf1472dbf"
 },
 "en/rosh-hashana/": {
-"d": "2026-12-19",
-"h": "bd72afdac0d945e3b10b062c2838225f"
+"d": "2026-12-21",
+"h": "8b3c2719fad6338fc650d990026bef25"
 },
 "en/shabbat/": {
 "d": "2026-12-19",
@@ -629,15 +629,15 @@
 },
 "fr/chabad/bangkok-even-chen/": {
 "d": "2026-12-21",
-"h": "e2e255d51bbe18ef093ff55fb2c63c8d"
+"h": "204a7817de67c3cbd84f5ed7852e2811"
 },
 "fr/chabad/bangkok-khao-san/": {
 "d": "2026-12-21",
-"h": "fc63081866015f8edfd8fc289eb0d65c"
+"h": "94f795508004aa3d74c0d62006dddc5a"
 },
 "fr/chabad/bangkok-sukhumvit/": {
 "d": "2026-12-21",
-"h": "6c0a3ef3d48159cd64f581d1471a4e32"
+"h": "c96a26d0c79061dd5253384c5bc57c50"
 },
 "fr/chabad/chiang-mai/": {
 "d": "2026-12-21",
@@ -668,12 +668,12 @@
 "h": "13b5865ac5cad05a122cf3d0743aa2db"
 },
 "fr/chanukah/": {
-"d": "2026-12-19",
-"h": "f706735f5671155b276a26bcc3af9c5f"
+"d": "2026-12-21",
+"h": "66d3ac367e8d4892c7e951dfa55b650b"
 },
 "fr/d/bangkok/": {
-"d": "2026-12-19",
-"h": "dab0d4efdcfdd6f775148daef457221b"
+"d": "2026-12-21",
+"h": "d0997d7f05ee4af0e09948c77dd76409"
 },
 "fr/d/chiang-mai/": {
 "d": "2026-12-19",
@@ -728,16 +728,16 @@
 "h": "75139541434b73a1f3cb8e4448546c25"
 },
 "fr/pesach/": {
-"d": "2026-12-19",
-"h": "508544cec8a7b2cd41da2df9ca02863a"
+"d": "2026-12-21",
+"h": "f4ecb330d564f638e6fdbc8fd060ca9b"
 },
 "fr/privacy/": {
 "d": "2026-12-19",
 "h": "8b917abbea21f8f204a5f1dafa6d3917"
 },
 "fr/rosh-hashana/": {
-"d": "2026-12-19",
-"h": "00bf0dec84c95e0270dbfeae6a15a10f"
+"d": "2026-12-21",
+"h": "6981f7c4aed8e285d712b0a02b69a653"
 },
 "fr/shabbat/": {
 "d": "2026-12-19",
@@ -769,7 +769,7 @@
 },
 "pesach/": {
 "d": "2026-12-21",
-"h": "1488517b682673b8ae696f89cbdfe23e"
+"h": "299616e70d5ffa95074960057fb43bf3"
 },
 "privacy/": {
 "d": "2026-12-21",
@@ -777,7 +777,7 @@
 },
 "rosh-hashana/": {
 "d": "2026-12-21",
-"h": "cf733be9b2afb36227297afb7e18975e"
+"h": "4f1c827f6c5ad1a5fcaa019e5fd1b056"
 },
 "shabbat/": {
 "d": "2026-12-19",

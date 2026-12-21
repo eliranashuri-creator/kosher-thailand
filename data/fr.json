@@ -1782,5 +1782,8 @@
  "מחירים וזמינות ב-Booking: The Empress Chiang Mai": "Prix et disponibilités sur Booking : The Empress Chiang Mai",
  "מחירים וזמינות ב-Booking: Lanna Palace Chiang Mai": "Prix et disponibilités sur Booking : Lanna Palace Chiang Mai",
  "מחירים וזמינות ב-Booking: Yaang Come Village": "Prix et disponibilités sur Booking : Yaang Come Village",
- "מחירים וזמינות ב-Booking: Shilat Avenue Pattaya": "Prix et disponibilités sur Booking : Shilat Avenue Pattaya"
+ "מחירים וזמינות ב-Booking: Shilat Avenue Pattaya": "Prix et disponibilités sur Booking : Shilat Avenue Pattaya",
+ "א-ה {n0}:{n1}-{n2}:{n3}<0/>ו {n4}:{n5}-{n6}:{n7}<1/>מוצ״ש {n8}:{n9}-{n10}:{n11}": "Dim-jeu {n0}:{n1}-{n2}:{n3}<0/>Ven {n4}:{n5}-{n6}:{n7}<1/>Sam soir {n8}:{n9}-{n10}:{n11}",
+ "א-ה {n0}:{n1}-{n2}:{n3}<0/>ו {n4}:{n5}-{n6}:{n7}<1/>מוצ״ש וחג {n8}:{n9}-{n10}:{n11}": "Dim-jeu {n0}:{n1}-{n2}:{n3}<0/>Ven {n4}:{n5}-{n6}:{n7}<1/>Sam soir et fin de fête {n8}:{n9}-{n10}:{n11}",
+ "בית חב״ד פתוח כל יום {n0}:{n1}-{n2}:{n3}. במהלך השבוע יש שיעורים לגברים ולנשים, ערב פתוח לצעירים בימי חמישי על הגג והתוועדות אחרי ארוחת שישי. בערבים א-ה פועלים על הגג דוכני סושי, בננה רוטי וגלידת קוקוס.": "Le Beth Habad est ouvert tous les jours {n0}:{n1}-{n2}:{n3}. En semaine, il y a des cours pour hommes et pour femmes, une soirée ouverte aux jeunes le jeudi sur le toit et une farbrengen après le dîner du vendredi soir. Du dimanche au jeudi soir, le toit accueille des stands de sushis, de banana roti et de glace coco."
 }
