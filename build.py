@@ -1356,7 +1356,7 @@ def home():
 </nav>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
 <div class="trust"><span class="upd">עודכן {UPD_HE}</span><span class="thtime">{e(L3("השעה בתאילנד", "Time in Thailand", "Heure en Thaïlande"))} <b data-thclock>--:--</b></span></div>
-{home_bar()}<div class="fr-only" data-fr="home"></div>
+<div class="fr-only" data-fr="home"></div>
 
 <section class="sec" id="destinations"><div class="sh"><div><h2>לאן נוסעים</h2><p class="sub">כל יעד עם בית חב״ד, אוכל כשר, שבת ומלונות קרובים</p></div></div>
 {dest_filter()}<div class="tiles" id="dtiles">{''.join(dest_tile(d) for d in DESTS)}</div>
@@ -1380,8 +1380,7 @@ def home():
 </section>
 
 <section class="sec" id="trip"><div class="sh"><div><h2>להזמין את הטיול</h2><p class="sub">טיסה, הסעה מהשדה ואינטרנט - כל מה שצריך לפני שנוחתים. את המלונות ליד חב״ד תמצאו בעמוד של כל יעד.</p></div></div>
-<div class="kitgrid">{kit("טיסות", "טיסות מישראל לבנגקוק", "ישירות ובקונקשן. משווים מחירים בין כל החברות.", flights("TLV-BKK-r"), "Aviasales", "TLV-BKK-r")}{kit("הסעה מהשדה", "מסוברנבהומי למלון", "נהג מחכה עם שלט ומחיר קבוע מראש, בלי מיקוח במונית.", kiwitaxi("bangkok"), "Kiwitaxi")}{kit("אינטרנט", "eSIM לתאילנד", "מפעילים עוד בארץ ונוחתים עם אינטרנט.", YESIM, "Yesim")}{kit("אוטובוס, רכבת ומעבורת", "כרטיסים בין היעדים", "בנגקוק, האיים והצפון. משווים ומזמינים מראש.", twelvego(), "12Go")}</div>
-{fly_search()}
+{home_bar()}
 </section>
 
 <section class="sec split">
@@ -2683,8 +2682,8 @@ def chabad_page(c):
 <div class="prose" style="max-width:none"><div class="eyebrow" style="margin-top:10px">{e(X)}</div><h1 style="font-size:36px">{e(h1)}</h1>
 <p class="lead2">{e(desc)}</p></div>
 {bar}
-<div class="dlayout"><div class="dmain">
-<section class="sec">{chabad_block(c, d)}{osm}</section>
+<div class="dlayout solo"><div class="dmain">
+<section class="sec chtop"><div>{chabad_block(c, d)}</div><div>{osm}</div></section>
 <section class="sec">{qa_html}</section>
 <section class="sec">{shabbat_card(d)}</section>
 <section class="sec" id="hotels"><h2>{e(hotels_h)}</h2>{qa(e(qs[3][1]))}{hotels_html}{hotel_more([c], d)}{support()}</section>
