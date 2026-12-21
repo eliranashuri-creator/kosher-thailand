@@ -149,7 +149,15 @@
 },
 "d/koh-phangan/attractions/": {
 "d": "2026-12-21",
-"h": "72c4563042192702cb9b274ef1b0fb33"
+"h": "f829e96a0383fc2428c31bc2f0cf90c0"
+},
+"d/koh-phangan/attractions/ang-thong-marine-park/": {
+"d": "2026-12-21",
+"h": "971e3ddb0b41b25899c77bdc4fd40507"
+},
+"d/koh-phangan/attractions/bottle-beach/": {
+"d": "2026-12-21",
+"h": "2501f2499d6daab085a969698aec06ff"
 },
 "d/koh-samui/": {
 "d": "2026-12-21",
@@ -225,7 +233,19 @@
 },
 "d/pattaya/attractions/": {
 "d": "2026-12-21",
-"h": "d891d52bae17e406546e093027682bb1"
+"h": "aa5684554543676b183b25b55b0a220a"
+},
+"d/pattaya/attractions/koh-larn/": {
+"d": "2026-12-21",
+"h": "f5cbeb7fb2cf7b334266a6fab912d4b8"
+},
+"d/pattaya/attractions/nong-nooch-garden/": {
+"d": "2026-12-21",
+"h": "88a277d4d7b28c31ec71a5be64859c8c"
+},
+"d/pattaya/attractions/sanctuary-of-truth/": {
+"d": "2026-12-21",
+"h": "4b57c29cd5c467ca9d4bca4d7827337c"
 },
 "d/phuket/": {
 "d": "2026-12-21",
