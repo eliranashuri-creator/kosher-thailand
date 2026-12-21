@@ -1,7 +1,7 @@
 ---
 title: "Shabbat in Bangkok: Khao San, Sukhumvit or Silom - where to stay"
 description: "Shabbat in Bangkok: three synagogues with Shabbat meals in Khao San, Sukhumvit and Silom. Hotels within walking distance, candle-lighting times and Friday tips."
-image_alt: Illustration of Thai temple steps with golden serpent statues and pairs of sandals at the entrance
+image_alt: A Bangkok street at dusk, with lit towers and traffic below
 summary: Shabbat in Bangkok can be spent in three places - Chabad Ohr Menachem in Khao San (large meals and a mikveh), Beth Elisheva on Sukhumvit Soi 22 (community) and the Sephardic Even Chen synagogue in Silom (paid meals). Meals at the first two are free, by advance booking. In late December 2026 candle lighting in Bangkok is at 17:39.
 ---
 

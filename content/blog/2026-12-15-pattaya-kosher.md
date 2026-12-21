@@ -6,8 +6,11 @@ verified: 2026-12-15
 description: פטאיה כשרה: אין בית חב״ד, אבל יש בית כנסת ספרדי ומסעדה כשרה במלון Shilat Avenue. מה בודקים לפני, איך מגיעים ואיך מסדרים שבת.
 category: dest
 dest: pattaya
-image: https://kohsher.com/assets/illus/ill-hotel.webp
-image_alt: איור של מלון עיר חוף עם מרפסות ובריכה
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Pattaya%2C_Thailand_Skyline.jpg/1280px-Pattaya%2C_Thailand_Skyline.jpg
+image_alt: מפרץ פטאיה מהים, עם קו הבניינים של העיר ומצנח מעל המים
+image_by: Omio Asad
+image_lic: CC BY 3.0
+image_src: https://commons.wikimedia.org/wiki/File:Pattaya,_Thailand_Skyline.jpg
 summary: בפטאיה אין בית חב״ד. יש בית כנסת ספרדי ומסעדה כשרה במלון Shilat Avenue (לשעבר Centara Life Avenue), שמוצגים באתר המלון עם סידורי שבת לאורחים. עם זאת, אין ציון של גוף ההשגחה וזמני התפילה באתר מעודכנים לפברואר 2022, ולכן ב-KohSher המקום מסומן "לבדיקה" ומוודאים בטלפון לפני ההגעה. פטאיה נמצאת כשעה וחצי מהשדה בבנגקוק, ומתאימה לכמה ימי חוף.
 status: published
 ---

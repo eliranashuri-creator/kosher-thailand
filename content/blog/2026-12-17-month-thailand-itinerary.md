@@ -12,7 +12,7 @@ image_alt: תצפית מהג'ונגל על חוף בוטל ביץ' בקופנג�
 image_by: kaaist
 image_lic: CC0
 image_src: https://commons.wikimedia.org/wiki/File:View_to_Bottle_Beach%2C_Koh_Phangan.jpg
-status: draft
+status: published
 draft_key: oow5
 ---
 

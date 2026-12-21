@@ -8,7 +8,7 @@ category: practical
 image: https://kohsher.com/assets/illus/hero-money.webp
 image_alt: איור של מטייל ומוכרת פירות מתמקחים בחיוך בשוק תאילנדי
 summary: בדצמבר 2026 רוב הבנקים בתאילנד גובים מכרטיס זר 250 באט למשיכה בוויזה ו-350 באט במאסטרקארד, לפני העמלה של חברת האשראי בישראל. שקל אחד שווה בערך 10.25 באט. בלוח השערים של SuperRich Thailand מופיע גם שקל, בשער קנייה של 10.20 באט. מעל 15,000 דולר במזומן, או 450,000 באט, חייבים בהצהרה במכס.
-status: draft
+status: published
 draft_key: n7bq
 ---
 

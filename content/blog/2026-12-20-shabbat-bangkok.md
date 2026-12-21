@@ -6,10 +6,13 @@ verified: 2026-12-20
 description: שבת בבנגקוק: שלושה בתי כנסת עם סעודות שבת בקאו סאן, סוקומוויט וסילום. מלונות במרחק הליכה, זמני הדלקת נרות ומה לסגור עד שישי בצהריים.
 category: shabbat
 dest: bangkok
-image: https://kohsher.com/assets/illus/ill-temple.webp
-image_alt: איור של מדרגות מקדש תאילנדי עם פסלי נחש מוזהבים וזוגות סנדלים בכניסה
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Bangkok_skyline_2018.jpg/1280px-Bangkok_skyline_2018.jpg
+image_alt: רחוב בבנגקוק בשעת בין ערביים, עם מגדלים מוארים ותנועה בכביש
+image_by: srihariyv
+image_lic: CC BY-SA 4.0
+image_src: https://commons.wikimedia.org/wiki/File:Bangkok_skyline_2018.jpg
 summary: שבת בבנגקוק אפשר לעשות בשלושה מקומות: בית חב״ד אור מנחם בקאו סאן (סעודות גדולות ומקווה), בית אלישבע בסוקומוויט סואי 22 (קהילתי) ובית הכנסת הספרדי אבן חן בסילום (סעודות בתשלום). בשני הראשונים הסעודות בלי תשלום, בהרשמה מראש. בסוף דצמבר 2026 הדלקת נרות בבנגקוק ב-17:39.
-status: draft
+status: published
 draft_key: 0x4y
 ---
 

@@ -1962,8 +1962,8 @@ def blog():
                 cr = '<a class="credit" href="%s" %s>%s: %s · %s</a>' % (e(p.get("image_src", "")), EXT, S["photo"], e(p.get("image_by", "")), e(p.get("image_lic", ""))) if p.get("image_by") else ""
                 iu = p["image"]
                 if "/thumb/" in iu and re.search(r"/\d+px-", iu):
-                    sa = ' srcset="%s 480w, %s 720w, %s 960w" sizes="(max-width:700px) 100vw, 960px"' % (e(thumb(iu, 480)), e(thumb(iu, 720)), e(thumb(iu, 960)))
-                    iu = thumb(iu, 960)
+                    sa = ' srcset="%s 480w, %s 720w, %s 960w, %s 1280w" sizes="(max-width:700px) 100vw, 1100px"' % (e(thumb(iu, 480)), e(thumb(iu, 720)), e(thumb(iu, 960)), e(thumb(iu, 1280)))
+                    iu = thumb(iu, 1280)
                 else:
                     sa = ""
                 from PIL import Image
@@ -1974,7 +1974,7 @@ def blog():
                         _w, _h = Image.open(_fp).size
                         wh = ' width="%d" height="%d"' % (_w, _h)
                     cr = '<figcaption class="credit" style="font-family:system-ui,-apple-system,Arial,sans-serif">%s</figcaption>' % e(L3("איור שנוצר בבינה מלאכותית, לא צילום של המקום", "AI-generated illustration, not a photo of the place", "Illustration générée par IA, pas une photo du lieu"))
-                img = '<figure class="pimg">%s<img src="%s"%s%s alt="%s" fetchpriority="high" decoding="async">%s</figure>' % ("", e(iu), sa, wh, e(v.get("image_alt", v["title"])), cr)
+                img = '<figure class="pimg%s">%s<img src="%s"%s%s alt="%s" fetchpriority="high" decoding="async">%s</figure>' % (" pill" if "/assets/illus/" in iu else "", "", e(iu), sa, wh, e(v.get("image_alt", v["title"])), cr)
             body = f"""<div class="wrap">
 <div class="apphead"><a class="iconbtn" href="{BASE}/blog/" aria-label="{S['back']}">{icon('back')}</a><span class="muted">{e(cats.get(p.get('category'), S['blog']))}</span><span style="width:44px"></span></div>
 {banner}

@@ -1,7 +1,7 @@
 ---
 title: "Chabbat à Bangkok : Khao San, Sukhumvit ou Silom - où loger"
 description: "Chabbat à Bangkok : trois synagogues avec repas de Chabbat à Khao San, Sukhumvit et Silom. Hôtels à distance de marche, allumage des bougies et conseils."
-image_alt: Illustration de marches d'un temple thaïlandais avec des statues de serpents dorés et des sandales à l'entrée
+image_alt: Une rue de Bangkok au crépuscule, avec des tours éclairées et la circulation
 summary: Chabbat à Bangkok se passe dans trois endroits - le Beth Habad Ohr Menachem à Khao San (grands repas et mikvé), Beth Elisheva sur Sukhumvit Soi 22 (communautaire) et la synagogue séfarade Even Chen à Silom (repas payants). Dans les deux premiers, les repas sont gratuits, sur réservation. Fin décembre 2026, allumage des bougies à Bangkok à 17 h 39.
 ---
 

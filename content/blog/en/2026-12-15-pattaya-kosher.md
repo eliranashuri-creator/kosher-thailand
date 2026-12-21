@@ -6,8 +6,11 @@ verified: 2026-12-15
 description: Kosher Pattaya: no Chabad House, but a Sephardi synagogue and a kosher restaurant at the Shilat Avenue hotel. What to check first, how to get there and Shabbat.
 category: dest
 dest: pattaya
-image: https://kohsher.com/assets/illus/ill-hotel.webp
-image_alt: Illustration of a beach-city hotel with balconies and a pool
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Pattaya%2C_Thailand_Skyline.jpg/1280px-Pattaya%2C_Thailand_Skyline.jpg
+image_alt: Pattaya Bay from the sea, with the city skyline and a parasail above the water
+image_by: Omio Asad
+image_lic: CC BY 3.0
+image_src: https://commons.wikimedia.org/wiki/File:Pattaya,_Thailand_Skyline.jpg
 summary: Pattaya has no Chabad House. The Shilat Avenue hotel (formerly Centara Life Avenue) lists a Sephardi synagogue and a kosher restaurant with Shabbat arrangements for guests. The hotel page names no supervising body and its prayer times were last updated in February 2022, so KohSher marks the place "To verify" and you confirm by phone before you arrive. Pattaya is about an hour and a half from Bangkok's airport and suits a few beach days.
 status: published
 ---

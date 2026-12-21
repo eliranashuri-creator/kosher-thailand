@@ -6,8 +6,11 @@ verified: 2026-12-15
 description: Pattaya casher : pas de Beth Habad, mais une synagogue séfarade et un restaurant casher à l'hôtel Shilat Avenue. Quoi vérifier, comment venir, Chabbat.
 category: dest
 dest: pattaya
-image: https://kohsher.com/assets/illus/ill-hotel.webp
-image_alt: Illustration d'un hôtel de ville balnéaire avec balcons et piscine
+image: https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Pattaya%2C_Thailand_Skyline.jpg/1280px-Pattaya%2C_Thailand_Skyline.jpg
+image_alt: La baie de Pattaya vue de la mer, avec les immeubles de la ville et un parachute ascensionnel
+image_by: Omio Asad
+image_lic: CC BY 3.0
+image_src: https://commons.wikimedia.org/wiki/File:Pattaya,_Thailand_Skyline.jpg
 summary: Pattaya n'a pas de Beth Habad. L'hôtel Shilat Avenue (anciennement Centara Life Avenue) présente une synagogue séfarade et un restaurant casher avec des arrangements de Chabbat pour les clients. La page de l'hôtel ne nomme aucun organisme de surveillance et les horaires de prière datent de février 2022 ; KohSher marque donc le lieu « À vérifier » et on confirme par téléphone avant d'arriver. Pattaya est à environ une heure et demie de l'aéroport de Bangkok et convient pour quelques jours de plage.
 status: published
 ---

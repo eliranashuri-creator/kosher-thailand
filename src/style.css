@@ -852,3 +852,7 @@ body:has(.stickcta){padding-bottom:72px}}
 @media(min-width:900px){.dlayout.solo{grid-template-columns:minmax(0,1fr)}
 .chtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}}
 .dlayout.solo .dmain>.sec:not(.chtop):not(#hotels){max-width:780px}
+
+/* איורים קטנים בראש פוסט: בגודל הטבעי, בלי הגדלה שמטשטשת */
+.pimg.pill{height:auto!important;max-width:720px;margin-inline:auto}
+.pimg.pill img{height:auto;object-fit:contain}
