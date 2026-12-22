@@ -73,6 +73,11 @@ HERO = {
     "src": "https://commons.wikimedia.org/wiki/File:Railay,_Krabi,_Boat,_Thailand.jpg",
 }
 
+# הסרט בדף הבית (src/film, src/film.js): תמונת הסירה נטענת עם הדף, הווידאו רק כשמתחילים לנגן
+FILM_V = hashlib.md5(b"".join(open(os.path.join(ROOT, "src", f), "rb").read() for f in ["film.js", "film/film-wide.mp4", "film/film-tall.mp4", "film/boat-1600.webp", "film/boat-m720.webp"])).hexdigest()[:8]
+FILM_TALL = "(max-width:700px) and (orientation:portrait)"
+FILM = lambda f: "%s/assets/film/%s?v=%s" % (BASE, f, FILM_V)
+
 def _wm_name(u):
     return hashlib.sha1(u.encode()).hexdigest()[:16] + ".webp"
 
@@ -1340,17 +1345,15 @@ def home():
     ]
     regchips = "".join('<a href="#r-%s">%s</a>' % (r, REGIONS[r]["name"]) for r in REGION_ORDER)
     body = f"""<div class="wrap">
-<section class="hero2">
-<img src="{e(thumb(HERO['u'], 960))}" srcset="{e(thumb(HERO['u'], 480))} 480w, {e(thumb(HERO['u'], 720))} 720w, {e(thumb(HERO['u'], 960))} 960w" sizes="(max-width:700px) 100vw, 960px" alt="{e(HERO['alt'])}" fetchpriority="high" decoding="async">
-<div class="hcap">
-<span class="kicker">המדריך למטייל ששומר כשרות</span>
+<div class="kf-slot"><section class="kf" id="kf" aria-label="{e(L3('KohSher - המדריך למטייל ששומר כשרות', 'KohSher - the guide for kosher travellers', 'KohSher - le guide du voyageur casher'))}" data-base="{BASE}" data-food="{tot_food}" data-samui="{sum(1 for f in P['food'] if f['dest'] == 'koh-samui')}" data-fonts="{BASE}/assets/fonts/" data-wide="{BASE}/assets/film/film-wide.mp4?v={FILM_V}" data-tall="{BASE}/assets/film/film-tall.mp4?v={FILM_V}">
+<div class="kf-pic"><picture><source media="{FILM_TALL}" srcset="{FILM('boat-m540.webp')} 540w, {FILM('boat-m720.webp')} 720w" sizes="92vw"><img src="{FILM('boat-1100.webp')}" srcset="{FILM('boat-1100.webp')} 1100w, {FILM('boat-1600.webp')} 1600w" sizes="(max-width:1140px) 96vw, 1088px" alt="{e(L3('סירת לונגטייל על חוף בתאילנד עם הלוגו של KohSher', 'A longtail boat on a Thai beach with the KohSher logo', 'Un bateau longtail sur une plage thaïlandaise avec le logo KohSher'))}" fetchpriority="high" decoding="async"></picture>
+<video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div id="kfc"></div><div class="kf-ui"><button type="button" id="kfp"></button><button type="button" id="kff"></button><div class="kf-bar" aria-hidden="true"><i></i></div></div></div>
+<div class="kf-txt">
 <h1>{e(L3("כשר בתאילנד %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
 <p>{e(L3("כל מה שצריך כדי לאכול כשר בתאילנד: בתי חב״ד, מסעדות בתעודה עם רמת הכשרות של כל אחת, זמני שבת ומלונות במרחק הליכה. שמונה יעדים, מידע שנבדק.", "Everything you need to eat kosher in Thailand: Chabad Houses, certified restaurants with each one's kashrut level, Shabbat times and hotels within walking distance. Eight destinations, checked information.", "Tout pour manger casher en Thaïlande : Beth Habad, restaurants certifiés avec le niveau de cacherout de chacun, horaires de Chabbat et hôtels à distance de marche. Huit destinations, des informations vérifiées."))}</p>
 <form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן? קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn pri">חיפוש</button></form>
 <div class="quick">{regchips}</div>
-</div>
-{credit(HERO)}
-</section>
+</div></section></div>
 <nav class="entries" aria-label="{e(L3('כניסות מהירות', 'Quick links', 'Accès rapides'))}">
 <a href="{BASE}/blog/kosher-restaurants-thailand/"><b>{tot_food}</b><span>{e(L3('מסעדות כשרות', 'Kosher restaurants', 'Restaurants casher'))}</span><small>{e(L3('עם רמת הכשרות', 'with kashrut level', 'avec niveau de cacheroute'))}</small></a>
 <a href="{BASE}/blog/chabad-houses-thailand/"><b>{tot_ch}</b><span>{e(L3('בתי חב״ד', 'Chabad houses', 'Maisons Habad'))}</span><small>{e(L3('וקהילות', 'and communities', 'et communautés'))}</small></a>
@@ -1413,7 +1416,7 @@ def home():
     }]
     _t = L3("כשר בתאילנד %d: חב״ד, מסעדות כשרות, שבת ומלונות" % YEAR, "Kosher Thailand %d: Chabad, kosher restaurants, Shabbat and hotels" % YEAR, "Thaïlande casher (kasher) %d : Beth Habad, restaurants, Chabbat et hôtels" % YEAR)
     L3(_t + " | KohSher", AUTO[_t][0] + " | KohSher", AUTO[_t][1] + " | KohSher")
-    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preconnect" href="https://upload.wikimedia.org"><link rel="preload" as="image" fetchpriority="high" href="%s" imagesrcset="%s 480w, %s 720w, %s 960w" imagesizes="(max-width:700px) 100vw, 960px">\n' % (e(thumb(HERO['u'], 960)), e(thumb(HERO['u'], 480)), e(thumb(HERO['u'], 720)), e(thumb(HERO['u'], 960)))) ))
+    write("", page("", _t, "המדריך למטייל הכשר בתאילנד: כל בתי חב״ד, %d מסעדות בתעודה עם רמת הכשרות, זמני שבת, ומלונות במרחק הליכה מחב״ד בבנגקוק, קוסמוי, פוקט, צ'יאנג מאי ועוד." % tot_food, body, jsonld=ld, extra_head=('<link rel="preload" as="image" fetchpriority="high" media="%s" imagesrcset="%s 540w, %s 720w" imagesizes="92vw"><link rel="preload" as="image" fetchpriority="high" media="not all and %s" imagesrcset="%s 1100w, %s 1600w" imagesizes="(max-width:1140px) 96vw, 1088px"><script defer src="%s/assets/film.js?v=%s"></script>\n' % (FILM_TALL, FILM('boat-m540.webp'), FILM('boat-m720.webp'), FILM_TALL, FILM('boat-1100.webp'), FILM('boat-1600.webp'), BASE, FILM_V))))
 
 # ---------- static content pages ----------
 def kashrut():
@@ -1611,7 +1614,7 @@ def join():
     write("join", page("join/", "הוספת מקום כשר בתאילנד", "בתי חב״ד, מסעדות בתעודה ומלונות - הרישום ב-KohSher חינם.", body, active=""))
 
 def about():
-    imgs = [HERO] + [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()] + [dict(x["img"], alt=x["name"]) for x in ATTR if x.get("img")]
+    imgs = [d["img"] for d in DESTS] + [dict(a, alt="תמונת סביבה: " + a["name"]) for a in AREAS.values()] + [dict(x["img"], alt=x["name"]) for x in ATTR if x.get("img")]
     cred = "".join('<li><a href="%s" %s>%s</a> · %s · %s</li>' % (e(i["src"]), EXT, e(i["alt"]), e(i["by"]), e(i["lic"])) for i in imgs)
     body = f"""<div class="wrap prose">
 <figure class="brandpic"><img src="{BASE}/assets/illus/brand-boat.webp?v={ASSET_V}" width="1200" height="634" alt="{e(L3('סירת לונגטייל על חוף בתאילנד עם הלוגו של KohSher', 'A longtail boat on a Thai beach with the KohSher logo', 'Un bateau longtail sur une plage thaïlandaise avec le logo KohSher'))}" decoding="async"><figcaption>{e(L3('איור שנוצר בבינה מלאכותית', 'AI-generated illustration', "Illustration générée par IA"))}</figcaption></figure>
@@ -1663,6 +1666,7 @@ def accessibility():
 <li>ניגודיות צבעים מספקת וטקסט שאפשר להגדיל בדפדפן עד 200% בלי לאבד תוכן.</li>
 <li>האתר מותאם לטלפונים, לטאבלטים ולמחשבים.</li>
 <li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
+<li>{e(L3("הסרט בעמוד הבית מושתק, המידע בו מופיע ככיתוב, ואפשר לעצור אותו בכל רגע. הוא לא מתנגן לבד בטלפון או כשמופעלת הגדרת הפחתת תנועה, וכל המידע שבו מופיע גם בעמודי האתר.", "The film on the home page is silent, its information appears as on-screen text, and it can be paused at any time. It does not play by itself on phones or when reduced motion is on, and all its information also appears on the site's pages.", "Le film de la page d'accueil est muet, ses informations s'affichent sous forme de texte et il peut être arrêté à tout moment. Il ne se lance pas seul sur téléphone ni lorsque la réduction des animations est activée, et toutes ses informations figurent aussi sur les pages du site."))}</li>
 <li>{e(L3("אזורי לחיצה בגודל של 24 פיקסלים לפחות, ו-44 פיקסלים לכפתורים ולקישורים המרכזיים בטלפון, עם מרווח שמונע לחיצה בטעות.", "Tap targets of at least 24 pixels, and 44 pixels for the main buttons and links on phones, with spacing that prevents accidental taps.", "Zones cliquables d'au moins 24 pixels, et de 44 pixels pour les principaux boutons et liens sur téléphone, avec un espacement qui évite les erreurs."))}</li>
 <li>{e(L3("תצוגה ברוחב 320 פיקסלים, שווה ערך להגדלה של 400%, בלי גלילה הצידה ובלי לאבד תוכן.", "Display at 320 pixels wide, equivalent to 400% zoom, without horizontal scrolling or loss of content.", "Affichage sur 320 pixels de large, soit un zoom de 400 %, sans défilement horizontal ni perte de contenu."))}</li>
 
@@ -1755,7 +1759,7 @@ def privacy():
 <p>{e(L3("KohSher (kohsher.com) הוא מדריך עצמאי למטייל הכשר בתאילנד. בעל השליטה במידע (האחראי על העיבוד) הוא", "KohSher (kohsher.com) is an independent guide for kosher travellers in Thailand. The data controller is", "KohSher (kohsher.com) est un guide indépendant pour les voyageurs cacher en Thaïlande. Le responsable du traitement est"))} {OP}{e(L3(", שפועל מישראל. בכל שאלה או בקשה בנושא פרטיות כתבו ל-", ", based in Israel. For any privacy question or request, write to", ", établi en Israël. Pour toute question ou demande relative à vos données, écrivez à"))} {MAILA}.</p>
 {P("ישראל מוכרת על ידי האיחוד האירופי כמדינה שמגינה על מידע אישי ברמה מספקת, ולכן המידע של מבקרים מאירופה מוגן גם כשהוא מטופל כאן.", "Israel is recognised by the European Union as providing an adequate level of data protection, so data of visitors from Europe stays protected when handled here.", "Israël est reconnu par l'Union européenne comme offrant un niveau de protection adéquat des données, vos données restent donc protégées lorsqu'elles y sont traitées.")}
 {H("מה נשמר אצלכם בדפדפן", "What is stored in your browser", "Ce qui est enregistré dans votre navigateur")}
-{P("האתר לא שם עוגיות (cookies) משלו. הוא שומר בדפדפן שלכם (localStorage) רק דברים שבחרתם להשתמש בהם: התאריכים ומספר המבוגרים לחיפוש מלונות וטיסות והסימונים ברשימת הציוד, וגם את הבחירה שלכם להפסיק את הסטטיסטיקה, אם בחרתם. לצורך הסטטיסטיקה נשמרים גם מזהה אקראי של הביקור ומקור ההגעה (sessionStorage), והם נמחקים כשסוגרים את הלשונית. שום דבר מזה לא מזהה אתכם, ואפשר למחוק הכול בכל רגע דרך הגדרות הדפדפן. המדריך האישי וקובץ ה-PDF נבנים כולם בדפדפן ולא נשמרים אצלנו.", "The site sets no cookies of its own. It stores in your browser (localStorage) only what you chose to use: dates and number of adults for hotel and flight searches, your ticks on the packing list, and your choice to stop statistics if you made it. For statistics, a random visit ID and the referring source are also kept in session storage and are deleted when you close the tab. None of this identifies you, and you can delete it all at any time in your browser settings. My Guide and its PDF are built entirely in your browser and are not stored by us.", "Le site ne dépose aucun cookie qui lui soit propre. Il enregistre dans votre navigateur (localStorage) uniquement ce que vous avez choisi d'utiliser : dates et nombre d'adultes pour la recherche d'hôtels et de vols, vos coches dans la liste de bagages, et votre choix de désactiver la mesure d'audience le cas échéant. Pour la mesure d'audience, un identifiant aléatoire de visite et la provenance sont aussi conservés en sessionStorage et effacés à la fermeture de l'onglet. Rien de cela ne vous identifie, et vous pouvez tout effacer à tout moment dans les réglages du navigateur. Mon guide et son PDF sont créés entièrement dans votre navigateur et ne sont pas conservés chez nous.")}
+{P("האתר לא שם עוגיות (cookies) משלו. הוא שומר בדפדפן שלכם (localStorage) רק דברים שבחרתם להשתמש בהם: התאריכים ומספר המבוגרים לחיפוש מלונות וטיסות והסימונים ברשימת הציוד, וגם את הבחירה שלכם להפסיק את הסטטיסטיקה, אם בחרתם. נשמר גם סימון שהסרט בעמוד הבית כבר התנגן, כדי שלא יתחיל שוב לבד. לצורך הסטטיסטיקה נשמרים גם מזהה אקראי של הביקור ומקור ההגעה (sessionStorage), והם נמחקים כשסוגרים את הלשונית. שום דבר מזה לא מזהה אתכם, ואפשר למחוק הכול בכל רגע דרך הגדרות הדפדפן. המדריך האישי וקובץ ה-PDF נבנים כולם בדפדפן ולא נשמרים אצלנו.", "The site sets no cookies of its own. It stores in your browser (localStorage) only what you chose to use: dates and number of adults for hotel and flight searches, your ticks on the packing list, and your choice to stop statistics if you made it. It also stores a flag that the home page film has already played, so that it doesn't start by itself again. For statistics, a random visit ID and the referring source are also kept in session storage and are deleted when you close the tab. None of this identifies you, and you can delete it all at any time in your browser settings. My Guide and its PDF are built entirely in your browser and are not stored by us.", "Le site ne dépose aucun cookie qui lui soit propre. Il enregistre dans votre navigateur (localStorage) uniquement ce que vous avez choisi d'utiliser : dates et nombre d'adultes pour la recherche d'hôtels et de vols, vos coches dans la liste de bagages, et votre choix de désactiver la mesure d'audience le cas échéant. Il enregistre aussi une marque indiquant que le film de la page d'accueil a déjà été lu, afin qu'il ne se relance pas tout seul. Pour la mesure d'audience, un identifiant aléatoire de visite et la provenance sont aussi conservés en sessionStorage et effacés à la fermeture de l'onglet. Rien de cela ne vous identifie, et vous pouvez tout effacer à tout moment dans les réglages du navigateur. Mon guide et son PDF sont créés entièrement dans votre navigateur et ne sont pas conservés chez nous.")}
 {H("מה אנחנו אוספים, למה ועל איזה בסיס", "What we collect, why, and on what basis", "Données collectées, finalités et bases légales")}
 <ul>
 {LI(("פנייה במייל או בטופס:", "Emails and forms:", "E-mails et formulaires :"), "אם תכתבו לנו או תמלאו טופס הוספת מקום או דיווח, נקבל את מה שכתבתם, כולל שם ופרטי קשר אם מסרתם. נשתמש בזה רק כדי לטפל בפנייה ולעדכן את האתר. מסירת המידע אינה חובה חוקית, אבל בלעדיה לא נוכל לחזור אליכם. הבסיס: ההסכמה שלכם והאינטרס שלנו לענות לפנייה. נשמר עד שנה מסיום הטיפול.", "If you email us or fill in the add-a-place or report form, we receive what you wrote, including your name and contact details if you gave them. We use it only to handle your message and update the site. Providing it is not a legal obligation, but without it we can't reply. Legal basis: your consent and our legitimate interest in answering you (GDPR art. 6(1)(a) and (f)). Kept for up to one year after we finish handling it.", "Si vous nous écrivez ou remplissez le formulaire d'ajout ou de signalement, nous recevons ce que vous avez écrit, y compris votre nom et vos coordonnées si vous les avez indiqués. Nous les utilisons uniquement pour traiter votre demande et mettre à jour le site. Leur communication n'est pas obligatoire, mais sans elles nous ne pouvons pas vous répondre. Base légale : votre consentement et notre intérêt légitime à vous répondre (RGPD art. 6.1.a et f). Conservation : un an au plus après le traitement de la demande.")}
@@ -1782,7 +1786,7 @@ def privacy():
 {P("האתר מוגש רק בחיבור מוצפן (HTTPS), וגם הסטטיסטיקה נשלחת בחיבור מוצפן. פניות במייל נשמרות רק כל עוד הן נחוצות.", "The site is served only over an encrypted connection (HTTPS), and statistics are also sent encrypted. Emails are kept only as long as needed.", "Le site est servi uniquement en connexion chiffrée (HTTPS), et les statistiques sont aussi transmises chiffrées. Les e-mails ne sont conservés que le temps nécessaire.")}
 {H("עדכונים", "Changes", "Mises à jour")}
 {P("אם נשנה את המדיניות, הגרסה העדכנית תופיע כאן עם תאריך העדכון.", "If we change this policy, the current version will appear here with its date.", "Si nous modifions cette politique, la version à jour figurera ici avec sa date.")}
-<p class="muted">עודכן ב-17.12.2026.</p>
+<p class="muted">עודכן ב-22.12.2026.</p>
 </div>"""
     write("privacy", page("privacy/", "מדיניות פרטיות", "מדיניות הפרטיות של KohSher: בלי הרשמה ובלי עוגיות, סטטיסטיקה אנונימית שאפשר לבטל, מה נשמר בדפדפן, ספקי שירות, קישורי שותפים והזכויות שלכם.", body, active=""))
 
@@ -2068,7 +2072,7 @@ def notfound():
 # ---------- assets & machine files ----------
 def assets():
     a = os.path.join(OUT, "assets"); os.makedirs(a, exist_ok=True)
-    for f in ["style.css", "app.js", "guide.js", "pack.js", "t.js"]:
+    for f in ["style.css", "app.js", "guide.js", "pack.js", "t.js", "film.js"]:
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(a, f))
     region_name = {r: REGIONS[r]["name"] for r in REGIONS}
     data = {
@@ -2088,6 +2092,7 @@ def assets():
     shutil.copy(os.path.join(ROOT, "src/brand/favicon-32.png"), os.path.join(OUT, "favicon.ico"))
     shutil.copytree(os.path.join(ROOT, "src/illus"), os.path.join(a, "illus"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(ROOT, "src/fonts"), os.path.join(a, "fonts"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(ROOT, "src/film"), os.path.join(a, "film"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "src/attr")): shutil.copytree(os.path.join(ROOT, "src/attr"), os.path.join(a, "attr"), dirs_exist_ok=True)
     if os.path.exists(os.path.join(ROOT, "src/brand/og.jpg")):
         shutil.copy(os.path.join(ROOT, "src/brand/og.jpg"), os.path.join(a, "og.jpg"))
