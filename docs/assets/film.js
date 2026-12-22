@@ -78,5 +78,5 @@ new IntersectionObserver(e=>{if(!e[0].isIntersecting&&(st==='run'||st==='end')&&
 ui();
 /* מתנגן לבד רק במחשב, בביקור הראשון, אחרי שהדף נטען, ורק כשאין הגדרת חיסכון בנתונים או הפחתת תנועה */
 const net=navigator.connection||{},desk=matchMedia('(min-width:861px) and (hover:hover) and (pointer:fine)').matches;let seen=true;try{seen=!!localStorage.getItem('ks_film')}catch(e){}
-if(desk&&!calm&&!seen&&!(net.effectiveType&&net.effectiveType!=='4g')){const start=()=>setTimeout(()=>{const f=document.activeElement;if(st==='rest'&&!manual&&!document.hidden&&scrollY<200&&!(f&&f.id==='q'))go(0)},1800);document.readyState==='complete'?start():addEventListener('load',start,{once:true})}
+if(desk&&!calm&&!seen&&!(net.effectiveType&&net.effectiveType!=='4g')){const start=()=>{if(document.hidden){document.addEventListener('visibilitychange',start,{once:true});return}setTimeout(()=>{const f=document.activeElement;if(st==='rest'&&!manual&&!document.hidden&&scrollY<200&&!(f&&f.id==='q'))go(0)},1800)};document.readyState==='complete'?start():addEventListener('load',start,{once:true})}
 })();
