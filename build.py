@@ -1131,6 +1131,9 @@ def dest_page(d):
     if _rp: _rl.append('<a href="%s/blog/%s/">%s</a>' % (BASE, _rp, e(L3("כל המסעדות הכשרות ב%s, עם שעות וטלפונים" % X, "All kosher restaurants in %s, with hours and phones" % XE, "Tous les restaurants casher à %s, avec horaires et téléphones" % XE))))
     _rl.append('<a href="%s/blog/kosher-restaurants-thailand/">%s</a>' % (BASE, e(L3("מסעדות כשרות בתאילנד, לפי יעד", "Kosher restaurants in Thailand, by destination", "Restaurants casher en Thaïlande, par destination"))))
     rest_links = '<p class="small" style="margin-top:12px">' + " · ".join(_rl) + "</p>"
+    if slug == "krabi":
+        rest_links += '<p style="margin-top:10px">' + L3("לפני שמתכננים ארוחות באאו נאנג, כדאי לקרוא את", "Before planning meals in Ao Nang, read", "Avant de prévoir vos repas à Ao Nang, lisez") + ' <a href="%s/blog/krabi-kosher-ao-nang/">%s</a> ' % (BASE, e(L3("המדריך המלא: כשר בקראבי", "the full guide: kosher in Krabi", "le guide complet : casher à Krabi"))) + L3("- מה בודקים בוואטסאפ לפני שמגיעים ומה מביאים מראש.", "- what to check on WhatsApp before you go and what to bring in advance.", "- ce qu\'il faut vérifier sur WhatsApp avant de venir et ce qu\'il faut apporter.") + '</p>'
+
     _pub = [x for x in load_posts() if x["status"] == "published"]
     _sel = [x for x in _pub if x.get("dest") == d["slug"]]
     for _sl in ("best-time-visit-thailand", "kosher-trip-thailand-guide") + (("car-scooter-rental-thailand",) if d["slug"] in CARS or d["slug"] in BIKES else ()):
@@ -1342,7 +1345,7 @@ def home():
 <div class="hcap">
 <span class="kicker">המדריך למטייל ששומר כשרות</span>
 <h1>{e(L3("כשר בתאילנד %d, בלי לחפש איפה לאכול." % YEAR, "Kosher Thailand %d, without hunting for food." % YEAR, "La Thaïlande casher %d, sans chercher où manger." % YEAR))}</h1>
-<p>בתי חב״ד, מסעדות בתעודה עם רמת הכשרות של כל אחת, זמני שבת ומלונות במרחק הליכה. שמונה יעדים, מידע שנבדק.</p>
+<p>{e(L3("כל מה שצריך כדי לאכול כשר בתאילנד: בתי חב״ד, מסעדות בתעודה עם רמת הכשרות של כל אחת, זמני שבת ומלונות במרחק הליכה. שמונה יעדים, מידע שנבדק.", "Everything you need to eat kosher in Thailand: Chabad Houses, certified restaurants with each one's kashrut level, Shabbat times and hotels within walking distance. Eight destinations, checked information.", "Tout pour manger casher en Thaïlande : Beth Habad, restaurants certifiés avec le niveau de cacherout de chacun, horaires de Chabbat et hôtels à distance de marche. Huit destinations, des informations vérifiées."))}</p>
 <form class="search" id="searchform" data-base="{BASE}" role="search"><label for="q">{icon('search')}</label><input id="q" placeholder="לאן? קוסמוי, פאי..." autocomplete="off" list="destlist"><button class="btn pri">חיפוש</button></form>
 <div class="quick">{regchips}</div>
 </div>
@@ -2680,6 +2683,11 @@ def chabad_page(c):
     if slug == "krabi-hillel":
         food_h = L3("מסעדת בית הלל קראבי", "The Hillel House restaurant in Krabi", "Le restaurant de la Maison Hillel à Krabi")
         food_line = L3("בבית הלל באאו נאנג (יש שכותבים גם \"בית הילל קראבי\") פועלת מסעדה, ויש משלוחים למלונות. לפני שמגיעים שולחים הודעת וואטסאפ, בודקים את שעות הפתיחה ומבקשים לראות תעודת כשרות בתוקף.", "Hillel House in Ao Nang (also written Beit Hillel Krabi) has a restaurant and delivers to hotels. Before you go, send a WhatsApp message, check the opening hours and ask to see a valid kashrut certificate.", "La Maison Hillel à Ao Nang (aussi appelée Beit Hillel Krabi) a un restaurant et livre aux hôtels. Avant d'y aller, envoyez un message WhatsApp, vérifiez les horaires et demandez à voir un certificat de cacherout en cours de validité.")
+    food_more = ""
+    if slug == "krabi-hillel":
+        food_more = '<p>' + L3("עוד על אוכל", "More on", "En savoir plus sur la nourriture") + ' <a href="%s/blog/krabi-kosher-ao-nang/">%s</a> ' % (BASE, e(L3("כשר בקראבי ובאאו נאנג", "kosher food in Krabi and Ao Nang", "casher à Krabi et Ao Nang"))) + L3("- במדריך המלא.", "- in the full guide.", "- dans le guide complet.") + '</p>'
+    if slug == "pai":
+        desc = L3("בית חב״ד פאי, הכתובת הכשרה היחידה בעיירה: בית כנסת, מסעדה בשרית וסעודות שבת בהרשמה. כתובת, טלפון ומלונות במרחק הליכה.", "Chabad Pai, the only kosher address in town: synagogue, meat restaurant and Shabbat meals by registration. Address, phone and hotels within walking distance.", "Beth Habad de Pai, la seule adresse casher de la ville : synagogue, restaurant de viande et repas de Chabbat sur inscription. Adresse, téléphone et hôtels à proximité.")
     bbox = "%f,%f,%f,%f" % (c["lon"] - .006, c["lat"] - .004, c["lon"] + .006, c["lat"] + .004)
     osm = poi_map(d, [c], by_dest("food", d["slug"]), by_dest("shops", d["slug"]), hs, (c["lat"], c["lon"]))
     body = f"""<div class="wrap">
@@ -2692,7 +2700,7 @@ def chabad_page(c):
 <section class="sec">{qa_html}</section>
 <section class="sec">{shabbat_card(d)}</section>
 <section class="sec" id="hotels"><h2>{e(hotels_h)}</h2>{qa(e(qs[3][1]))}{hotels_html}{hotel_more([c], d)}{support()}</section>
-<section class="sec"><h2>{e(food_h)}</h2><p>{e(food_line)}</p><a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
+<section class="sec"><h2>{e(food_h)}</h2><p>{e(food_line)}</p>{food_more}<a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
 <section class="sec">{oth}<p><a href="{BASE}/d/{d['slug']}/">{e(L3("המדריך המלא ל%s הכשרה" % X, "The full guide to kosher %s" % XE, "Le guide complet de %s casher" % XE))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p></section>
 <p class="small muted">{e(L3("נבדק לאחרונה", "Last checked", "Dernière vérification"))}: {UPD_HE}</p>
 </div></div></div>"""
