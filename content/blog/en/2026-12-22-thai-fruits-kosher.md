@@ -2,7 +2,7 @@
 title: "Thai fruit for kosher travelers: seasons, shakes and durian"
 description: Fruit in Thailand when you keep kosher - what Chabad says about cut fruit from stalls, how to order a shake without milk, what's in season and why fruit can't go home to Israel.
 summary: According to Chabad Thailand, freshly cut fruit from street stalls and shops may be eaten. Order shakes without milk, since Chabad recommends not using unsupervised local dairy. From December to February bananas, papaya, pineapple and coconut are on every stall and Chiang Mai has strawberries, mango season is March to May and durian arrives May to August. Fresh fruit may not be brought into Israel.
-image_alt: Doi Suthep temple on the mountain above Chiang Mai, the area where northern Thailand's winter strawberries grow
+image_alt: A traveler buying fruit at a Thai market stall, with mangoes, mangosteens, dragon fruit and a fruit shake
 ---
 
 Seven in the morning at the market, a woman peels a pineapple in one sweep of a long knife, and a bag of cut fruit with a skewer changes hands on someone's way to work. It's the simplest food in Thailand for anyone who keeps kosher. **Fruit in Thailand is the standing solution between one kosher meal and the next: according to Chabad Thailand, freshly cut fruit from stalls and shops may be eaten, and the problem only starts when something is added to it.** Here's what to know.

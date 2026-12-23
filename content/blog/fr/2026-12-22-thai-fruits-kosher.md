@@ -2,7 +2,7 @@
 title: "Fruits en Thaïlande pour voyageurs casher : saisons, shakes et durian"
 description: Les fruits en Thaïlande quand on mange casher - ce que dit le Habad sur les fruits coupés des étals, commander un shake sans lait, les saisons et pourquoi on ne rapporte pas de fruits en Israël.
 summary: Selon le Habad de Thaïlande, on peut manger des fruits fraîchement coupés vendus sur les étals et en magasin. Les shakes se commandent sans lait, car le Habad recommande de ne pas utiliser de produits laitiers locaux sans surveillance. De décembre à février, bananes, papayes, ananas et noix de coco sont partout et Chiang Mai a ses fraises, la mangue est de mars à mai et le durian de mai à août. Il est interdit d'introduire des fruits frais en Israël.
-image_alt: Le temple de Doi Suthep sur la montagne au-dessus de Chiang Mai, région où poussent en hiver les fraises du nord de la Thaïlande
+image_alt: Un voyageur achète des fruits sur un étal de marché thaïlandais, avec mangues, mangoustans, fruits du dragon et un shake
 ---
 
 Sept heures du matin au marché, une femme épluche un ananas d'un seul geste de long couteau, et un sachet de fruits coupés avec une pique passe dans les mains de quelqu'un en route pour le travail. C'est la nourriture la plus simple de Thaïlande pour qui mange casher. **Les fruits en Thaïlande sont la solution permanente entre deux repas casher : selon le Habad de Thaïlande, on peut manger des fruits fraîchement coupés vendus sur les étals et en magasin, et le problème ne commence que lorsqu'on y ajoute quelque chose.** Voici l'essentiel.

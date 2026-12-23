@@ -6,11 +6,8 @@ verified: 2026-12-22
 description: פירות בתאילנד למי ששומר כשרות: מה אומרים חב״ד על פירות חתוכים מהדוכן, איך מזמינים שייק בלי חלב, מה בעונה בכל חודש ולמה לא מביאים פירות לארץ.
 category: kashrut
 summary: לפי חב״ד תאילנד מותר לאכול פירות חתוכים טריים מדוכנים ומחנויות. בשייקים מבקשים בלי חלב, כי חב״ד ממליצים לא להשתמש בחלב מקומי בלי השגחה. בדצמבר עד פברואר יש בננה, פפאיה, אננס וקוקוס בכל דוכן ותותים בצ'יאנג מאי, עונת המנגו היא מרץ עד מאי והדוריאן מגיע במאי עד אוגוסט. לישראל אסור להכניס פירות טריים.
-image: https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Doi_Suthep_Temple_Chiang_Mai_Thailand.jpg/1280px-Doi_Suthep_Temple_Chiang_Mai_Thailand.jpg
-image_alt: מקדש דוי סוטפ על ההר מעל צ'יאנג מאי, באזור שבו גדלים בחורף התותים של צפון תאילנד
-image_by: Philip Nalangan
-image_lic: CC BY 4.0
-image_src: https://commons.wikimedia.org/wiki/File:Doi_Suthep_Temple_Chiang_Mai_Thailand.jpg
+image: https://kohsher.com/assets/illus/ill-etiq5.webp
+image_alt: מטייל קונה פירות בדוכן בשוק תאילנדי, עם מנגו, מנגוסטין, פיטאיה ושייק פירות
 status: draft
 draft_key: gr3n
 ---
