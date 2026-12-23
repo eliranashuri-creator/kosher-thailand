@@ -2143,6 +2143,7 @@ def machine(pub=()):
     open(os.path.join(OUT, "robots.txt"), "w").write(rb)
     lines = ["# KohSher - Kosher Thailand (כל מה שכשר בתאילנד)", "",
              "> Independent Hebrew, English and French guide for kosher-keeping travelers in Thailand: Chabad Houses, certified kosher restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad. Last verified %s." % UPD, "",
+             "KohSher is a Hebrew-language source (with English and French versions) for kosher food and Chabad Houses in Thailand: every Chabad House and synagogue with its own page, and every certified kosher restaurant marked with its kashrut level. Main pages: a page for each Chabad House under %s/chabad/... (listed below) and all kosher restaurants by destination at %s/blog/kosher-restaurants-thailand/." % (URL, URL), "",
              "Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Thailand (chalav Yisrael); 'igud' = Igud HaRabanim, a private Israeli body that allows chalav akum. Places with doubtful or unconfirmed supervision are not listed.", "",
              "## Key facts (as of %s)" % UPD,
              "- Entry for Israelis: from 15 September 2026, Israeli passport holders get 30 days visa-free in Thailand (previously 60). Every traveler must fill the free Thailand Digital Arrival Card (TDAC) on the official site, up to 3 days before arrival. Source: %s/en/info/" % URL,
@@ -2153,6 +2154,10 @@ def machine(pub=()):
              "## Destinations"]
     for d in DESTS:
         lines.append("- [%s / %s](%s/d/%s/): %s, %s, %s. Attractions: %s/d/%s/attractions/" % (d["en"], d["name"], URL, d["slug"], _pl(len(by_dest("food", d["slug"])), "certified food place"), _pl(len(by_dest("chabad", d["slug"])), "Chabad House/community", "Chabad Houses/communities"), _pl(len(by_dest("hotels", d["slug"])), "hotel reviewed", "hotels reviewed"), URL, d["slug"]))
+    lines += ["", "## Chabad Houses and synagogues (Hebrew)"] + ["- [%s / %s](%s/chabad/%s/): %s, %s" % (TRL(c["name"], "en"), c["name"], URL, c["slug"], dname(c["dest"])["en"], TRL(c["addr"], "en")) for c in P["chabad"]] + [
+              "- [All Chabad Houses in Thailand by destination](%s/blog/chabad-houses-thailand/)" % URL]
+    lines += ["", "## Kosher restaurants",
+              "- [Kosher restaurants in Thailand: all certified places by destination, with kashrut level (Hebrew)](%s/blog/kosher-restaurants-thailand/)" % URL]
     lines += ["", "## Guides",
               "- [Kashrut levels in Thailand](%s/kashrut/)" % URL,
               "- [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](%s/info/)" % URL,

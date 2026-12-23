@@ -2,6 +2,8 @@
 
 > Independent Hebrew, English and French guide for kosher-keeping travelers in Thailand: Chabad Houses, certified kosher restaurants with their kashrut level, Shabbat times, and hotels within walking distance of Chabad. Last verified 2026-12-06.
 
+KohSher is a Hebrew-language source (with English and French versions) for kosher food and Chabad Houses in Thailand: every Chabad House and synagogue with its own page, and every certified kosher restaurant marked with its kashrut level. Main pages: a page for each Chabad House under https://kohsher.com/chabad/... (listed below) and all kosher restaurants by destination at https://kohsher.com/blog/kosher-restaurants-thailand/.
+
 Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Thailand (chalav Yisrael); 'igud' = Igud HaRabanim, a private Israeli body that allows chalav akum. Places with doubtful or unconfirmed supervision are not listed.
 
 ## Key facts (as of 2026-12-06)
@@ -20,6 +22,22 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 - [Pai / פאי](https://kohsher.com/d/pai/): 1 certified food place, 1 Chabad House/community, 0 hotels reviewed. Attractions: https://kohsher.com/d/pai/attractions/
 - [Krabi / קראבי](https://kohsher.com/d/krabi/): 1 certified food place, 1 Chabad House/community, 0 hotels reviewed. Attractions: https://kohsher.com/d/krabi/attractions/
 - [Pattaya / פטאיה](https://kohsher.com/d/pattaya/): 0 certified food places, 1 Chabad House/community, 1 hotel reviewed. Attractions: https://kohsher.com/d/pattaya/attractions/
+
+## Chabad Houses and synagogues (Hebrew)
+- [Chabad Or Menachem (Khao San) / בית חב״ד אור מנחם (קאו סאן)](https://kohsher.com/chabad/bangkok-khao-san/): Bangkok, 96 Ram Buttri Rd / 18 Phra Sumen Rd, Phra Nakhon
+- [Beit Elisheva Synagogue (Sukhumvit) / בית הכנסת בית אלישבע (סוקומוויט)](https://kohsher.com/chabad/bangkok-sukhumvit/): Bangkok, Sukhumvit Soi 22 (currently in the La Maison building opposite)
+- [Even Chen Synagogue (Sephardi) / בית הכנסת אבן חן (ספרדי)](https://kohsher.com/chabad/bangkok-even-chen/): Bangkok, Hilton Garden Inn Bangkok Silom
+- [Chabad Koh Samui / בית חב״ד קוסמוי](https://kohsher.com/chabad/koh-samui/): Koh Samui, 39/8 Moo 3, Bophut - Chaweng Beach
+- [Chabad Phuket / בית חב״ד פוקט](https://kohsher.com/chabad/phuket/): Phuket, 9/6 Rat-U-Thit 200 Pee Rd, Patong
+- [Chabad Chiang Mai / בית חב״ד צ'יאנג מאי](https://kohsher.com/chabad/chiang-mai/): Chiang Mai, 189/15 Chang Klan Rd (near the Night Bazaar)
+- [Chabad Pai / בית חב״ד פאי](https://kohsher.com/chabad/pai/): Pai, Rural Rd 4024, Wiang Tai
+- [Chabad Koh Phangan / בית חב״ד קופנגן](https://kohsher.com/chabad/koh-phangan/): Koh Phangan, 20/18 Ko Pha-ngan (Sri Thanu area)
+- [Hillel House (Beit Hillel) / בית הלל (Hillel House)](https://kohsher.com/chabad/krabi-hillel/): Krabi, 85/10 Moo 2, Ao Nang
+- [Moshe ve-Yosef Synagogue / בית הכנסת משה ויוסף](https://kohsher.com/chabad/pattaya/): Pattaya, At the Shilat Avenue hotel (formerly Centara Life Avenue), 198/30 Moo 9
+- [All Chabad Houses in Thailand by destination](https://kohsher.com/blog/chabad-houses-thailand/)
+
+## Kosher restaurants
+- [Kosher restaurants in Thailand: all certified places by destination, with kashrut level (Hebrew)](https://kohsher.com/blog/kosher-restaurants-thailand/)
 
 ## Guides
 - [Kashrut levels in Thailand](https://kohsher.com/kashrut/)
