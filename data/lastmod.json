@@ -21,11 +21,11 @@
 },
 "chabad/bangkok-khao-san/": {
 "d": "2026-12-23",
-"h": "ae680d06a0569c75a5bdb627ed9d888a"
+"h": "ad24ef73bae31ae2c193ed796c4f07e5"
 },
 "chabad/bangkok-sukhumvit/": {
 "d": "2026-12-23",
-"h": "92f1b215ce752538bbb9fc9bfe7867b1"
+"h": "85f776e918bba9b3d96b096d78bd1eb7"
 },
 "chabad/chiang-mai/": {
 "d": "2026-12-23",
@@ -37,7 +37,7 @@
 },
 "chabad/koh-samui/": {
 "d": "2026-12-23",
-"h": "731bb7f9ff10b52a826fc3c123b7b9ac"
+"h": "2c1fff3cc1f557ffaf2bbb61b6048a0f"
 },
 "chabad/krabi-hillel/": {
 "d": "2026-12-23",
@@ -424,12 +424,12 @@
 "h": "83e485537c7ebd3823db8a37f7f909ff"
 },
 "en/chabad/bangkok-khao-san/": {
-"d": "2026-12-21",
-"h": "6c6c203424a596391a27621f7e36ed26"
+"d": "2026-12-23",
+"h": "b8637c3a494e4e1eb50d2c1fd8db8944"
 },
 "en/chabad/bangkok-sukhumvit/": {
-"d": "2026-12-21",
-"h": "54f21cfb3413b59b131741a630f4c3c5"
+"d": "2026-12-23",
+"h": "0c86a2adb3fdaa20a2da98e72104f336"
 },
 "en/chabad/chiang-mai/": {
 "d": "2026-12-21",
@@ -440,8 +440,8 @@
 "h": "529b45fd20225dd63aea6e98c11fe5b9"
 },
 "en/chabad/koh-samui/": {
-"d": "2026-12-21",
-"h": "23a751522bd211fd7474034d46848144"
+"d": "2026-12-23",
+"h": "2fee55263b7816f8209b8caf067088b6"
 },
 "en/chabad/krabi-hillel/": {
 "d": "2026-12-22",
@@ -676,12 +676,12 @@
 "h": "204a7817de67c3cbd84f5ed7852e2811"
 },
 "fr/chabad/bangkok-khao-san/": {
-"d": "2026-12-21",
-"h": "94f795508004aa3d74c0d62006dddc5a"
+"d": "2026-12-23",
+"h": "66dd899fc363255613bcdbe5d3a47f46"
 },
 "fr/chabad/bangkok-sukhumvit/": {
-"d": "2026-12-21",
-"h": "c96a26d0c79061dd5253384c5bc57c50"
+"d": "2026-12-23",
+"h": "d4e9df8e787b7db9b2467076bb954e71"
 },
 "fr/chabad/chiang-mai/": {
 "d": "2026-12-21",
@@ -692,8 +692,8 @@
 "h": "5344316b0dd537d5367fedd41004db4f"
 },
 "fr/chabad/koh-samui/": {
-"d": "2026-12-21",
-"h": "2d14fcfd96d673c7612cc421b9f5621d"
+"d": "2026-12-23",
+"h": "4addce2dd294c7ee4d973e08c38c8896"
 },
 "fr/chabad/krabi-hillel/": {
 "d": "2026-12-22",

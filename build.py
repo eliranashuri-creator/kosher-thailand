@@ -2635,6 +2635,8 @@ def chabad_page(c):
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
     if slug == "chiang-mai":
         desc = L3("בית חב״ד צ'יאנג מאי (יש שכותבים גם בית חב״ד צ'אנג מאי): כתובת, טלפון, סעודות שבת, מקווה, זמני שבת ומלונות במרחק הליכה.", "Chabad Chiang Mai: address, phone, Shabbat meals, mikveh, Shabbat times and hotels within walking distance.", "Beth Habad Chiang Mai : adresse, téléphone, repas de Chabbat, mikvé, horaires de Chabbat et hôtels à distance de marche.")
+    if slug == "koh-samui":
+        desc = L3("בית חב״ד קוסמוי (נכתב גם קו סמוי וקוסומוי) נמצא בבופוט, באזור חוף צ'אוונג. סעודות שבת בהרשמה בוואטסאפ עד יום חמישי, מניין יומי, מסעדה ומקווה.", "Chabad Koh Samui is in Bophut, in the Chaweng Beach area. Shabbat meals by WhatsApp registration by Thursday, a daily minyan, a restaurant and a mikveh.", "Beth Habad de Koh Samui, à Bophut près de Chaweng Beach : repas de Chabbat sur inscription WhatsApp avant jeudi, minyan quotidien, restaurant et mikvé.")
     tu = transfer_url(d["slug"])
     bar = '<div class="bkbar">'
     bar += f'<a class="btn pri btn2" href="{booking_near(c["lat"], c["lon"])}" {SP}>' + bk(("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"), hotel_why(c["name"])) + '</a>'
@@ -2663,6 +2665,9 @@ def chabad_page(c):
     if slug == "chiang-mai":
         extra.append((L3("איפה נמצא בית חב״ד צ'אנג מאי?", "Where is Chabad Chiang Mai?", "Où se trouve le Beth Habad de Chiang Mai ?"),
                       L3("בית חב״ד צ'אנג מאי, שנכתב גם צ'יאנג מאי, נמצא ברחוב Chang Klan, ליד הבזאר הלילי. יש בו מסעדה בשרית, סעודות שבת בהרשמה ומקווה בתיאום מראש.", "Chabad Chiang Mai is on Chang Klan Road, near the Night Bazaar. It has a meat restaurant, Shabbat meals by registration and a mikveh by appointment.", "Le Beth Habad de Chiang Mai se trouve sur Chang Klan Road, près du Night Bazaar. Il propose un restaurant de viande, des repas de Chabbat sur inscription et un mikvé sur rendez-vous.")))
+    if slug == "koh-samui":
+        extra.append((L3("איפה נמצא בית חב״ד קו סמוי?", "Where is Chabad Koh Samui?", "Où se trouve le Beth Habad de Koh Samui ?"),
+                      L3("בית חב״ד קוסמוי, שנכתב גם קו סמוי או קוסומוי, נמצא בכתובת 39/8 Moo 3 בבופוט, באזור חוף צ'אוונג. יש בו מניין יומי, מסעדה בשרית, פיצרייה חלבית, מאפייה, מינימרקט ומקווה. לסעודת שבת נרשמים בהודעת וואטסאפ עד יום חמישי.", "Chabad Koh Samui is at 39/8 Moo 3 in Bophut, in the Chaweng Beach area. It has a daily minyan, a meat restaurant, a dairy pizzeria, a bakery, a mini-market and a mikveh. To join a Shabbat meal, send a WhatsApp message by Thursday.", "Le Beth Habad de Koh Samui se trouve au 39/8 Moo 3 à Bophut, dans le secteur de Chaweng Beach. Il propose un minyan quotidien, un restaurant de viande, une pizzeria laitière, une boulangerie, une supérette et un mikvé. Pour un repas de Chabbat, envoyez un message WhatsApp avant jeudi.")))
     if slug == "krabi-hillel":
         extra.append((L3("יש בית חב״ד בקראבי?", "Is there a Chabad in Krabi?", "Y a-t-il un Beth Habad à Krabi ?"),
                       L3("בקראבי אין בית חב״ד. המרכז היהודי באזור הוא בית הלל באאו נאנג, עם שלוש תפילות ביום, סעודות שבת בתשלום, מסעדה ומשלוחים למלונות. לפני שמגיעים שולחים הודעת וואטסאפ ומוודאים שעות.", "There is no Chabad House in Krabi. The Jewish center in the area is Hillel House in Ao Nang, with three daily prayers, paid Shabbat meals, a restaurant and delivery to hotels. Send a WhatsApp message before you go to confirm the hours.", "Il n'y a pas de Beth Habad à Krabi. Le centre juif de la région est la Maison Hillel à Ao Nang, avec trois offices par jour, des repas de Chabbat payants, un restaurant et des livraisons aux hôtels. Envoyez un message WhatsApp avant d'y aller pour vérifier les horaires.")))
@@ -2691,6 +2696,8 @@ def chabad_page(c):
     food_more = ""
     if slug == "krabi-hillel":
         food_more = '<p>' + L3("עוד על אוכל", "More on", "En savoir plus sur la nourriture") + ' <a href="%s/blog/krabi-kosher-ao-nang/">%s</a> ' % (BASE, e(L3("כשר בקראבי ובאאו נאנג", "kosher food in Krabi and Ao Nang", "casher à Krabi et Ao Nang"))) + L3("- במדריך המלא.", "- in the full guide.", "- dans le guide complet.") + '</p>'
+    if slug in ("bangkok-sukhumvit", "bangkok-khao-san"):
+        food_more = '<p>' + L3("כל המקומות בקאו סאן ובסוקומוויט:", "Every place in Khao San and Sukhumvit:", "Toutes les adresses à Khao San et Sukhumvit :") + ' <a href="%s/blog/kosher-restaurants-bangkok/">%s</a>.</p>' % (BASE, e(L3("מסעדות כשרות בבנגקוק", "kosher restaurants in Bangkok", "restaurants casher à Bangkok")))
     if slug == "pai":
         desc = L3("בית חב״ד פאי, הכתובת הכשרה היחידה בעיירה: בית כנסת, מסעדה בשרית וסעודות שבת בהרשמה. כתובת, טלפון ומלונות במרחק הליכה.", "Chabad Pai, the only kosher address in town: synagogue, meat restaurant and Shabbat meals by registration. Address, phone and hotels within walking distance.", "Beth Habad de Pai, la seule adresse casher de la ville : synagogue, restaurant de viande et repas de Chabbat sur inscription. Adresse, téléphone et hôtels à proximité.")
     bbox = "%f,%f,%f,%f" % (c["lon"] - .006, c["lat"] - .004, c["lon"] + .006, c["lat"] + .004)
