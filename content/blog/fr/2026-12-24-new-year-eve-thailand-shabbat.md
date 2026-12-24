@@ -1,11 +1,11 @@
 ---
-title: "Réveillon du Nouvel An en Thaïlande 2027 : feux d'artifice, fêtes et Chabbat juste après"
-description: "Le réveillon en Thaïlande tombe un jeudi cette année, et Chabbat commence le lendemain. Où fêter à Bangkok, Phuket, Samui et Phangan, et horaires de Chabbat."
+title: "Réveillon du Nouvel An en Thaïlande 2027 : où voir les feux"
+description: "Où fêter le réveillon à Bangkok, Phuket, Samui et Phangan, que réserver à l'avance, et le lendemain : restaurants casher et horaires de Chabbat."
 image_alt: Un carnet de voyage ouvert avec une carte de la Thaïlande et un calendrier, à côté d'un passeport, de lunettes de soleil et d'une fleur de frangipanier
-summary: Le réveillon du Nouvel An en Thaïlande tombe le jeudi 31 décembre 2026, et Chabbat (Parachat Chemot) commence le vendredi 1er janvier - allumage des bougies à 17 h 43 à Bangkok et 18 h 02 à Phuket. Les Thaïlandais ont quatre jours de congé, du 31 décembre au 3 janvier, donc ferries, vols et places aux repas de Chabbat se remplissent tôt. Les grands feux d'artifice : ICONSIAM à Bangkok (gratuit), la plage de Patong, Chaweng à Koh Samui et la fête de Haad Rin à Koh Phangan.
+summary: Le réveillon du Nouvel An en Thaïlande tombe le jeudi 31 décembre 2026. Les Thaïlandais ont quatre jours de congé, du 31 décembre au 3 janvier, donc ferries, vols et hôtels se remplissent tôt. Les grands feux d'artifice : ICONSIAM à Bangkok (gratuit), la plage de Patong, Chaweng à Koh Samui et la fête de Haad Rin à Koh Phangan. Le lendemain est un vendredi, et les restaurants casher ferment tôt.
 ---
 
-Minuit moins dix sur la rive de la Chao Phraya. Des milliers de personnes, téléphones levés, une odeur de maïs grillé, et quelqu'un du groupe demande déjà à quelle heure on part pour Samui demain. La réponse que personne ne veut entendre : demain, c'est vendredi. **Le réveillon du Nouvel An en Thaïlande tombe un jeudi cette année, le 31 décembre 2026, et Chabbat commence dès le lendemain, vendredi 1er janvier 2027.** Faire la fête jusqu'au matin et changer de destination le vendredi, c'est entrer dans Chabbat sous pression. Voici comment bien s'organiser.
+Minuit moins dix sur la rive de la Chao Phraya. Des milliers de personnes, téléphones levés, une odeur de maïs grillé, et quelqu'un du groupe demande déjà à quelle heure on part pour Samui demain. **Le réveillon du Nouvel An en Thaïlande tombe un jeudi cette année, le 31 décembre 2026, et le plus grand spectacle est à ICONSIAM, à Bangkok, en entrée libre.** Le lendemain est un vendredi : les restaurants casher ferment tôt, et ceux qui observent Chabbat ont intérêt à s'organiser à l'avance. Voici où fêter dans chaque destination, et que réserver d'abord.
 
 ## Réveillon en Thaïlande 2027 : ce qui change cette année
 
@@ -13,13 +13,13 @@ Trois choses se croisent la même semaine :
 
 - **De longues vacances thaïlandaises.** Selon l'office du tourisme, les Thaïlandais ont quatre jours de congé, du 31 décembre au 3 janvier. Environ 4,1 millions de déplacements intérieurs sont attendus, et cela se sent sur les routes, les ferries et les vols intérieurs.
 - **La haute saison.** Fin décembre, c'est aussi la semaine la plus chargée pour les touristes étrangers, avec les prix d'hôtel qui vont avec.
-- **Chabbat juste après.** Le vendredi, c'est en pratique le lendemain de la fête. Réveil à midi, et les restaurants casher sont déjà en train de fermer.
+- **Le lendemain est un vendredi.** Les restaurants casher ferment tôt : si vous comptez dormir tard après la fête, prévoyez de quoi manger.
 
-> **Conseil :** l'inscription aux repas de Chabbat dans les Beth Habad ferme en général le jeudi. Cette semaine, jeudi c'est le réveillon, donc inscrivez-vous dès dimanche ou lundi, en même temps que la réservation d'hôtel.
+> **Conseil :** envie de participer à un repas de Chabbat dans un Beth Habad ? L'inscription ferme en général le jeudi. Cette semaine, jeudi c'est le réveillon, donc inscrivez-vous dès dimanche ou lundi, en même temps que la réservation d'hôtel.
 
-## Où fêter, et où passer Chabbat
+## Où fêter, et ce qu'il y a à proximité
 
-| Destination | Compte à rebours | Chabbat | Allumage, ven. 1.1 | Fin de Chabbat, 2.1 |
+| Destination | Compte à rebours | Beth Habad ou synagogue | Allumage, ven. 1.1 | Fin de Chabbat, 2.1 |
 |---|---|---|---|---|
 | Bangkok | ICONSIAM, sur le fleuve - gratuit | Habad Khao San, Beth Elisheva, Even Chen | 17 h 43 | 18 h 36 |
 | Phuket | Plage de Patong et Bangla Road | Habad Phuket à Patong | 18 h 02 | 18 h 54 |
@@ -40,22 +40,22 @@ Le vendredi, le restaurant carné du Beth Habad de Khao San est ouvert de 10 h �
 
 ## Phuket et Samui : fêter à distance de marche du Habad
 
-C'est un vrai avantage. À Phuket, le compte à rebours et les feux d'artifice sont sur la plage de Patong, et le Beth Habad est à Patong même, à environ un kilomètre et demi de Bangla Road. En logeant dans le quartier, on fête la nuit et on passe Chabbat sans bouger. Les hôtels proches sont dans le [guide Chabbat à Phuket](/blog/shabbat-phuket-patong/).
+C'est un vrai avantage. À Phuket, le compte à rebours et les feux d'artifice sont sur la plage de Patong, et le Beth Habad est à Patong même, à environ un kilomètre et demi de Bangla Road. En logeant dans le quartier, on va à pied à la plage comme au Beth Habad. Les hôtels proches sont dans le [guide Chabbat à Phuket](/blog/shabbat-phuket-patong/).
 
 À Koh Samui, les feux d'artifice sont au-dessus de la baie de Chaweng, et le Beth Habad est lui aussi à Chaweng. Les beach clubs sont payants, tout comme les dîners de gala des hôtels. La plage elle-même est ouverte à tous.
 
-## Koh Phangan : la fête d'un côté, Chabbat de l'autre
+## Koh Phangan : la fête de Haad Rin
 
 La fête du réveillon à Haad Rin dure jusqu'au lever du soleil. Les années précédentes, l'entrée de la plage coûtait environ 200 bahts en espèces, et le prix de cette année n'est pas encore annoncé.
 
-Le problème, c'est la distance. Le Beth Habad de Koh Phangan est dans le secteur de Sri Thanu, sur la côte ouest de l'île, à environ 13 km à vol d'oiseau de Haad Rin. Qui dort à Haad Rin et veut Chabbat au Habad devra changer d'hôtel vendredi matin, après une nuit blanche. Plus simple : loger toute la semaine près du Habad et prendre un taxi aller-retour pour la fête. Plus d'infos sur l'île sur la [page Koh Phangan](/d/koh-phangan/).
+Attention à la distance. Le Beth Habad de Koh Phangan est dans le secteur de Sri Thanu, sur la côte ouest de l'île, à environ 13 km à vol d'oiseau de Haad Rin. Pour être près du Habad pendant Chabbat, le plus simple est de loger toute la semaine à Sri Thanu et prendre un taxi aller-retour pour la fête. Plus d'infos sur l'île sur la [page Koh Phangan](/d/koh-phangan/).
 
 ## Calendrier pratique de la semaine
 
-- **Dimanche-lundi, 27-28 décembre :** inscription au repas de Chabbat, confirmation de l'hôtel et vérification qu'on peut aller à pied à la synagogue.
-- **Mardi-mercredi :** billets de ferry et vols intérieurs, si vous bougez. Mieux vaut arriver à la destination de Chabbat avant le réveillon.
+- **Dimanche-lundi, 27-28 décembre :** confirmation de l'hôtel, et inscription au repas de Chabbat si vous y participez.
+- **Mardi-mercredi :** billets de ferry et vols intérieurs, si vous bougez. Mieux vaut arriver à la destination du week-end avant le réveillon.
 - **Jeudi 31 décembre :** jour férié en Thaïlande. Fête, feux d'artifice, et un taxi de retour réservé à l'avance.
-- **Vendredi 1er janvier :** acheter la nourriture et le vin avant midi, car les restaurants casher ferment tôt. Allumage des bougies vers 17 h 40 à 18 h, selon la destination.
+- **Vendredi 1er janvier :** acheter la nourriture avant midi, car les restaurants casher ferment tôt. Allumage des bougies vers 17 h 40 à 18 h, selon la destination.
 
 Tout sur Chabbat dans chaque destination, avec les numéros des Beth Habad, est sur la [page Chabbat](/shabbat/).
 

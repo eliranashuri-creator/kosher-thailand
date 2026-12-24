@@ -1,11 +1,11 @@
 ---
-title: "New Year's Eve in Thailand 2027: fireworks, parties and the Shabbat right after"
-description: "New Year's Eve in Thailand falls on a Thursday this year, and Shabbat starts the next day. Where to celebrate in Bangkok, Phuket, Samui and Phangan, and Shabbat times."
+title: "New Year's Eve in Thailand 2027: where to see the fireworks"
+description: "Where to celebrate New Year's Eve in Bangkok, Phuket, Samui and Phangan, what to book ahead, and kosher restaurants and Shabbat times the next day."
 image_alt: An open trip planner with a map of Thailand and a calendar, next to a passport, sunglasses and a plumeria flower
-summary: New Year's Eve in Thailand falls on Thursday 31 December 2026, and Shabbat (Parashat Shemot) begins on Friday 1 January - candle lighting is at 17:43 in Bangkok and 18:02 in Phuket. Thais take a four-day holiday from 31 December to 3 January, so ferries, flights and Shabbat meal places fill up early. The big fireworks are at ICONSIAM in Bangkok (free), Patong Beach, Chaweng on Koh Samui and the Haad Rin party on Koh Phangan.
+summary: New Year's Eve in Thailand falls on Thursday 31 December 2026. Thais take a four-day holiday from 31 December to 3 January, so ferries, flights and hotels fill up early. The big fireworks are at ICONSIAM in Bangkok (free), Patong Beach, Chaweng on Koh Samui and the Haad Rin party on Koh Phangan. The next day is a Friday, and kosher restaurants close early.
 ---
 
-Eleven-fifty at night on the bank of the Chao Phraya. Thousands of people with phones held high, the smell of grilled corn, and someone in the group is already asking when you leave for Samui tomorrow. The answer nobody wants to hear: tomorrow is Friday. **New Year's Eve in Thailand falls on a Thursday this year, 31 December 2026, and Shabbat begins the very next day, Friday 1 January 2027.** Party until morning and plan to change destinations on Friday, and you'll walk into Shabbat stressed. Here's how to plan it properly.
+Eleven-fifty at night on the bank of the Chao Phraya. Thousands of people with phones held high, the smell of grilled corn, and someone in the group is already asking when you leave for Samui tomorrow. **New Year's Eve in Thailand falls on a Thursday this year, 31 December 2026, and the biggest show is at ICONSIAM in Bangkok, with free entry.** The next day is a Friday, so kosher restaurants close early, and anyone keeping Shabbat will want to plan ahead. Here's where to celebrate in each destination, and what to book first.
 
 ## New Year's Eve in Thailand 2027: what's different this year
 
@@ -13,13 +13,13 @@ Three things collide in the same week:
 
 - **A long Thai holiday.** According to the tourism authority, Thais take a four-day break, from 31 December to 3 January. About 4.1 million domestic trips are expected, and you feel it on the roads, ferries and domestic flights.
 - **Peak season.** Late December is also the busiest week for foreign tourists, with hotel prices to match.
-- **Shabbat right after.** Friday is effectively the day after the party. Wake up at noon and you'll find the kosher restaurants already closing.
+- **The next day is a Friday.** Kosher restaurants close early, so if you plan to sleep in after the party, have food ready.
 
-> **Tip:** Registration for Shabbat meals at Chabad houses usually closes on Thursday. This week Thursday is New Year's Eve, so register on Sunday or Monday, together with your hotel booking.
+> **Tip:** Want to join a Shabbat meal at a Chabad house? Registration usually closes on Thursday. This week Thursday is New Year's Eve, so register on Sunday or Monday, together with your hotel booking.
 
-## Where to celebrate, and where to spend Shabbat
+## Where to celebrate, and what's nearby
 
-| Destination | Countdown | Shabbat | Candle lighting, Fri 1.1 | Shabbat ends, 2.1 |
+| Destination | Countdown | Chabad house or synagogue | Candle lighting, Fri 1.1 | Shabbat ends, 2.1 |
 |---|---|---|---|---|
 | Bangkok | ICONSIAM, on the river - free | Chabad Khao San, Beth Elisheva, Even Chen | 17:43 | 18:36 |
 | Phuket | Patong Beach and Bangla Road | Chabad Phuket in Patong | 18:02 | 18:54 |
@@ -40,22 +40,22 @@ On Friday the Chabad meat restaurant in Khao San is open from 10:00 to 15:00. Fu
 
 ## Phuket and Samui: celebrate within walking distance of Chabad
 
-This is a real advantage. In Phuket the countdown and fireworks are on Patong Beach, and the Chabad house is in Patong itself, about a kilometre and a half from Bangla Road. Stay in the area, celebrate at night and spend Shabbat without moving. Nearby hotels are in the [Shabbat in Phuket guide](/blog/shabbat-phuket-patong/).
+This is a real advantage. In Phuket the countdown and fireworks are on Patong Beach, and the Chabad house is in Patong itself, about a kilometre and a half from Bangla Road. Stay in the area and both the beach and the Chabad house are within walking distance. Nearby hotels are in the [Shabbat in Phuket guide](/blog/shabbat-phuket-patong/).
 
 On Koh Samui the fireworks are over Chaweng Bay, and the Chabad house is in Chaweng too. Beach clubs charge entry, and hotel gala dinners cost money. The beach itself is open to everyone.
 
-## Koh Phangan: the party on one side, Shabbat on the other
+## Koh Phangan: the Haad Rin party
 
 The New Year's Eve party at Haad Rin goes on until sunrise. In past years the beach entrance fee was about 200 baht cash, and this year's price hasn't been announced.
 
-The problem is distance. Chabad Koh Phangan is in the Sri Thanu area, on the west side of the island, about 13 km as the crow flies from Haad Rin. If you sleep in Haad Rin and want Shabbat at Chabad, you'll have to change hotels on Friday morning after a sleepless night. The simpler option: stay near Chabad all week and take a taxi to the party and back. More on the island on the [Koh Phangan page](/d/koh-phangan/).
+Mind the distance. Chabad Koh Phangan is in the Sri Thanu area, on the west side of the island, about 13 km as the crow flies from Haad Rin. If you want to be near Chabad for Shabbat, the simpler option is to stay in Sri Thanu all week and take a taxi to the party and back. More on the island on the [Koh Phangan page](/d/koh-phangan/).
 
 ## A practical timeline for the week
 
-- **Sunday-Monday, 27-28 December:** register for the Shabbat meal, confirm the hotel and check you can walk from it to the synagogue.
-- **Tuesday-Wednesday:** ferry tickets and domestic flights, if you're moving at all. Better to reach your Shabbat destination before New Year's Eve.
+- **Sunday-Monday, 27-28 December:** confirm the hotel, and register for the Shabbat meal if you're joining one.
+- **Tuesday-Wednesday:** ferry tickets and domestic flights, if you're moving at all. Better to reach your weekend destination before New Year's Eve.
 - **Thursday, 31 December:** official holiday in Thailand. Party, fireworks, and a taxi back booked in advance.
-- **Friday, 1 January:** buy food and wine by midday, because kosher restaurants close early. Candle lighting around 17:40 to 18:00, depending on where you are.
+- **Friday, 1 January:** buy food by midday, because kosher restaurants close early. Candle lighting around 17:40 to 18:00, depending on where you are.
 
 Everything about Shabbat at each destination, including Chabad phone numbers, is on the [Shabbat page](/shabbat/).
 

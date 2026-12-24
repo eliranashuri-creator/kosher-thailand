@@ -248,8 +248,11 @@ def aff_wrap(u):
     return w.replace("{url}", quote_plus(u)) if w and "agoda.com" in u else u
 def aff_data(u):
     return (' data-raw="%s" data-wrap="%s"' % (e(u), e(AFF["agoda_wrap"]))) if AFF.get("agoda_wrap") and "agoda.com" in u else ""
+# Stay22 קורא לחיפוש ב-Booking על שם המקום הקרוב לנקודה. בקראבי זה יצא הוסטל מסיבות, אז הנקודה זזה כ-170 מ' ויוצא "Ao Nang"
+NEAR_FIX = {(8.035723, 98.833289): (8.0369, 98.8323)}
 def booking_near(lat, lon, meters=1000):
     """חיפוש Booking סביב נקודה מדויקת, מסונן לרדיוס וממוין לפי מרחק."""
+    lat, lon = NEAR_FIX.get((round(lat, 6), round(lon, 6)), (lat, lon))
     u = ("https://www.booking.com/searchresults.he.html?dest_type=latlong&latitude=%.6f&longitude=%.6f"
          "&order=distance_from_search&nflt=distance%%3D%d" % (lat, lon, meters))
     return u + ("&aid=" + AFF["booking_aid"] if AFF["booking_aid"] else "")
@@ -2635,6 +2638,9 @@ def chabad_page(c):
         ttl = L3("%s %d: שבת, אוכל כשר ומלונות ליד בית חב״ד" % (re.sub(r" \([A-Za-z ]+\)", "", full), YEAR), "%s %d: Shabbat, kosher food, hotels near Chabad" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels près du Beth Habad" % (full_fr, YEAR))
     else:
         ttl = L3("%s %d: שבת, אוכל כשר ומלונות" % (re.sub(r" \([A-Za-z ]+\)", "", full), YEAR), "%s %d: Shabbat, kosher food, hotels" % (full_en, YEAR), "%s %d : Chabbat, casher, hôtels" % (full_fr, YEAR))
+    # דפים עם הרבה חשיפות ובלי קליקים: גוגל כבר מציג כתובת וטלפון, אז הכותרת אומרת מה יש כאן מעבר לזה
+    if slug in ("koh-phangan", "koh-samui", "pai", "chiang-mai"):
+        ttl = L3("%s: סעודות שבת, מסעדה ומלונות בהליכה %d" % (nm_he, YEAR), "%s: Shabbat meals, restaurant, hotels nearby %d" % (full_en, YEAR), "%s : repas de Chabbat, restaurant, hôtels %d" % (full_fr, YEAR))
     L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
     REG("<0>/</0><2>%s</2>" % nm_he, "<0>/</0><2>%s</2>" % nm_en, "<0>/</0><2>%s</2>" % nm_fr)
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
@@ -2642,6 +2648,8 @@ def chabad_page(c):
         desc = L3("בית חב״ד צ'יאנג מאי (יש שכותבים גם בית חב״ד צ'אנג מאי): כתובת, טלפון, סעודות שבת, מקווה, זמני שבת ומלונות במרחק הליכה.", "Chabad Chiang Mai: address, phone, Shabbat meals, mikveh, Shabbat times and hotels within walking distance.", "Beth Habad Chiang Mai : adresse, téléphone, repas de Chabbat, mikvé, horaires de Chabbat et hôtels à distance de marche.")
     if slug == "koh-samui":
         desc = L3("בית חב״ד קוסמוי (נכתב גם קו סמוי וקוסומוי) נמצא בבופוט, באזור חוף צ'אוונג. סעודות שבת בהרשמה בוואטסאפ עד יום חמישי, מניין יומי, מסעדה ומקווה.", "Chabad Koh Samui is in Bophut, in the Chaweng Beach area. Shabbat meals by WhatsApp registration by Thursday, a daily minyan, a restaurant and a mikveh.", "Beth Habad de Koh Samui, à Bophut près de Chaweng Beach : repas de Chabbat sur inscription WhatsApp avant jeudi, minyan quotidien, restaurant et mikvé.")
+    if slug == "koh-phangan":
+        desc = L3("בית חב״ד קופנגן נמצא באזור שרי תנו: מסעדה בשרית, מכולת כשרה וסעודות שבת. איך נרשמים, זמני שבת, ואילו מלונות יש במרחק הליכה.", "Chabad Koh Phangan is in the Sri Thanu area: a meat restaurant, a kosher grocery and Shabbat meals. How to register, Shabbat times and hotels within walking distance.", "Beth Habad de Koh Phangan, secteur de Sri Thanu : restaurant de viande, épicerie casher et repas de Chabbat. Inscription, horaires et hôtels à distance de marche.")
     if slug == "phuket":
         desc = L3("בית חב״ד פוקט, תאילנד, נמצא בפטונג: מניין יומי, מסעדה בשרית, קפה חלבי, מכולת, מקווה וסעודות שבת בהרשמה בוואטסאפ עד יום חמישי.", "Chabad Phuket, Thailand, is in Patong: daily minyan, meat restaurant, dairy café, grocery, mikveh and Shabbat meals by WhatsApp registration by Thursday.", "Beth Habad de Phuket, Thaïlande, à Patong : minyan quotidien, restaurant de viande, café laitier, épicerie, mikvé et repas de Chabbat sur inscription WhatsApp.")
     tu = transfer_url(d["slug"])

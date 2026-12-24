@@ -1,7 +1,7 @@
 {
 "": {
 "d": "2026-12-24",
-"h": "081ef2f5e8a43b781e883ce5449e34b1"
+"h": "c32ccf9995d59bd08fbcf78c74e3459c"
 },
 "about/": {
 "d": "2026-12-22",
@@ -13,7 +13,7 @@
 },
 "blog/": {
 "d": "2026-12-24",
-"h": "54cafaf526ad14e6f5273cbb9656fb47"
+"h": "7cebdab487b1a4938b05d6a1dac6b3ca"
 },
 "chabad/bangkok-even-chen/": {
 "d": "2026-12-24",
@@ -29,23 +29,23 @@
 },
 "chabad/chiang-mai/": {
 "d": "2026-12-24",
-"h": "38b5e84be486284f51c26e5f94143cb1"
+"h": "0c354978385435f98e9609a05139e68f"
 },
 "chabad/koh-phangan/": {
 "d": "2026-12-24",
-"h": "fe55b92defbe91f5edb4d614b8c92bda"
+"h": "d22ab613a1bb6f19169137375d8d774f"
 },
 "chabad/koh-samui/": {
 "d": "2026-12-24",
-"h": "2c1fff3cc1f557ffaf2bbb61b6048a0f"
+"h": "dcea13545c6fd97ac41b11a87892e949"
 },
 "chabad/krabi-hillel/": {
 "d": "2026-12-24",
-"h": "a5fcfad451581f7a01cd35ffe9d58e97"
+"h": "f60a620ad9ce1d256bfea9a966fa5fbc"
 },
 "chabad/pai/": {
 "d": "2026-12-24",
-"h": "f7c1e2f2fdf1d6e217488aca6a2967e4"
+"h": "8547b402843b168a967dce0297850845"
 },
 "chabad/pattaya/": {
 "d": "2026-12-24",
@@ -201,7 +201,7 @@
 },
 "d/krabi/": {
 "d": "2026-12-24",
-"h": "310e58811852abda353f845330f5eed4"
+"h": "9610bf03f8905ed71766e22c659c75c8"
 },
 "d/krabi/attractions/": {
 "d": "2026-12-24",
@@ -304,120 +304,128 @@
 "h": "b186e63ecb063790fcdf986cb1e4eed7"
 },
 "en/blog/": {
-"d": "2026-12-21",
-"h": "356c2579909c797b17c07403bc0cfc12"
+"d": "2026-12-24",
+"h": "e5cbef1b4b3c2185e756b21fe6e91768"
 },
 "en/blog/best-time-visit-thailand/": {
-"d": "2026-12-21",
-"h": "31cc5fe21dd01e6bb09d45b4551e69c7"
+"d": "2026-12-24",
+"h": "209c8ee2fe067595f4f9ffac7c60f48d"
 },
 "en/blog/car-scooter-rental-thailand/": {
-"d": "2026-12-21",
-"h": "58f11e17e78e9bccfcaede2a72dc0522"
+"d": "2026-12-24",
+"h": "e458be6558b85cb7f11531f95a2cac50"
 },
 "en/blog/chabad-houses-thailand/": {
-"d": "2026-12-21",
-"h": "0a1bdb85af633dc17cbfc022f4094be1"
+"d": "2026-12-24",
+"h": "cdcbe6cfa6ce91c43f7fe4c127842627"
 },
 "en/blog/esim-thailand-israelis/": {
-"d": "2026-12-21",
-"h": "8f421d1d730589971af92c63374fd6a0"
+"d": "2026-12-24",
+"h": "24175e6b44c2623e012b2ab419cd596c"
 },
 "en/blog/first-shabbat-koh-samui/": {
-"d": "2026-12-21",
-"h": "c2dccaca1697281b41bcf2bc33b281ec"
+"d": "2026-12-24",
+"h": "816b1830b0b0c8204014bb70173f8d51"
 },
 "en/blog/israelis-behaviour-campaign-thailand/": {
-"d": "2026-12-21",
-"h": "dab6916dd82a5f6b5490ed2332775e5d"
+"d": "2026-12-24",
+"h": "0eecd1bf0084f470f56b3bb093f9c55d"
 },
 "en/blog/kashrut-levels-thailand/": {
-"d": "2026-12-21",
-"h": "744703c218956c50e5ae9f7f09ce301d"
+"d": "2026-12-24",
+"h": "4b253aee5e249e4a9d2b18aece9a39d1"
 },
 "en/blog/kosher-bread-thailand/": {
-"d": "2026-12-21",
-"h": "5eca03f468e364dc5ffce061c70838e3"
+"d": "2026-12-24",
+"h": "ef1a999b948a0f1409d32fcac8396fd9"
 },
 "en/blog/kosher-meal-flight-thailand/": {
-"d": "2026-12-21",
-"h": "f62a55a009ed5d36a9b7364247493412"
+"d": "2026-12-24",
+"h": "3561074ddd8a413d763f2c457c0326c9"
 },
 "en/blog/kosher-milk-thailand/": {
-"d": "2026-12-21",
-"h": "88ec80dc10ee1919d68944e5e435dd46"
+"d": "2026-12-24",
+"h": "edc2149363be17f9e7287434979094da"
 },
 "en/blog/kosher-products-thailand/": {
-"d": "2026-12-21",
-"h": "b2da06dc53168987a212cd3106a2e80f"
+"d": "2026-12-24",
+"h": "24e62301b274467d17ea9f0e8d9fe203"
 },
 "en/blog/kosher-restaurants-bangkok/": {
-"d": "2026-12-21",
-"h": "b49d78a5c604ac41c3877142eebbbb81"
+"d": "2026-12-24",
+"h": "f7fde56577b45c9759e94d5079004950"
 },
 "en/blog/kosher-restaurants-koh-samui/": {
-"d": "2026-12-21",
-"h": "2e836306826592a36c0d9b5cdd62a8c9"
+"d": "2026-12-24",
+"h": "6e24396bc57e51634c3f0cc499320dfe"
 },
 "en/blog/kosher-restaurants-phuket/": {
 "d": "2026-12-24",
-"h": "fb6ba6be6f96c4fe7bfa16c2aece36bb"
+"h": "14d0a119270ad333cdef585a5ea9d7fd"
 },
 "en/blog/kosher-restaurants-thailand/": {
-"d": "2026-12-21",
-"h": "d4e514dadf977ddc9fce1c157a04211c"
+"d": "2026-12-24",
+"h": "9519d7da0edabdc2bf4b8ca5c7059e44"
 },
 "en/blog/kosher-trip-thailand-guide/": {
-"d": "2026-12-21",
-"h": "ff1ff55aaf9c1dd82df368336139f2c6"
+"d": "2026-12-24",
+"h": "10f1b2dd6840d83385b628bfc9c1ef5b"
 },
 "en/blog/krabi-kosher-ao-nang/": {
-"d": "2026-12-21",
-"h": "a22a806fd6011766c2a263b635fdcad5"
+"d": "2026-12-24",
+"h": "78581913a922fb0f1d3407966df91558"
 },
 "en/blog/money-in-thailand/": {
-"d": "2026-12-21",
-"h": "34f1cad3a39dcea3624073af2daf8eb1"
+"d": "2026-12-24",
+"h": "551f5f62c03e3323f3c2605a9fcec742"
 },
 "en/blog/month-thailand-itinerary/": {
-"d": "2026-12-21",
-"h": "9694956a73e9e3741be73d568da0359d"
+"d": "2026-12-24",
+"h": "0bdc9346701cc54a6749127df881c98d"
+},
+"en/blog/new-year-eve-thailand-shabbat/": {
+"d": "2026-12-24",
+"h": "688ff69ef8a99e55062a00a49d21230d"
 },
 "en/blog/pai-kosher-traveler/": {
-"d": "2026-12-21",
-"h": "0b3bfbf84b64348047dfbab1a60cf6cd"
+"d": "2026-12-24",
+"h": "a10243724205a8d06c0633afb26240a3"
 },
 "en/blog/pattaya-kosher/": {
-"d": "2026-12-21",
-"h": "d19b05cfbb2d9c21db8a71692ce819a8"
+"d": "2026-12-24",
+"h": "02968ecfbce9876a28d295fd44fcd4b9"
 },
 "en/blog/shabbat-bangkok/": {
-"d": "2026-12-21",
-"h": "a249de4060941817a0d02749ff320b4b"
+"d": "2026-12-24",
+"h": "0616c6c365a357648da4cf8444502044"
 },
 "en/blog/shabbat-chiang-mai/": {
-"d": "2026-12-21",
-"h": "25f46725b1f5b79318e0827d3ce89ebc"
+"d": "2026-12-24",
+"h": "e3789474d646e24eb56276c4aac629f9"
 },
 "en/blog/shabbat-phuket-patong/": {
-"d": "2026-12-21",
-"h": "d11c9d3fc186e8253efba2b0ed19086a"
+"d": "2026-12-24",
+"h": "5a724a7cb170698e2c9e432796d4cab8"
+},
+"en/blog/thai-fruits-kosher/": {
+"d": "2026-12-24",
+"h": "4f4037e4b003517f0afd996061e4fc37"
 },
 "en/blog/thailand-etiquette-dos-and-donts/": {
-"d": "2026-12-21",
-"h": "dd218ffdd41f2f009de97ec367e1ab3f"
+"d": "2026-12-24",
+"h": "98739cdaf9c769b0d9b6db5d82b8ff65"
 },
 "en/blog/thailand-tourist-fee-450-baht/": {
-"d": "2026-12-21",
-"h": "44c4a6e56121508cfe5c1cf324e84765"
+"d": "2026-12-24",
+"h": "03d586fcf9f268fdc12543f2652feb2a"
 },
 "en/blog/two-week-thailand-itinerary-shabbat/": {
-"d": "2026-12-21",
-"h": "3f60deec1d93285b22de5acf3b6f4caf"
+"d": "2026-12-24",
+"h": "41b060c76b9d1d9325ffceb008e893c2"
 },
 "en/blog/visa-30-days-israelis/": {
-"d": "2026-12-21",
-"h": "60d0f01120235af78c3dda082924e394"
+"d": "2026-12-24",
+"h": "f9587155e5cdbd5ed432b2ec790b3fcb"
 },
 "en/chabad/bangkok-even-chen/": {
 "d": "2026-12-21",
@@ -432,24 +440,24 @@
 "h": "0c86a2adb3fdaa20a2da98e72104f336"
 },
 "en/chabad/chiang-mai/": {
-"d": "2026-12-21",
-"h": "20341d982a0b62ff5b94f1920aeb3559"
+"d": "2026-12-24",
+"h": "e39fc4a0b20364c202b4f09d9fe9b625"
 },
 "en/chabad/koh-phangan/": {
-"d": "2026-12-21",
-"h": "529b45fd20225dd63aea6e98c11fe5b9"
+"d": "2026-12-24",
+"h": "254cc8af0c036a335dbaac0e0783054d"
 },
 "en/chabad/koh-samui/": {
-"d": "2026-12-23",
-"h": "2fee55263b7816f8209b8caf067088b6"
+"d": "2026-12-24",
+"h": "a375dc4133baafd1e44543ac18363000"
 },
 "en/chabad/krabi-hillel/": {
-"d": "2026-12-22",
-"h": "8389aa844695f2e21b05e658e0609a6a"
+"d": "2026-12-24",
+"h": "a76d3ba37c669beeb065e01fec8e61fa"
 },
 "en/chabad/pai/": {
-"d": "2026-12-22",
-"h": "4995ff083a2f2f162dc52f138ad27c82"
+"d": "2026-12-24",
+"h": "06f7f53bcf71760d2ae121baf49988f6"
 },
 "en/chabad/pattaya/": {
 "d": "2026-12-21",
@@ -480,8 +488,8 @@
 "h": "da94ee74ca24ce842cc6b3807e06d1a1"
 },
 "en/d/krabi/": {
-"d": "2026-12-22",
-"h": "34eac50dd50e9e0b474659e99cf65421"
+"d": "2026-12-24",
+"h": "44bc2e78c8e58d53252aa96c2142080d"
 },
 "en/d/pai/": {
 "d": "2026-12-19",
@@ -556,120 +564,128 @@
 "h": "b0e1248504edb4e6154979d9dc3fcae1"
 },
 "fr/blog/": {
-"d": "2026-12-21",
-"h": "f139a8eb58d8f6d163f1b40d203a4978"
+"d": "2026-12-24",
+"h": "e2d002e6a1463920bc8eb1226849b25c"
 },
 "fr/blog/best-time-visit-thailand/": {
-"d": "2026-12-21",
-"h": "edab3c2d8ef30362da27b4c48d8225ba"
+"d": "2026-12-24",
+"h": "aefe7c51a6ffac3d78449877d36603dd"
 },
 "fr/blog/car-scooter-rental-thailand/": {
-"d": "2026-12-21",
-"h": "289be26431ea63946171d90c69826f70"
+"d": "2026-12-24",
+"h": "be12a07690ad8a18d89b51d53ce1ec0b"
 },
 "fr/blog/chabad-houses-thailand/": {
-"d": "2026-12-21",
-"h": "65afdaf9406afd2360ddbcb084ef44d1"
+"d": "2026-12-24",
+"h": "b1cb34c533e4414301b0937bf1a31627"
 },
 "fr/blog/esim-thailand-israelis/": {
-"d": "2026-12-21",
-"h": "eb03523e85164986445e61e0456ce5f9"
+"d": "2026-12-24",
+"h": "8fcae426a694e96729f803f526e3a2f8"
 },
 "fr/blog/first-shabbat-koh-samui/": {
-"d": "2026-12-21",
-"h": "f1b8207cf9d0e909f478afcb60ad77a5"
+"d": "2026-12-24",
+"h": "19f9d730fb59ef9b8d33e7b251621e45"
 },
 "fr/blog/israelis-behaviour-campaign-thailand/": {
-"d": "2026-12-21",
-"h": "4bfaa95bee04211b1fc5fdeaf1a87907"
+"d": "2026-12-24",
+"h": "95486ab7aadde3e5613480784ecb66ed"
 },
 "fr/blog/kashrut-levels-thailand/": {
-"d": "2026-12-21",
-"h": "39e090a6ebe79ca0ef47da2ccc7c9f1f"
+"d": "2026-12-24",
+"h": "b7b0f0bedddde56f4874d0245b3ba788"
 },
 "fr/blog/kosher-bread-thailand/": {
-"d": "2026-12-21",
-"h": "7c28efb0aa224759c78a2d0834248411"
+"d": "2026-12-24",
+"h": "58eff9ef81fc0b374ac44867c48cfcb2"
 },
 "fr/blog/kosher-meal-flight-thailand/": {
-"d": "2026-12-21",
-"h": "367b30caa3109cee0b15e1401c951a1c"
+"d": "2026-12-24",
+"h": "3ecf375af3737d9b1a430fdb901c4527"
 },
 "fr/blog/kosher-milk-thailand/": {
-"d": "2026-12-21",
-"h": "6b0c59b18cdd402fff0bfea929b98a2d"
+"d": "2026-12-24",
+"h": "b18a1020dbd516b14346c0cbc6c1c1f7"
 },
 "fr/blog/kosher-products-thailand/": {
-"d": "2026-12-21",
-"h": "c4752033e33bfe40c7a848a39ad90ad9"
+"d": "2026-12-24",
+"h": "604f10aac268eeaf356a660990b5bb80"
 },
 "fr/blog/kosher-restaurants-bangkok/": {
-"d": "2026-12-21",
-"h": "fb0f6c3f29025bf1cc7f485d25c6737c"
+"d": "2026-12-24",
+"h": "d510c4c0568477c5ed8dff29854ef61e"
 },
 "fr/blog/kosher-restaurants-koh-samui/": {
-"d": "2026-12-21",
-"h": "1c77a200e32d406fc3c9998f7c2f6718"
+"d": "2026-12-24",
+"h": "88cc190059609aab95ff27c1b5fb9ea5"
 },
 "fr/blog/kosher-restaurants-phuket/": {
 "d": "2026-12-24",
-"h": "d0856094ed0617d287877c9ff774d43f"
+"h": "1c9ceb3c2da9e984759ef0baaa5bb3c0"
 },
 "fr/blog/kosher-restaurants-thailand/": {
-"d": "2026-12-21",
-"h": "9a959edf865700cfe34c1382e864eb3a"
+"d": "2026-12-24",
+"h": "7a039a764ae08c4469a81e19ce2327dc"
 },
 "fr/blog/kosher-trip-thailand-guide/": {
-"d": "2026-12-21",
-"h": "be15c726199ea05397ed2b4397072ffa"
+"d": "2026-12-24",
+"h": "a73ca6bea3346d382eb274d7f790e555"
 },
 "fr/blog/krabi-kosher-ao-nang/": {
-"d": "2026-12-21",
-"h": "4c76113a602aeb025b5647918042db3b"
+"d": "2026-12-24",
+"h": "6e4dd8b7d29eae2f05b4ca5b2784d99a"
 },
 "fr/blog/money-in-thailand/": {
-"d": "2026-12-21",
-"h": "f3fe852d680e8e0e8b89b614a4e28380"
+"d": "2026-12-24",
+"h": "d57b6dbf512d48103f8d6bd86bd7fa90"
 },
 "fr/blog/month-thailand-itinerary/": {
-"d": "2026-12-21",
-"h": "714bba6f7a4e2bbbe6e7fe70c0998559"
+"d": "2026-12-24",
+"h": "dab4d6f001d8d6a9b42d3d24d738d5d6"
+},
+"fr/blog/new-year-eve-thailand-shabbat/": {
+"d": "2026-12-24",
+"h": "bdcaef6a5e7b008edb7395bdfacf9ae3"
 },
 "fr/blog/pai-kosher-traveler/": {
-"d": "2026-12-21",
-"h": "f386b925a2a56b44031776e3273961fa"
+"d": "2026-12-24",
+"h": "a14a551065b200fecc2af0c782c2bd5a"
 },
 "fr/blog/pattaya-kosher/": {
-"d": "2026-12-21",
-"h": "dd48bdfc662ffdae92b4ce7b658f9a37"
+"d": "2026-12-24",
+"h": "a72b8307f45004964b2b2e02ac56d06d"
 },
 "fr/blog/shabbat-bangkok/": {
-"d": "2026-12-21",
-"h": "aa01849c89b1e9317432025ba05dc21b"
+"d": "2026-12-24",
+"h": "e2293ab420e63c36d8a4c0e23f299168"
 },
 "fr/blog/shabbat-chiang-mai/": {
-"d": "2026-12-21",
-"h": "a04d8f5179d1c3fce85f8b5b1cc9ea87"
+"d": "2026-12-24",
+"h": "169362c2bc5d17ff8bbc9d1fa70b48b9"
 },
 "fr/blog/shabbat-phuket-patong/": {
-"d": "2026-12-21",
-"h": "886f27e58ad151904ac64d3df8c40162"
+"d": "2026-12-24",
+"h": "5c35a6379587f5aaa8b843f8b5ddda50"
+},
+"fr/blog/thai-fruits-kosher/": {
+"d": "2026-12-24",
+"h": "34719a559a378a103f5863bdde7c821c"
 },
 "fr/blog/thailand-etiquette-dos-and-donts/": {
-"d": "2026-12-21",
-"h": "9985c13bc440c3e35d8f9fe8650a9b63"
+"d": "2026-12-24",
+"h": "4a140091b0d8853c9c85a4fe662ec046"
 },
 "fr/blog/thailand-tourist-fee-450-baht/": {
-"d": "2026-12-21",
-"h": "bda6089bec839a063f1dde5caea67a67"
+"d": "2026-12-24",
+"h": "68db1497e5e0b7b1e83842c92d5dd95a"
 },
 "fr/blog/two-week-thailand-itinerary-shabbat/": {
-"d": "2026-12-21",
-"h": "a6084aa39895ea7295aa89e1ab6e28cc"
+"d": "2026-12-24",
+"h": "faad646d2c1ac03b6cec3bef2819612d"
 },
 "fr/blog/visa-30-days-israelis/": {
-"d": "2026-12-21",
-"h": "db8300b66584e81e11e4a63e76fecd58"
+"d": "2026-12-24",
+"h": "327ec0ef52a96bd5da0a55a2167505e6"
 },
 "fr/chabad/bangkok-even-chen/": {
 "d": "2026-12-21",
@@ -684,24 +700,24 @@
 "h": "d4e9df8e787b7db9b2467076bb954e71"
 },
 "fr/chabad/chiang-mai/": {
-"d": "2026-12-21",
-"h": "5ed98575dd690a05e7697026d4df3344"
+"d": "2026-12-24",
+"h": "f0764aaa39f52acf27df34855f0a62a4"
 },
 "fr/chabad/koh-phangan/": {
-"d": "2026-12-21",
-"h": "5344316b0dd537d5367fedd41004db4f"
+"d": "2026-12-24",
+"h": "197cdab70326ad265e8ab30ef9d88a4f"
 },
 "fr/chabad/koh-samui/": {
-"d": "2026-12-23",
-"h": "4addce2dd294c7ee4d973e08c38c8896"
+"d": "2026-12-24",
+"h": "f0d71d27f7be51e40608822f0c189d2f"
 },
 "fr/chabad/krabi-hillel/": {
-"d": "2026-12-22",
-"h": "fbb0e891fcedf23df8e19cc6d1d22fd1"
+"d": "2026-12-24",
+"h": "738af7a9db58ec38ba8443432382a5b6"
 },
 "fr/chabad/pai/": {
-"d": "2026-12-22",
-"h": "37d0ad2cf170292184e64fc9b93e89c2"
+"d": "2026-12-24",
+"h": "2729dfc2f5c95c4e3eb0767aff0a8f40"
 },
 "fr/chabad/pattaya/": {
 "d": "2026-12-21",
@@ -732,8 +748,8 @@
 "h": "bd3ffce209c93437d9785098df5b7603"
 },
 "fr/d/krabi/": {
-"d": "2026-12-22",
-"h": "51e30d569fddba78eaf0148825b030a6"
+"d": "2026-12-24",
+"h": "6ea1d1833f5412e78b8dba6ade7998b5"
 },
 "fr/d/pai/": {
 "d": "2026-12-19",
