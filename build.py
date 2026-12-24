@@ -2642,6 +2642,8 @@ def chabad_page(c):
         desc = L3("בית חב״ד צ'יאנג מאי (יש שכותבים גם בית חב״ד צ'אנג מאי): כתובת, טלפון, סעודות שבת, מקווה, זמני שבת ומלונות במרחק הליכה.", "Chabad Chiang Mai: address, phone, Shabbat meals, mikveh, Shabbat times and hotels within walking distance.", "Beth Habad Chiang Mai : adresse, téléphone, repas de Chabbat, mikvé, horaires de Chabbat et hôtels à distance de marche.")
     if slug == "koh-samui":
         desc = L3("בית חב״ד קוסמוי (נכתב גם קו סמוי וקוסומוי) נמצא בבופוט, באזור חוף צ'אוונג. סעודות שבת בהרשמה בוואטסאפ עד יום חמישי, מניין יומי, מסעדה ומקווה.", "Chabad Koh Samui is in Bophut, in the Chaweng Beach area. Shabbat meals by WhatsApp registration by Thursday, a daily minyan, a restaurant and a mikveh.", "Beth Habad de Koh Samui, à Bophut près de Chaweng Beach : repas de Chabbat sur inscription WhatsApp avant jeudi, minyan quotidien, restaurant et mikvé.")
+    if slug == "phuket":
+        desc = L3("בית חב״ד פוקט, תאילנד, נמצא בפטונג: מניין יומי, מסעדה בשרית, קפה חלבי, מכולת, מקווה וסעודות שבת בהרשמה בוואטסאפ עד יום חמישי.", "Chabad Phuket, Thailand, is in Patong: daily minyan, meat restaurant, dairy café, grocery, mikveh and Shabbat meals by WhatsApp registration by Thursday.", "Beth Habad de Phuket, Thaïlande, à Patong : minyan quotidien, restaurant de viande, café laitier, épicerie, mikvé et repas de Chabbat sur inscription WhatsApp.")
     tu = transfer_url(d["slug"])
     bar = '<div class="bkbar">'
     bar += f'<a class="btn pri btn2" href="{booking_near(c["lat"], c["lon"])}" {SP}>' + bk(("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"), hotel_why(c["name"])) + '</a>'

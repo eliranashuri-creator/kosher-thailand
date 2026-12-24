@@ -69,6 +69,10 @@ Tous les restaurants casher des autres destinations sont dans [Restaurants cashe
 
 À Patong. Cinq sont rue Rat-U-Thit 200 Pee, près du Beth Habad, et Japanico est sur Thaweewong Road, à environ un kilomètre.
 
+### Où sont les restaurants casher de Patong ?
+
+Les 6 restaurants casher de Phuket se trouvent tous à Patong : cinq sur la rue Rat-U-Thit 200 Pee, près du Beth Habad, et Japanico sur Thaweewong Road, la route de la plage.
+
 ### Y a-t-il un restaurant casher ouvert le Chabbat à Phuket ?
 
 Non. Les restaurants sont fermés le Chabbat. Le Beth Habad sert des repas de Chabbat sur inscription, et The Kosher Place vend des plats de Chabbat.

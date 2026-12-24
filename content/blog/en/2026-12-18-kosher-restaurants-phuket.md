@@ -69,6 +69,10 @@ All the kosher restaurants in the other destinations are in [Kosher restaurants 
 
 In Patong. Five are on Rat-U-Thit 200 Pee Road near the Chabad House, and Japanico is on Thaweewong Road, about a kilometer away.
 
+### Where are the kosher restaurants in Patong?
+
+All 6 of Phuket's kosher restaurants are in Patong: five on Rat-U-Thit 200 Pee Road near the Chabad House, and Japanico on Thaweewong Road, the beach road.
+
 ### Is there a kosher restaurant in Phuket that is open on Shabbat?
 
 No. The restaurants are closed on Shabbat. The Chabad House serves Shabbat meals by advance registration, and The Kosher Place sells Shabbat food.
