@@ -107,3 +107,9 @@ test('כל יעד מזוהה בשמו בשלוש השפות', async () => {
   const { destsIn } = await import('../src/kb.js');
   for (const l of ['he', 'en', 'fr']) for (const d of JSON.parse(fs.readFileSync(new URL(`../../docs/assets/kb/${l}/dests.json`, import.meta.url)))) for (const n of [d.n, d.en, d.he]) assert.deepEqual(destsIn(`מלון ב${n} hotel ${n} ?`), [d.s], l + ' ' + n);
 });
+
+test('מעבר לדף של יעד אחר מעביר גם את השיחה', async () => {
+  const e = env(); ai(() => ({})); const a = await go(e, { q: 'מה עם אוכל כשר?', path: '/d/phuket/' }); assert.equal(a.debug.dest, 'phuket');
+  const b = await go(e, { q: 'ומה עם מלון?', path: '/d/krabi/', state: a.state }); assert.equal(b.debug.dest, 'krabi');
+  const c = await go(e, { q: 'ובפאי?', path: '/d/krabi/', state: b.state }), d = await go(e, { q: 'ומה עם מלון?', path: '/d/krabi/', state: c.state }); assert.equal(d.debug.dest, 'pai');
+});

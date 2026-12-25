@@ -113,8 +113,11 @@
       if(e.key==='Tab'&&matchMedia('(max-width:640px)').matches){var f=[].filter.call(panel.querySelectorAll('a,button,textarea,[tabindex="0"]'),function(z){return!z.disabled&&z.offsetParent});var a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}});
     if(st.m.length){st.m.forEach(draw);foot(st.m[st.m.length-1].r?null:st.m[st.m.length-1])}else start();
   }
-  function open(){if(!panel)build();panel.hidden=false;document.documentElement.classList.add('kc-open');btn&&btn.setAttribute('aria-expanded','true');down();(matchMedia('(pointer:fine)').matches?inp:panel.querySelector('.kc-x')).focus()}
-  function close(){panel.hidden=true;document.documentElement.classList.remove('kc-open');if(btn){btn.setAttribute('aria-expanded','false');btn.focus()}}
-  window.KChat={open:open,close:close,toggle:function(){panel&&!panel.hidden?close():open()},send:send};
-  if(btn){btn.addEventListener('click',window.KChat.toggle)}open();
+  // auto: נפתח לבד אחרי מעבר דף, כי השיחה הייתה פתוחה. לא מזיז את הפוקוס, וחוזר לאותה נקודה בשיחה
+  function open(auto){if(!panel)build();panel.hidden=false;document.documentElement.classList.add('kc-open');btn&&btn.setAttribute('aria-expanded','true');store('kc_open',1);if(auto===true){var y=store('kc_y');y==null?down():log.scrollTop=y;return}down();(matchMedia('(pointer:fine)').matches?inp:panel.querySelector('.kc-x')).focus()}
+  function close(){panel.hidden=true;store('kc_open',null);document.documentElement.classList.remove('kc-open');if(btn){btn.setAttribute('aria-expanded','false');btn.focus()}}
+  window.KChat={open:function(){open()},close:close,toggle:function(){panel&&!panel.hidden?close():open()},send:send};
+  if(btn)btn.addEventListener('click',window.KChat.toggle);
+  addEventListener('pagehide',function(){if(panel&&!panel.hidden)store('kc_y',log.scrollTop)});
+  open(C.auto);C.auto=false;
 })();

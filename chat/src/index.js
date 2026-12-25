@@ -81,9 +81,10 @@ export async function chat(req, env, ctx) {
   const inQ = destsIn(q); let named = mentioned(names, q, inQ.length === 1 ? inQ[0] : '');
   const pageDest = dests.find(d => path.includes('/' + d.s + '/') || path.includes('chabad/' + d.s))?.s || '';
   // בלי יעד בשאלה: פריט מיעד אחר מחליף את היעד של השיחה רק כשהשם שלו זוהה במלואו
-  const here = (st.h.length && st.dest) || pageDest; if (!inQ.length && here) named = named.filter(x => x[1] === here || x[2] >= 2);
+  const moved = st.h.length > 0 && !!pageDest && pageDest !== st.page; // הגולש עבר לדף של יעד אחר, והשיחה עוברת איתו
+  const here = (!moved && st.h.length && st.dest) || pageDest; if (!inQ.length && here) named = named.filter(x => x[1] === here || x[2] >= 2);
   const nd = [...new Set(named.map(x => x[1]))];
-  const dest = inQ[0] || (nd.length === 1 ? nd[0] : '') || (st.h.length ? st.dest : '') || pageDest || '';
+  const dest = inQ[0] || (nd.length === 1 ? nd[0] : '') || (moved ? pageDest : '') || (st.h.length ? st.dest : '') || pageDest || '';
   if (!inQ.length && dest && nd.length > 1 && nd.includes(dest)) named = named.filter(x => x[1] === dest);
   const qt = topics(q), link = /קישור|לינק|\blink|\blien/i.test(q); let tps = qt; if (!named.length && q.length < 60 && (!tps.length || link)) tps = [...new Set([...tps, ...st.tp])];
   const sq = q.length < 40 && st.h.length ? q + ' ' + (st.h.at(-1)[0] || '') : q;
@@ -137,7 +138,7 @@ export async function chat(req, env, ctx) {
     st.trip = trip(o.trip, day, st.trip);
   }
   body.say = say; body.trip = st.trip; body.ask = scope === 'ok' ? (o.ask || []).map(fixText).filter(x => x && x.length < 70).slice(0, 2) : [];
-  body.id = id(); st.n++; st.at = Date.now(); st.dest = dest; st.tp = tps; st.off = [...new Set([...st.off, ...offered])].slice(-20); st.h = [...st.h, [q, say]].slice(-6);
+  body.id = id(); st.n++; st.at = Date.now(); st.dest = dest; st.page = pageDest; st.tp = tps; st.off = [...new Set([...st.off, ...offered])].slice(-20); st.h = [...st.h, [q, say]].slice(-6);
   body.left = LIM.conv - st.n; body.state = await seal(env.STATE_SECRET, st);
   if (env.DEV === '1') body.debug = { cost: r.cost, usage: r.usage, data: data.length, dest, tps, named };
   ctx.waitUntil(db.prepare('INSERT INTO q (id,day,conv,lang,path,dest,topic,scope,text,known,offer) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
