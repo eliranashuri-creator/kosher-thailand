@@ -1948,6 +1948,42 @@ def book_block(p, d, L):
     btns = "".join('<a class="btn pri btn2" href="%s" %s>%s</a>' % (e(u), SP, e(t)) for u, t in items)
     return '<section class="sec" id="book"><h2>%s</h2><div class="bkbar">%s</div><p class="small muted">%s</p></section>' % (e(T["h"]), btns, e(T["p"]))
 
+STRIP_T = {
+    "he": dict(h="איפה לישון ליד האוכל הכשר: %s", go="מחירים", aria="מחירים ל-%s", near="כל המלונות ליד חב״ד %s", inn="מלונות: %s", gen="מלונות ליד בית חב״ד, לפי יעד", walk="כ-%d דק' הליכה מחב״ד", same="ליד חב״ד", drive="כ-%.1f ק״מ מחב״ד",
+               note="קישורי שותפים ל-Booking. ההזמנה לא עולה לכם יותר.", tier={"תקציבי": "תקציבי", "ביניים": "ביניים", "יוקרה": "יוקרה"}),
+    "en": dict(h="Where to stay near the kosher food: %s", go="Prices", aria="Prices for %s", near="All hotels near Chabad, %s", inn="Hotels: %s", gen="Hotels near a Chabad House, by destination", walk="about %d min walk from Chabad", same="next to Chabad", drive="about %.1f km from Chabad",
+               note="Affiliate links to Booking. Booking costs you nothing extra.", tier={"תקציבי": "Budget", "ביניים": "Mid-range", "יוקרה": "Luxury"}),
+    "fr": dict(h="Où dormir près du casher : %s", go="Prix", aria="Prix : %s", near="Tous les hôtels près du Beth Habad, %s", inn="Hôtels : %s", gen="Hôtels près d'un Beth Habad, par destination", walk="à env. %d min à pied du Beth Habad", same="à côté du Beth Habad", drive="à env. %.1f km du Beth Habad",
+               note="Liens affiliés vers Booking. La réservation ne vous coûte rien de plus.", tier={"תקציבי": "Économique", "ביניים": "Milieu de gamme", "יוקרה": "Luxe"})}
+def post_strip(p, d, L):
+    """באמצע כתבה: שלושה מלונות ליד בית חב״ד ביעד; בכתבה כללית - קישור לכל יעד."""
+    S = STRIP_T[L]; nm = lambda x: x["name"] if L == "he" else x["en"]
+    def near_url(x):
+        c = next((c for c in P["chabad"] if c["dest"] == x["slug"] and c.get("lat")), None)
+        return booking_near(c["lat"], c["lon"]) if c else booking(x["en"])
+    if not d:
+        if p.get("category") not in ("kashrut", "shabbat", "guide") or p["slug"] == "chabad-houses-thailand": return ""
+        ds = [x for s_ in ("bangkok", "phuket", "koh-samui", "chiang-mai") for x in DESTS if x["slug"] == s_]
+        return '<section class="hstrip"><h2>%s</h2><div class="bkbar">%s</div><p class="small muted">%s</p></section>' % (e(S["gen"]), "".join('<a class="btn pri" href="%s" %s>%s</a>' % (e(near_url(x)), SP, e(nm(x))) for x in ds), e(S["note"]))
+    hs = sorted([(nearest(h)[0], h) for h in P["hotels"] if h["dest"] == d["slug"] and h.get("booking_slug") and nearest(h)], key=lambda x: x[0]); pick = []
+    for tier in ("תקציבי", "ביניים", "יוקרה"):
+        x = next((x for x in hs if x[1]["tier"] == tier), None)
+        if x: pick.append(x)
+    dist = lambda m: S["same"] if m < 120 else S["walk"] % max(2, round(m / 80)) if m <= 2000 else S["drive"] % (m / 1300)
+    def place_of(h, txt):  # הקרוב ביותר הוא לפעמים בית כנסת שאינו בית חב״ד
+        if "חב״ד" in nearest(h)[1]: return txt
+        return txt.replace("מחב״ד", "מבית הכנסת").replace("ליד חב״ד", "ליד בית הכנסת").replace("next to Chabad", "next to the synagogue").replace("from Chabad", "from the synagogue").replace("à côté du Beth Habad", "à côté de la synagogue").replace("du Beth Habad", "de la synagogue")
+    lis = "".join('<li><span><strong><bdi dir="ltr">%s</bdi></strong><small>%s · %s</small></span><a class="btn pri" href="%s" %s aria-label="%s">%s</a></li>' % (
+        e(h["name"]), e(S["tier"][h["tier"]]), e(place_of(h, dist(m))), e(booking_hotel(h["booking_slug"])), SP, e(S["aria"] % h["name"]), e(S["go"])) for m, h in sorted(pick, key=lambda x: x[0]))
+    jew = [c["name"] for c in P["chabad"] if c["dest"] == d["slug"] and c.get("lat")]
+    has = any("חב״ד" in n for n in jew) or any("בית הכנסת" in n for n in jew)
+    syn = lambda txt: txt if any("חב״ד" in n for n in jew) else txt.replace("ליד חב״ד", "ליד בית הכנסת").replace("near Chabad", "near the synagogue").replace("près du Beth Habad", "près de la synagogue")
+    return '<section class="hstrip"><h2>%s</h2>%s<div class="bkbar"><a class="btn pri" href="%s" %s>%s</a></div><p class="small muted">%s</p></section>' % (
+        e((S["h"] if has else S["inn"]) % nm(d)), "<ul>%s</ul>" % lis if lis else "", e(near_url(d)), SP, e((syn(S["near"]) if has else S["inn"]) % nm(d)), e(S["note"]))
+def mid_post(h, extra):
+    pos = [m.start() for m in re.finditer(r"<h2", h)]
+    return h if not extra else h[:pos[2]] + extra + h[pos[2]:] if len(pos) > 2 else h + extra
+
 def blog():
     posts = load_posts()
     pub = [p for p in posts if p["status"] == "published"]
@@ -1994,7 +2030,7 @@ def blog():
 {img}
 <p class="lead">{e(v['description'])}</p>
 {('<div class="tldr"><b>' + S['tldr'] + '</b><p>' + e(v['summary']) + '</p></div>') if v.get('summary') else ''}
-<div class="prose pbody">{v['body']}</div>
+<div class="prose pbody">{mid_post(v['body'], post_strip(p, d, L))}</div>
 </article>
 {book_block(p, d, L)}
 {('<section class="sec"><h2>' + S['next'] + '</h2><div class="rail">' + dest_cta + '</div></section>') if dest_cta else ''}

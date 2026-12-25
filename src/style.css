@@ -873,3 +873,6 @@ body:has(.stickcta){padding-bottom:72px}}
 /* איורים קטנים בראש פוסט: בגודל הטבעי, בלי הגדלה שמטשטשת */
 .pimg.pill{height:auto!important;max-width:720px;margin-inline:auto}
 .pimg.pill img{height:auto;object-fit:contain}
+
+.hstrip{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 18px 12px;margin:28px 0}.pbody .hstrip h2{margin:0 0 8px;font-size:1.25rem}.pbody .hstrip ul{list-style:none;margin:0;padding:0}.pbody .hstrip li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;margin:0;border-top:1px solid rgba(0,0,0,.08)}.pbody .hstrip li::before{content:none}.hstrip li span{min-width:0;flex:1 1 auto}.hstrip li small{display:block;opacity:.8}.pbody .hstrip a.btn{color:#fff;text-decoration:none;flex:none;min-height:44px;padding:0 16px}.hstrip p{margin:8px 0 0}
+.hstrip .bkbar .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding:8px 16px}
