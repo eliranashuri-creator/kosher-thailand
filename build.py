@@ -2821,6 +2821,9 @@ def chabad_page(c):
           faq_ld(extra + qs), breadcrumb([("בית", ""), (X, "d/%s/" % d["slug"]), (nm_he, "chabad/%s/" % slug)])]
     write("chabad/" + slug, page("chabad/%s/" % slug, ttl, desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
+CHAT_NAMES = {"bkk-lumphini": ("Lumphini Park", "Parc Lumphini"), "bkk-jimthompson": ("Jim Thompson House", "Maison de Jim Thompson"), "cnx-umong": ("Wat Umong forest temple", "Temple Wat Umong dans la forêt"),
+              "kpg-phaeng": ("Phaeng Waterfall and Domsila Viewpoint", "Cascade Phaeng et point de vue Domsila"), "kpg-fullmoon": ("Full Moon Party", "Full Moon Party"), "kpg-haadyao": ("Haad Yao Beach", "Plage de Haad Yao"),
+              "pai-yunlai": ("Yun Lai Viewpoint", "Point de vue Yun Lai"), "pai-santichon": ("Santichon Chinese Village", "Village chinois de Santichon"), "pai-whitebuddha": ("White Buddha, Wat Phra That Mae Yen", "Bouddha blanc, Wat Phra That Mae Yen"), "pty-jomtien": ("Jomtien Beach", "Plage de Jomtien")}
 def walk_from_x(h, L, tr):
     """מרחק מלא: כמה, ומאיפה בדיוק. למשל: כ-3 דק' הליכה מבית חב״ד פוקט."""
     n = nearest(h)
@@ -2864,7 +2867,7 @@ def chat_src():
                 if r in seen: continue
                 seen.add(r); x = byid.get(r, {}); dt = ADET.get(s, {}).get(r, {})
                 q = it.get("q") or x.get("q") or it.get("h") or x["name"]; name = x.get("name") or it["h"]; nm = tr(name)
-                if L != "he" and re.search("[א-ת]", nm): nm = q
+                if L != "he" and re.search("[א-ת]", nm): nm = q if not re.search("[א-ת]", q) else CHAT_NAMES[r][0 if L == "en" else 1]
                 gids = it.get("gyg") or []; kid = it.get("klook") or x.get("klook")
                 if GYG_ID and gids and A.get("gyg_loc"): bx, bn = "https://www.getyourguide.com/%s%s/-t%s/?partner_id=%s&cmp=kohsher-chat" % ({"he": "he-il/", "en": "", "fr": "fr-fr/"}[L], A["gyg_loc"], gids[0], GYG_ID), "GetYourGuide"
                 elif kid: bx, bn = ln(klook_activity(kid)), "Klook"

@@ -24,7 +24,7 @@ const T = { // מילות מפתח לנושא, בשלוש השפות
   shops: /סופר|מינימרקט|חנות|מוצרים|קניות|מצרכים|\b(supermarket|minimarket|shop|grocery|products)|\b(supermarche|epicerie|magasin|produits)/,
   chabad: /חבד|בית כנסת|מניין|תפיל|מקווה|מקוה|שבת|קידוש|עירוב|נרות|\b(chabad|synagogue|minyan|prayer|mikve|mikvah|shabbat|shabbos|eruv)|\b(habad|priere|chabbat)/,
   hotel: /מלון|מלונות|לישון|לינה|ריזורט|חדר|וילה|בריכה|צק אין|\b(hotel|sleep|stay|resort|room|villa|pool|check in|accommodation)|\b(dormir|loger|hebergement|chambre|piscine)/,
-  tour: /אטרקצי|לעשות|טיול|סיור|שייט|אי |איים|חוף|מפל|מקדש|שוק|פארק|פילים|שנורק|ילדים|מסלול|לראות|\b(attraction|things to do|tour|trip|island|beach|waterfall|temple|market|park|elephant|snorkel|kids|itinerary|visit)|\b(faire|visiter|excursion|ile|plage|cascade|marche|enfants|itineraire)/,
+  tour: /אטרקצי|לעשות|טיול|סיור|שייט|אי |איים|חוף|מפל|מקדש|שוק|פארק|פילים|שנורק|ילדים|מסלול|לראות|\b(attraction|to do|what to see|activit|sightsee|tour|trip|island|beach|waterfall|temple|market|park|elephant|snorkel|kids|itinerary|visit)|\b(faire|visiter|voir|activite|excursion|ile|plage|cascade|marche|enfants|itineraire)/,
   flight: /טיס|לטוס|\b(flight|fly|airline)|\b(vol|vols|avion)\b/,
   transfer: /שדה התעופה|מהשדה|לשדה|הסעה|מונית|להגיע|מגיעים|נתב|מעבורת|אוטובוס|רכבת|\b(airport|transfer|taxi|get to|get there|ferry|bus|train|grab)|\b(aeroport|transfert|navette|arriver|bac)/,
   car: /רכב|לשכור|השכרה|רישיון|לנהוג|נהיגה|\b(car|rent|license|licence|drive|driving)|\b(voiture|louer|location|permis|conduire)/,
