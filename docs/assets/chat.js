@@ -16,6 +16,7 @@
     sum:['סיכום הטיול שלנו מ-KohSher','Our trip summary from KohSher','Résumé de notre voyage, KohSher'],dates:['תאריכים','Dates','Dates'],
     book:['מחיר וזמינות','Price and availability','Prix et disponibilité'],page:['פרטים','Details','Détails'],ticket:['מחיר ושעות','Price and times','Prix et horaires'],
     left:['נשארו {n} שאלות בשיחה','{n} questions left in this chat','Encore {n} questions dans cette conversation'],
+    near:['מלונות ליד {n}','Hotels near {n}','Hôtels près de : {n}'],list:['למלונות','See hotels','Voir les hôtels'],
     transfer:['הסעה מהשדה למלון','Airport transfer to your hotel','Transfert de l\'aéroport à l\'hôtel'],car:['השכרת רכב','Car rental','Location de voiture'],bike:['השכרת קטנוע','Scooter rental','Location de scooter'],flight:['חיפוש טיסה','Flight search','Recherche de vol'],esim:['סים לתאילנד (eSIM)','eSIM for Thailand','eSIM pour la Thaïlande'],
     lv:{mehadrin:['מהדרין','Mehadrin','Mehadrin'],igud:['איגוד הרבנים','Igud HaRabanim','Igoud HaRabanim'],verify:['לא אומת','Not verified','Non vérifié'],products:['מוצרים כשרים','Kosher products','Produits casher']},
     sg:[['איפה אוכלים כשר בבנגקוק?','איזה יעד מתאים למשפחה?','מה צריך לדעת לפני הטיסה?'],['Where can we eat kosher in Bangkok?','Which destination suits a family?','What should we know before flying?'],['Où manger casher à Bangkok ?','Quelle destination pour une famille ?','Que faut-il savoir avant de partir ?']],
@@ -42,10 +43,11 @@
   }
   function ping(item){if(!st.id||!C.api)return;try{navigator.sendBeacon(C.api+'/click',new Blob([JSON.stringify({id:st.id,item:item})],{type:'text/plain'}))}catch(e){}}
   function cardEl(c,offer){
-    var li=el('li','kc-card'+(offer?' kc-offer':'')),tx=el('div','kc-ct'),act=el('div','kc-ca'),a;
-    var nm=c.n||T(X[c.t]||['','','']);tx.appendChild(el('b','',nm));
-    var sub=(c.s||[]).filter(Boolean).join(' · ');if(c.lv&&X.lv[c.lv])sub=T(X.lv[c.lv])+(sub?' · '+sub:'');if(offer&&c.b)sub=c.b;if(sub){var sm=el('small','',sub);sm.dir='auto';sm.style.textAlign='start';tx.appendChild(sm)}
-    if(c.bk||c.x){a=el('a','kc-go',c.t==='tour'?T(X.ticket):T(X.book));a.setAttribute('aria-label',a.textContent+' - '+nm);out(a,c);act.appendChild(a);tx.appendChild(el('small','kc-aff',T(X.aff)+(c.bk?' · Booking':!offer&&c.b?' · '+c.b:'')))}
+    var li=el('li','kc-card'+(offer?' kc-offer':'')+(c.w||c.c?' kc-tall':'')),tx=el('div','kc-ct'),act=el('div','kc-ca'),a;
+    var nm=c.n||fill(T(X[c.t]||['','','']),{n:c.nm||''});tx.appendChild(el('b','',nm));
+    var sub=(c.s||[]).filter(Boolean).join(' · ');if(c.lv&&X.lv[c.lv])sub=T(X.lv[c.lv])+(sub?' · '+sub:'');if(offer&&c.b&&!c.bk)sub=c.b;if(sub){var sm=el('small','',sub);sm.dir='auto';sm.style.textAlign='start';tx.appendChild(sm)}
+    if(c.w)tx.appendChild(el('span','kc-w',c.w));if(c.c)tx.appendChild(el('p','',c.c));
+    if(c.bk||c.x){a=el('a','kc-go',c.t==='near'?T(X.list):c.t==='tour'?T(X.ticket):T(X.book));a.setAttribute('aria-label',a.textContent+' - '+nm);out(a,c);act.appendChild(a);tx.appendChild(el('small','kc-aff',T(X.aff)+(c.bk?' · Booking':!offer&&c.b?' · '+c.b:'')))}
     else{if(c.u){a=el('a','kc-go',T(X.page));a.href=(C.site||'')+c.u;a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}
       if(c.nav){a=el('a','kc-nav',T(X.nav));a.href=c.nav;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}}
     li.appendChild(tx);li.appendChild(act);return li;

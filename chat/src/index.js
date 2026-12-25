@@ -44,8 +44,22 @@ async function ask(env, system, messages) {
   return { out, cost, usage: u, stop: b.stop_reason };
 }
 
+const short = s => { if (!s || s.length <= 150) return s || ''; const i = s.lastIndexOf('. ', 150); return i > 50 ? s.slice(0, i + 1) : s.slice(0, s.lastIndexOf(' ', 140)) + '...'; };
+const noHe = (l, c) => { if (l === 'he') return c; const h = x => /[א-ת]/.test(x || ''); if (h(c.c)) c.c = ''; if (h(c.w)) c.w = ''; c.s = (c.s || []).filter(x => !h(x)); return c; }; // טקסט שאין לו תרגום לא מוצג בכרטיס באנגלית ובצרפתית
 // כרטיס לתצוגה. הקישור תמיד מהמאגר, אף פעם לא מהמודל
-const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', d: it.d, lv: it.lv, s: it.t === 'hotel' ? [it.f[0], it.f[1]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, fly: it.fly, tpl: it.tpl });
+const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', nm: it.nm, d: it.d, lv: it.lv, w: it.w, c: it.t === 'hotel' ? it.c : it.t === 'tour' ? short(it.f[0]) : '', s: it.t === 'hotel' ? [it.f[0]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, fly: it.fly, tpl: it.tpl });
+
+// הקישורים שהגולש ביקש במפורש בשאלה הזו, לפי סדר עדיפות
+function wanted(q, tps, dest, items, named) {
+  const svc = tps.some(t => /transfer|flight|car|bike|esim/.test(t)) && !tps.some(t => /hotel|tour/.test(t)), own = named.filter(x => x[2] >= 2).map(x => x[0]).filter(i => items[i] && (items[i].bk || items[i].x)), out = svc ? [] : [...own];
+  if (dest) {
+    const syn = named.find(x => x[0].startsWith('c-'))?.[0].split('-').at(-1) || '1';
+    if (tps.includes('hotel')) out.push(...[`o-near-${dest}-${syn}`, `o-near-${dest}-1`]);
+    for (const t of ['transfer', 'flight', 'car', 'bike']) if (tps.includes(t)) out.push(`o-${t}-${dest}`);
+  }
+  if (tps.includes('esim')) out.push('o-esim');
+  return [...new Set(out)].filter(i => items[i]);
+}
 
 export async function chat(req, env, ctx) {
   let b; try { b = await req.json(); } catch { return { status: 400, body: { error: 'json' } }; }
@@ -71,7 +85,7 @@ export async function chat(req, env, ctx) {
   const nd = [...new Set(named.map(x => x[1]))];
   const dest = inQ[0] || (nd.length === 1 ? nd[0] : '') || (st.h.length ? st.dest : '') || pageDest || '';
   if (!inQ.length && dest && nd.length > 1 && nd.includes(dest)) named = named.filter(x => x[1] === dest);
-  let tps = topics(q); if (!tps.length && !named.length && q.length < 60) tps = st.tp;
+  const qt = topics(q), link = /קישור|לינק|\blink|\blien/i.test(q); let tps = qt; if (!named.length && q.length < 60 && (!tps.length || link)) tps = [...new Set([...tps, ...st.tp])];
   const sq = q.length < 40 && st.h.length ? q + ' ' + (st.h.at(-1)[0] || '') : q;
   const links = l => { const seen = new Set(); return l.filter(c => { const p = c.u.split('#')[0]; return !seen.has(p) && seen.add(p); }).slice(0, 3).map(c => ({ u: c.u, t: c.t })); };
   let chunks = await search(kb, lang, sq, { dest, n: named.length ? 2 : tps.some(t => /food|hotel|shops|chabad/.test(t)) && dest ? 3 : 4 });
@@ -113,9 +127,12 @@ export async function chat(req, env, ctx) {
   if (scope === 'other') { st.bad++; if (st.bad >= 3) { say = M.bye; body.end = true; } }
   if (scope === 'ok') {
     const quiet = NO_OFFER.has(topic), ids = [...new Set((o.cards || []).map(x => String(x).replace(/[[\]\s]/g, '')))].filter(x => valid.has(x) && !x.startsWith('o-')).slice(0, 3);
-    body.cards = ids.filter(i => !(quiet && /hotel|tour/.test(items[i].t))).map(i => card(i, items[i]));
+    body.cards = ids.filter(i => !(quiet && /hotel|tour/.test(items[i].t))).map(i => noHe(lang, card(i, items[i])));
     const of = String(o.offer || '').replace(/[[\]\s]/g, '');
-    if (of && valid.has(of) && !quiet && !st.off.includes(of) && !ids.includes(of)) body.offer = card(of, items[of]);
+    const asked = wanted(q, link ? tps : qt, dest, items, named);
+    if (of && valid.has(of) && !quiet && (!st.off.includes(of) || asked.includes(of)) && !ids.includes(of)) body.offer = noHe(lang, card(of, items[of]));
+    // מי שביקש מלון, סיור, הסעה וכדומה תמיד מקבל כפתור, גם אם המודל שכח
+    if (!quiet && asked.length && !body.offer && !body.cards.some(c => c.bk || c.x)) body.offer = noHe(lang, card(asked[0], items[asked[0]]));
     for (const c of [...body.cards.filter(c => /hotel|tour/.test(c.t)), body.offer].filter(Boolean)) offered.push(c.id);
     st.trip = trip(o.trip, day, st.trip);
   }

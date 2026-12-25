@@ -78,3 +78,27 @@ test('המאגר נקי מפרטי המפעיל, והמלון הסגור לא ב
   const dir = new URL('../../docs/assets/kb/', import.meta.url).pathname, op = fs.readFileSync(dir + '../../site-info/index.html', 'utf8').match(/על ידי ([א-ת]+) ([א-ת]+)/);
   for (const f of fs.readdirSync(dir, { recursive: true }).filter(f => /\/(c|d-)/.test(f))) { const t = fs.readFileSync(dir + f, 'utf8'); assert.ok(!t.includes(op[1]) && !t.includes(op[1] + ' ' + op[2]), f); if (/d-koh-samui/.test(f)) assert.doesNotMatch(t, /buri-rasa/); }
 });
+
+test('מלון ביעד בלי רשימת מלונות: תמיד יש כפתור עם קישור, גם אם המודל שכח', async () => {
+  for (const [d, n] of [['פאי', 'pai'], ['קראבי', 'krabi'], ['קופנגן', 'koh-phangan']]) {
+    const e = env(), calls = ai(() => ({ topic: 'hotels', say: 'אפשר למצוא מלונות ליד בית חב"ד.' })), r = await go(e, { q: `מלון ליד בית חב"ד ב${d}` });
+    assert.equal(r.offer?.id, `o-near-${n}-1`, d); assert.match(r.offer.bk, /booking\.com.*latitude/); assert.match(calls[0].messages.at(-1).content, /o-near-/);
+  }
+});
+test('בקשה מפורשת לקישור מחזירה אותו שוב', async () => {
+  const e = env(); ai(() => ({ topic: 'hotels' })); const a = await go(e, { q: 'מלון ליד בית חב"ד בפאי' }); const b = await go(e, { q: 'תשלח לי קישור', state: a.state }); assert.equal(b.offer?.id, 'o-near-pai-1');
+});
+test('הסעה, רכב וסים: כפתור גם כשהמודל לא החזיר', async () => {
+  for (const [q, id] of [['צריך הסעה מהשדה בפוקט', 'o-transfer-phuket'], ['להשכיר רכב בקראבי', 'o-car-krabi'], ['איזה סים לקנות לתאילנד?', 'o-esim'], ['יש טיסה לצ\'יאנג מאי?', 'o-flight-chiang-mai']]) { const e = env(); ai(() => ({ topic: 'transport' })); assert.equal((await go(e, { q })).offer?.id, id, q); }
+});
+
+test('כרטיס מלון: מרחק עם שם המקום, ותיאור, בשלוש השפות', async () => {
+  for (const [lang, q, re] of [['he', 'מלון בבנגקוק', /מבית|בניין עם/], ['en', 'Hotel in Bangkok', /walk from|same building as/], ['fr', 'Hôtel à Bangkok près de la synagogue', /à pied d|même bâtiment/]]) {
+    const e = env(); ai(() => ({ topic: 'hotels', cards: ['h-bangkok-1', 'h-bangkok-2', 'h-bangkok-3'] })); const r = await go(e, { q, lang });
+    assert.equal(r.cards.length, 3); for (const c of r.cards) { assert.match(c.w, re); assert.ok(c.c.length > 30, c.n); if (lang !== 'he') assert.doesNotMatch(c.w + c.c, /[א-ת]/); }
+  }
+});
+
+test('כרטיס סיור באנגלית ובצרפתית בלי עברית', async () => {
+  for (const lang of ['en', 'fr']) for (const id of ['a-hkt-phiphi', 'a-hkt-similan', 'a-hkt-oldtown']) { const e = env(); ai(() => ({ topic: 'attractions', cards: [id] })); const r = await go(e, { q: lang === 'en' ? 'What to do in Phuket?' : 'Que faire à Phuket ?', lang }); assert.doesNotMatch(JSON.stringify([r.cards[0].n, r.cards[0].s, r.cards[0].c]), /[א-ת]/); }
+});

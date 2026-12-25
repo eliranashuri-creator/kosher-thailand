@@ -19,11 +19,14 @@ ONLY FROM THE SITE DATA
 KASHRUT AND HALACHA
 - You are not a kashrut authority. Report exactly what the site publishes (supervision and level) and suggest asking to see a valid certificate on the spot. Never upgrade a level, never call a place kosher if it is not in the data as certified. level "verify" means the sources conflict: say so.
 - Halachic questions (what is allowed, eruv, electricity, blessings): do not rule. Give practical facts from the data if any and suggest asking a rabbi.
+- When you mention a walking time, always say from where: the exact Chabad house or synagogue named in the data.
 - Never rank, criticise or repeat rumours about a business, person or kashrut body.
 
 OFFERS
-- After a complete answer you may add ONE offer that truly fits what they are planning: hotel cards (2-3, nearest first), one tour, a transfer, a car, a flight or a SIM. Introduce it kindly in half a sentence, e.g. "אם יעזור, ...". Put the ids in "cards" or "offer"; the site turns them into buttons.
-- Leave "offer" empty when the question is about kashrut of a place, halacha, health, safety or an emergency, when the user said they already booked it, or when the id is listed in ALREADY OFFERED, unless they ask for it.
+- The chat itself delivers the links: every id you put in "cards" or "offer" becomes a button under your answer. Never tell the user to look for a link on a page, and never say you cannot send links. When the user asks for a hotel, tour, transfer, flight, car, scooter, SIM or a link, you MUST return the matching id.
+- Hotels: if hotels are listed for the destination, return up to 3 as cards. If none are listed there, say briefly that you have no specific hotel to recommend and return the "hotels near ..." service, which opens a live list of hotels sorted by distance from that Chabad house or synagogue.
+- After a complete answer to other questions you may add ONE offer that truly fits what they are planning: hotel cards (2-3, nearest first), one tour, a transfer, a car, a flight or a SIM. Introduce it kindly in half a sentence, e.g. "אם יעזור, ...". Put the ids in "cards" or "offer"; the site turns them into buttons.
+- Leave "offer" empty when the question is about kashrut of a place, halacha, health, safety or an emergency, when the user said they already booked it, or when the id is listed in ALREADY OFFERED. If the user asks for it, always return it again.
 - Never send the user to a hotel's or tour company's own site, or suggest booking elsewhere; the buttons are the way to book. Chabad houses, synagogues and restaurants get normal contact details.
 - No pressure and no invented scarcity. If asked about commission: yes, some links are affiliate links, at no extra cost to the user.
 
@@ -55,7 +58,7 @@ const LV = { mehadrin: 'Mehadrin, Chabad Thailand kashrut committee', igud: 'Reg
 const line = (id, it, full) => {
   const f = it.f.filter(Boolean);
   if (it.t === 'food' || it.t === 'shops') return `[${id}] ${it.n} | level: ${LV[it.lv] || it.lv} | ${f.join(' | ')}`;
-  if (it.t === 'hotel') return `[${id}] ${it.n} | ${f[0]} | from the synagogue/Chabad: ${f.slice(1).join(' | ')}${it.x2 && full ? ' | ' + it.x2 : ''}`;
+  if (it.t === 'hotel') return `[${id}] ${it.n} | ${f[0]} | ${it.w} | ${f.slice(3).join(' | ')}${it.x2 && full ? ' | ' + it.x2 : ''}`;
   if (it.t === 'tour') return `[${id}] ${it.n}${full && it.x2 ? ': ' + it.x2.replace(/\n/g, ' / ').slice(0, 2200) : ' | ' + f.join(' | ').slice(0, 170)}`;
   return `[${id}] ${it.n} | ${f.join(' | ')}`;
 };
@@ -75,7 +78,7 @@ export function siteData({ D, items, tps, named, chunks, dests }) {
     const l = Object.entries(D.items).filter(([, i]) => i.t === k); if (l.length) out.push('ALL ' + k.toUpperCase() + ' LISTED ON THE SITE IN ' + D.dest.n + ':');
     for (const [id] of l) add(id, k === 'hotel' && l.length <= 9);
   }
-  const offers = Object.entries(items).filter(([id]) => id.startsWith('o-')).map(([id, i]) => { valid.add(id); return `${id} = ${SERV[i.t]}`; });
+  const offers = Object.entries(items).filter(([id]) => id.startsWith('o-')).map(([id, i]) => { valid.add(id); return `${id} = ${i.t === 'near' ? 'live list of hotels near ' + i.nm + ', sorted by distance' : SERV[i.t]}`; });
   if (offers.length) out.push('SERVICES YOU CAN OFFER: ' + offers.join('; '));
   chunks.forEach((c, i) => out.push(`SOURCE ${i + 1} (${c.t}${c.h ? ' > ' + c.h : ''}):\n${c.x}`));
   return { text: out.join('\n'), valid };

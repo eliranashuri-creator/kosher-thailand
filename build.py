@@ -2821,6 +2821,18 @@ def chabad_page(c):
           faq_ld(extra + qs), breadcrumb([("בית", ""), (X, "d/%s/" % d["slug"]), (nm_he, "chabad/%s/" % slug)])]
     write("chabad/" + slug, page("chabad/%s/" % slug, ttl, desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
+def walk_from_x(h, L, tr):
+    """מרחק מלא: כמה, ומאיפה בדיוק. למשל: כ-3 דק' הליכה מבית חב״ד פוקט."""
+    n = nearest(h)
+    if not n: return ""
+    m, nm = n[0], tr(n[1]).strip(); mn = max(1, round(m / 80)); km = "%.1f" % (m / 1000)
+    fr = ("du " if nm.startswith("Beth") else "de la " if nm.startswith("Synagogue") else "de ") + nm
+    the = "" if nm.startswith(("Chabad", "Hillel")) else "the "
+    if m < 25: return {"he": "באותו בניין עם " + nm, "en": "In the same building as " + the + nm, "fr": "Dans le même bâtiment que " + {"du ": "le ", "de la ": "la "}.get(fr[:len(fr) - len(nm)], "") + nm}[L]
+    if m > 2500: return {"he": "%s ק״מ מ%s, צריך רכב" % (km, nm), "en": "%s km from %s%s, by car" % (km, the, nm), "fr": "À %s km %s, en voiture" % (km.replace(".", ","), fr)}[L]
+    if mn == 1: return {"he": "כדקה הליכה מ" + nm, "en": "About a 1-minute walk from " + the + nm, "fr": "À environ 1 min à pied " + fr}[L]
+    return {"he": "כ-%d דק' הליכה מ%s" % (mn, nm), "en": "About %d minutes' walk from %s%s" % (mn, the, nm), "fr": "À environ %d min à pied %s" % (mn, fr)}[L]
+
 def chat_src():
     """מאגר הפריטים של הצ'אט: שמות, עובדות וקישורי שותפים, בשלוש שפות. נבנה ל-chat/kb-src.json."""
     mk = lambda u: u.replace("marker=%s&" % TP["marker"], "marker=%s.chat&" % TP["marker"]) if "tp.media/r?" in u else u
@@ -2845,7 +2857,7 @@ def chat_src():
                 b = h["booking_slug"]; hf = HF.get(b or ("zenseana" if "Zenseana" in h["name"] else ""), {})
                 bk = booking_hotel(b) if b else booking(h["name"] + " " + d["en"])
                 items["h-%s-%d" % (s, i + 1)] = {"t": "hotel", "d": s, "n": h["name"], "f": [tr(h["tier"]), tr(walk_label(h)), tr((nearest(h) or (0, ""))[1]), tr(h.get("info") or ""), tr(h.get("flag") or "")],
-                                                 "x2": hf.get("f", ""), "a": hf.get("a", ""), "bk": bk if L == "he" else bk.replace(".he.html", LANGS[L]["booking"])}
+                                                 "c": hf.get("c", {}).get(L) or tr(h.get("info") or ""), "w": walk_from_x(h, L, tr), "x2": hf.get("f", ""), "a": hf.get("a", ""), "bk": bk if L == "he" else bk.replace(".he.html", LANGS[L]["booking"])}
             A = APAGES.get(s, {}); byid = {x["id"]: x for x in ATTR if x["dest"] == s}; seen = set()
             for it in A.get("items", []) + [{"ref": k} for k in byid]:
                 r = it["ref"]
@@ -2864,6 +2876,10 @@ def chat_src():
                 items["a-" + r] = {"t": "tour", "d": s, "n": nm, "f": [tr(x.get("blurb") or "") or it.get("body", "")[:160], tr(x.get("time") or it.get("time") or "")], "x2": "\n".join(z for z in full if z),
                                    "x": bx, "b": bn, "nav": gm(q + " " + d["en"] + " Thailand")}
                 if L == "he" and dt: items["a-" + r]["u"] = "/d/%s/attractions/%s/" % (s, dt["s"])
+            # קישור לחיפוש מלונות סביב בית חב״ד או בית הכנסת. קיים בכל יעד, גם כשאין באתר רשימת מלונות
+            for i, c in enumerate(by_dest("chabad", s)):
+                near = booking_near(c["lat"], c["lon"])
+                items["o-near-%s-%d" % (s, i + 1)] = {"t": "near", "d": s, "nm": tr(c["name"]), "bk": near if L == "he" else near.replace(".he.html", LANGS[L]["booking"]), "b": "Booking"}
             items["o-transfer-" + s] = {"t": "transfer", "d": s, "x": ln(transfer_url(s)), "b": "Kiwitaxi" if s in KIWI else "Klook"} if transfer_url(s) else None
             items["o-car-" + s] = {"t": "car", "d": s, "x": ln(cars(s)), "b": "Localrent"} if s in CARS else None
             items["o-bike-" + s] = {"t": "bike", "d": s, "x": ln(bikes(s)), "b": "BikesBooking"} if s in BIKES else None

@@ -28,8 +28,8 @@ export function words(s) {
 export const SHARDS = 16, PER = 20;
 export function shard(w) { let h = 0; for (let i = 0; i < w.length; i++) h = (h * 31 + w.charCodeAt(i)) >>> 0; return h % SHARDS; }
 
-const COMMON = new Set(words('hotel resort village samui phuket bangkok patong pattaya krabi chiang mai phangan pai koh tour island islands beach restaurant chabad house kosher temple park market day night big city trip from near old grand the ' +
-  'קוסמוי פוקט בנגקוק פטאיה קראבי קופנגן פאי צאנג מאי מסעדה מסעדת בית חבד חוף אי איי האי כשר כשרה מקדש פארק שוק סיור טיול יום לילה כנסת הכנסת גדול עיר העיר ישראלי ' +
+const COMMON = new Set(words('thailand thailande bridge תאילנד התאילנדי שעה זמן הליכה נסיעה סירה רכב לילה הלילה בוקר ערב ילדים hotel resort village samui phuket bangkok patong pattaya krabi chiang mai phangan pai koh tour island islands beach restaurant chabad house kosher temple park market day night big city trip from near old grand the ' +
+  'קוסמוי פוקט בנגקוק פטאיה קראבי קופנגן פאי צאנג ציאנג מאי מסעדה מסעדת בית חבד חוף אי איי האי כשר כשרה מקדש פארק שוק סיור טיול יום לילה כנסת הכנסת גדול עיר העיר ישראלי ' +
   'restaurant plage ile iles temple marche parc excursion beth habad casher synagogue grande vieille ville').flatMap(forms));
 // המילים שמזהות פריט, בלי מילים כלליות כמו "חוף" או "hotel"
 export function nameWords(it) {
