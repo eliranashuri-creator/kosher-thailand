@@ -12,7 +12,7 @@ const MSG = {
   fr: { conv: 'Cette conversation est terminée. Vous pouvez en commencer une nouvelle ou continuer sur ces pages :', day: 'Vous avez atteint le nombre de questions par jour. Vous pourrez continuer demain. En attendant, ces pages peuvent vous aider :', cap: "L'assistant se repose pour le moment. Ces pages peuvent répondre à votre question :", err: "Un problème est survenu de mon côté. Ces pages peuvent répondre à votre question :", bye: "Je n'aide que pour les voyages casher en Thaïlande, cette conversation s'arrête donc ici. Je serai ravi de vous aider dans une nouvelle conversation sur votre voyage.", owner: 'KohSher est un projet privé et indépendant. Les coordonnées figurent sur cette page :', ownerPage: 'Mentions légales', num: 'Je préfère ne pas deviner ce détail. Les informations complètes sont sur cette page :' }
 };
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
 const id = () => crypto.randomUUID().replace(/-/g, '').slice(0, 16);
 
 async function hit(db, day, k) { // מוסיף אחד ומחזיר את המונה
@@ -74,7 +74,7 @@ export async function chat(req, env, ctx) {
   let tps = topics(q); if (!tps.length && !named.length && q.length < 60) tps = st.tp;
   const sq = q.length < 40 && st.h.length ? q + ' ' + (st.h.at(-1)[0] || '') : q;
   const links = l => { const seen = new Set(); return l.filter(c => { const p = c.u.split('#')[0]; return !seen.has(p) && seen.add(p); }).slice(0, 3).map(c => ({ u: c.u, t: c.t })); };
-  let chunks = await search(kb, lang, sq, { dest, n: named.length || tps.some(t => /food|hotel|shops|chabad/.test(t)) && dest ? 3 : 4 });
+  let chunks = await search(kb, lang, sq, { dest, n: named.length ? 2 : tps.some(t => /food|hotel|shops|chabad/.test(t)) && dest ? 3 : 4 });
   const stop = async (say, extra = {}) => ({ status: 200, body: { say, links: links(chunks), end: true, ...extra } });
 
   // מגבלות, מהזול ליקר

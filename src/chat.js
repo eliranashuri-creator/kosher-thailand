@@ -21,7 +21,7 @@
     sg:[['איפה אוכלים כשר בבנגקוק?','איזה יעד מתאים למשפחה?','מה צריך לדעת לפני הטיסה?'],['Where can we eat kosher in Bangkok?','Which destination suits a family?','What should we know before flying?'],['Où manger casher à Bangkok ?','Quelle destination pour une famille ?','Que faut-il savoir avant de partir ?']],
     sd:[['איפה אוכלים כשר?','מלון קרוב לשבת','מה עושים עם ילדים?'],['Where can we eat kosher?','A hotel close by for Shabbat','What to do with kids?'],['Où manger casher ?','Un hôtel proche pour Chabbat','Que faire avec des enfants ?']]
   };
-  var path=location.pathname.replace(/^\/kosher-thailand/,''),D=null,DN=(window.KT_DEST||[]);
+  var path=(C.path||location.pathname).replace(/^\/kosher-thailand/,''),D=null,DN=(window.KT_DEST||[]);
   DN.forEach(function(d){if(path.indexOf('/'+d.slug+'/')>-1)D=d});
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=nb(x);return e}
   function store(k,v){try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k)||'null');if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
@@ -46,7 +46,7 @@
     var nm=c.n||T(X[c.t]||['','','']);tx.appendChild(el('b','',nm));
     var sub=(c.s||[]).filter(Boolean).join(' · ');if(c.lv&&X.lv[c.lv])sub=T(X.lv[c.lv])+(sub?' · '+sub:'');if(offer&&c.b)sub=c.b;if(sub){var sm=el('small','',sub);sm.dir='auto';sm.style.textAlign='start';tx.appendChild(sm)}
     if(c.bk||c.x){a=el('a','kc-go',c.t==='tour'?T(X.ticket):T(X.book));a.setAttribute('aria-label',a.textContent+' - '+nm);out(a,c);act.appendChild(a);tx.appendChild(el('small','kc-aff',T(X.aff)+(c.bk?' · Booking':!offer&&c.b?' · '+c.b:'')))}
-    else{if(c.u){a=el('a','kc-go',T(X.page));a.href=c.u;a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}
+    else{if(c.u){a=el('a','kc-go',T(X.page));a.href=(C.site||'')+c.u;a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}
       if(c.nav){a=el('a','kc-nav',T(X.nav));a.href=c.nav;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}}
     li.appendChild(tx);li.appendChild(act);return li;
   }
@@ -58,7 +58,7 @@
     if(m.r)b.appendChild(el('p','',m.q));else text(b,m.say);w.appendChild(b);
     if(!m.r){
       var cs=(m.cards||[]);if(cs.length||m.offer){var u=el('ul','kc-cards');cs.forEach(function(c){u.appendChild(cardEl(c))});if(m.offer)u.appendChild(cardEl(m.offer,true));w.appendChild(u)}
-      if(m.links&&m.links.length){var n=el('div','kc-links');m.links.forEach(function(l){var a=el('a','',l.t);a.href=l.u;n.appendChild(a)});w.appendChild(n)}
+      if(m.links&&m.links.length){var n=el('div','kc-links');m.links.forEach(function(l){var a=el('a','',l.t);a.href=(C.site||'')+l.u;if(C.site)a.target='_blank';n.appendChild(a)});w.appendChild(n)}
     }
     log.appendChild(w);return w;
   }
@@ -74,7 +74,7 @@
   }
   function summary(){ // סיכום מתוך מה שכבר הוצג, בלי קריאה נוספת ל-AI
     var o=[T(X.sum)],d=dates(),seen={};if(d)o.push(T(X.dates)+': '+d.ci.split('-').reverse().join('.')+' - '+d.co.split('-').reverse().join('.'));
-    st.m.forEach(function(m){if(m.r)return;(m.cards||[]).forEach(function(c){if(seen[c.id])return;seen[c.id]=1;o.push('- '+c.n+((c.s||[])[0]?' ('+c.s[0]+')':'')+(c.u?'\n  '+location.origin+c.u:''))});(m.links||[]).forEach(function(l){if(seen[l.u])return;seen[l.u]=1;o.push('- '+l.t+'\n  '+location.origin+l.u)})});
+    st.m.forEach(function(m){if(m.r)return;(m.cards||[]).forEach(function(c){if(seen[c.id])return;seen[c.id]=1;o.push('- '+c.n+((c.s||[])[0]?' ('+c.s[0]+')':'')+(c.u?'\n  '+(C.site||location.origin)+c.u:''))});(m.links||[]).forEach(function(l){if(seen[l.u])return;seen[l.u]=1;o.push('- '+l.t+'\n  '+(C.site||location.origin)+l.u)})});
     return o.slice(0,24).join('\n');
   }
   function save(){store('kc',{m:st.m.slice(-24),s:st.s,id:st.id})}
@@ -106,7 +106,8 @@
     inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(inp.value)}});
     var s=el('button','',T(X.send));s.type='submit';form.appendChild(inp);form.appendChild(s);form.addEventListener('submit',function(e){e.preventDefault();send(inp.value)});
     [h,n,log,el('div','kc-ts'),el('div','kc-foot'),form].forEach(function(e){panel.appendChild(e)});document.body.appendChild(panel);
-    panel.addEventListener('keydown',function(e){if(e.key==='Escape'){close();return}
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close()});
+    panel.addEventListener('keydown',function(e){
       if(e.key==='Tab'&&matchMedia('(max-width:640px)').matches){var f=[].filter.call(panel.querySelectorAll('a,button,textarea,[tabindex="0"]'),function(z){return!z.disabled&&z.offsetParent});var a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}});
     if(st.m.length){st.m.forEach(draw);foot(st.m[st.m.length-1].r?null:st.m[st.m.length-1])}else start();
   }
