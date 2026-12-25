@@ -28,7 +28,6 @@ On ne se déplace pas en véhicule le Chabbat, et un taxi à Chaweng est de tout
 | Samui Green Hotel | 2 min | Économique |
 | Avani Chaweng Samui | 2 min | Luxe, adultes uniquement |
 | Banana Fan Sea Resort | 3 min | En bord de plage |
-| Buri Rasa Village | 4 min | Boutique en bord de plage |
 | Centara Reserve Samui | 6 min | Luxe, en bord de plage |
 
 Les distances sont calculées depuis l'emplacement exact du Beth Habad. [Tous les hôtels, avec un lien direct pour chacun](/d/koh-samui/#hotels)

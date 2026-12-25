@@ -651,22 +651,6 @@
   },
   {
    "dest": "koh-samui",
-   "name": "Buri Rasa Village Samui",
-   "tier": "ביניים",
-   "fit": "שומרי שבת",
-   "walk": "4 דק'",
-   "info": "ריזורט בוטיק למבוגרים. מפתח מיוחד לשבת וכרטיס חשמל נוסף בחדר.",
-   "booking_slug": "buri-rasa-koh-samui",
-   "agoda_id": 64179,
-   "lat": 9.524300608113618,
-   "lon": 100.0586485862732,
-   "area": "chaweng",
-   "photo": null,
-   "agoda_path": "/he-il/buri-rasa-village-samui/hotel/koh-samui-th.html",
-   "flag": "למבוגרים בלבד - לא מתאים למשפחות עם ילדים"
-  },
-  {
-   "dest": "koh-samui",
    "name": "Banana Fan Sea Resort",
    "tier": "ביניים",
    "fit": "שומרי שבת",
