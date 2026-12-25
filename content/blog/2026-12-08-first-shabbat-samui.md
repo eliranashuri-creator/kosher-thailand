@@ -39,7 +39,6 @@ draft_key: s1sm
 | Samui Green Hotel | 2 דק' | תקציבי |
 | Avani Chaweng Samui | 2 דק' | יוקרה, למבוגרים בלבד |
 | Banana Fan Sea Resort | 3 דק' | על החוף |
-| Buri Rasa Village | 4 דק' | בוטיק על החוף |
 | Centara Reserve Samui | 6 דק' | יוקרה, על החוף |
 
 המרחקים מחושבים מהמיקום המדויק של בית חב״ד. [כל המלונות, עם קישור ישיר לכל אחד](/d/koh-samui/#hotels)

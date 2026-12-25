@@ -28,7 +28,6 @@ There is no travelling on Shabbat, and a taxi in Chaweng is a story of its own a
 | Samui Green Hotel | 2 min | Budget |
 | Avani Chaweng Samui | 2 min | Luxury, adults only |
 | Banana Fan Sea Resort | 3 min | On the beach |
-| Buri Rasa Village | 4 min | Boutique on the beach |
 | Centara Reserve Samui | 6 min | Luxury, on the beach |
 
 Distances are calculated from the Chabad House's exact location. [All hotels, with a direct link to each](/d/koh-samui/#hotels)
