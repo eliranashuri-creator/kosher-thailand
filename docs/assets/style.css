@@ -876,3 +876,11 @@ body:has(.stickcta){padding-bottom:72px}}
 
 .hstrip{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 18px 12px;margin:28px 0}.pbody .hstrip h2{margin:0 0 8px;font-size:1.25rem}.pbody .hstrip ul{list-style:none;margin:0;padding:0}.pbody .hstrip li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;margin:0;border-top:1px solid rgba(0,0,0,.08)}.pbody .hstrip li::before{content:none}.hstrip li span{min-width:0;flex:1 1 auto}.hstrip li small{display:block;opacity:.8}.pbody .hstrip a.btn{color:#fff;text-decoration:none;flex:none;min-height:44px;padding:0 16px}.hstrip p{margin:8px 0 0}
 .hstrip .bkbar .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding:8px 16px}
+
+/* כפתור הצ'אט. עיצוב החלון עצמו ב-chat.css, שנטען בלחיצה */
+.kc-btn{position:fixed;inset-inline-end:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:19;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 14px;border:0;border-radius:99px;background:var(--pri);color:#fff;font:700 15px var(--sans);box-shadow:0 6px 20px rgba(4,33,46,.24);cursor:pointer}
+.kc-btn:hover{background:var(--pri2)}.kc-btn svg{flex:none}
+@media(min-width:900px){.kc-btn{bottom:24px;inset-inline-end:24px}}
+@media(max-width:760px){body:has(.stickcta) .kc-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media print{.kc-btn{display:none!important}}
+@media(max-width:899px){.kc-btn.kc-min{width:52px;height:52px;padding:0;justify-content:center;opacity:.95}.kc-btn.kc-min span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}

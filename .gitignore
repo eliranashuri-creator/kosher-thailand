@@ -1,1 +1,5 @@
 __pycache__/
+chat/kb-src.json
+chat/.wrangler/
+chat/.dev.vars
+chat/node_modules

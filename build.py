@@ -38,7 +38,7 @@ def TRL(x, L):
     k, nums = _nmask(x.strip())
     return _nunmask(_TBL[L][k], nums) if k in _TBL[L] else x
 import hashlib
-ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/app.js", "src/guide.js", "src/pack.js", "data/places.json", "data/destinations.json"] + sorted("src/illus/" + x for x in os.listdir(os.path.join(ROOT, "src/illus")) if not x.startswith(".")))).hexdigest()[:8]
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ["src/style.css", "src/chat.css", "src/chat.js", "src/app.js", "src/guide.js", "src/pack.js", "data/places.json", "data/destinations.json"] + sorted("src/illus/" + x for x in os.listdir(os.path.join(ROOT, "src/illus")) if not x.startswith(".")))).hexdigest()[:8]
 
 def ltr(t):
     return re.sub(r"(\+?\d[\d ]{7,}\d)", r'<bdi dir="ltr">\1</bdi>', t)
@@ -331,6 +331,16 @@ def YT(he):
     fr = _TBL["fr"].get(k, k).replace("Thaïlande", "Thaïlande %d" % YEAR, 1)
     L3(new + " | KohSher", en, fr)
     return new
+CHAT = CFG.get("chat", {})
+NO_CHAT = {"privacy/", "terms/", "accessibility/", "site-info/", "404.html"}
+def chat_button(path):
+    """כפתור הצ'אט. הקוד והעיצוב של החלון נטענים רק בלחיצה, כדי לא להאט את הדף."""
+    if not CHAT.get("on") or path in NO_CHAT: return ""
+    REG("<0><1></1></0><4>שאלה על הטיול</4>", "<0><1></1></0><4>Ask about your trip</4>", "<0><1></1></0><4>Une question ?</4>")
+    return ('<button type="button" class="kc-btn no-print" aria-expanded="false" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>'
+            + '<span>' + "שאלה על הטיול" + '</span></button>'
+            + '<script>window.KCHAT=%s;(function(b){if(b)b.addEventListener("click",function f(){b.removeEventListener("click",f);var l=document.createElement("link");l.rel="stylesheet";l.href="%s/assets/chat.css?v=%s";l.onload=l.onerror=function(){var s=document.createElement("script");s.src="%s/assets/chat.js?v=%s";document.body.appendChild(s)};document.head.appendChild(l)});if(b)addEventListener("scroll",function(){b.classList.toggle("kc-min",scrollY>250)},{passive:true})})(document.querySelector(".kc-btn"));</script>\n'
+            % (json.dumps({"api": CHAT.get("api", ""), "key": CHAT.get("key", "")}), BASE, ASSET_V, BASE, ASSET_V))
 ARTICLE_PATHS = {"kashrut/", "info/", "shabbat/", "etiquette/", "no-cert/", "chanukah/", "pesach/", "rosh-hashana/", "packing-list/"}
 def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scripts="", og_img=None):
     canon = URL + "/" + path
@@ -414,7 +424,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <nav class="bnav no-print" aria-label="ניווט תחתון">{bnav}</nav>
 <script src="{BASE}/assets/data.js?v={ASSET_V}"></script>
 <script src="{BASE}/assets/app.js?v={ASSET_V}"></script>
-{scripts}</body>
+{scripts}{chat_button(path)}</body>
 </html>"""
 
 S22 = AFF.get("stay22_aid", "")
@@ -1669,6 +1679,7 @@ def accessibility():
 <li>ניגודיות צבעים מספקת וטקסט שאפשר להגדיל בדפדפן עד 200% בלי לאבד תוכן.</li>
 <li>האתר מותאם לטלפונים, לטאבלטים ולמחשבים.</li>
 <li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
+{"<li>%s</li>" % e(L3("העוזר החכם (צ'אט) לא נפתח לבד, מופעל במלואו במקלדת, נסגר במקש Escape, והתשובות מוקראות בקורא מסך.", "The assistant (chat) never opens by itself, works fully with the keyboard, closes with the Escape key, and its answers are announced by screen readers.", "L'assistant (chat) ne s'ouvre jamais tout seul, s'utilise entièrement au clavier, se ferme avec la touche Échap, et ses réponses sont annoncées par les lecteurs d'écran.")) if CHAT.get("on") else ""}
 <li>{e(L3("הסרט בעמוד הבית מושתק, המידע בו מופיע ככיתוב, ואפשר לעצור אותו בכל רגע. הוא לא מתנגן לבד בטלפון או כשמופעלת הגדרת הפחתת תנועה, וכל המידע שבו מופיע גם בעמודי האתר.", "The film on the home page is silent, its information appears as on-screen text, and it can be paused at any time. It does not play by itself on phones or when reduced motion is on, and all its information also appears on the site's pages.", "Le film de la page d'accueil est muet, ses informations s'affichent sous forme de texte et il peut être arrêté à tout moment. Il ne se lance pas seul sur téléphone ni lorsque la réduction des animations est activée, et toutes ses informations figurent aussi sur les pages du site."))}</li>
 <li>{e(L3("אזורי לחיצה בגודל של 24 פיקסלים לפחות, ו-44 פיקסלים לכפתורים ולקישורים המרכזיים בטלפון, עם מרווח שמונע לחיצה בטעות.", "Tap targets of at least 24 pixels, and 44 pixels for the main buttons and links on phones, with spacing that prevents accidental taps.", "Zones cliquables d'au moins 24 pixels, et de 44 pixels pour les principaux boutons et liens sur téléphone, avec un espacement qui évite les erreurs."))}</li>
 <li>{e(L3("תצוגה ברוחב 320 פיקסלים, שווה ערך להגדלה של 400%, בלי גלילה הצידה ובלי לאבד תוכן.", "Display at 320 pixels wide, equivalent to 400% zoom, without horizontal scrolling or loss of content.", "Affichage sur 320 pixels de large, soit un zoom de 400 %, sans défilement horizontal ni perte de contenu."))}</li>
@@ -1743,6 +1754,42 @@ def TRO(x):
     """תוכן לגרסאות התרגום בלבד; יוצא מהעמודים בעברית."""
     return '<div class="tr-only" data-tro="1">' + x + '</div><!--/tro-->'
 
+def chat_privacy(H, P):
+    if not CHAT.get("on"): return ""
+    def LI(b, he, en, fr):
+        REG("<0>%s</0> %s" % (b[0], he), "<0>%s</0> %s" % (b[1], en), "<0>%s</0> %s" % (b[2], fr))
+        return "<li><b>%s</b> %s</li>" % (b[0], e(he))
+    return (H("העוזר החכם (צ'אט)", "The assistant (chat)", "L'assistant (chat)")
+        + P("באתר יש עוזר שמבוסס על בינה מלאכותית. הוא נטען רק אחרי לחיצה על הכפתור, והשימוש בו הוא רשות. השיחה היא עם תוכנה, לא עם אדם, והיא לא נשלחת לשום מקום לפני שכתבתם שאלה. נא לא לכתוב בה פרטים אישיים.",
+            "The site has an assistant based on artificial intelligence. It loads only after you click its button, and using it is optional. You are talking to software, not a person, and nothing is sent before you write a question. Please do not write personal details in it.",
+            "Le site propose un assistant fondé sur l'intelligence artificielle. Il ne se charge qu'après un clic sur son bouton et son utilisation est facultative. Vous échangez avec un logiciel, pas avec une personne, et rien n'est envoyé avant que vous n'écriviez une question. Merci de ne pas y écrire de données personnelles.")
+        + "<ul>"
+        + LI(("מה נשלח:", "What is sent:", "Ce qui est envoyé :"), "השאלות והתשובות בשיחה, הדף שבו אתם נמצאים, שפת האתר, ותאריכי הטיול אם בחרתם אותם. הן עוברות דרך השרת שלנו ב-Cloudflare אל Anthropic, חברה אמריקאית שמפעילה את מודל השפה Claude, כדי ליצור תשובה. אנחנו לא שולחים לה כתובת IP או מזהה שלכם.",
+             "The questions and answers in the chat, the page you are on, the site language, and your trip dates if you chose them. They pass through our server at Cloudflare to Anthropic, a US company that operates the Claude language model, in order to create an answer. We do not send it your IP address or any identifier of yours.",
+             "Les questions et réponses de la conversation, la page consultée, la langue du site et vos dates de voyage si vous les avez choisies. Elles passent par notre serveur chez Cloudflare vers Anthropic, une société américaine qui exploite le modèle de langage Claude, afin de créer une réponse. Nous ne lui transmettons ni votre adresse IP ni aucun identifiant.")
+        + LI(("מה נשמר אצלנו:", "What we keep:", "Ce que nous conservons :"), "נוסח השאלה, אחרי מחיקה אוטומטית של מספרי טלפון, כתובות מייל וקישורים, עם הדף, השפה, הנושא, היעד, אם ידענו לענות ואם לחצתם על הצעה. בלי שם ובלי כתובת IP. כך אנחנו לומדים איזה מידע חסר באתר. הנוסח נמחק אחרי 90 יום, ונשארים רק סיכומים מספריים.",
+             "The text of the question, after automatic removal of phone numbers, email addresses and links, with the page, language, topic, destination, whether we could answer and whether you clicked an offer. No name and no IP address. This shows us what is missing on the site. The text is deleted after 90 days, and only numerical totals remain.",
+             "Le texte de la question, après suppression automatique des numéros de téléphone, des adresses e-mail et des liens, avec la page, la langue, le sujet, la destination, si nous avons pu répondre et si vous avez cliqué sur une offre. Sans nom ni adresse IP. Cela nous montre ce qui manque sur le site. Le texte est supprimé après 90 jours ; seuls des totaux chiffrés sont conservés.")
+        + LI(("מניעת שימוש לרעה:", "Preventing abuse:", "Prévention des abus :"), "מספר השאלות ביום מוגבל. לשם כך נשמרים מזהה אקראי בדפדפן שלכם (localStorage), וקוד מעורבל של כתובת ה-IP שמתחלף בכל יום ונמחק אחרי יומיים. לפני השאלה הראשונה Cloudflare Turnstile בודק שהפנייה מגיעה מאדם ולא מתוכנה, ולשם כך מקבל נתונים טכניים כמו כתובת IP וסוג דפדפן.",
+             "The number of questions per day is limited. For this we keep a random ID in your browser (localStorage) and a scrambled code of the IP address, which changes every day and is deleted after two days. Before the first question, Cloudflare Turnstile checks that the request comes from a person and not from software, and for this it receives technical data such as IP address and browser type.",
+             "Le nombre de questions par jour est limité. Pour cela, nous conservons un identifiant aléatoire dans votre navigateur (localStorage) et un code brouillé de l'adresse IP, qui change chaque jour et est supprimé après deux jours. Avant la première question, Cloudflare Turnstile vérifie que la demande vient d'une personne et non d'un logiciel ; il reçoit pour cela des données techniques comme l'adresse IP et le type de navigateur.")
+        + LI(("אצל Anthropic:", "At Anthropic:", "Chez Anthropic :"), "לפי התנאים שלה לשירות העסקי, התוכן לא משמש לאימון המודלים, ונמחק בדרך כלל בתוך 30 יום, חוץ ממקרים כמו חובה חוקית או חשד להפרת כללי השימוש. ההעברה לארצות הברית נעשית לפי סעיפים חוזיים סטנדרטיים של האיחוד האירופי.",
+             "Under its terms for the commercial service, the content is not used to train models and is generally deleted within 30 days, except in cases such as a legal obligation or a suspected breach of its usage rules. The transfer to the United States is made under the European Union's standard contractual clauses.",
+             "Selon ses conditions pour le service commercial, le contenu n'est pas utilisé pour entraîner les modèles et est généralement supprimé sous 30 jours, sauf dans des cas comme une obligation légale ou un soupçon de violation de ses règles d'utilisation. Le transfert vers les États-Unis s'effectue selon les clauses contractuelles types de l'Union européenne.")
+        + LI(("בדפדפן שלכם:", "In your browser:", "Dans votre navigateur :"), "השיחה נשמרת בלשונית הזאת (sessionStorage) כדי שתוכלו להמשיך אותה בדף אחר, ונמחקת כשסוגרים את הלשונית או לוחצים \"שיחה חדשה\".",
+             "The chat is kept in this tab (sessionStorage) so you can continue it on another page, and is deleted when you close the tab or click \"New chat\".",
+             "La conversation est conservée dans cet onglet (sessionStorage) pour que vous puissiez la poursuivre sur une autre page ; elle est supprimée à la fermeture de l'onglet ou lorsque vous cliquez sur « Nouvelle conversation ».")
+        + "</ul>"
+        + P("הבסיס: הבקשה שלכם לקבל תשובה, והאינטרס הלגיטימי שלנו לשפר את האתר ולמנוע שימוש לרעה. שאלות על כשרות או שבת יכולות ללמד על אמונה דתית. אנחנו לא מקשרים אותן לאדם, לא בונים מהן פרופיל ולא מעבירים אותן לאתרי ההזמנות.",
+            "Basis: your request for an answer, and our legitimate interest in improving the site and preventing abuse. Questions about kashrut or Shabbat may indicate religious belief. We do not link them to a person, build a profile from them or pass them to booking sites.",
+            "Base : votre demande de réponse et notre intérêt légitime à améliorer le site et à prévenir les abus. Les questions sur la cacherout ou le Chabbat peuvent révéler une conviction religieuse. Nous ne les relions pas à une personne, n'en tirons aucun profil et ne les transmettons pas aux sites de réservation."))
+def chat_terms():
+    if not CHAT.get("on"): return ""
+    return ("<h2>%s</h2><p>%s</p>" % (L3("העוזר החכם (צ'אט)", "The assistant (chat)", "L'assistant (chat)"),
+        e(L3("התשובות בצ'אט נוצרות בבינה מלאכותית מתוך התוכן של האתר, וייתכנו בהן טעויות. הן אינן פסיקת הלכה, הכשר, ייעוץ רפואי או משפטי, או התחייבות למחיר ולזמינות. לפני שמסתמכים על תשובה, בודקים בדף המתאים או מול המקום. מספר השאלות מוגבל, ואסור להשתמש בצ'אט באופן אוטומטי או למטרה שאינה תכנון טיול. אנחנו רשאים לשנות או להפסיק אותו בכל עת.",
+             "Chat answers are created by artificial intelligence from the site's content and may contain mistakes. They are not a halachic ruling, a kashrut certification, medical or legal advice, or a commitment to a price or availability. Before relying on an answer, check the relevant page or the place itself. The number of questions is limited, and the chat may not be used automatically or for any purpose other than planning a trip. We may change or stop it at any time.",
+             "Les réponses du chat sont créées par une intelligence artificielle à partir du contenu du site et peuvent contenir des erreurs. Elles ne constituent ni une décision halakhique, ni une certification de cacherout, ni un conseil médical ou juridique, ni un engagement sur un prix ou une disponibilité. Avant de vous fier à une réponse, vérifiez la page concernée ou l'établissement. Le nombre de questions est limité, et le chat ne peut être utilisé de façon automatisée ni à d'autres fins que la préparation d'un voyage. Nous pouvons le modifier ou l'interrompre à tout moment."))))
+
 def privacy():
     OP = f'<a href="{BASE}/site-info/">{e(L3(CFG.get("operator", ""), "the KohSher team", "l’équipe KohSher"))}</a>'
     P = lambda he, en, fr: "<p>%s</p>" % e(L3(he, en, fr))
@@ -1772,6 +1819,7 @@ def privacy():
 {optout}
 <h2 class="he-only" lang="en" dir="ltr" style="text-align:left">Anonymous usage statistics (English)</h2>
 <p class="he-only" lang="en" dir="ltr" style="text-align:left">To understand which pages are useful, the site counts page views, button clicks and clicks on outbound links. We use no cookies of our own, store no IP addresses and collect nothing you type. A temporary random ID kept in session storage groups views from the same visit and is deleted when you close the tab. The data is stored on a Cloudflare server for up to 13 months and then deleted. No advertising or cross-site tracking. You can switch it off with the button above.</p>
+{chat_privacy(H, P)}
 {H("מי עוד מקבל מידע", "Who else receives data", "Destinataires et sous-traitants")}
 {P("אנחנו לא מוכרים ולא מעבירים מידע לאף אחד. ספקי השירות שמעבדים מידע עבורנו: GitHub (אחסון האתר), Cloudflare (הגשת האתר ושמירת הסטטיסטיקה), Tally (טפסים, חברה בבלגיה) וספק הדואר שלנו. GitHub ו-Cloudflare הן חברות אמריקאיות שמצטרפות למסגרת EU-US Data Privacy Framework, שמאפשרת העברת מידע מאירופה לארה״ב באופן חוקי.", "We don't sell or hand data to anyone. The service providers that process data on our behalf are GitHub (hosting), Cloudflare (delivery and statistics storage), Tally (forms, based in Belgium) and our email provider. GitHub and Cloudflare are US companies certified under the EU-US Data Privacy Framework, which allows lawful transfers of data from Europe to the US.", "Nous ne vendons ni ne cédons aucune donnée. Les prestataires qui traitent des données pour notre compte sont GitHub (hébergement), Cloudflare (diffusion et stockage des statistiques), Tally (formulaires, société belge) et notre fournisseur de messagerie. GitHub et Cloudflare sont des sociétés américaines certifiées au titre du EU-US Data Privacy Framework, qui encadre légalement les transferts de données de l'Europe vers les États-Unis.")}
 {H("שירותים חיצוניים בעמודים", "Outside services on our pages", "Services externes sur nos pages")}
@@ -1789,7 +1837,7 @@ def privacy():
 {P("האתר מוגש רק בחיבור מוצפן (HTTPS), וגם הסטטיסטיקה נשלחת בחיבור מוצפן. פניות במייל נשמרות רק כל עוד הן נחוצות.", "The site is served only over an encrypted connection (HTTPS), and statistics are also sent encrypted. Emails are kept only as long as needed.", "Le site est servi uniquement en connexion chiffrée (HTTPS), et les statistiques sont aussi transmises chiffrées. Les e-mails ne sont conservés que le temps nécessaire.")}
 {H("עדכונים", "Changes", "Mises à jour")}
 {P("אם נשנה את המדיניות, הגרסה העדכנית תופיע כאן עם תאריך העדכון.", "If we change this policy, the current version will appear here with its date.", "Si nous modifions cette politique, la version à jour figurera ici avec sa date.")}
-<p class="muted">עודכן ב-22.12.2026.</p>
+<p class="muted">עודכן ב-{"27.12.2026" if CHAT.get("on") else "22.12.2026"}.</p>
 </div>"""
     write("privacy", page("privacy/", "מדיניות פרטיות", "מדיניות הפרטיות של KohSher: בלי הרשמה ובלי עוגיות, סטטיסטיקה אנונימית שאפשר לבטל, מה נשמר בדפדפן, ספקי שירות, קישורי שותפים והזכויות שלכם.", body, active=""))
 
@@ -1804,7 +1852,7 @@ def terms():
 <h2>דיוק המידע</h2>
 <p>{e(L3("מידע על דיווחים בתקשורת, ביקורות של רשויות או הליכים מתמשכים מוצג כדיווח עם ציון המקור והתאריך, ולא כקביעת עובדות. אם דיווח התברר כלא מדויק או שהמצב השתנה, כתבו לנו ונתקן.", "Information about media reports, authority inspections or ongoing proceedings is presented as a report, with the source and date, and not as a statement of fact. If a report turns out to be inaccurate or the situation has changed, write to us and we will correct it.", "Les informations sur des articles de presse, des inspections des autorités ou des procédures en cours sont présentées comme des comptes rendus, avec la source et la date, et non comme des faits établis. Si un compte rendu s'avère inexact ou si la situation a changé, écrivez-nous et nous corrigerons."))}</p>
 <p>אנחנו עושים מאמץ שהמידע יהיה נכון ועדכני, וליד כל עמוד מופיע מתי נבדק. עם זאת, המידע ניתן כמות שהוא (AS IS), וייתכנו בו טעויות או שינויים. כתובות, טלפונים, שעות, מחירים, זמני שבת, מרחקי הליכה וכללי ויזה - כדאי לאמת מול המקור לפני שמסתמכים עליהם. מרחקי ההליכה למלונות הם הערכה לפי קו אווירי ותוספת, ולא מסלול מדויק.</p>
-<h2>הזמנות וקישורים חיצוניים</h2>
+{chat_terms()}<h2>הזמנות וקישורים חיצוניים</h2>
 <p>{e(L3("הזמנות של מלונות, טיסות, אטרקציות, הסעות, השכרת קטנועים ו-eSIM מתבצעות באתרים חיצוניים, וכפופות לתנאים ולמחירים שלהם. אנחנו לא צד להזמנה ולא אחראים לביצועה, לביטולה או להחזרים. חלק מהקישורים הם קישורי שותפים, ואנחנו עשויים לקבל עמלה בלי תוספת מחיר עבורכם.", "Bookings of hotels, flights, attractions, transfers, scooter rentals and eSIMs are made on outside sites and are subject to their terms and prices. We are not a party to the booking and are not responsible for its fulfilment, cancellation or refunds. Some links are affiliate links, and we may earn a commission at no extra cost to you.", "Les réservations d'hôtels, de vols, d'activités, de transferts, de scooters et d'eSIM se font sur des sites externes et relèvent de leurs conditions et de leurs prix. Nous ne sommes pas partie à la réservation et ne sommes pas responsables de son exécution, de son annulation ni des remboursements. Certains liens sont des liens d'affiliation, et nous pouvons toucher une commission sans surcoût pour vous."))} <a href="{BASE}/about/">{e(L3("פרטים בגילוי הנאות", "Details in our disclosure", "Détails dans notre transparence"))}</a>.</p>
 <h2>{e(L3("אטרקציות, סיורים ופעילויות", "Attractions, tours and activities", "Activités, excursions et visites"))}</h2>
 <p>{e(L3("המידע על אטרקציות נועד לתכנון בלבד. שעות פתיחה, מחירים, דמי כניסה, עונות פעילות, כללי ביקור ומצב המסלולים משתנים, ולכן בודקים אותם מול המפעיל או האתר הרשמי לפני היציאה. שייט, שחייה, טיפוס, הליכה בשטח ונסיעה בכבישים הרריים כרוכים בסיכון: מקפידים על הוראות הבטיחות של המקום ושל המדריך, ומחליטים לפי הכושר והמצב של כל משתתף. אנחנו לא מפעילים אף אטרקציה ולא אחראים לפעילותה. הטיפים לכשרות ולשבת הם המלצות כלליות ולא פסיקת הלכה.", "Information about attractions is for planning only. Opening hours, prices, entrance fees, seasons, visiting rules and trail conditions change, so check them with the operator or official site before you go. Boat trips, swimming, climbing, hiking and driving on mountain roads carry risk: follow the safety instructions of the venue and the guide, and decide according to each participant's fitness and condition. We do not operate any attraction and are not responsible for its activity. Kosher and Shabbat tips are general recommendations, not halachic rulings.", "Les informations sur les activités servent uniquement à la préparation du voyage. Horaires, prix, droits d'entrée, saisons, règles de visite et état des sentiers changent : vérifiez-les auprès de l'opérateur ou du site officiel avant de partir. Les excursions en bateau, la baignade, l'escalade, la randonnée et la conduite sur les routes de montagne comportent des risques : respectez les consignes de sécurité du lieu et du guide, et décidez selon la forme et l'état de chaque participant. Nous n'exploitons aucune activité et n'en sommes pas responsables. Les conseils de cacheroute et de Chabbat sont des recommandations générales, pas des décisions halakhiques."))}</p>
@@ -2111,7 +2159,7 @@ def notfound():
 # ---------- assets & machine files ----------
 def assets():
     a = os.path.join(OUT, "assets"); os.makedirs(a, exist_ok=True)
-    for f in ["style.css", "app.js", "guide.js", "pack.js", "t.js", "film.js"]:
+    for f in ["style.css", "chat.css", "chat.js", "app.js", "guide.js", "pack.js", "t.js", "film.js"]:
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(a, f))
     region_name = {r: REGIONS[r]["name"] for r in REGIONS}
     data = {
@@ -2773,6 +2821,59 @@ def chabad_page(c):
           faq_ld(extra + qs), breadcrumb([("בית", ""), (X, "d/%s/" % d["slug"]), (nm_he, "chabad/%s/" % slug)])]
     write("chabad/" + slug, page("chabad/%s/" % slug, ttl, desc, body, active="", jsonld=ld, og_img=d["img"]["u"]))
 
+def chat_src():
+    """מאגר הפריטים של הצ'אט: שמות, עובדות וקישורי שותפים, בשלוש שפות. נבנה ל-chat/kb-src.json."""
+    mk = lambda u: u.replace("marker=%s&" % TP["marker"], "marker=%s.chat&" % TP["marker"]) if "tp.media/r?" in u else u
+    out = {}; HF = json.load(open(os.path.join(ROOT, "chat/facts/hotels.json"), encoding="utf-8"))
+    for L in ("he", "en", "fr"):
+        tr = (lambda x: x) if L == "he" else (lambda x, L=L: TRL(x, L))
+        ln = lambda u, L=L: mk(partner_lang(u, L))
+        pre = "" if L == "he" else L + "/"
+        gm = lambda q, L=L: gmaps(q).replace("&hl=iw", {"he": "&hl=iw", "en": "&hl=en", "fr": "&hl=fr"}[L])
+        items = {}
+        for d in DESTS:
+            s = d["slug"]; du = "/%sd/%s/" % (pre, s)
+            for i, c in enumerate(by_dest("chabad", s)):
+                items["c-%s-%d" % (s, i + 1)] = {"t": "chabad", "d": s, "n": tr(c["name"]), "f": [", ".join(tr(x) for x in c["services"]), c["addr"], c.get("phone") or ""],
+                                                 "u": ("/%schabad/%s/" % (pre, c["slug"])) if c.get("slug") else du + "#chabad", "nav": gm(tr(c["name"]) + " " + c["addr"] + " " + d["en"])}
+            for kind, k in (("food", "f"), ("shops", "s")):
+                for i, f in enumerate(by_dest(kind, s)):
+                    items["%s-%s-%d" % (k, s, i + 1)] = {"t": kind, "d": s, "n": tr(f["name"]), "lv": f["level"], "f": [tr(f["kind"]), tr(f.get("sup") or ""), tr(f["addr"]), f.get("phone") or "", tr(f.get("hours") or ""), tr(f.get("note") or "")],
+                                                         "u": du + "#" + kind, "nav": gm(tr(f["name"]) + " " + tr(f["addr"]) + " Thailand")}
+            hs = sorted([h for h in by_dest("hotels", s) if not HF.get(h["booking_slug"] or "", {}).get("closed")], key=lambda h: (nearest(h) or (9e9,))[0])
+            for i, h in enumerate(hs):
+                b = h["booking_slug"]; hf = HF.get(b or ("zenseana" if "Zenseana" in h["name"] else ""), {})
+                bk = booking_hotel(b) if b else booking(h["name"] + " " + d["en"])
+                items["h-%s-%d" % (s, i + 1)] = {"t": "hotel", "d": s, "n": h["name"], "f": [tr(h["tier"]), tr(walk_label(h)), tr((nearest(h) or (0, ""))[1]), tr(h.get("info") or ""), tr(h.get("flag") or "")],
+                                                 "x2": hf.get("f", ""), "a": hf.get("a", ""), "bk": bk if L == "he" else bk.replace(".he.html", LANGS[L]["booking"])}
+            A = APAGES.get(s, {}); byid = {x["id"]: x for x in ATTR if x["dest"] == s}; seen = set()
+            for it in A.get("items", []) + [{"ref": k} for k in byid]:
+                r = it["ref"]
+                if r in seen: continue
+                seen.add(r); x = byid.get(r, {}); dt = ADET.get(s, {}).get(r, {})
+                q = it.get("q") or x.get("q") or it.get("h") or x["name"]; name = x.get("name") or it["h"]; nm = tr(name)
+                if L != "he" and re.search("[א-ת]", nm): nm = q
+                gids = it.get("gyg") or []; kid = it.get("klook") or x.get("klook")
+                if GYG_ID and gids and A.get("gyg_loc"): bx, bn = "https://www.getyourguide.com/%s%s/-t%s/?partner_id=%s&cmp=kohsher-chat" % ({"he": "he-il/", "en": "", "fr": "fr-fr/"}[L], A["gyg_loc"], gids[0], GYG_ID), "GetYourGuide"
+                elif kid: bx, bn = ln(klook_activity(kid)), "Klook"
+                else: bx, bn = "https://www.getyourguide.com/%ss/?q=%s&partner_id=%s&cmp=kohsher-chat" % ({"he": "he-il/", "en": "", "fr": "fr-fr/"}[L], quote_plus(q if d["en"].lower() in q.lower() else q + " " + d["en"]), GYG_ID), "GetYourGuide"
+                full = [it.get("h", ""), it.get("area", ""), it.get("time", ""), it.get("when", ""), ("ילדים: " + it["kids"]) if it.get("kids") else "", it.get("body", ""), it.get("tip", "")]
+                for k, v in dt.items():
+                    if k in ("s", "t", "d"): continue
+                    full += [" - ".join(map(str, z)) if isinstance(z, list) else str(z) for z in v] if isinstance(v, list) else [str(v)]
+                items["a-" + r] = {"t": "tour", "d": s, "n": nm, "f": [tr(x.get("blurb") or "") or it.get("body", "")[:160], tr(x.get("time") or it.get("time") or "")], "x2": "\n".join(z for z in full if z),
+                                   "x": bx, "b": bn, "nav": gm(q + " " + d["en"] + " Thailand")}
+                if L == "he" and dt: items["a-" + r]["u"] = "/d/%s/attractions/%s/" % (s, dt["s"])
+            items["o-transfer-" + s] = {"t": "transfer", "d": s, "x": ln(transfer_url(s)), "b": "Kiwitaxi" if s in KIWI else "Klook"} if transfer_url(s) else None
+            items["o-car-" + s] = {"t": "car", "d": s, "x": ln(cars(s)), "b": "Localrent"} if s in CARS else None
+            items["o-bike-" + s] = {"t": "bike", "d": s, "x": ln(bikes(s)), "b": "BikesBooking"} if s in BIKES else None
+            items["o-flight-" + s] = {"t": "flight", "d": s, "fly": FLY[s][0], "tpl": mk(tp_tpl("aviasales")), "x": mk(flights(FLY[s][0])), "b": "Aviasales"}
+        items["o-esim"] = {"t": "esim", "d": "", "x": ln(YESIM), "b": "Yesim"}
+        out[L] = {"dests": [{"s": d["slug"], "n": tr(d["name"]), "en": d["en"], "he": d["name"], "lat": d["lat"], "lon": d["lon"],
+                             "f": {k: tr(d.get(k) or "") for k in ("tagline", "getting", "shabbat", "mikveh")}} for d in DESTS],
+                  "items": {k: v for k, v in items.items() if v}}
+    json.dump(out, open(os.path.join(ROOT, "chat/kb-src.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
 if __name__ == "__main__":
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -2822,5 +2923,9 @@ if __name__ == "__main__":
     localize_wm_images()
     machine(pub)  # שוב אחרי שכל גרסאות השפה נכתבו, כדי ש-lastmod ייגזר מהתוכן הסופי
     shutil.rmtree(os.path.join(OUT, "_tr"), ignore_errors=True)
+    # מאגר הידע של הצ'אט נבנה תמיד יחד עם האתר. אם הוא נכשל - הבנייה כולה נעצרת, כדי שלא יתפרסם מאגר ישן
+    chat_src()
+    import subprocess
+    subprocess.run(["node", os.path.join(ROOT, "chat/build-kb.mjs")], check=True)
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)

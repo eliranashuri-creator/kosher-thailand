@@ -1,0 +1,23 @@
+name = "kohsher-chat"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "chat.kohsher.com", custom_domain = true }]
+
+[vars]
+KB_BASE = "https://kohsher.com/assets/kb"
+ORIGINS = "https://kohsher.com,https://www.kohsher.com"
+AI_MODEL = "claude-haiku-5-5"
+DAY_USD = "0.5"
+
+# Secrets (מוזנים בלוח של Cloudflare, אף פעם לא בקוד): AI_API_KEY, STATE_SECRET, TURNSTILE_SECRET, REPORT_KEY
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kohsher-chat"
+database_id = "TO-BE-CREATED"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 1 * * *"]

@@ -1,0 +1,118 @@
+{
+ "_note": "Facts from each hotel's own website, checked 2026-12-26. No prices, no hotel phone numbers or links: booking goes through the affiliate link. 'closed' removes the hotel from the chat.",
+ "kimpton-kitalay-samui-an-ihg": {
+  "src": "https://www.ihg.com/kimptonhotels/hotels/us/en/koh-samui/usmkm/hoteldetail/amenities",
+  "f": "138 rooms on 3 floors, incl. 21 villas with private pool; connecting rooms available. Check-in 15:00, check-out 12:00. Oceanfront Olympic-size main pool and garden pools, open 8:00-19:00. Beach chairs, kayaks and paddleboards. Junio Kids' Club (registration fee for activities), babysitting. Three restaurants, room service. 24-hour gym. Kitavaree Spa 10:00-22:00. Free self-parking, 24 spaces. No airport shuttle. Pets allowed. Elevators and wheelchair access. Smoke-free.",
+  "a": "קימפטון קיטליי"
+ },
+ "grand-beach-resort-samui": {
+  "src": "https://www.centarahotelsresorts.com/centarareserve/crs",
+  "f": "Beachfront on Chaweng Beach, 38/2 Moo 3 Bophut. 14 room types: Deluxe 40-48 sqm, Luxury Ocean 60 sqm (3 adults + 2 children), suites 67-127 sqm (most 3 adults + 2 children), pool villas 256-501 sqm. Some Deluxe Garden/Ocean rooms are for 2 adults without children; pool-access rooms fit 3 adults + 1 child. Main pool and infinity pool, pool bar. Several restaurants and a bakery, in-room dining. Fitness centre. Reserve Spa Cenvaree.",
+  "a": "סנטרה סנטארה centara"
+ },
+ "avani-chaweng-samui-resort": {
+  "src": "https://www.avanihotels.com/en/chaweng-samui",
+  "f": "Adults only, 18+. 80 balcony rooms and suites around a courtyard pool. Check-in 15:00, check-out 12:00. Direct access to Chaweng Beach. Next to CLUB SEEN beach club with DJs and pool parties, so it is a lively spot. 24-hour gym. No spa on site. Elevators. No pets. About 10 minutes from Samui airport.",
+  "a": "אוואני אבאני"
+ },
+ "buri-rasa-koh-samui": {
+  "closed": true,
+  "src": "https://www.minorhotels.com/en/destinations/thailand/koh-samui/the-rasa-resort-samui-colbert-collection",
+  "f": "No longer operating as Buri Rasa. Reopening in 2027 under a new name, The Rasa Resort Samui, adults only, 32 rooms."
+ },
+ "banana-fan-sea-resort": {
+  "src": "https://www.bananafansea.com/",
+  "f": "74 rooms, 8 room types from Standard to a 2-bedroom beachfront villa with private pool. At the south end of Chaweng Beach, 201 Moo 2 Chaweng Beach Road. Infinity pool with a bar and a deck above the beach. All-day restaurant.",
+  "a": "בננה"
+ },
+ "mercure-samui-chaweng-tana": {
+  "src": "https://all.accor.com/hotel/8502/index.en.shtml",
+  "f": "85 rooms in two wings, Beach and Garden, separated by Chaweng Beach road. Check-in from 14:00, check-out until 12:00. Outdoor pool and pool bar in each wing. Garden wing: Superior 27 sqm, Junior Suite 47 sqm. Beach wing: Deluxe 33 sqm (pool, sea or pool-access), Junior Suite 48 sqm, villas 68-120 sqm. Up to 3 people per room. Fitness centre, car park, shuttle, room service. Wheelchair accessible. No pets, non-smoking.",
+  "a": "מרקיור מרקור טאנה"
+ },
+ "the-library": {
+  "src": "https://www.thelibrarysamui.com/facilities",
+  "f": "46 studios, suites and pool villas, on Chaweng Beach, 14/1 Moo 2 Bophut. Famous red-tiled Red Pool plus a long lap pool. Library with over 1,400 books and films. Gym, spa and massage. Reception open 24/7.",
+  "a": "לייברי ליברי library"
+ },
+ "movenpick-myth-phuket-patong-resort": {
+  "src": "https://all.accor.com/hotel/b2e1/index.en.shtml",
+  "f": "235 rooms and suites, 27/9 Rat Uthit 200 Pee Road. Check-in from 15:00, check-out until 12:00. Patong Beach is 1.2 km away, an 18-minute walk; free shuttle to the beach for guests. Pool with waterfalls, a kids' pool and a swim-up bar. Deluxe rooms 43 sqm for up to 3 (pool view or pool access); Family Suite 62 sqm for 4, one king and two single beds. Breakfast buffet. Gym on the 3rd floor, V Spa. Car park. Wheelchair accessible.",
+  "a": "מובנפיק מובנפיק movenpick mövenpick"
+ },
+ "zenseana": {
+  "src": "https://www.zenseanaresort.com/rooms.php",
+  "f": "147 Prabaramee Road, Patong. Deluxe 30 sqm up to 3 people, Panorama 48 sqm up to 3, two-bedroom two-bathroom family units 60-62 sqm for 4, Executive Suite 68 sqm for 4. All with private balcony, family units with a microwave. Swimming pool, spa, kids corner, restaurant, free Wi-Fi.",
+  "a": "זנסיאנה זנסינה zenseana"
+ },
+ "four-points-by-sheraton-phuket-patong-beach-resort": {
+  "src": "https://www.marriott.com/en-us/hotels/hktfp-four-points-phuket-patong-beach-resort/overview/",
+  "f": "About 600 rooms and suites, 198/8-9 Thawewong Road, steps from the sea. Check-in 15:00, check-out 12:00. Two saltwater pools plus kids' pools, swim-up bar. Free kids club and playground, babysitting. Breakfast is not included for free. 24/7 gym. Free self-parking. No shuttle service. No pets.",
+  "a": "פוינטס points"
+ },
+ "phuket-graceland-resort-and-spa": {
+  "src": "https://www.phuketgraceland.com/",
+  "f": "600 rooms and suites in Patong, almost all with a private balcony (sea, garden or pool view), most with two beds. Has Family Pool Access rooms.",
+  "a": "גרייסלנד גרייסלאנד"
+ },
+ "ibis-patong-phuket": {
+  "src": "https://all.accor.com/hotel/6538/index.en.shtml",
+  "f": "10 Chalermphrakiat Road. Check-in from 14:00, check-out until 12:00. Patong Beach 500 m, about a 5-minute walk. Swimming pool. Superior rooms 21 sqm for up to 3; Family Room 31 sqm for 4 with a double and a bunk bed. Breakfast buffet. Car park. Pets welcome. Wheelchair accessible, non-smoking.",
+  "a": "איביס"
+ },
+ "chillax-heritage": {
+  "src": "https://www.chillaxheritage.com/",
+  "f": "10 Phra Athit Road. Deluxe Double 25 sqm and Premier Double 30 sqm, every room with a private 8-jet whirlpool bath; king or twin beds. Rooftop pool with views over the Old Town.",
+  "a": "צילקס צ'ילקס"
+ },
+ "riva-surya-bangkok": {
+  "src": "https://www.rivasuryabangkok.com/",
+  "f": "68 rooms on the Chao Phraya river, 23 Phra Athit Road. Rooms 30-48 sqm, most with a balcony, king or twin beds. Riverside swimming pool and gym. Close to the river express boats and the Grand Palace.",
+  "a": "ריבה סוריה ריווה"
+ },
+ "rambuttri-village-plaza": {
+  "src": "https://www.rambuttrivillage.com/",
+  "f": "Has a swimming pool.",
+  "a": "רמבוטרי"
+ },
+ "hilton-garden-inn-bangkok-silom": {
+  "src": "https://www.hilton.com/en/hotels/bkksigi-hilton-garden-inn-bangkok-silom/",
+  "f": "320 Silom Road. Check-in 15:00, check-out 12:00. Outdoor pool, fitness center, breakfast buffet, cribs available. A nightclub with live music operates in the basement. Free self-parking for up to 40 cars. No airport shuttle; 34 km from Suvarnabhumi, 31 km from Don Mueang, 8 km from the Grand Palace. No pets.",
+  "a": "הילטון"
+ },
+ "sheraton-grande-sukhumvit-a-luxury-collection": {
+  "src": "https://www.marriott.com/en-us/hotels/bkklc-sheraton-grande-sukhumvit-a-luxury-collection-hotel-bangkok/overview/",
+  "f": "420 rooms and suites, 250 Sukhumvit Road. Check-in 15:00, check-out 12:00. Direct walkway to BTS Asoke, near MRT Sukhumvit. Free-form outdoor pool, fitness club, spa. Babysitting. Free parking. One small dog or cat allowed for a fee. Smoke-free.",
+  "a": "שרתון sheraton"
+ },
+ "shangri-la-chiang-mai": {
+  "src": "https://www.shangri-la.com/en/chiangmai/shangrila/",
+  "f": "277 rooms and suites, 89/8 Chang Klan Road, near the Night Bazaar. The hotel describes its pool as the largest in the city. Restaurants, bar and lobby lounge. Babysitting. Parking.",
+  "a": "שנגרילה שנגרי shangri"
+ },
+ "yaang-come-village": {
+  "src": "https://www.yaangcome.com/",
+  "f": "90/3 Sridonchai Road. All rooms with a private balcony: Superior 38 sqm, Deluxe 46 sqm, Junior Suite 60 sqm, Family 66 sqm with a king bed and twin beds in a separate area. Saltwater pool.",
+  "a": "יאנג yaang"
+ },
+ "centra-by-centara-avenue-pattaya": {
+  "src": "https://shilatavenuepattaya.com/",
+  "f": "Soi Buakhao, 198/30 Moo 9. The hotel presents itself as a kosher hotel, with the Birkat Eliyahu restaurant and the Moshe and Yosef Synagogue on site. Rooms: Superior 21 sqm, Deluxe 26.5 sqm, Premier 26 sqm, each for 2 adults and 1 child. Rooftop pool with a jacuzzi. Near The Avenue shopping complex.",
+  "a": "שילת shilat"
+ },
+ "bedtime-samui": {
+  "a": "בדטיים bedtime"
+ },
+ "samui-green": {
+  "a": "גרין green"
+ },
+ "new-siam-riverside": {
+  "a": "סיאם siam"
+ },
+ "the-empress-chiangmai": {
+  "a": "אמפרס empress"
+ },
+ "lanna-palace-2004": {
+  "a": "לאנה lanna"
+ }
+}

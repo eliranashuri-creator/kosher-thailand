@@ -1,0 +1,24 @@
+/* צ'אט */
+.kc-panel{position:fixed;inset-inline-end:24px;bottom:84px;z-index:60;width:400px;max-width:calc(100vw - 32px);height:min(640px,calc(100dvh - 110px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 18px 60px rgba(4,33,46,.3);overflow:hidden;font-size:15px;line-height:1.55}
+.kc-panel[hidden]{display:none}
+.kc-head{display:flex;align-items:center;justify-content:space-between;background:var(--pri);color:#fff;padding:6px 16px}.kc-head h2{font-size:17px;color:#fff;margin:0}
+.kc-x{width:44px;height:44px;margin-inline-end:-10px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.kc-note{margin:0;padding:8px 16px;background:var(--soft);color:var(--ink2);font-size:12.5px;line-height:1.45}.kc-note a{color:var(--pri2)}
+.kc-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 6px;display:flex;flex-direction:column;gap:12px}
+.kc-m{display:flex;flex-direction:column;gap:8px;max-width:100%}.kc-b{padding:10px 14px;border-radius:16px;max-width:90%;overflow-wrap:anywhere}
+.kc-u{align-items:flex-end}.kc-u .kc-b{background:var(--pri);color:#fff;border-end-end-radius:5px}.kc-a .kc-b{background:var(--soft);border-end-start-radius:5px;align-self:flex-start}
+.kc-b p{margin:0}.kc-b p+p,.kc-b ul+p{margin-top:6px}.kc-b ul{margin:6px 0 0;padding-inline-start:18px}
+.kc-cards{list-style:none;margin:0;padding:0;display:grid;gap:8px}.kc-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line2);border-radius:14px;padding:10px 12px}
+.kc-offer{background:var(--pril);border-color:transparent}.kc-ct{min-width:0;display:grid;gap:1px;overflow-wrap:anywhere}.kc-ct small{color:var(--ink2);font-size:13px}.kc-ct .kc-aff{font-size:12px;color:var(--muted)}.kc-offer .kc-aff{color:var(--ink2)}
+.kc-ca{display:flex;flex-direction:column;gap:6px;flex:none;max-width:46%}.kc-ca a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border-radius:99px;font-weight:700;font-size:13.5px;text-align:center;line-height:1.2;text-decoration:none}
+.kc-go{background:var(--pri);color:#fff}.kc-go:hover{background:var(--pri2)}.kc-nav{border:1px solid var(--pri);color:var(--pri)}
+.kc-links{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.kc-links a{display:inline-block;padding:4px 2px;font-size:14px;font-weight:600}
+.kc-chips{display:flex;flex-wrap:wrap;gap:8px}.kc-chips button{min-height:40px;padding:6px 14px;border:1px solid var(--pri);border-radius:99px;background:none;color:var(--pri);font:600 14px var(--sans);cursor:pointer;text-align:start}.kc-chips button:hover{background:var(--pril)}
+.kc-foot{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:4px 14px 0;font-size:13px;color:var(--ink2)}.kc-foot:empty{display:none}.kc-foot button,.kc-foot a{min-height:32px;display:inline-flex;align-items:center;border:0;background:none;padding:0;color:var(--pri);font:600 13px var(--sans);text-decoration:underline;cursor:pointer}
+.kc-form{display:flex;align-items:flex-end;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.kc-form textarea{flex:1;min-width:0;resize:none;min-height:46px;max-height:110px;padding:11px 14px;border:1px solid #7b8494;border-radius:16px;background:var(--card);color:var(--ink);font:400 16px/1.4 var(--sans)}
+.kc-form textarea::placeholder{color:var(--muted)}.kc-form button{min-height:46px;padding:0 18px;border:0;border-radius:99px;background:var(--pri);color:#fff;font:700 15px var(--sans);cursor:pointer}.kc-form button:disabled{background:#7b8494}
+.kc-wait .kc-b{display:flex;gap:5px;padding:15px 16px}.kc-wait i{width:7px;height:7px;border-radius:50%;background:var(--pri);animation:kc 1s infinite alternate}.kc-wait i:nth-of-type(2){animation-delay:.2s}.kc-wait i:nth-of-type(3){animation-delay:.4s}@keyframes kc{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.kc-wait i{animation:none}}
+@media(max-width:640px){.kc-panel{inset:0;width:auto;max-width:none;height:100dvh;border-radius:0}.kc-head{padding-top:calc(6px + env(safe-area-inset-top,0px))}html.kc-open,html.kc-open body{overflow:hidden}}
+@media print{.kc-panel{display:none!important}}

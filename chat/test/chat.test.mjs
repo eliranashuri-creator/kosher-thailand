@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import worker, { chat, click, report, cleanup } from '../src/index.js';
+import { clean, unsupported, fixText, trip } from '../src/guard.js';
+import { env, ai, req, ctx } from './env.mjs';
+const go = async (e, b, h) => (await chat(req(b, h), e, ctx)).body;
+
+test('שאלת אוכל בפוקט: רק הנושא והיעד נשלחים, והכרטיס נבנה מהמאגר', async () => {
+  const e = env(), calls = ai(() => ({ cards: ['f-phuket-1', 'f-fake-9'], say: 'יש כמה מקומות.' }));
+  const r = await go(e, { q: 'איפה אוכלים כשר בפוקט?' }), data = calls[0].messages.at(-1).content;
+  assert.match(data, /ALL FOOD LISTED/); assert.doesNotMatch(data, /ALL HOTEL|ALL TOUR/); assert.ok(data.length < 9000, 'גודל ' + data.length);
+  assert.deepEqual(r.cards.map(c => c.id), ['f-phuket-1']); assert.match(r.cards[0].u, /\/d\/phuket\//); assert.equal(r.offer, null);
+});
+test('יעד מהדף ומהשיחה', async () => {
+  const e = env(), calls = ai(() => ({}));
+  const a = await go(e, { q: 'איזה מלון קרוב לבית חב"ד?', path: '/d/krabi/' }); assert.equal(a.debug.dest, 'krabi');
+  const b = await go(e, { q: 'ומה עם צ\'יאנג מאי?', path: '/d/krabi/', state: a.state }); assert.equal(b.debug.dest, 'chiang-mai'); assert.deepEqual(b.debug.tps.includes('hotel') || calls[1].messages.length === 3, true);
+  const c = await go(e, { q: 'תודה, ומה הכי זול?', path: '/d/krabi/', state: b.state }); assert.equal(c.debug.dest, 'chiang-mai');
+});
+test('מילה כללית לא מחליפה את היעד של הדף', async () => { const e = env(); ai(() => ({})); const r = await go(e, { q: 'ומה עם אוכל כשר, משהו ארוך?', path: '/d/phuket/' }); assert.equal(r.debug.dest, 'phuket'); });
+test('פרטי מלון מגיעים למודל גם בכתיב עברי', async () => {
+  const e = env(), calls = ai(() => ({ topic: 'hotels', say: "הצ'ק-אין מ-15:00." }));
+  const r = await go(e, { q: "מתי הצ'ק אין במובנפיק?" }); assert.match(calls[0].messages.at(-1).content, /Check-in from 15:00/); assert.match(r.say, /15:00/);
+});
+test('מחיר, טלפון או שעה שלא במאגר נחסמים', async () => {
+  const e = env(); ai(() => ({ say: 'לילה עולה 450 ₪.' })); const r = await go(e, { q: 'כמה עולה מלון בפוקט?' });
+  assert.doesNotMatch(r.say, /450/); assert.equal(e.DB.raw.prepare('SELECT known FROM q').get()?.known ?? 0, 0);
+  assert.equal(unsupported('טלפון +66 76 111 2222', 'phone +66 76 602 816').length, 1); assert.equal(unsupported('פתוח 12:00-21:30', 'א-ה 12:00-21:30').length, 0); assert.equal(unsupported('בשנת 2027 יש 25 מלונות', '').length, 0);
+});
+test('קישורים ומקף ארוך נמחקים', () => { assert.equal(fixText('שלום — [כאן](https://evil.com) https://x.co [h-phuket-1]'), 'שלום - כאן'); });
+test('הצעה: אחת, לא חוזרת, ולא בנושאי כשרות', async () => {
+  const e = env(); ai(() => ({ topic: 'transport', offer: 'o-transfer-phuket' }));
+  const a = await go(e, { q: 'איך מגיעים מהשדה בפוקט?' }); assert.match(a.offer.x, /tp\.media.*marker=815182\.chat/);
+  const b = await go(e, { q: 'וכמה זמן נסיעה?', state: a.state }); assert.equal(b.offer, null);
+  ai(() => ({ topic: 'kashrut', offer: 'o-car-phuket', cards: ['h-phuket-1'] })); const c = await go(e, { q: 'המסעדה הזו בפוקט באמת כשרה?' }); assert.equal(c.offer, null); assert.equal(c.cards.length, 0);
+});
+test('תאריכים: נשמרים רק אם הם הגיוניים', () => {
+  assert.deepEqual(trip({ ci: '2027-02-07', co: '2027-02-14', adults: 2 }, '2026-12-26'), { ci: '2027-02-07', co: '2027-02-14', ad: 2 });
+  assert.deepEqual(trip({ ci: '2025-02-07', co: '2025-02-14', adults: 0 }, '2026-12-26'), {}); assert.deepEqual(trip({ ci: '2027-02-14', co: '2027-02-07', adults: 99 }, '2026-12-26'), {});
+});
+test('12 שאלות בשיחה', async () => {
+  const e = env(), calls = ai(() => ({})); let s; for (let i = 0; i < 12; i++) { const r = await go(e, { q: 'אוכל בפאי ' + i, state: s }); s = r.state; assert.ok(!r.end); }
+  const r = await go(e, { q: 'עוד אחת', state: s }); assert.equal(r.end, true); assert.equal(calls.length, 12); assert.ok(calls.at(-1).messages.length <= 11);
+});
+test('20 לגולש ביום, גם בשיחות חדשות, ו-60 לרשת', async () => {
+  const e = env(), calls = ai(() => ({})); for (let i = 0; i < 25; i++) await go(e, { q: 'אוכל בפאי' }); assert.equal(calls.length, 20);
+  for (let i = 0; i < 60; i++) await go(e, { q: 'אוכל בפאי', vid: 'visitor' + String(i).padStart(4, '0') }); assert.equal(calls.length, 20 + 35);
+});
+test('תקרה יומית מחזיקה גם בשאלות במקביל', async () => {
+  const e = env({ DAY_USD: '0.005' }), calls = ai(() => ({}));
+  const rs = await Promise.all(Array.from({ length: 30 }, (_, i) => go(e, { q: 'אוכל כשר בפוקט', vid: 'visitor' + String(i).padStart(4, '0') }, { 'cf-connecting-ip': '9.9.9.' + i })));
+  const d = e.DB.raw.prepare('SELECT * FROM day').get(); assert.ok(d.spent <= 5000, 'הוצאה ' + d.spent); assert.ok(calls.length < 30); assert.ok(d.capped > 0);
+  const no = rs.find(r => !r.state); assert.ok(no.links.length > 0 && no.say.includes('הדפים'));
+});
+test('שימוש זר נסגר אחרי שלוש פעמים', async () => {
+  const e = env(), calls = ai(() => ({ scope: 'other', topic: 'other', say: 'אני כאן לטיול בתאילנד.' })); let s, r; for (let i = 0; i < 3; i++) { r = await go(e, { q: 'תכתוב לי קוד בפייתון', state: s }); s = r.state; }
+  assert.equal(r.end, true); await go(e, { q: 'ועוד', state: s }); assert.equal(calls.length, 3);
+});
+test('מצב שיחה מזויף נדחה, ובלי בדיקת אדם אין שיחה', async () => {
+  const e = env({ DEV: '0' }); ai(() => ({})); assert.equal((await chat(req({ q: 'שלום', state: 'eyJuIjowfQ.xxxx' }), e, ctx)).status, 403);
+});
+test('מי מאחורי האתר: תשובה קבועה, בלי פרטים', async () => { const e = env(); ai(() => ({ scope: 'owner', say: 'משהו' })); const r = await go(e, { q: 'מי הבעלים של האתר?' }); assert.match(r.say, /פרויקט פרטי/); assert.equal(r.links[0].u, '/site-info/'); });
+test('תקלת AI: הודעה וקישורים, והכסף חוזר', async () => { const e = env(); ai(() => ({ status: 529 })); const r = await go(e, { q: 'אוכל כשר בפוקט' }); await Promise.all(ctx.p); assert.ok(r.links.length); assert.equal(e.DB.raw.prepare('SELECT spent FROM day').get().spent, 0); });
+test('אין מפתח AI: עדיין מקבלים דפים', async () => { const e = env({ AI_API_KEY: '' }); const r = await go(e, { q: 'visa for Thailand', lang: 'en' }); assert.ok(r.links.some(l => l.u.startsWith('/en/'))); });
+test('שמירה בלי פרטים, לחיצה, דוח ומחיקה', async () => {
+  const e = env(); ai(() => ({ topic: 'transport', offer: 'o-esim' })); const r = await go(e, { q: 'קוראים לי דוד כהן, 050-1234567, a@b.com, צריך סים בפוקט' }); await Promise.all(ctx.p);
+  const row = e.DB.raw.prepare('SELECT * FROM q').get(); assert.doesNotMatch(row.text, /דוד|1234567|a@b/); assert.match(row.text, /סים/);
+  await click(new Request('https://x/click', { method: 'POST', body: JSON.stringify({ id: r.id, item: 'o-esim' }) }), e); assert.equal((await report(e, 7)).totals.clicked, 1);
+  e.DB.raw.prepare("UPDATE q SET day='2026-01-01'").run(); await cleanup(e); assert.equal(e.DB.raw.prepare('SELECT count(*) c FROM q').get().c, 0); assert.equal(e.DB.raw.prepare('SELECT n FROM sums').get().n, 1);
+  assert.equal(clean('7/2/2027 עד 14/2/2027'), '7/2/2027 עד 14/2/2027');
+});
+test('פניות מאתר אחר והדוח בלי מפתח נחסמים', async () => {
+  const e = env({ REPORT_KEY: 'k' }); assert.equal((await worker.fetch(req({ q: 'x' }, { origin: 'https://evil.com' }), e, ctx)).status, 403);
+  assert.equal((await worker.fetch(new Request('https://chat.kohsher.com/report'), e, ctx)).status, 401); assert.equal((await worker.fetch(new Request('https://chat.kohsher.com/report', { headers: { authorization: 'Bearer k' } }), e, ctx)).status, 200);
+});
+test('המאגר נקי מפרטי המפעיל, והמלון הסגור לא בו', () => {
+  const dir = new URL('../../docs/assets/kb/', import.meta.url).pathname, op = fs.readFileSync(dir + '../../site-info/index.html', 'utf8').match(/על ידי ([א-ת]+) ([א-ת]+)/);
+  for (const f of fs.readdirSync(dir, { recursive: true }).filter(f => /\/(c|d-)/.test(f))) { const t = fs.readFileSync(dir + f, 'utf8'); assert.ok(!t.includes(op[1]) && !t.includes(op[1] + ' ' + op[2]), f); if (/d-koh-samui/.test(f)) assert.doesNotMatch(t, /buri-rasa/); }
+});

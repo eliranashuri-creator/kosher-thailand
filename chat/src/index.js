@@ -1,0 +1,175 @@
+// השרת של הצ'אט: בודק מגבלות, שולף מהמאגר, שואל את המודל ומחזיר תשובה עם כפתורים שנבנו בקוד.
+import { kbReader, search, topics, destsIn, mentioned } from './kb.js';
+import { RULES, SCHEMA, MODEL, TOPICS, siteData } from './prompt.js';
+import { clean, fixText, unsupported, trip, NO_OFFER } from './guard.js';
+import { seal, open, mac } from './seal.js';
+
+const LIM = { conv: 12, vis: 20, ip: 60, chars: 400, out: 700 };
+const PRICE = { in: 0.1, write: 0.125, read: 0.01, out: 0.5 }; // מיליוניות דולר לטוקן, Claude Haiku 5.5
+const MSG = {
+  he: { conv: 'הגענו לסוף השיחה הזו. אפשר להתחיל שיחה חדשה, או להמשיך בדפים האלה:', day: 'הגעתם למספר השאלות היומי. מחר אפשר להמשיך, ובינתיים הדפים האלה יכולים לעזור:', cap: 'העוזר נח כרגע. הדפים האלה באתר יכולים לענות לכם:', err: 'משהו השתבש אצלי. הדפים האלה באתר יכולים לענות לכם:', bye: 'אני עוזר רק בטיול כשר בתאילנד, ולכן השיחה הזו נסגרת כאן. אשמח לעזור בשיחה חדשה על הטיול.', owner: 'KohSher הוא פרויקט פרטי ועצמאי. פרטי המפעיל ודרכי הקשר נמצאים בדף הזה:', ownerPage: 'פרטי מפעיל', num: 'את הפרט הזה אני לא רוצה לנחש. המידע המלא נמצא בדף הזה:' },
+  en: { conv: 'We have reached the end of this chat. You can start a new one, or continue on these pages:', day: 'You have reached the daily number of questions. You can continue tomorrow. Meanwhile, these pages may help:', cap: 'The assistant is resting right now. These pages may answer your question:', err: 'Something went wrong on my side. These pages may answer your question:', bye: 'I only help with kosher travel in Thailand, so this chat ends here. Happy to help in a new chat about your trip.', owner: 'KohSher is a private, independent project. The operator and contact details are on this page:', ownerPage: 'Legal notice', num: 'I would rather not guess this detail. The full information is on this page:' },
+  fr: { conv: 'Cette conversation est terminée. Vous pouvez en commencer une nouvelle ou continuer sur ces pages :', day: 'Vous avez atteint le nombre de questions par jour. Vous pourrez continuer demain. En attendant, ces pages peuvent vous aider :', cap: "L'assistant se repose pour le moment. Ces pages peuvent répondre à votre question :", err: "Un problème est survenu de mon côté. Ces pages peuvent répondre à votre question :", bye: "Je n'aide que pour les voyages casher en Thaïlande, cette conversation s'arrête donc ici. Je serai ravi de vous aider dans une nouvelle conversation sur votre voyage.", owner: 'KohSher est un projet privé et indépendant. Les coordonnées figurent sur cette page :', ownerPage: 'Mentions légales', num: 'Je préfère ne pas deviner ce détail. Les informations complètes sont sur cette page :' }
+};
+
+const today = () => new Date().toISOString().slice(0, 10);
+const id = () => crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+
+async function hit(db, day, k) { // מוסיף אחד ומחזיר את המונה
+  return (await db.prepare('INSERT INTO hits (day,k,n) VALUES (?,?,1) ON CONFLICT(day,k) DO UPDATE SET n=n+1 RETURNING n').bind(day, k).first()).n;
+}
+async function reserve(db, day, amount, cap) { // שומר מקום בתקציב לפני הקריאה, בפעולה אחת, כדי ששאלות במקביל לא יעברו את התקרה
+  await db.prepare('INSERT OR IGNORE INTO day (day) VALUES (?)').bind(day).run();
+  const r = await db.prepare('UPDATE day SET spent=spent+?1, calls=calls+1 WHERE day=?2 AND spent+?1<=?3 RETURNING spent').bind(amount, day, cap).first();
+  if (!r) await db.prepare('UPDATE day SET capped=capped+1 WHERE day=?').bind(day).run();
+  return !!r;
+}
+async function human(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return env.DEV === '1';
+  if (!token) return false;
+  const f = new FormData(); f.append('secret', env.TURNSTILE_SECRET); f.append('response', token); if (ip) f.append('remoteip', ip);
+  try { return !!(await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: f })).json()).success; } catch { return false; }
+}
+
+async function ask(env, system, messages) {
+  const r = await fetch((env.AI_API_URL || 'https://api.anthropic.com') + '/v1/messages', {
+    method: 'POST', signal: AbortSignal.timeout(25000),
+    headers: { 'content-type': 'application/json', 'x-api-key': env.AI_API_KEY, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: env.AI_MODEL || MODEL, max_tokens: LIM.out, thinking: { type: 'disabled' }, system, messages, output_config: { format: { type: 'json_schema', schema: SCHEMA } } })
+  });
+  const b = await r.json();
+  if (!r.ok) throw Object.assign(new Error('ai ' + r.status + ' ' + (b.error?.type || '')), { free: true });
+  const u = b.usage || {}, cost = Math.ceil((u.input_tokens || 0) * PRICE.in + (u.cache_creation_input_tokens || 0) * PRICE.write + (u.cache_read_input_tokens || 0) * PRICE.read + (u.output_tokens || 0) * PRICE.out);
+  let out = null; if (b.stop_reason === 'end_turn') try { out = JSON.parse(b.content.find(c => c.type === 'text').text); } catch { /* נטפל כתקלה */ }
+  return { out, cost, usage: u, stop: b.stop_reason };
+}
+
+// כרטיס לתצוגה. הקישור תמיד מהמאגר, אף פעם לא מהמודל
+const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', d: it.d, lv: it.lv, s: it.t === 'hotel' ? [it.f[0], it.f[1]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, fly: it.fly, tpl: it.tpl });
+
+export async function chat(req, env, ctx) {
+  let b; try { b = await req.json(); } catch { return { status: 400, body: { error: 'json' } }; }
+  const pageLang = ['he', 'en', 'fr'].includes(b.lang) ? b.lang : 'he', q = typeof b.q === 'string' ? b.q.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, ' ').trim() : '';
+  if (!q || q.length > LIM.chars) return { status: 400, body: { error: 'length' } };
+  const lang = /[א-ת]/.test(q) ? 'he' : pageLang === 'he' && /[a-z]{3}/i.test(q) ? (/[éèàçùœ]|\b(où|je|les|des|est|quel|casher|pour)\b/i.test(q) ? 'fr' : 'en') : pageLang;
+  const M = MSG[lang], day = today(), ip = req.headers.get('cf-connecting-ip') || '';
+  const path = typeof b.path === 'string' && /^\/[\w\-/%.]*$/.test(b.path) ? b.path.slice(0, 120) : '/';
+  const kb = kbReader(env.KB_BASE, env.FETCH || fetch), db = env.DB;
+
+  let st = b.state ? await open(env.STATE_SECRET, b.state) : null;
+  if (st && (Date.now() - st.at > 6 * 36e5)) st = null;
+  if (!st) {
+    if (!await human(env, b.ts, ip)) return { status: 403, body: { error: 'check' } };
+    st = { id: id(), at: Date.now(), n: 0, h: [], off: [], bad: 0, trip: {}, dest: '', tp: [] };
+  }
+  // יעד: מהשאלה, אחרת מהשיחה, אחרת מהדף
+  const names = await kb.get(lang + '/names.json'), dests = await kb.get(lang + '/dests.json');
+  const inQ = destsIn(q); let named = mentioned(names, q, inQ.length === 1 ? inQ[0] : '');
+  const pageDest = dests.find(d => path.includes('/' + d.s + '/') || path.includes('chabad/' + d.s))?.s || '';
+  // בלי יעד בשאלה: פריט מיעד אחר מחליף את היעד של השיחה רק כשהשם שלו זוהה במלואו
+  const here = (st.h.length && st.dest) || pageDest; if (!inQ.length && here) named = named.filter(x => x[1] === here || x[2] >= 2);
+  const nd = [...new Set(named.map(x => x[1]))];
+  const dest = inQ[0] || (nd.length === 1 ? nd[0] : '') || (st.h.length ? st.dest : '') || pageDest || '';
+  if (!inQ.length && dest && nd.length > 1 && nd.includes(dest)) named = named.filter(x => x[1] === dest);
+  let tps = topics(q); if (!tps.length && !named.length && q.length < 60) tps = st.tp;
+  const sq = q.length < 40 && st.h.length ? q + ' ' + (st.h.at(-1)[0] || '') : q;
+  const links = l => { const seen = new Set(); return l.filter(c => { const p = c.u.split('#')[0]; return !seen.has(p) && seen.add(p); }).slice(0, 3).map(c => ({ u: c.u, t: c.t })); };
+  let chunks = await search(kb, lang, sq, { dest, n: named.length || tps.some(t => /food|hotel|shops|chabad/.test(t)) && dest ? 3 : 4 });
+  const stop = async (say, extra = {}) => ({ status: 200, body: { say, links: links(chunks), end: true, ...extra } });
+
+  // מגבלות, מהזול ליקר
+  if (st.bad >= 3) return stop(M.bye, { links: [] });
+  if (st.n >= LIM.conv) return stop(M.conv);
+  const vis = /^[a-z0-9]{8,32}$/.test(b.vid || '') ? b.vid : 'none', iph = (await mac(env.STATE_SECRET, day + ip)).slice(0, 22);
+  const vh = (await mac(env.STATE_SECRET, day + 'v' + vis)).slice(0, 22);
+  if (await hit(db, day, 'i' + iph) > LIM.ip || await hit(db, day, 'v' + vh) > LIM.vis) return stop(M.day);
+  if (!env.AI_API_KEY) return stop(M.cap, { end: false });
+
+  // נתוני האתר לשאלה הזו
+  const need = [...new Set([dest, ...named.map(x => x[1])].filter(Boolean))].slice(0, 3), files = await Promise.all(need.map(d => kb.get(`${lang}/d-${d}.json`)));
+  const items = Object.assign({}, ...files.map(f => f.items)), D = dest ? files[need.indexOf(dest)] : null;
+  if (!need.length) { const f = await kb.get(`${lang}/d-${dests[0].s}.json`); items['o-esim'] = f.items['o-esim']; }
+  const { text: data, valid } = siteData({ D, items, tps, named: named.map(x => x[0]), chunks, dests });
+  st.trip = trip(b.trip && { ci: b.trip.ci, co: b.trip.co, adults: +b.trip.ad || 0 }, day, st.trip);
+  const system = [{ type: 'text', text: RULES, cache_control: { type: 'ephemeral' } }];
+  const messages = st.h.slice(-5).flatMap(([u, a]) => [{ role: 'user', content: u }, { role: 'assistant', content: a }]);
+  messages.push({ role: 'user', content: `SITE DATA\n${data}\n\nToday: ${day}. Page: ${path}. Known trip: ${JSON.stringify(st.trip)}. ALREADY OFFERED: ${st.off.join(', ') || 'nothing'}.\n\nUSER MESSAGE\n${q}` });
+
+  const est = Math.ceil((RULES.length / 3.5 + JSON.stringify(messages).length * 0.75) * PRICE.write + LIM.out * PRICE.out);
+  if (!await reserve(db, day, est, Math.round((+env.DAY_USD || 0.5) * 1e6))) return stop(M.cap, { end: false });
+  let r; try { r = await ask(env, system, messages); } catch (e) {
+    console.error('chat', e.message);
+    ctx.waitUntil(db.prepare('UPDATE day SET spent=max(0,spent-?), errors=errors+1 WHERE day=?').bind(e.free ? est : 0, day).run());
+    return stop(M.err, { end: false });
+  }
+  await db.prepare('UPDATE day SET spent=max(0,spent+?) WHERE day=?').bind(r.cost - est, day).run();
+  const o = r.out; if (!o) { ctx.waitUntil(db.prepare('UPDATE day SET errors=errors+1 WHERE day=?').bind(day).run()); return stop(M.err, { end: false }); }
+
+  // בדיקת התשובה
+  let say = fixText(o.say), scope = o.scope, topic = TOPICS.includes(o.topic) ? o.topic : 'other', known = !!o.known;
+  const offered = [], src = chunks[(o.page | 0) - 1], body = { links: src && scope === 'ok' ? [{ u: src.u, t: src.t }] : [], cards: [], offer: null };
+  if (scope === 'owner') { say = M.owner; body.links = [{ u: (lang === 'he' ? '' : '/' + lang) + '/site-info/', t: M.ownerPage }]; }
+  else if (unsupported(say, data + ' ' + st.h.map(x => x[1]).join(' ') + ' ' + q).length) { say = M.num; known = false; body.links = links(src ? [src, ...chunks] : chunks).slice(0, 1); }
+  if (scope === 'other') { st.bad++; if (st.bad >= 3) { say = M.bye; body.end = true; } }
+  if (scope === 'ok') {
+    const quiet = NO_OFFER.has(topic), ids = [...new Set((o.cards || []).map(x => String(x).replace(/[[\]\s]/g, '')))].filter(x => valid.has(x) && !x.startsWith('o-')).slice(0, 3);
+    body.cards = ids.filter(i => !(quiet && /hotel|tour/.test(items[i].t))).map(i => card(i, items[i]));
+    const of = String(o.offer || '').replace(/[[\]\s]/g, '');
+    if (of && valid.has(of) && !quiet && !st.off.includes(of) && !ids.includes(of)) body.offer = card(of, items[of]);
+    for (const c of [...body.cards.filter(c => /hotel|tour/.test(c.t)), body.offer].filter(Boolean)) offered.push(c.id);
+    st.trip = trip(o.trip, day, st.trip);
+  }
+  body.say = say; body.trip = st.trip; body.ask = scope === 'ok' ? (o.ask || []).map(fixText).filter(x => x && x.length < 70).slice(0, 2) : [];
+  body.id = id(); st.n++; st.at = Date.now(); st.dest = dest; st.tp = tps; st.off = [...new Set([...st.off, ...offered])].slice(-20); st.h = [...st.h, [q, say]].slice(-6);
+  body.left = LIM.conv - st.n; body.state = await seal(env.STATE_SECRET, st);
+  if (env.DEV === '1') body.debug = { cost: r.cost, usage: r.usage, data: data.length, dest, tps, named };
+  ctx.waitUntil(db.prepare('INSERT INTO q (id,day,conv,lang,path,dest,topic,scope,text,known,offer) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(body.id, day, st.id, lang, path, dest, topic, scope, clean(q), known ? 1 : 0, offered.join(',')).run());
+  return { status: 200, body };
+}
+
+export async function click(req, env) {
+  let b; try { b = JSON.parse(await req.text()); } catch { return { status: 400, body: {} }; }
+  if (/^[a-f0-9]{16}$/.test(b.id || '') && /^[a-z0-9-]{3,60}$/.test(b.item || '')) await env.DB.prepare("UPDATE q SET click=substr(CASE WHEN click='' THEN ?1 ELSE click||','||?1 END,1,300) WHERE id=?2 AND day>=?3 AND instr(','||click||',',','||?1||',')=0").bind(b.item, b.id, new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)).run();
+  return { status: 200, body: { ok: 1 } };
+}
+
+export async function report(env, days) {
+  const from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10), all = async (s, ...a) => (await env.DB.prepare(s).bind(...a).all()).results;
+  return {
+    from, days: await all('SELECT day, spent/1000000.0 usd, calls, capped, errors FROM day WHERE day>=? ORDER BY day', from),
+    totals: (await all("SELECT count(*) questions, count(DISTINCT conv) chats, sum(known) answered, sum(offer<>'') offers, sum(click<>'') clicked FROM q WHERE day>=?", from))[0],
+    topics: await all('SELECT topic, dest, count(*) n, sum(known) known FROM q WHERE day>=? AND scope=\'ok\' GROUP BY topic, dest ORDER BY n DESC LIMIT 30', from),
+    unanswered: await all("SELECT text, dest, lang, day FROM q WHERE day>=? AND known=0 AND scope='ok' ORDER BY day DESC LIMIT 60", from),
+    questions: await all("SELECT text, dest, topic, lang, day FROM q WHERE day>=? AND known=1 AND scope='ok' ORDER BY day DESC LIMIT 120", from),
+    clicks: await all("SELECT click, count(*) n FROM q WHERE day>=? AND click<>'' GROUP BY click ORDER BY n DESC LIMIT 30", from)
+  };
+}
+
+export async function cleanup(env) {
+  const old = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10), two = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10);
+  await env.DB.batch([
+    env.DB.prepare("INSERT OR IGNORE INTO sums SELECT day, lang, dest, topic, count(*), sum(known), sum(offer<>''), sum(click<>'') FROM q WHERE day<? GROUP BY day, lang, dest, topic").bind(old),
+    env.DB.prepare('DELETE FROM q WHERE day<?').bind(old), env.DB.prepare('DELETE FROM hits WHERE day<?').bind(two)
+  ]);
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const u = new URL(req.url), origin = req.headers.get('origin') || '', ok = (env.ORIGINS || '').split(',').includes(origin);
+    const H = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', vary: 'origin', ...(ok ? { 'access-control-allow-origin': origin } : {}) };
+    if (u.pathname === '/report' && req.method === 'GET') {
+      const a = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
+      if (!env.REPORT_KEY || await mac(env.STATE_SECRET, a) !== await mac(env.STATE_SECRET, env.REPORT_KEY)) return new Response('{}', { status: 401, headers: H });
+      return new Response(JSON.stringify(await report(env, Math.min(90, Math.max(1, +u.searchParams.get('days') || 7)))), { headers: H });
+    }
+    if (!ok) return new Response('{}', { status: 403, headers: H });
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...H, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
+    if (req.method !== 'POST' || +(req.headers.get('content-length') || 0) > 30000) return new Response('{}', { status: 405, headers: H });
+    try {
+      const r = u.pathname === '/chat' ? await chat(req, env, ctx) : u.pathname === '/click' ? await click(req, env) : { status: 404, body: {} };
+      return new Response(JSON.stringify(r.body), { status: r.status, headers: H });
+    } catch (e) { console.error('chat fatal', e.message); return new Response('{"error":"server"}', { status: 500, headers: H }); }
+  },
+  async scheduled(_, env, ctx) { ctx.waitUntil(cleanup(env)); }
+};
