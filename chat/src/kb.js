@@ -33,7 +33,7 @@ const T = { // מילות מפתח לנושא, בשלוש השפות
 };
 export function topics(q) { const p = ' ' + plain(q) + ' '; return Object.keys(T).filter(k => T[k].test(p)); }
 
-const ALIAS = { phuket: ['פוקט', 'פוקאט', 'patong', 'פטונג', 'פאטונג'], 'koh-samui': ['סמוי', 'קוסמוי', 'samui', 'chaweng', 'צאוונג'], 'koh-phangan': ['פנגן', 'קופנגן', 'phangan', 'האד רין', 'haad rin'],
+const ALIAS = { phuket: ['phuket', 'puket', 'פוקט', 'פוקאט', 'patong', 'פטונג', 'פאטונג'], 'koh-samui': ['סמוי', 'קוסמוי', 'samui', 'chaweng', 'צאוונג'], 'koh-phangan': ['פנגן', 'קופנגן', 'phangan', 'האד רין', 'haad rin'],
   'chiang-mai': ['ציאנג מאי', 'צאנג מאי', 'chiang mai', 'chiangmai'], bangkok: ['בנגקוק', 'בנקוק', 'bangkok', 'קאו סאן', 'khao san', 'khaosan', 'סוקומוויט', 'sukhumvit', 'סילום', 'silom'],
   krabi: ['קראבי', 'קרבי', 'krabi', 'אאו נאנג', 'ao nang', 'ריילי', 'railay'], pattaya: ['פטאיה', 'פאטיה', 'pattaya', 'גומטיין', 'jomtien'], pai: ['פאי', 'pai'] };
 export function destsIn(q) {

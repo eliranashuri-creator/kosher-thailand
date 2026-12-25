@@ -102,3 +102,8 @@ test('כרטיס מלון: מרחק עם שם המקום, ותיאור, בשלו
 test('כרטיס סיור באנגלית ובצרפתית בלי עברית', async () => {
   for (const lang of ['en', 'fr']) for (const id of ['a-hkt-phiphi', 'a-hkt-similan', 'a-hkt-oldtown']) { const e = env(); ai(() => ({ topic: 'attractions', cards: [id] })); const r = await go(e, { q: lang === 'en' ? 'What to do in Phuket?' : 'Que faire à Phuket ?', lang }); assert.doesNotMatch(JSON.stringify([r.cards[0].n, r.cards[0].s, r.cards[0].c]), /[א-ת]/); }
 });
+
+test('כל יעד מזוהה בשמו בשלוש השפות', async () => {
+  const { destsIn } = await import('../src/kb.js');
+  for (const l of ['he', 'en', 'fr']) for (const d of JSON.parse(fs.readFileSync(new URL(`../../docs/assets/kb/${l}/dests.json`, import.meta.url)))) for (const n of [d.n, d.en, d.he]) assert.deepEqual(destsIn(`מלון ב${n} hotel ${n} ?`), [d.s], l + ' ' + n);
+});
