@@ -113,3 +113,9 @@ test('מעבר לדף של יעד אחר מעביר גם את השיחה', async
   const b = await go(e, { q: 'ומה עם מלון?', path: '/d/krabi/', state: a.state }); assert.equal(b.debug.dest, 'krabi');
   const c = await go(e, { q: 'ובפאי?', path: '/d/krabi/', state: b.state }), d = await go(e, { q: 'ומה עם מלון?', path: '/d/krabi/', state: c.state }); assert.equal(d.debug.dest, 'pai');
 });
+
+test('סיור: מסומן אם הקישור לסיור אחד או לרשימה', () => {
+  const d = JSON.parse(fs.readFileSync(new URL('../kb-src.json', import.meta.url))); let one = 0, many = 0;
+  for (const l in d) for (const [id, i] of Object.entries(d[l].items)) if (i.t === 'tour') { const list = /\/s\/\?q=|search/.test(decodeURIComponent(i.x)); assert.equal(!!i.ls, list, id); list ? many++ : one++; }
+  assert.ok(one && many); console.log('סיור אחד', one / 3, 'רשימה', many / 3);
+});

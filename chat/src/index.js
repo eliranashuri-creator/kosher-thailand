@@ -47,7 +47,7 @@ async function ask(env, system, messages) {
 const short = s => { if (!s || s.length <= 150) return s || ''; const i = s.lastIndexOf('. ', 150); return i > 50 ? s.slice(0, i + 1) : s.slice(0, s.lastIndexOf(' ', 140)) + '...'; };
 const noHe = (l, c) => { if (l === 'he') return c; const h = x => /[א-ת]/.test(x || ''); if (h(c.c)) c.c = ''; if (h(c.w)) c.w = ''; c.s = (c.s || []).filter(x => !h(x)); return c; }; // טקסט שאין לו תרגום לא מוצג בכרטיס באנגלית ובצרפתית
 // כרטיס לתצוגה. הקישור תמיד מהמאגר, אף פעם לא מהמודל
-const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', nm: it.nm, d: it.d, lv: it.lv, w: it.w, c: it.t === 'hotel' ? it.c : it.t === 'tour' ? short(it.f[0]) : '', s: it.t === 'hotel' ? [it.f[0]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, fly: it.fly, tpl: it.tpl });
+const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', nm: it.nm, d: it.d, lv: it.lv, w: it.w, c: it.t === 'hotel' ? it.c : it.t === 'tour' ? short(it.f[0]) : '', s: it.t === 'hotel' ? [it.f[0]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, ls: it.ls, fly: it.fly, tpl: it.tpl });
 
 // הקישורים שהגולש ביקש במפורש בשאלה הזו, לפי סדר עדיפות
 function wanted(q, tps, dest, items, named) {

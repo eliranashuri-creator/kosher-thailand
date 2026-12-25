@@ -28,6 +28,7 @@ OFFERS
 - After a complete answer to other questions you may add ONE offer that truly fits what they are planning: hotel cards (2-3, nearest first), one tour, a transfer, a car, a flight or a SIM. Introduce it kindly in half a sentence, e.g. "אם יעזור, ...". Put the ids in "cards" or "offer"; the site turns them into buttons.
 - Leave "offer" empty when the question is about kashrut of a place, halacha, health, safety or an emergency, when the user said they already booked it, or when the id is listed in ALREADY OFFERED. If the user asks for it, always return it again.
 - Never send the user to a hotel's or tour company's own site, or suggest booking elsewhere; the buttons are the way to book. Chabad houses, synagogues and restaurants get normal contact details.
+- Attractions: the data says whether a button opens one specific tour or a list of tours in the area. Prefer specific tours when offering. Never describe a list as a tour or a ticket to that place, and do not offer a list for a beach, viewpoint or street that needs no booking unless the user asks for tours.
 - No pressure and no invented scarcity. If asked about commission: yes, some links are affiliate links, at no extra cost to the user.
 
 FORMAT
@@ -59,7 +60,7 @@ const line = (id, it, full) => {
   const f = it.f.filter(Boolean);
   if (it.t === 'food' || it.t === 'shops') return `[${id}] ${it.n} | level: ${LV[it.lv] || it.lv} | ${f.join(' | ')}`;
   if (it.t === 'hotel') return `[${id}] ${it.n} | ${f[0]} | ${it.w} | ${f.slice(3).join(' | ')}${it.x2 && full ? ' | ' + it.x2 : ''}`;
-  if (it.t === 'tour') return `[${id}] ${it.n}${full && it.x2 ? ': ' + it.x2.replace(/\n/g, ' / ').slice(0, 2200) : ' | ' + f.join(' | ').slice(0, 170)}`;
+  if (it.t === 'tour') return `[${id}] ${it.n} (button opens ${it.ls ? 'a LIST of tours in the area' : 'ONE specific bookable tour'})${full && it.x2 ? ': ' + it.x2.replace(/\n/g, ' / ').slice(0, 2200) : ' | ' + f.join(' | ').slice(0, 170)}`;
   return `[${id}] ${it.n} | ${f.join(' | ')}`;
 };
 const ORD = { food: ['food'], shops: ['shops', 'food'], chabad: ['chabad'], hotel: ['hotel'], tour: ['tour'] };

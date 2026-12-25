@@ -16,6 +16,8 @@
     sum:['סיכום הטיול שלנו מ-KohSher','Our trip summary from KohSher','Résumé de notre voyage, KohSher'],dates:['תאריכים','Dates','Dates'],
     book:['מחיר וזמינות','Price and availability','Prix et disponibilité'],page:['פרטים','Details','Détails'],ticket:['מחיר ושעות','Price and times','Prix et horaires'],
     left:['נשארו {n} שאלות בשיחה','{n} questions left in this chat','Encore {n} questions dans cette conversation'],
+    many:['לרשימת הסיורים באזור','Tours in this area','Excursions dans le secteur'],manyNote:['נפתחת רשימה של כמה סיורים שקשורים לאזור, לא סיור אחד.','Opens a list of several tours in the area, not a single tour.','Ouvre une liste de plusieurs excursions dans le secteur, pas une seule.'],
+    go:{transfer:['למחירי ההסעות','Transfer prices','Prix des transferts'],car:['לרכבים ולמחירים','Cars and prices','Voitures et prix'],bike:['לקטנועים ולמחירים','Scooters and prices','Scooters et prix'],flight:['להשוואת טיסות','Compare flights','Comparer les vols'],esim:['לחבילות ולמחירים','Plans and prices','Forfaits et prix']},
     near:['מלונות ליד {n}','Hotels near {n}','Hôtels près de : {n}'],list:['למלונות','See hotels','Voir les hôtels'],
     transfer:['הסעה מהשדה למלון','Airport transfer to your hotel','Transfert de l\'aéroport à l\'hôtel'],car:['השכרת רכב','Car rental','Location de voiture'],bike:['השכרת קטנוע','Scooter rental','Location de scooter'],flight:['חיפוש טיסה','Flight search','Recherche de vol'],esim:['סים לתאילנד (eSIM)','eSIM for Thailand','eSIM pour la Thaïlande'],
     lv:{mehadrin:['מהדרין','Mehadrin','Mehadrin'],igud:['איגוד הרבנים','Igud HaRabanim','Igoud HaRabanim'],verify:['לא אומת','Not verified','Non vérifié'],products:['מוצרים כשרים','Kosher products','Produits casher']},
@@ -45,9 +47,9 @@
   function cardEl(c,offer){
     var li=el('li','kc-card'+(offer?' kc-offer':'')+(c.w||c.c?' kc-tall':'')),tx=el('div','kc-ct'),act=el('div','kc-ca'),a;
     var nm=c.n||fill(T(X[c.t]||['','','']),{n:c.nm||''});tx.appendChild(el('b','',nm));
-    var sub=(c.s||[]).filter(Boolean).join(' · ');if(c.lv&&X.lv[c.lv])sub=T(X.lv[c.lv])+(sub?' · '+sub:'');if(offer&&c.b&&!c.bk)sub=c.b;if(sub){var sm=el('small','',sub);sm.dir='auto';sm.style.textAlign='start';tx.appendChild(sm)}
-    if(c.w)tx.appendChild(el('span','kc-w',c.w));if(c.c)tx.appendChild(el('p','',c.c));
-    if(c.bk||c.x){a=el('a','kc-go',c.t==='near'?T(X.list):c.t==='tour'?T(X.ticket):T(X.book));a.setAttribute('aria-label',a.textContent+' - '+nm);out(a,c);act.appendChild(a);tx.appendChild(el('small','kc-aff',T(X.aff)+(c.bk?' · Booking':!offer&&c.b?' · '+c.b:'')))}
+    var sub=(c.s||[]).filter(Boolean).join(' · ');if(c.lv&&X.lv[c.lv])sub=T(X.lv[c.lv])+(sub?' · '+sub:'');if(sub){var sm=el('small');sm.appendChild(el('bdi','',sub));tx.appendChild(sm)}
+    if(c.w)tx.appendChild(el('span','kc-w',c.w));if(c.c)tx.appendChild(el('p','',c.c));if(c.ls)tx.appendChild(el('small','',T(X.manyNote)));
+    if(c.bk||c.x){a=el('a','kc-go',c.t==='near'?T(X.list):c.t==='tour'?T(c.ls?X.many:X.ticket):X.go[c.t]?T(X.go[c.t]):T(X.book));a.setAttribute('aria-label',a.textContent+' - '+nm);out(a,c);act.appendChild(a);if(c.u&&c.t==='tour'){var d2=el('a','kc-nav',T(X.page));d2.href=(C.site||'')+c.u;if(C.site)d2.target='_blank';d2.setAttribute('aria-label',d2.textContent+' - '+nm);act.appendChild(d2)}tx.appendChild(el('small','kc-aff',T(X.aff)+(c.bk?' · Booking':c.b?' · '+c.b:'')))}
     else{if(c.u){a=el('a','kc-go',T(X.page));a.href=(C.site||'')+c.u;a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}
       if(c.nav){a=el('a','kc-nav',T(X.nav));a.href=c.nav;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}}
     li.appendChild(tx);li.appendChild(act);return li;

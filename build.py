@@ -2877,7 +2877,7 @@ def chat_src():
                     if k in ("s", "t", "d"): continue
                     full += [" - ".join(map(str, z)) if isinstance(z, list) else str(z) for z in v] if isinstance(v, list) else [str(v)]
                 items["a-" + r] = {"t": "tour", "d": s, "n": nm, "f": [tr(x.get("blurb") or "") or it.get("body", "")[:160], tr(x.get("time") or it.get("time") or "")], "x2": "\n".join(z for z in full if z),
-                                   "x": bx, "b": bn, "nav": gm(q + " " + d["en"] + " Thailand")}
+                                   "x": bx, "b": bn, "ls": 0 if (gids and A.get("gyg_loc")) or kid else 1, "nav": gm(q + " " + d["en"] + " Thailand")}
                 if L == "he" and dt: items["a-" + r]["u"] = "/d/%s/attractions/%s/" % (s, dt["s"])
             # קישור לחיפוש מלונות סביב בית חב״ד או בית הכנסת. קיים בכל יעד, גם כשאין באתר רשימת מלונות
             for i, c in enumerate(by_dest("chabad", s)):
