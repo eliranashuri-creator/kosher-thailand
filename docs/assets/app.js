@@ -107,6 +107,7 @@
   document.addEventListener('click',function(e){
     var f=e.target.closest&&e.target.closest('a[data-fly]');if(f){setFly(f);return}
     var a=e.target.closest&&e.target.closest('a[href*="booking.com"],a[href*="agoda.com"],a[data-raw]');
+    var mp=e.target.closest&&e.target.closest('a[href*="stay22.com/embed/gm"]');if(mp){var md=getD();if(md&&md.ci&&md.co&&nights(md.ci,md.co)>0){var mx=new URL(mp.href);mx.searchParams.set('checkin',md.ci);mx.searchParams.set('checkout',md.co);mx.searchParams.set('adults',String(md.ad||2));mp.href=mx.toString()}return}
     if(!a)return;
     var raw=a.getAttribute('data-raw');
     if(raw){var w=a.getAttribute('data-wrap');a.href=w.replace('{url}',encodeURIComponent(window.KT_withDates(raw)));if(w.indexOf('stay22.com')>-1){var dd=getD();if(dd&&dd.ci&&dd.co&&nights(dd.ci,dd.co)>0){var x=new URL(a.href);x.searchParams.set('checkin',dd.ci);x.searchParams.set('checkout',dd.co);x.searchParams.set('adults',String(dd.ad||2));a.href=x.toString()}}}

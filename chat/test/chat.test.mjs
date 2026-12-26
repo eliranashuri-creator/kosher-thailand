@@ -82,7 +82,7 @@ test('המאגר נקי מפרטי המפעיל, והמלון הסגור לא ב
 test('מלון ביעד בלי רשימת מלונות: תמיד יש כפתור עם קישור, גם אם המודל שכח', async () => {
   for (const [d, n] of [['פאי', 'pai'], ['קראבי', 'krabi'], ['קופנגן', 'koh-phangan']]) {
     const e = env(), calls = ai(() => ({ topic: 'hotels', say: 'אפשר למצוא מלונות ליד בית חב"ד.' })), r = await go(e, { q: `מלון ליד בית חב"ד ב${d}` });
-    assert.equal(r.offer?.id, `o-near-${n}-1`, d); assert.match(r.offer.bk, /booking\.com.*latitude/); assert.match(calls[0].messages.at(-1).content, /o-near-/);
+    assert.equal(r.offer?.id, `o-near-${n}-1`, d); assert.match(r.offer.x, /stay22\.com\/embed\/gm\?aid=kosherguides.*lat=.*lng=/); assert.match(calls[0].messages.at(-1).content, /o-near-/);
   }
 });
 test('בקשה מפורשת לקישור מחזירה אותו שוב', async () => {
@@ -122,7 +122,7 @@ test('סיור: מסומן אם הקישור לסיור אחד או לרשימה
 
 test('תיבת לינה: משפחה עם תאריכים מקבלת אותה בתשובה הראשונה, בלי מלון למבוגרים בלבד, ופעם אחת', async () => {
   const e = env(); ai(() => ({ topic: 'itinerary', trip: { ci: '2027-02-08', co: '2027-02-15', adults: 2, kids: [3, 6, 9] } })); let r = await go(e, { q: 'אנחנו זוג עם שלושה ילדים, מה כדאי לדעת?', path: '/d/koh-samui/' });
-  assert.equal(r.stay.items.length, 2); for (const c of r.stay.items) assert.doesNotMatch(c.n, /Avani|Kimpton/); assert.deepEqual(r.trip.kids, [3, 6, 9]); assert.match(r.stay.all.bk, /latitude/);
+  assert.equal(r.stay.items.length, 2); for (const c of r.stay.items) assert.doesNotMatch(c.n, /Avani|Kimpton/); assert.deepEqual(r.trip.kids, [3, 6, 9]); assert.match(r.stay.all.x, /embed\/gm.*lat=/);
   let shown = 0; for (let i = 0; i < 7; i++) { r = await go(e, { q: 'ומה עוד?', path: '/d/koh-samui/', state: r.state }); if (r.stay) shown++; } assert.equal(shown, 1);
 });
 test('מי שכבר הזמין מלון לא מקבל תיבת לינה, וגם לא בשאלת כשרות', async () => {
@@ -156,6 +156,7 @@ test('אין הכללה על כשרות, גם אם המודל כתב', async () 
 test('קישור קצר מוואטסאפ: מוביל רק ליעדים מהמאגר, עם תאריכים ועמלה', async () => {
   const w = (await import('../src/index.js')).default, e = env(), g = async p => (await w.fetch(new Request('https://chat.kohsher.com' + p), e, ctx)).headers.get('location');
   const h = await g('/g/he/phuket/h-phuket-1?ci=2027-02-08&co=2027-02-15&a=2&k=3.6'); assert.match(h, /^https:\/\/www\.stay22\.com\/allez\/booking\?aid=kosherguides&campaign=kohsher-wa/); assert.match(decodeURIComponent(h), /checkin=2027-02-08.*group_children=2&age=3&age=6/);
+  assert.match(await g('/g/he/krabi/o-near-krabi-1?ci=2027-02-10&co=2027-02-14&a=2'), /stay22\.com\/embed\/gm\?aid=kosherguides&campaign=kohsher-wa.*lat=8\.036.*checkin=2027-02-10&checkout=2027-02-14&adults=2/);
   assert.match(await g('/g/he/phuket/f-phuket-1'), /google\.com\/maps/); assert.match(await g('/g/en/phuket/a-hkt-kohae'), /partner_id=VADKSUE&cmp=kohsher-wa/); assert.match(await g('/g/he/phuket/o-esim'), /815182\.wa/);
   for (const p of ['/g/he/phuket/nope-1', '/g/he/zzz/h-1-1', '/g/he/phuket/https://evil.com', '/g/xx/a/b']) assert.match(await g(p), /^https:\/\/kohsher\.com\//);
 });

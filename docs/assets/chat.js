@@ -27,7 +27,7 @@
     left:['נשארו {n} שאלות בשיחה','{n} questions left in this chat','Encore {n} questions dans cette conversation'],
     many:['לרשימת הסיורים באזור','Tours in this area','Excursions dans le secteur'],manyNote:['נפתחת רשימה של כמה סיורים שקשורים לאזור, לא סיור אחד.','Opens a list of several tours in the area, not a single tour.','Ouvre une liste de plusieurs excursions dans le secteur, pas une seule.'],
     go:{transfer:['למחירי ההסעות','Transfer prices','Prix des transferts'],car:['לרכבים ולמחירים','Cars and prices','Voitures et prix'],bike:['לקטנועים ולמחירים','Scooters and prices','Scooters et prix'],flight:['להשוואת טיסות','Compare flights','Comparer les vols'],esim:['לחבילות ולמחירים','Plans and prices','Forfaits et prix']},
-    near:['מלונות ליד {n}','Hotels near {n}','Hôtels près de : {n}'],list:['למלונות','See hotels','Voir les hôtels'],
+    near:['מלונות ליד {n}','Hotels near {n}','Hôtels près de : {n}'],list:['למפת המלונות','See the hotel map','Voir la carte des hôtels'],
     transfer:['הסעה מהשדה למלון','Airport transfer to your hotel','Transfert de l\'aéroport à l\'hôtel'],car:['השכרת רכב','Car rental','Location de voiture'],bike:['השכרת קטנוע','Scooter rental','Location de scooter'],flight:['חיפוש טיסה','Flight search','Recherche de vol'],esim:['סים לתאילנד (eSIM)','eSIM for Thailand','eSIM pour la Thaïlande'],
     lv:{mehadrin:['מהדרין','Mehadrin','Mehadrin'],igud:['איגוד הרבנים','Igud HaRabanim','Igoud HaRabanim'],verify:['לא אומת','Not verified','Non vérifié'],products:['מוצרים כשרים','Kosher products','Produits casher']},
     top:[
@@ -65,6 +65,7 @@
     if(c.bk){var w='https://www.stay22.com/allez/booking?aid=kosherguides&campaign=kohsher-chat&lang='+L+'&link={url}',d=dates();
       a.href=w.replace('{url}',encodeURIComponent(kidsIn(window.KT_withDates?window.KT_withDates(c.bk,d):c.bk)))+(d?'&checkin='+d.ci+'&checkout='+d.co+'&adults='+(d.ad||2):'')}
     else if(c.fly){a.href=c.x;a.setAttribute('data-fly',c.fly);a.setAttribute('data-tpl',c.tpl)}
+    else if(c.t==='near'){var nd=dates();a.href=c.x+(nd?'&checkin='+nd.ci+'&checkout='+nd.co+'&adults='+(nd.ad||2):'')+((st.k||[]).length?'&children='+st.k.length:'')}
     else a.href=c.x;
     a.addEventListener('click',function(){ping(c.id)});
   }
@@ -116,7 +117,7 @@
   function svc(){var o=[],seen={};st.m.forEach(function(m){if(m.r)return;(m.cards||[]).concat(m.offer?[m.offer]:[],m.stay?[m.stay.all]:[]).forEach(function(c){if(seen[c.id]||X.g[c.t])return;seen[c.id]=1;o.push(c)})});return o}
   function gl(c){ // קישור קצר שמוביל לדף ההזמנה או לניווט
     var d=dates(),k=st.k||[],u=(C.api||'https://chat.kohsher.com')+'/g/'+L+'/'+(c.d||(D&&D.slug)||'bangkok')+'/'+c.id;
-    if(c.bk&&d)u+='?ci='+d.ci+'&co='+d.co+'&a='+(d.ad||2)+(k.length?'&k='+k.join('.'):'');return u}
+    if((c.bk||c.t==='near')&&d)u+='?ci='+d.ci+'&co='+d.co+'&a='+(d.ad||2)+(k.length?'&k='+k.join('.'):'');return u}
   function summary(){ // כל מה שדובר בשיחה, בלי קריאה נוספת ל-AI
     var s=saved(),o=['*'+T(X.sum)+'*'],d=dates(),site=C.site||location.origin,L1=L==='he'?'':'/'+L,k=st.k||[],used=0;
     if(d){o.push(T(X.dates)+': '+dm(d.ci)+' - '+dm(d.co));if(k.length||+d.ad!==2)o.push(T(X.trav)+': '+(+d.ad===1?T(X.ad0):fill(T(X.ad1),{n:d.ad||2}))+(k.length?', '+fill(T(X.kd),{n:k.join(', ')}):''))}

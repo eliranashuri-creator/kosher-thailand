@@ -256,6 +256,10 @@ def booking_near(lat, lon, meters=1000):
     u = ("https://www.booking.com/searchresults.he.html?dest_type=latlong&latitude=%.6f&longitude=%.6f"
          "&order=distance_from_search&nflt=distance%%3D%d" % (lat, lon, meters))
     return u + ("&aid=" + AFF["booking_aid"] if AFF["booking_aid"] else "")
+def map_near(lat, lon, camp="kohsher-map"):
+    """מפת Stay22 (קישור שותפים) של המלונות סביב נקודה מדויקת. חיפוש Booking דרך Stay22 מאבד את הסינון לפי מרחק, המפה לא."""
+    lat, lon = NEAR_FIX.get((round(lat, 6), round(lon, 6)), (lat, lon))
+    return ("https://www.stay22.com/embed/gm?aid=kosherguides&campaign=%s&lat=%.5f&lng=%.5f&zoom=15&showhotels=true&maincolor=0b6e5b&hidelanguage=true&viewmode=map&ljs=en&currency=ILS" % (camp, lat, lon))
 def dist_m(a, b, c, d):
     import math
     R = 6371000; p1, p2 = math.radians(a), math.radians(c)
@@ -1108,7 +1112,7 @@ def dest_page(d):
         if any(c.get("mikveh") for c in ch):
             a_ch.append(L3("יש גם מקווה, בתיאום מראש.", "There is also a mikveh, by appointment.", "Il y a aussi un mikvé, sur rendez-vous."))
     a_ch = L3J(a_ch)
-    btn_near = f'<a class="btn pri" href="{booking_near(ch[0]["lat"], ch[0]["lon"])}" {SP}>' + L3("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche") + '</a>' if ch else ""
+    btn_near = f'<a class="btn pri" href="{map_near(ch[0]["lat"], ch[0]["lon"])}" {SP}>' + L3("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche") + '</a>' if ch else ""
     meals = any("סעודות שבת" in sv for c in ch for sv in c["services"])
     q_sh = L3("איך נרשמים לסעודת שבת ב%s?" % X, "How do you sign up for a Shabbat meal in %s?" % XE, "Comment s'inscrire au repas de Chabbat à %s ?" % XE)
     if meals:
@@ -1993,7 +1997,7 @@ def book_block(p, d, L):
     items = []
     for k in kinds:
         if k == "hotel":
-            if ch and p.get("category") in ("kashrut", "shabbat"): items.append((booking_near(ch["lat"], ch["lon"]), T["hotelc"] % dn))
+            if ch and p.get("category") in ("kashrut", "shabbat"): items.append((map_near(ch["lat"], ch["lon"]), T["hotelc"] % dn))
             else: items.append((booking(dn if L != "he" else d["en"] if d else "Bangkok"), T["hotel"] % dn))
         elif k == "flight": items.append((flights("TLV-BKK-r"), T["flight"]))
         elif k == "esim": items.append((YESIM, T["esim"]))
@@ -2015,7 +2019,7 @@ def post_strip(p, d, L):
     S = STRIP_T[L]; nm = lambda x: x["name"] if L == "he" else x["en"]
     def near_url(x):
         c = next((c for c in P["chabad"] if c["dest"] == x["slug"] and c.get("lat")), None)
-        return booking_near(c["lat"], c["lon"]) if c else booking(x["en"])
+        return map_near(c["lat"], c["lon"]) if c else booking(x["en"])
     if not d:
         if p.get("category") not in ("kashrut", "shabbat", "guide") or p["slug"] == "chabad-houses-thailand": return ""
         ds = [x for s_ in ("bangkok", "phuket", "koh-samui", "chiang-mai") for x in DESTS if x["slug"] == s_]
@@ -2576,7 +2580,7 @@ def hotel_why(ch_name):
 def home_bar():
     kh = next(c for c in P["chabad"] if c["slug"] == "bangkok-khao-san")
     b = '<div class="bkbar homebar">'
-    b += f'<a class="btn pri btn2" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + bk(("מלונות ליד חב״ד בבנגקוק", "Hotels near Chabad in Bangkok", "Hôtels près du Beth Habad à Bangkok"), "hotel") + '</a>'
+    b += f'<a class="btn pri btn2" href="{map_near(kh["lat"], kh["lon"])}" {SP}>' + bk(("מלונות ליד חב״ד בבנגקוק", "Hotels near Chabad in Bangkok", "Hôtels près du Beth Habad à Bangkok"), "hotel") + '</a>'
     b += f'<a class="btn sec2 btn2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + bk(("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok"), "fly") + '</a>'
     b += f'<a class="btn sec2 btn2 ic ic-transfer" href="{e(kiwitaxi("bangkok"))}" {SP}>' + bk(("הסעה מהשדה", "Airport transfer", "Transfert aéroport"), "transfer") + '</a>'
     if YESIM: b += f'<a class="btn sec2 btn2 ic ic-esim" href="{e(YESIM)}" {SP}>' + bk(("eSIM לתאילנד", "eSIM for Thailand", "eSIM pour la Thaïlande"), "esim") + '</a>'
@@ -2678,7 +2682,7 @@ def holiday_page(key):
     lead = L3(*H["lead"])
     dates = L3(*H["dates"]) if H["dates"][0] else ""
     kh = next(c for c in P["chabad"] if c["slug"] == "koh-samui" if key == "pesach") if key == "pesach" else next(c for c in P["chabad"] if c["slug"] == "bangkok-khao-san")
-    bar = '<div class="bkbar">' + f'<a class="btn pri btn2" href="{booking_near(kh["lat"], kh["lon"])}" {SP}>' + bk(("מלונות ליד חב״ד ב%s" % dname(kh["dest"])["name"], "Hotels near Chabad in %s" % dname(kh["dest"])["en"], "Hôtels près du Beth Habad à %s" % dname(kh["dest"])["en"]), "hotel") + '</a>'
+    bar = '<div class="bkbar">' + f'<a class="btn pri btn2" href="{map_near(kh["lat"], kh["lon"])}" {SP}>' + bk(("מלונות ליד חב״ד ב%s" % dname(kh["dest"])["name"], "Hotels near Chabad in %s" % dname(kh["dest"])["en"], "Hôtels près du Beth Habad à %s" % dname(kh["dest"])["en"]), "hotel") + '</a>'
     bar += f'<a class="btn sec2 btn2 ic ic-flight" {fly_attr("TLV-BKK-r")} {SP}>' + bk(("טיסות לבנגקוק", "Flights to Bangkok", "Vols pour Bangkok"), "fly") + '</a>'
     if YESIM: bar += f'<a class="btn sec2 btn2 ic ic-esim" href="{e(YESIM)}" {SP}>' + bk(("eSIM", "eSIM", "eSIM"), "esim") + '</a>'
     bar += '</div>'
@@ -2747,7 +2751,7 @@ def chabad_page(c):
         desc = L3("בית חב״ד פוקט, תאילנד, נמצא בפטונג: מניין יומי, מסעדה בשרית, קפה חלבי, מכולת, מקווה וסעודות שבת בהרשמה בוואטסאפ עד יום חמישי.", "Chabad Phuket, Thailand, is in Patong: daily minyan, meat restaurant, dairy café, grocery, mikveh and Shabbat meals by WhatsApp registration by Thursday.", "Beth Habad de Phuket, Thaïlande, à Patong : minyan quotidien, restaurant de viande, café laitier, épicerie, mikvé et repas de Chabbat sur inscription WhatsApp.")
     tu = transfer_url(d["slug"])
     bar = '<div class="bkbar">'
-    bar += f'<a class="btn pri btn2" href="{booking_near(c["lat"], c["lon"])}" {SP}>' + bk(("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"), hotel_why(c["name"])) + '</a>'
+    bar += f'<a class="btn pri btn2" href="{map_near(c["lat"], c["lon"])}" {SP}>' + bk(("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"), hotel_why(c["name"])) + '</a>'
     bar += f'<a class="btn sec2 btn2 ic ic-flight" {fly_attr(FLY[d["slug"]][0])} {SP}>' + bk(("טיסה", "Flight", "Vol"), "fly") + '</a>'
     if tu: bar += f'<a class="btn sec2 btn2 ic ic-transfer" href="{e(tu)}" {SP}>' + bk(("הסעה מהשדה", "Airport transfer", "Transfert aéroport"), "transfer") + '</a>'
     if YESIM: bar += f'<a class="btn sec2 btn2 ic ic-esim" href="{e(YESIM)}" {SP}>' + bk(("eSIM", "eSIM", "eSIM"), "esim") + '</a>'
@@ -2890,8 +2894,8 @@ def chat_src():
                 if L == "he" and dt: items["a-" + r]["u"] = "/d/%s/attractions/%s/" % (s, dt["s"])
             # קישור לחיפוש מלונות סביב בית חב״ד או בית הכנסת. קיים בכל יעד, גם כשאין באתר רשימת מלונות
             for i, c in enumerate(by_dest("chabad", s)):
-                near = booking_near(c["lat"], c["lon"])
-                items["o-near-%s-%d" % (s, i + 1)] = {"t": "near", "d": s, "nm": tr(c["name"]), "bk": near if L == "he" else near.replace(".he.html", LANGS[L]["booking"]), "b": "Booking"}
+                near = map_near(c["lat"], c["lon"], "kohsher-chat")
+                items["o-near-%s-%d" % (s, i + 1)] = {"t": "near", "d": s, "nm": tr(c["name"]), "x": near if L == "he" else near.replace("ljs=en&currency=ILS", "ljs=" + L), "b": "Stay22"}
             items["o-transfer-" + s] = {"t": "transfer", "d": s, "x": ln(transfer_url(s)), "b": "Kiwitaxi" if s in KIWI else "Klook"} if transfer_url(s) else None
             items["o-car-" + s] = {"t": "car", "d": s, "x": ln(cars(s)), "b": "Localrent"} if s in CARS else None
             items["o-bike-" + s] = {"t": "bike", "d": s, "x": ln(bikes(s)), "b": "BikesBooking"} if s in BIKES else None

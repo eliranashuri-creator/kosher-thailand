@@ -231,6 +231,7 @@ export async function goto(u, env) {
   const page = home + (m[1] === 'he' ? '' : m[1] + '/') + 'd/' + m[2] + '/?utm_source=chat_wa';
   let it; try { it = (await kbReader(env.KB_BASE, env.FETCH || fetch).get(`${m[1]}/d-${m[2]}.json`)).items[m[3]]; } catch { return home; }
   if (!it) return page;
+  if (it.t === 'near' && it.x) { const q = u.searchParams, t = trip({ ci: q.get('ci'), co: q.get('co'), adults: +q.get('a') || 0, kids: (q.get('k') || '').split('.').filter(Boolean) }, today()); return it.x.replace('campaign=kohsher-chat', 'campaign=kohsher-wa') + (t.ci ? `&checkin=${t.ci}&checkout=${t.co}&adults=${t.ad || 2}${t.kids?.length ? '&children=' + t.kids.length : ''}` : ''); }
   if (it.x && !it.fly) return it.x.replace('cmp=kohsher-chat', 'cmp=kohsher-wa').replace('marker=815182.chat', 'marker=815182.wa');
   if (!it.bk) return it.nav || page;
   const b = new URL(it.bk), q = u.searchParams, t = trip({ ci: q.get('ci'), co: q.get('co'), adults: +q.get('a') || 0, kids: (q.get('k') || '').split('.').filter(Boolean) }, today()); let x = '';

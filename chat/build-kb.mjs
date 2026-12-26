@@ -54,7 +54,7 @@ function audit(text, where) {
 // כל קישור הזמנה חייב לשאת את מזהה השותף שלנו. קישור בלי עמלה עוצר את הבנייה
 for (const L of LANGS) for (const [id, i] of Object.entries(SRC[L].items)) {
   if (i.bk && !/^https:\/\/www\.booking\.com\//.test(i.bk)) throw new Error('קישור מלון שלא עובר דרך Stay22: ' + id); // chat.js עוטף כל קישור Booking ב-Stay22
-  if (i.x && !/^https:\/\/tp\.media\/r\?.*marker=\d+\.chat&/.test(i.x) && !/^https:\/\/www\.getyourguide\.com\/.*partner_id=[A-Z0-9]+&cmp=kohsher-chat$/.test(i.x)) throw new Error('קישור הזמנה בלי מזהה שותף: ' + id);
+  if (i.x && !/^https:\/\/www\.stay22\.com\/embed\/gm\?aid=kosherguides&campaign=kohsher-chat&/.test(i.x) && !/^https:\/\/tp\.media\/r\?.*marker=\d+\.chat&/.test(i.x) && !/^https:\/\/www\.getyourguide\.com\/.*partner_id=[A-Z0-9]+&cmp=kohsher-chat$/.test(i.x)) throw new Error('קישור הזמנה בלי מזהה שותף: ' + id);
   if (i.t === 'hotel' && (!i.bk || i.u || i.nav)) throw new Error('מלון בלי קישור הזמנה עם עמלה, או עם קישור אחר: ' + id);
 }
 const hash = crypto.createHash('md5');

@@ -104,7 +104,7 @@ export function siteData({ D, others = [], items, tps, named, chunks, dests }) {
     for (const [id] of l) add(id, k === 'hotel' && l.length <= 9);
   }
   for (const o of others) { out.push(`DESTINATION ${o.dest.n}: ${o.dest.f.tagline}`, 'Shabbat: ' + o.dest.f.shabbat, o.dest.f.mikveh ? 'Mikveh: ' + o.dest.f.mikveh : 'Mikveh: not listed on the site'); digest(o, [], valid, out); }
-  const offers = Object.entries(items).filter(([id]) => id.startsWith('o-')).map(([id, i]) => { valid.add(id); return `${id} = ${i.t === 'near' ? 'live list of hotels near ' + i.nm + ', sorted by distance' : SERV[i.t]}`; });
+  const offers = Object.entries(items).filter(([id]) => id.startsWith('o-')).map(([id, i]) => { valid.add(id); return `${id} = ${i.t === 'near' ? 'live MAP of available hotels around ' + i.nm + ' with prices (a map, not a list sorted by distance: never say it is sorted)' : SERV[i.t]}`; });
   if (offers.length) out.push('SERVICES YOU CAN OFFER: ' + offers.join('; '));
   chunks.forEach((c, i) => out.push(`SOURCE ${i + 1} (${c.t}${c.h ? ' > ' + c.h : ''}):\n${c.x}`));
   return { text: out.join('\n'), valid };
