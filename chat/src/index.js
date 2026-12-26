@@ -79,6 +79,12 @@ function wanted(q, tps, dest, items, named) {
   return [...new Set(out)].filter(i => items[i]);
 }
 
+const WHERE = {
+  he: ['בכל יעד נראה לכם מלונות ליד בית חב״ד או בית הכנסת המקומי, עם מחיר וזמינות.', 'לאיזה יעד אתם נוסעים?'],
+  en: ['For each destination we can show you hotels near the Chabad house or the local synagogue, with prices and availability.', 'Where are you going?'],
+  fr: ['Pour chaque destination, nous vous montrons des hôtels près du Beth Habad ou de la synagogue locale, avec prix et disponibilité.', 'Où partez-vous ?']
+};
+
 export async function chat(req, env, ctx) {
   let b; try { b = await req.json(); } catch { return { status: 400, body: { error: 'json' } }; }
   const pageLang = ['he', 'en', 'fr'].includes(b.lang) ? b.lang : 'he', q = typeof b.q === 'string' ? b.q.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, ' ').trim() : '';
@@ -117,6 +123,15 @@ export async function chat(req, env, ctx) {
   const vh = (await mac(env.STATE_SECRET, day + 'v' + vis)).slice(0, 22);
   if (await hit(db, day, 'i' + iph) > LIM.ip || await hit(db, day, 'v' + vh) > LIM.vis) return stop(M.day);
   if (!env.AI_API_KEY) return stop(M.cap, { end: false });
+
+  // שאלה קצרה על מלון בלי יעד: שואלים לאן, עם כפתור לכל יעד. בלי קריאה ל-AI, ולכן מיידי וחינם
+  const pick = dests.map(d => d.n);
+  if (!dest && !named.length && !st.h.length && qt.includes('hotel') && qt.every(t => /^(hotel|chabad|tour)$/.test(t)) && !/ילדים|ילד|משפח|סיור|אטרקצי|זוג|kid|famil|tour|enfant/i.test(q) && q.length < 60) {
+    const [say, question] = WHERE[lang], mid = id();
+    st.n++; st.at = Date.now(); st.page = pageDest; st.tp = ['hotel']; st.tl = ['hotel']; st.h = [[q, say + '\n' + question]];
+    ctx.waitUntil(db.prepare('INSERT INTO q (id,day,conv,lang,path,dest,topic,scope,text,known,offer) VALUES (?,?,?,?,?,?,?,?,?,?,?)').bind(mid, day, st.id, lang, path, '', 'hotels', 'ok', clean(q), 1, '').run());
+    return { status: 200, body: { id: mid, say, points: [], question, cards: [], offer: null, links: [], trip: st.trip, ask: pick, left: LIM.conv - st.n, state: await seal(env.STATE_SECRET, st) } };
+  }
 
   // נתוני האתר לשאלה הזו
   const need = [...new Set([dest, ...inQ, ...named.map(x => x[1])].filter(Boolean))].slice(0, 3), files = await Promise.all(need.map(d => kb.get(`${lang}/d-${d}.json`)));
@@ -175,7 +190,7 @@ export async function chat(req, env, ctx) {
   // אותו דף לא מוצע לקריאה פעמיים באותה שיחה
   if (scope === 'ok' && known) body.links = body.links.filter(l => !(st.pg || []).includes(l.u.split('#')[0])); st.pg = [...new Set([...(st.pg || []), ...body.links.map(l => l.u.split('#')[0])])].slice(-12);
   body.say = say; body.points = points; body.question = scope === 'ok' && !body.end ? question : ''; body.trip = st.trip; body.ask = scope === 'ok' ? (o.ask || []).map(fixText).filter(x => x && x.length < 60 && /[א-ת]/.test(x) === (lang === 'he')).slice(0, 2) : [];
-  if (scope === 'ok' && !body.end) { st.tl = [...new Set([...(st.tl || []), ...qt, ...(body.stay || offered.some(i => /^h-|^o-near/.test(i)) ? ['hotel'] : [])])]; body.ask = next(body.ask, st, lang, D); }
+  if (scope === 'ok' && !body.end) { st.tl = [...new Set([...(st.tl || []), ...qt, ...(body.stay || offered.some(i => /^h-|^o-near/.test(i)) ? ['hotel'] : [])])]; body.ask = !dest && qt.some(t => /hotel|food|chabad|tour|transfer/.test(t)) ? pick : next(body.ask, st, lang, D); }
   body.id = id(); st.n++; st.at = Date.now(); st.dest = dest; st.page = pageDest; st.tp = tps; st.off = [...new Set([...st.off, ...offered])].slice(-20); st.h = [...st.h, [q, [say, ...points.map(x => '- ' + x), question].filter(Boolean).join('\n')]].slice(-6);
   body.left = LIM.conv - st.n; body.state = await seal(env.STATE_SECRET, st);
   if (env.DEV === '1') body.debug = { cost: r.cost, usage: r.usage, data: data.length, dest, tps, named };

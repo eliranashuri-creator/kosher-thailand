@@ -159,3 +159,11 @@ test('קישור קצר מוואטסאפ: מוביל רק ליעדים מהמא�
   assert.match(await g('/g/he/phuket/f-phuket-1'), /google\.com\/maps/); assert.match(await g('/g/en/phuket/a-hkt-kohae'), /partner_id=VADKSUE&cmp=kohsher-wa/); assert.match(await g('/g/he/phuket/o-esim'), /815182\.wa/);
   for (const p of ['/g/he/phuket/nope-1', '/g/he/zzz/h-1-1', '/g/he/phuket/https://evil.com', '/g/xx/a/b']) assert.match(await g(p), /^https:\/\/kohsher\.com\//);
 });
+
+test('מלון בלי יעד: כפתור לכל יעד בלי AI, והיעד שנבחר מקבל מלונות', async () => {
+  const e = env(), calls = ai(() => ({ topic: 'hotels' })), r = await go(e, { q: 'איפה כדאי לישון קרוב לבית חב״ד?' });
+  assert.equal(calls.length, 0); assert.ok(r.ask.length >= 8 && r.ask.includes('פוקט')); assert.ok(r.question);
+  const p = await go(e, { q: 'פוקט', state: r.state }); assert.equal(calls.length, 1); assert.equal(p.stay.all.id, 'o-near-phuket-1'); assert.equal(p.stay.items.length, 2);
+  for (const [q, lang] of [['Where to stay close to a Chabad house?', 'en'], ["Où dormir près d'un Beth Habad ?", 'fr']]) { const x = await go(env(), { q, lang }); assert.ok(x.ask.length >= 8, q); }
+  assert.equal(calls.length, 1); await go(env(), { q: 'מלון ליד בית חב״ד', path: '/d/phuket/' }); assert.equal(calls.length, 2);
+});
