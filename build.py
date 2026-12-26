@@ -431,6 +431,10 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 {scripts}{chat_button(path)}</body>
 </html>"""
 
+def page_mark(rel):
+    """סימון עמוד לקישורי שותפים: d/koh-samui -> d_koh__samui"""
+    rel = "" if rel == "." else rel.replace(os.sep, "/")
+    return re.sub(r"[^A-Za-z0-9_]", "", rel.replace("-", "__").replace("/", "_"))[:60] or "home"
 S22 = AFF.get("stay22_aid", "")
 def stay22(content):
     if not S22: return content
@@ -2934,6 +2938,14 @@ if __name__ == "__main__":
         for _f in _fs:
             if _f.endswith(".html"):
                 _p = os.path.join(_r, _f); _t = open(_p, encoding="utf-8").read(); _t2 = stay22(_t)
+                if _t2 != _t: open(_p, "w", encoding="utf-8").write(_t2)
+    # כל קישור שותפים נושא את העמוד שממנו לחצו, כדי לדעת איזה עמוד מכניס (בלי שום מידע על הגולש)
+    for _r, _, _fs in os.walk(OUT):
+        for _f in _fs:
+            if _f == "index.html":
+                _p = os.path.join(_r, _f); _t = open(_p, encoding="utf-8").read(); _id = page_mark(os.path.relpath(_r, OUT))
+                _t2 = re.sub(r"(marker=815182)(?=&)", r"\1.ks_" + _id, _t)
+                _t2 = re.sub(r"(campaign=kohsher(?:-[a-z]+)*|[&;]cmp=kohsher(?:-[a-z]+)*)(?=[&\"'])", r"\1-p_" + _id, _t2)
                 if _t2 != _t: open(_p, "w", encoding="utf-8").write(_t2)
     # גילוי נאות על קישורי שותפים בראש כל עמוד באנגלית ובצרפתית שיש בו קישורי הזמנה (FTC ודיני הגנת הצרכן באיחוד)
     _AFF = re.compile(r'href="[^"]*(tp\.media/r|booking\.com|klook\.com|kiwitaxi|12go\.asia|yesim|localrent|bikesbooking|getyourguide|agoda|aviasales|//www\.trip\.com)', re.I)

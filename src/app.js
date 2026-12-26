@@ -55,7 +55,8 @@
   function getD(){try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(e){return null}}
   function setD(v){try{localStorage.setItem(DK,JSON.stringify(v))}catch(e){}}
   function nights(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
-  window.KT_s22=function(u,dd){if(!/^https:\/\/www\.booking\.com\//.test(u))return u;var x=new URL('https://www.stay22.com/allez/booking?aid=kosherguides&campaign=kohsher');x.searchParams.set('lang',document.documentElement.lang||'he');if(dd&&dd.ci&&dd.co){x.searchParams.set('checkin',dd.ci);x.searchParams.set('checkout',dd.co);x.searchParams.set('adults',String(dd.ad||2))}x.searchParams.set('link',u);return x.toString()};
+  window.KT_pg='-p_'+(location.pathname.replace(/^\/+|\/+$/g,'').replace(/-/g,'__').replace(/\//g,'_').replace(/[^A-Za-z0-9_]/g,'').slice(0,60)||'home');
+  window.KT_s22=function(u,dd){if(!/^https:\/\/www\.booking\.com\//.test(u))return u;var x=new URL('https://www.stay22.com/allez/booking?aid=kosherguides&campaign=kohsher'+window.KT_pg);x.searchParams.set('lang',document.documentElement.lang||'he');if(dd&&dd.ci&&dd.co){x.searchParams.set('checkin',dd.ci);x.searchParams.set('checkout',dd.co);x.searchParams.set('adults',String(dd.ad||2))}x.searchParams.set('link',u);return x.toString()};
   window.KT_withDates=function(href,dd){
     dd=dd||getD();if(!dd||!dd.ci||!dd.co||nights(dd.ci,dd.co)<1)return href;
     var u;try{u=new URL(href)}catch(e){return href}
@@ -196,7 +197,7 @@
     var go=box.querySelector('[data-s22go]'),res=box.querySelector('.hm-res'),fr=box.querySelector('.s22box'),msg=box.querySelector('.dmsg'),v='listview',L=document.documentElement.lang||'he';
     function val(n){var e=box.querySelector('[name='+n+']');return e?e.value:''}
     function url(){var la=+box.getAttribute('data-lat'),ln=+box.getAttribute('data-lng'),nr=val('near');if(nr){var p=nr.split(',');la=+p[0];ln=+p[1]}
-      var q={aid:'kosherguides',campaign:'kohsher-list',lat:la,lng:ln,nelat:(la+.009).toFixed(5),nelng:(ln+.009).toFixed(5),swlat:(la-.009).toFixed(5),swlng:(ln-.009).toFixed(5),checkin:val('ci'),checkout:val('co'),adults:val('ad'),showhotels:'true',maincolor:'0b6e5b',hidesearchbar:'true',hidelanguage:'true',hidepriceper:'true',hidemodeswitcher:'true',viewmode:v,ljs:L==='fr'?'fr':'en'};
+      var q={aid:'kosherguides',campaign:'kohsher-list'+(window.KT_pg||''),lat:la,lng:ln,nelat:(la+.009).toFixed(5),nelng:(ln+.009).toFixed(5),swlat:(la-.009).toFixed(5),swlng:(ln-.009).toFixed(5),checkin:val('ci'),checkout:val('co'),adults:val('ad'),showhotels:'true',maincolor:'0b6e5b',hidesearchbar:'true',hidelanguage:'true',hidepriceper:'true',hidemodeswitcher:'true',viewmode:v,ljs:L==='fr'?'fr':'en'};
       if(L==='he')q.currency='ILS';if(v==='map')q.zoom=15;return 'https://www.stay22.com/embed/gm?'+new URLSearchParams(q)}
     function fit(){box.style.width='';var r=box.getBoundingClientRect(),rtl=getComputedStyle(box).direction==='rtl',room=rtl?r.right-16:innerWidth-16-r.left;box.style.width=Math.max(r.width,Math.min(1212,room))+'px'}
     function show(){var ci=val('ci'),co=val('co');if(!ci||!co||co<=ci){msg.textContent=msg.getAttribute('data-msg');box.querySelector('[name=ci]').focus();return}
