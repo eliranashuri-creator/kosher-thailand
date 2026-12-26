@@ -6,17 +6,19 @@ preview_urls = false
 routes = [{ pattern = "chat.kohsher.com", custom_domain = true }]
 
 [vars]
-KB_BASE = "https://kohsher.com/assets/kb"
+# לפני ההשקה: המאגר נקרא מהענף ai-chat, ו-DEV מאפשר את שאלות הבדיקה בלי Turnstile. ביום ההשקה: KB_BASE = "https://kohsher.com/assets/kb" ומוחקים את DEV
+KB_BASE = "https://raw.githubusercontent.com/eliranashuri-creator/kosher-thailand/ai-chat/docs/assets/kb"
+DEV = "1"
 ORIGINS = "https://kohsher.com,https://www.kohsher.com"
 AI_MODEL = "claude-haiku-5-5"
 DAY_USD = "0.5"
 
-# Secrets (מוזנים בלוח של Cloudflare, אף פעם לא בקוד): AI_API_KEY, STATE_SECRET, TURNSTILE_SECRET, REPORT_KEY
+# Secrets (מוזנים בלוח של Cloudflare, אף פעם לא בקוד): AI_API_KEY, TURNSTILE_SECRET. חתימת השיחה נגזרת מ-AI_API_KEY אם אין STATE_SECRET. REPORT_KEY רשות
 
 [[d1_databases]]
 binding = "DB"
 database_name = "kohsher-chat"
-database_id = "TO-BE-CREATED"
+database_id = "f2e05958-840e-4e80-9069-e5b277a4c176"
 migrations_dir = "migrations"
 
 [triggers]

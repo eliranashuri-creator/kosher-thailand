@@ -211,6 +211,7 @@ export async function cleanup(env) {
 
 export default {
   async fetch(req, env, ctx) {
+    if (!env.STATE_SECRET) env = { ...env, STATE_SECRET: 'kohsher-state:' + (env.AI_API_KEY || crypto.randomUUID()) }; // סוד אחד פחות להזין: החתימה נגזרת ממפתח ה-AI
     const u = new URL(req.url), origin = req.headers.get('origin') || '', ok = (env.ORIGINS || '').split(',').includes(origin);
     const H = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', vary: 'origin', ...(ok ? { 'access-control-allow-origin': origin } : {}) };
     if (u.pathname === '/report' && req.method === 'GET') {
