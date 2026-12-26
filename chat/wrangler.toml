@@ -6,9 +6,7 @@ preview_urls = false
 routes = [{ pattern = "chat.kohsher.com", custom_domain = true }]
 
 [vars]
-# לפני ההשקה: המאגר נקרא מהענף ai-chat, ו-DEV מאפשר את שאלות הבדיקה בלי Turnstile. ביום ההשקה: KB_BASE = "https://kohsher.com/assets/kb" ומוחקים את DEV
-KB_BASE = "https://raw.githubusercontent.com/eliranashuri-creator/kosher-thailand/ai-chat/docs/assets/kb"
-DEV = "1"
+KB_BASE = "https://kohsher.com/assets/kb"
 ORIGINS = "https://kohsher.com,https://www.kohsher.com"
 AI_MODEL = "claude-haiku-5-5"
 DAY_USD = "0.5"
