@@ -416,7 +416,7 @@ def page(path, title, desc, body, active="home", jsonld=None, extra_head="", scr
 <div class="fbrand"><a class="brand" href="{BASE}/"><img src="{BASE}/assets/logo-mark.png" alt="KohSher" width="178" height="40"></a><p class="tagl">{e(CFG['tagline'])}</p>
 <p>מדריך עצמאי למטייל ששומר כשרות בתאילנד. לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.</p><p class="upd">המידע עודכן ב-{UPD_HE}</p></div>
 <div><h2>יעדים</h2>{''.join('<a href="%s/d/%s/">%s</a>' % (BASE, d['slug'], e(d['name'])) for d in DESTS)}</div>
-<div><h2>מידע</h2><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
+<div><h2>מידע</h2><a href="{BASE}/kashrut/">רמות כשרות</a><a href="{BASE}/shabbat/">שבת וחגים</a><a href="{BASE}/hotels/">{L3("מלונות לשומרי שבת", "Shabbat-friendly hotels", "Hôtels pour Chabbat")}</a><a href="{BASE}/info/">ויזה ומידע למטייל</a><a href="{BASE}/etiquette/">כללי התנהגות</a><a href="{BASE}/my-guide/">המדריך שלי (PDF)</a><a href="{BASE}/blog/">בלוג</a></div>
 <div><h2>אתרים נוספים שלנו</h2><a href="https://greekosher.com/">GreeKosher - כשר ביוון</a><a href="https://linotrip.com/">LinoTrip - מתכנן טיול לווייטנאם</a></div>
 <div><h2>האתר</h2><a href="{BASE}/join/">הוספת מקום</a><a href="{BASE}/join/#report">דיווח על שינוי</a><a href="{BASE}/about/">אודות וגילוי נאות</a><a href="mailto:{CFG.get('contact_email','')}">צרו קשר</a><a href="https://www.facebook.com/profile.php?id=61597067770450" rel="me noopener">{L3("עקבו אחרינו בפייסבוק", "Follow us on Facebook", "Suivez-nous sur Facebook")}</a></div>
 </div>
@@ -577,7 +577,7 @@ def hc_ic(k, lbl=""):
     a = ' role="img" aria-label="%s"' % e(lbl) if lbl else ' aria-hidden="true"'
     return '<svg class="ico" viewBox="0 0 24 24"%s>%s</svg>' % (a, HC_ICONS[k])
 HC_FEAT = [('shabbat', L3("מתאים לשומרי שבת", "Suits Shabbat observers", "Adapté aux pratiquants du Chabbat")),
-           ('key', L3("מפתח רגיל או מפתח לשבת", "Regular key or Shabbat key", "Clé classique ou clé pour Chabbat")),
+           ('key', L3("מפתח רגיל (לאשר מול המלון)", "Regular key (confirm with hotel)", "Clé ordinaire (à confirmer)")),
            ('kosher', L3("אפשרות לאוכל כשר במלון", "Kosher food option at the hotel", "Option casher à l'hôtel")),
            ('beach', L3("על החוף", "On the beach", "Sur la plage")),
            ('pool', L3("בריכה", "Pool", "Piscine")),
@@ -1234,7 +1234,7 @@ def dest_page(d):
 <section class="sec only-m" id="shabbat">{shabbat_card(d)}{mik}</section>
 <section class="sec" id="hotels">{ill("hotel", "מרפסת מלון עם מזוודה פתוחה ושביל קצר לבית עם שולחנות ערוכים", "ill sec-ill")}<h2>{e(q_hot)}</h2>{qa(e(a_hot), btn_near) if a_hot else ''}<p class="sub">באיזה אזור לישון, ואז המלונות עצמם, מסודרים לפי מרחק ההליכה {JM}. כל כפתור פותח את עמוד המלון עצמו.</p>
 <div class="areas">{areas_html}</div>
-{hotels_html}{hotel_more(ch, d)}{support()}</section>
+{hotels_html}{hotel_more(ch, d)}{hotels_link(d)}{support()}</section>
 <section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{attr_teaser(d) if (slug in APAGES and not APAGES[slug].get('draft')) else ''}{('<div class="tr-only" data-tro="1">' + israelis + klook_widget(d) + '</div><!--/tro-->') if (slug in APAGES and not APAGES[slug].get('draft')) else israelis + klook_widget(d)}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 {reads_html}{cont_html}
@@ -1371,7 +1371,7 @@ def home():
 <a href="{BASE}/blog/kosher-restaurants-thailand/"><b>{tot_food}</b><span>{e(L3('מסעדות כשרות', 'Kosher restaurants', 'Restaurants casher'))}</span><small>{e(L3('עם רמת הכשרות', 'with kashrut level', 'avec niveau de cacheroute'))}</small></a>
 <a href="{BASE}/blog/chabad-houses-thailand/"><b>{tot_ch}</b><span>{e(L3('בתי חב״ד', 'Chabad houses', 'Maisons Habad'))}</span><small>{e(L3('וקהילות', 'and communities', 'et communautés'))}</small></a>
 <a href="{BASE}/shabbat/"><b>{icon('candle', 26)}</b><span>{e(L3('שבת בתאילנד', 'Shabbat in Thailand', 'Chabbat en Thaïlande'))}</span><small>{e(L3('זמני כניסה ויציאה', 'candle lighting and havdalah', 'entrée et sortie'))}</small></a>
-<a href="{BASE}/blog/chabad-houses-thailand/#hotels"><b>{tot_h}</b><span>{e(L3('מלונות ליד חב״ד', 'Hotels near Chabad', 'Hôtels près de Habad'))}</span><small>{e(L3('במרחק הליכה', 'within walking distance', 'à distance de marche'))}</small></a>
+<a href="{BASE}/hotels/"><b>{tot_h}</b><span>{e(L3('מלונות ליד חב״ד', 'Hotels near Chabad', 'Hôtels près de Habad'))}</span><small>{e(L3('במרחק הליכה', 'within walking distance', 'à distance de marche'))}</small></a>
 </nav>
 <datalist id="destlist">{''.join('<option value="%s">' % e(d['name']) for d in DESTS)}</datalist>
 <div class="trust"><span class="upd">עודכן {UPD_HE}</span><span class="thtime">{e(L3("השעה בתאילנד", "Time in Thailand", "Heure en Thaïlande"))} <b data-thclock>--:--</b></span></div>
@@ -1544,6 +1544,12 @@ def shabbat():
              L3("השבוע השבת בבנגקוק נכנסת ב-", "This week Shabbat in Bangkok starts at ", "Cette semaine, le Chabbat à Bangkok commence à "),
              L3("לאורך השנה כניסת השבת בבנגקוק נעה בערך בין 17:30 ל-18:30. צאת השבת השבוע ב-", "Through the year, Shabbat in Bangkok starts roughly between 17:30 and 18:30. Shabbat ends this week at ", "Au fil de l'année, le Chabbat à Bangkok commence entre 17h30 et 18h30 environ. Fin du Chabbat cette semaine à "),
              L3("כניסת השבת בבנגקוק נעה לאורך השנה בערך בין 17:30 ל-18:30, לפי העונה. הזמן המדויק של השבוע הקרוב מופיע בעמוד זמני השבת.", "Shabbat in Bangkok starts roughly between 17:30 and 18:30 through the year, depending on the season. This week's exact time is on the Shabbat times page.", "À Bangkok, le Chabbat commence entre 17h30 et 18h30 environ selon la saison. L'heure exacte de cette semaine est sur la page des horaires."))]
+    REG("השבוע השבת בקוסמוי יוצאת ב-<0>--:--</0>. לאורך השנה צאת השבת בקוסמוי נעה בערך בין {n0}:{n1} ל-{n2}:{n3}. נרות מדליקים השבוע ב-<2>--:--</2>. <4></4>",
+        "This week Shabbat on Koh Samui ends at <0>--:--</0>. Through the year, Shabbat on Koh Samui ends roughly between {n0}:{n1} and {n2}:{n3}. Candle lighting this week is at <2>--:--</2>. <4></4>",
+        "Cette semaine, le Chabbat à Koh Samui se termine à <0>--:--</0>. Au fil de l'année, le Chabbat à Koh Samui se termine entre {n0}h{n1} et {n2}h{n3} environ. Allumage des bougies cette semaine à <2>--:--</2>. <4></4>")
+    REG("השבוע השבת בבנגקוק נכנסת ב-<0>--:--</0>. לאורך השנה כניסת השבת בבנגקוק נעה בערך בין {n0}:{n1} ל-{n2}:{n3}. צאת השבת השבוע ב-<2>--:--</2>. <4></4>",
+        "This week Shabbat in Bangkok starts at <0>--:--</0>. Through the year, Shabbat in Bangkok starts roughly between {n0}:{n1} and {n2}:{n3}. Shabbat ends this week at <2>--:--</2>. <4></4>",
+        "Cette semaine, le Chabbat à Bangkok commence à <0>--:--</0>. Au fil de l'année, le Chabbat à Bangkok commence entre {n0}h{n1} et {n2}h{n3} environ. Fin du Chabbat cette semaine à <2>--:--</2>. <4></4>")
     live_faq = '<div class="faq">'
     for sl, which, q, a1, a2, a_static in LIVE:
         dd = DD.get(sl)
@@ -1568,6 +1574,7 @@ def shabbat():
 <p style="font-size:19px">זמני השבת הקרובה בכל יעד, ואיפה עושים סעודות. ההרשמה לסעודות נסגרת בדרך כלל ביום חמישי, ובחגים מוקדם יותר.</p>
 <h2>{e(L3("זמני שבת לפי יעד", "Shabbat times by destination", "Horaires du Chabbat par destination"))}</h2>
 {cards}
+{hotels_link()}
 <h2>חגים</h2>
 <p>בפסח, ראש השנה וסוכות בתי חב״ד בתאילנד מארחים סדרים וסעודות לאלפי מטיילים. ההרשמה נפתחת שבועות מראש, דרך בית חב״ד של היעד. במדריך האישי מופיעים החגים שנופלים בתאריכים שלכם.</p>
 <a class="btn pri" href="{BASE}/my-guide/">להכין מדריך עם זמני שבת לתאריכים שלי</a>
@@ -2211,7 +2218,7 @@ def _pl(n, one, many=None):
 def machine(pub=()):
     _state = json.load(open(LM_FILE, encoding="utf-8")) if os.path.exists(LM_FILE) else {}
     import datetime as _dtm; _today = _dtm.date.today().isoformat()
-    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/"] + sorted(u for u in HE_ONLY if u.endswith("/attractions/") and not APAGES[u.split("/")[1]].get("draft")) + sorted(u for u in HE_ONLY if u.count("/") == 4 and "/attractions/" in u) + sorted(u for u in HE_ONLY if u.endswith("/airport-transfer/")) + [post_url(p) for p in pub]
+    urls = ["", "kashrut/", "info/", "shabbat/", "my-guide/", "join/", "about/", "blog/", "accessibility/", "privacy/", "terms/", "etiquette/"] + ["d/%s/" % d["slug"] for d in DESTS] + ["chabad/%s/" % c["slug"] for c in P["chabad"]] + ["%s/" % k for k in HOLI] + ["packing-list/", "hotels/"] + sorted(hurl(h) for h in P["hotels"] if hurl(h)) + sorted(u for u in HE_ONLY if u.endswith("/attractions/") and not APAGES[u.split("/")[1]].get("draft")) + sorted(u for u in HE_ONLY if u.count("/") == 4 and "/attractions/" in u) + sorted(u for u in HE_ONLY if u.endswith("/airport-transfer/")) + [post_url(p) for p in pub]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     lm = {post_url(p): p.get("verified", p["date"]) for p in pub}
     def alt(u):
@@ -2249,6 +2256,7 @@ def machine(pub=()):
               "- [Kashrut levels in Thailand](%s/kashrut/)" % URL,
               "- [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](%s/info/)" % URL,
               "- [Shabbat times and Chabad Shabbat meals](%s/shabbat/)" % URL,
+              "- [Shabbat-friendly hotels in Thailand: walking minutes to Chabad or a synagogue, regular keys, staff help](%s/hotels/)" % URL,
               "- [Etiquette in Thailand for Israeli travelers](%s/etiquette/)" % URL,
               "- [Personal PDF guide builder](%s/my-guide/)" % URL, ""]
     if pub:
@@ -2257,11 +2265,11 @@ def machine(pub=()):
     lines += ["## English version", "The full site is also available in English under %s/en/ (same data, same kashrut labels)." % URL,
               "- [Home (English)](%s/en/)" % URL] + ["- [Kosher %s (English)](%s/en/d/%s/)" % (d["en"], URL, d["slug"]) for d in DESTS] + [
               "- [Kashrut levels (English)](%s/en/kashrut/)" % URL, "- [Practical Thailand guide (English)](%s/en/info/)" % URL,
-              "- [Shabbat times (English)](%s/en/shabbat/)" % URL, "- [Etiquette (English)](%s/en/etiquette/)" % URL, "",
+              "- [Shabbat times (English)](%s/en/shabbat/)" % URL, "- [Shabbat-friendly hotels in Thailand (English)](%s/en/hotels/)" % URL, "- [Etiquette (English)](%s/en/etiquette/)" % URL, "",
               "## Version française", "Le site complet existe aussi en français sous %s/fr/ (mêmes données, mêmes labels de cacherout)." % URL,
               "- [Accueil (français)](%s/fr/)" % URL] + ["- [%s casher (français)](%s/fr/d/%s/)" % (d["en"], URL, d["slug"]) for d in DESTS] + [
               "- [Niveaux de cacherout](%s/fr/kashrut/)" % URL, "- [Guide pratique de la Thaïlande](%s/fr/info/)" % URL,
-              "- [Horaires de Chabbat](%s/fr/shabbat/)" % URL, "- [Savoir-vivre en Thaïlande](%s/fr/etiquette/)" % URL, ""]
+              "- [Horaires de Chabbat](%s/fr/shabbat/)" % URL, "- [Hôtels pour Chabbat en Thaïlande](%s/fr/hotels/)" % URL, "- [Savoir-vivre en Thaïlande](%s/fr/etiquette/)" % URL, ""]
     lines += ["## Site", "- [About and affiliate disclosure](%s/about/)" % URL, "- [Accessibility statement](%s/accessibility/)" % URL,
               "- [Privacy policy](%s/privacy/)" % URL, "- [Terms of use](%s/terms/)" % URL, "- [Full data for LLMs](%s/llms-full.txt)" % URL, "- [Full data for LLMs - English](%s/en/llms-full.txt)" % URL, "- [Données complètes pour LLM - français](%s/fr/llms-full.txt)" % URL,
               "", "Contact: %s" % CFG.get("contact_email", ""), ""]
@@ -2292,6 +2300,7 @@ def machine(pub=()):
             F += ["", "### Hotels near Chabad (sorted by estimated walking distance)"]
             for h in hs:
                 F.append("- %s | %s | %s | %s" % (h["name"], h["tier"], walk_label(h), h["info"]))
+            F += ["", "Source: %s/hotels/" % URL]
         F += ["", "### Where to stay"] + ["- %s: %s" % (a, b) for a, b in G["stay"]]
         if d["slug"] in APAGES:
             A_ = APAGES[d["slug"]]
@@ -2810,7 +2819,7 @@ def chabad_page(c):
 <section class="sec chtop"><div>{chabad_block(c, d)}</div><div>{osm}</div></section>
 <section class="sec">{qa_html}</section>
 <section class="sec">{shabbat_card(d)}</section>
-<section class="sec" id="hotels"><h2>{e(hotels_h)}</h2>{qa(e(qs[3][1]))}{hotels_html}{hotel_more([c], d)}{support()}</section>
+<section class="sec" id="hotels"><h2>{e(hotels_h)}</h2>{qa(e(qs[3][1]))}{hotels_html}{hotel_more([c], d)}{hotels_link(d)}{support()}</section>
 <section class="sec"><h2>{e(food_h)}</h2><p>{e(food_line)}</p>{food_more}<a class="btn sec2" href="{BASE}/d/{d['slug']}/#food">{e(L3("לכל האוכל הכשר ב%s" % X, "All kosher food in %s" % XE, "Toute la nourriture casher à %s" % XE))}</a></section>
 <section class="sec">{oth}<p><a href="{BASE}/d/{d['slug']}/">{e(L3("המדריך המלא ל%s הכשרה" % X, "The full guide to kosher %s" % XE, "Le guide complet de %s casher" % XE))}</a> · <a href="{BASE}/">{e(L3("כל תאילנד הכשרה", "All of kosher Thailand", "Toute la Thaïlande casher"))}</a></p></section>
 <p class="small muted">{e(L3("נבדק לאחרונה", "Last checked", "Dernière vérification"))}: {UPD_HE}</p>
@@ -2893,6 +2902,8 @@ def chat_src():
                   "items": {k: v for k, v in items.items() if v}}
     json.dump(out, open(os.path.join(ROOT, "chat/kb-src.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
+exec(compile(open(os.path.join(ROOT, "src/hotel_pages.py"), encoding="utf-8").read(), "src/hotel_pages.py", "exec"), globals())
+
 if __name__ == "__main__":
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -2901,6 +2912,7 @@ if __name__ == "__main__":
     for _s in APAGES: attr_page(_s)
     attr_detail_pages(); transfer_pages()
     for c in P["chabad"]: chabad_page(c)
+    hotels_hub()
     for k in HOLI: holiday_page(k)
     packing_page()
     kashrut(); info(); shabbat(); nocert(); guide(); join(); about(); accessibility(); site_info(); privacy(); terms(); etiquette(); pub = blog(); notfound(); machine(pub)

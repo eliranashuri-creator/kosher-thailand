@@ -43,6 +43,7 @@ Kashrut levels used on the site: 'mehadrin' = Thai Kashrut Services / Chabad Tha
 - [Kashrut levels in Thailand](https://kohsher.com/kashrut/)
 - [Visa and entry for Israelis: 30 days visa-free from 15 Sep 2026, TDAC required](https://kohsher.com/info/)
 - [Shabbat times and Chabad Shabbat meals](https://kohsher.com/shabbat/)
+- [Shabbat-friendly hotels in Thailand: walking minutes to Chabad or a synagogue, regular keys, staff help](https://kohsher.com/hotels/)
 - [Etiquette in Thailand for Israeli travelers](https://kohsher.com/etiquette/)
 - [Personal PDF guide builder](https://kohsher.com/my-guide/)
 
@@ -103,6 +104,7 @@ The full site is also available in English under https://kohsher.com/en/ (same d
 - [Kashrut levels (English)](https://kohsher.com/en/kashrut/)
 - [Practical Thailand guide (English)](https://kohsher.com/en/info/)
 - [Shabbat times (English)](https://kohsher.com/en/shabbat/)
+- [Shabbat-friendly hotels in Thailand (English)](https://kohsher.com/en/hotels/)
 - [Etiquette (English)](https://kohsher.com/en/etiquette/)
 
 ## Version française
@@ -119,6 +121,7 @@ Le site complet existe aussi en français sous https://kohsher.com/fr/ (mêmes d
 - [Niveaux de cacherout](https://kohsher.com/fr/kashrut/)
 - [Guide pratique de la Thaïlande](https://kohsher.com/fr/info/)
 - [Horaires de Chabbat](https://kohsher.com/fr/shabbat/)
+- [Hôtels pour Chabbat en Thaïlande](https://kohsher.com/fr/hotels/)
 - [Savoir-vivre en Thaïlande](https://kohsher.com/fr/etiquette/)
 
 ## Site
