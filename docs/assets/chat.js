@@ -47,7 +47,7 @@
   };
   var path=(C.path||location.pathname).replace(/^\/kosher-thailand/,''),D=null,DN=(window.KT_DEST||[]);
   DN.forEach(function(d){if(path.indexOf('/'+d.slug+'/')>-1)D=d});
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null){if(t==='b'){var d=document.createElement('bdi');d.textContent=nb(x);if(/[א-ת]/.test(x))d.dir='rtl';e.appendChild(d)}else e.textContent=nb(x)}if(t==='p'||t==='li'||(t==='button'&&!c)||c==='kc-w')e.dir='auto';return e}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null){if(t==='b'){var d=document.createElement('bdi');d.textContent=nb(x);if(/[א-ת]/.test(x))d.dir='rtl';e.appendChild(d)}else e.textContent=nb(x)}if(t==='p'||t==='li'||(t==='button'&&!c)||c==='kc-w')e.dir=x!=null&&/[א-ת]/.test(x)?'rtl':'auto';return e}
   function store(k,v){try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k)||'null');if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
   function vid(){try{var v=localStorage.getItem('kc_vid');if(!v){v=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,16);localStorage.setItem('kc_vid',v)}return v}catch(e){return'novisitorid'}}
   function dates(){try{var d=JSON.parse(localStorage.getItem('kt_dates')||'null');return d&&d.ci&&d.co?d:null}catch(e){return null}}
@@ -77,7 +77,7 @@
       if(c.nav){a=el('a','kc-nav',T(X.nav));a.href=c.nav;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+' - '+nm);act.appendChild(a)}}
     li.appendChild(tx);li.appendChild(act);return li;
   }
-  function rich(e,s){ // מספרי טלפון נשארים בשורה אחת ומשמאל לימין
+  function rich(e,s){if(/[א-ת]/.test(s))e.dir='rtl'; // מספרי טלפון נשארים בשורה אחת ומשמאל לימין
     e.textContent='';String(s).split(/(\+?\d[\d -]{7,}\d)/).forEach(function(p,i){if(i%2){var b=el('bdi','kc-tel',p);b.dir='ltr';e.appendChild(b)}else if(p)e.appendChild(document.createTextNode(nb(p)))});return e}
   function stayBox(s,first){ // תיבת לינה
     var b=el('section','kc-stay'),d=dates(),h=el('h3','',fill(T(X.stay),{d:s.d}));b.appendChild(h);if(d)b.appendChild(el('small','',fill(T(X.stayd),{a:dm(d.ci),b:dm(d.co)})));

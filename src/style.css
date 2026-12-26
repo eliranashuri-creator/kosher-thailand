@@ -878,9 +878,11 @@ body:has(.stickcta){padding-bottom:72px}}
 .hstrip .bkbar .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding:8px 16px}
 
 /* כפתור הצ'אט. עיצוב החלון עצמו ב-chat.css, שנטען בלחיצה */
-.kc-btn{position:fixed;inset-inline-end:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:19;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 14px;border:0;border-radius:99px;background:var(--pri);color:#fff;font:700 15px var(--sans);box-shadow:0 6px 20px rgba(4,33,46,.24);cursor:pointer}
+.kc-btn{position:fixed;inset-inline-end:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:19;display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 22px;border:3px solid #fff;border-radius:99px;background:var(--pri);color:#fff;font:700 18px var(--sans);box-shadow:0 10px 30px rgba(4,33,46,.34);cursor:pointer}
+.kc-new{position:absolute;top:-15px;inset-inline-start:16px;padding:3px 11px;border-radius:99px;background:#FFC845;color:#04212E;font:700 13px/1.4 var(--sans);white-space:nowrap;box-shadow:0 2px 6px rgba(4,33,46,.22)}.kc-btn[aria-expanded=true] .kc-new{display:none}
+.kc-sh{animation:kcsh 1s ease-in-out}@keyframes kcsh{0%,100%{transform:none}12%,36%,60%{transform:rotate(-4deg) scale(1.05)}24%,48%,72%{transform:rotate(4deg) scale(1.05)}86%{transform:rotate(-1deg)}}
 .kc-btn:hover{background:var(--pri2)}.kc-btn svg{flex:none}
 @media(min-width:900px){.kc-btn{bottom:24px;inset-inline-end:24px}}
 @media(max-width:760px){body:has(.stickcta) .kc-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media print{.kc-btn{display:none!important}}
-@media(max-width:899px){.kc-btn.kc-min{width:52px;height:52px;padding:0;justify-content:center;opacity:.95}.kc-btn.kc-min span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:899px){.kc-btn.kc-min{width:62px;height:62px;padding:0;justify-content:center;opacity:1}.kc-min .kc-new{inset-inline-start:auto;inset-inline-end:-2px;padding:2px 8px;font-size:12px}.kc-btn.kc-min span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}

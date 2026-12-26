@@ -1,5 +1,5 @@
 /* צ'אט */
-.kc-panel{position:fixed;inset-inline-end:24px;bottom:84px;z-index:60;width:400px;max-width:calc(100vw - 32px);height:min(640px,calc(100dvh - 110px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 18px 60px rgba(4,33,46,.3);overflow:hidden;font-size:15px;line-height:1.55}
+.kc-panel{position:fixed;inset-inline-end:24px;bottom:96px;z-index:60;width:400px;max-width:calc(100vw - 32px);height:min(640px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 18px 60px rgba(4,33,46,.3);overflow:hidden;font-size:15px;line-height:1.55}
 .kc-panel[hidden]{display:none}
 .kc-head{display:flex;align-items:center;justify-content:space-between;background:var(--pri);color:#fff;padding:6px 16px}.kc-head h2{font-size:17px;color:#fff;margin:0}
 .kc-x{width:44px;height:44px;margin-inline-end:-10px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
