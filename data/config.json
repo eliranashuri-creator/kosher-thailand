@@ -62,5 +62,5 @@
   },
   "_twelvego_note": "When 12Go is approved in Travelpayouts, add 'twelvego': {campaign_id, p} here and every 12Go link switches automatically."
  },
- "chat": {"on": false, "api": "https://chat.kohsher.com", "key": "", "_note": "on: מציג את כפתור הצ'אט. key: המפתח הציבורי של Turnstile."}
+ "chat": {"on": false, "api": "https://chat.kohsher.com", "key": "0x4AAAAAAHBzOqhm4wZcQdls", "_note": "on: מציג את כפתור הצ'אט. key: המפתח הציבורי של Turnstile."}
 }
