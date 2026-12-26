@@ -152,3 +152,10 @@ test('אין הכללה על כשרות, גם אם המודל כתב', async () 
   const e = env(); ai(() => ({ topic: 'food', say: 'בקוסמוי יש כמה מסעדות כשרות, כולן בהשגחה מהדרין. הקרובה ביותר היא סיטרה.', points: ['כל המקומות בהשגחת חב״ד', 'סיטרה: בשרי, מהדרין'] }));
   const r = await go(e, { q: 'איפה אוכלים כשר בקוסמוי?' }); assert.equal(r.say, 'בקוסמוי יש כמה מסעדות כשרות. הקרובה ביותר היא סיטרה.'); assert.deepEqual(r.points, ['סיטרה: בשרי, מהדרין']);
 });
+
+test('קישור קצר מוואטסאפ: מוביל רק ליעדים מהמאגר, עם תאריכים ועמלה', async () => {
+  const w = (await import('../src/index.js')).default, e = env(), g = async p => (await w.fetch(new Request('https://chat.kohsher.com' + p), e, ctx)).headers.get('location');
+  const h = await g('/g/he/phuket/h-phuket-1?ci=2027-02-08&co=2027-02-15&a=2&k=3.6'); assert.match(h, /^https:\/\/www\.stay22\.com\/allez\/booking\?aid=kosherguides&campaign=kohsher-wa/); assert.match(decodeURIComponent(h), /checkin=2027-02-08.*group_children=2&age=3&age=6/);
+  assert.match(await g('/g/he/phuket/f-phuket-1'), /google\.com\/maps/); assert.match(await g('/g/en/phuket/a-hkt-kohae'), /partner_id=VADKSUE&cmp=kohsher-wa/); assert.match(await g('/g/he/phuket/o-esim'), /815182\.wa/);
+  for (const p of ['/g/he/phuket/nope-1', '/g/he/zzz/h-1-1', '/g/he/phuket/https://evil.com', '/g/xx/a/b']) assert.match(await g(p), /^https:\/\/kohsher\.com\//);
+});

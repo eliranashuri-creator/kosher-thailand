@@ -16,8 +16,10 @@
     fail:['אין חיבור כרגע. נסו שוב בעוד רגע.','No connection right now. Please try again in a moment.','Pas de connexion pour le moment. Réessayez dans un instant.'],
     check:['לא הצלחנו לאמת את החיבור. רעננו את הדף ונסו שוב.','We could not verify the connection. Refresh the page and try again.','La connexion n\'a pas pu être vérifiée. Actualisez la page et réessayez.'],
     aff:['קישור שותפים','Affiliate link','Lien affilié'],src:['לדף המלא','Full page','Page complète'],nav:['ניווט','Directions','Itinéraire'],wa:['שליחת הסיכום בוואטסאפ','Send the summary on WhatsApp','Envoyer le résumé sur WhatsApp'],
-    waq:['אספתי לכם {n} המלצות מהשיחה. רוצים אותן בוואטסאפ, שיהיו איתכם בדרך או אצל מי שנוסע אתכם?','I have gathered {n} tips from our chat. Want them on WhatsApp, for the road or for your travel partners?','J\'ai réuni {n} recommandations de notre conversation. Les voulez-vous sur WhatsApp, pour la route ou pour vos compagnons de voyage ?'],
-    g:{hotel:['לינה','Where to sleep','Où dormir'],food:['אוכל כשר','Kosher food','Manger casher'],chabad:['בית חב״ד ובית כנסת','Chabad and synagogue','Beth Habad et synagogue'],tour:['מה עושים','What to do','Que faire'],shops:['קניות כשרות','Kosher shopping','Courses casher']},
+    waq:['רוצים את כל השיחה בוואטסאפ? {n} המלצות עם טלפונים, שעות וקישורים, וכל התשובות. לשמור לדרך או לשלוח למי שנוסע אתכם.','Want the whole chat on WhatsApp? {n} tips with phones, hours and links, and all the answers. Keep it for the road or send it to your travel partners.','Toute la conversation sur WhatsApp ? {n} recommandations avec téléphones, horaires et liens, et toutes les réponses. À garder pour la route ou à envoyer à vos compagnons de voyage.'],
+    g:{hotel:['לינה','Where to sleep','Où dormir'],food:['אוכל כשר','Kosher food','Manger casher'],chabad:['בית חב״ד ובית כנסת','Chabad and synagogue','Beth Habad et synagogue'],tour:['מה עושים','What to do','Que faire'],shops:['קניות כשרות','Kosher shopping','Courses casher'],svc:['הגעה וסידורים','Transport and essentials','Transport et pratique']},
+    qa:['מה שאלנו','What we asked','Nos questions'],trav:['נוסעים','Travelers','Voyageurs'],ad1:['{n} מבוגרים','{n} adults','{n} adultes'],ad0:['מבוגר אחד','1 adult','1 adulte'],kd:['ילדים בני {n}','children aged {n}','enfants de {n} ans'],map:['ניווט','Directions','Itinéraire'],info:['פרטים','Details','Détails'],
+    affw:['חלק מהקישורים הם קישורי שותפים, בלי תוספת למחיר. שעות ומחירים משתנים, כדאי לוודא לפני שמגיעים.','Some links are affiliate links, at no extra cost. Hours and prices change, so check before you go.','Certains liens sont des liens d\'affiliation, sans surcoût. Horaires et prix changent : vérifiez avant de partir.'],
     keep:['כל הפרטים, והמשך התכנון','All the details, and more planning','Tous les détails, et la suite'],
     stay:['לינה קרובה ב{d}','Places to stay in {d}','Où dormir à {d}'],stayd:['לתאריכים שלכם: {a} עד {b}','For your dates: {a} to {b}','Pour vos dates : du {a} au {b}'],all:['לכל המלונות ליד {n}','All hotels near {n}','Tous les hôtels près de : {n}'],read:['לקריאה באתר:','Read more:','À lire :'],
     sum:['סיכום הטיול שלנו מ-KohSher','Our trip summary from KohSher','Résumé de notre voyage, KohSher'],dates:['תאריכים','Dates','Dates'],
@@ -111,10 +113,25 @@
   }
   // כל מה שהומלץ בשיחה, לפי נושא
   function saved(){var g={},n=0,seen={},ds={};st.m.forEach(function(m){if(m.r)return;(m.cards||[]).concat(m.stay?m.stay.items:[],m.offer&&m.offer.t==='tour'?[m.offer]:[]).forEach(function(c){if(seen[c.id]||!X.g[c.t])return;seen[c.id]=1;n++;ds[c.d]=1;(g[c.t]=g[c.t]||[]).push(c)})});return{g:g,n:n,d:Object.keys(ds)}}
-  function summary(){ // בלי קריאה נוספת ל-AI. הקישורים מובילים לדפים באתר
-    var s=saved(),o=['*'+T(X.sum)+'*'],d=dates(),site=C.site||location.origin,L1=L==='he'?'':'/'+L;if(d)o.push(T(X.dates)+': '+dm(d.ci)+' - '+dm(d.co));
-    ['hotel','chabad','food','shops','tour'].forEach(function(t){if(!s.g[t])return;o.push('','*'+T(X.g[t])+'*');s.g[t].slice(0,6).forEach(function(c){var x=t==='hotel'?c.w:t==='tour'?(c.s||[])[0]:t==='food'||t==='shops'?[(c.s||[])[0],c.lv&&X.lv[c.lv]?T(X.lv[c.lv]):''].filter(Boolean).join(', '):(c.s||[])[0];o.push('- '+c.n+(x?' ('+x+')':''))})});
-    o.push('',T(X.keep)+':');(s.d.length?s.d:D?[D.slug]:[]).slice(0,4).forEach(function(k){o.push(site+L1+'/d/'+k+'/?utm_source=chat_wa')});if(!s.d.length&&!D)o.push(site+L1+'/?utm_source=chat_wa');return o.join('\n');
+  function svc(){var o=[],seen={};st.m.forEach(function(m){if(m.r)return;(m.cards||[]).concat(m.offer?[m.offer]:[],m.stay?[m.stay.all]:[]).forEach(function(c){if(seen[c.id]||X.g[c.t])return;seen[c.id]=1;o.push(c)})});return o}
+  function gl(c){ // קישור קצר שמוביל לדף ההזמנה או לניווט
+    var d=dates(),k=st.k||[],u=(C.api||'https://chat.kohsher.com')+'/g/'+L+'/'+(c.d||(D&&D.slug)||'bangkok')+'/'+c.id;
+    if(c.bk&&d)u+='?ci='+d.ci+'&co='+d.co+'&a='+(d.ad||2)+(k.length?'&k='+k.join('.'):'');return u}
+  function summary(){ // כל מה שדובר בשיחה, בלי קריאה נוספת ל-AI
+    var s=saved(),o=['*'+T(X.sum)+'*'],d=dates(),site=C.site||location.origin,L1=L==='he'?'':'/'+L,k=st.k||[],used=0;
+    if(d){o.push(T(X.dates)+': '+dm(d.ci)+' - '+dm(d.co));if(k.length||+d.ad!==2)o.push(T(X.trav)+': '+(+d.ad===1?T(X.ad0):fill(T(X.ad1),{n:d.ad||2}))+(k.length?', '+fill(T(X.kd),{n:k.join(', ')}):''))}
+    var v=svc(),nr=v.filter(function(c){return c.t==='near'});v=v.filter(function(c){return c.t!=='near'});
+    ['hotel','chabad','food','shops','tour'].forEach(function(t){if(!s.g[t]&&!(t==='hotel'&&nr.length))return;o.push('','*'+T(X.g[t])+'*');(s.g[t]||[]).slice(0,8).forEach(function(c){
+      var x=t==='hotel'?c.w:t==='food'||t==='shops'?[(c.s||[])[0],c.lv&&X.lv[c.lv]?T(X.lv[c.lv]):'',(c.s||[])[1]].filter(Boolean).join(', '):t==='tour'?(c.s||[])[0]:'';
+      o.push('','- *'+c.n+'*'+(x?': '+x:''));
+      [c.t==='hotel'||c.t==='tour'?c.c:'',c.ad,c.p,c.h].forEach(function(z){if(z)o.push(z)});
+      if(c.bk)o.push(T(X.book)+': '+gl(c));else if(c.x)o.push(T(c.ls?X.many:X.ticket)+': '+gl(c));else if(c.nav)o.push(T(X.map)+': '+gl(c));
+      if(t==='tour'&&c.u)o.push(T(X.info)+': '+site+c.u)});if(t==='hotel')nr.slice(0,4).forEach(function(c){o.push('','- '+fill(T(X.near),{n:c.nm||''})+': '+gl(c))})});
+    if(v.length){o.push('','*'+T(X.g.svc)+'*');v.slice(0,8).forEach(function(c){o.push('- '+(c.n||fill(T(X[c.t]||['','','']),{n:c.nm||''}))+': '+gl(c))})}
+    var qa=[],q='';st.m.forEach(function(m){if(m.r){q=m.q;return}if(q)qa.push([q,m]);q=''});
+    if(qa.length){o.push('','*'+T(X.qa)+'*');qa.forEach(function(p){var t=['','*'+p[0].replace(/\*/g,'')+'*',p[1].say].concat((p[1].points||[]).map(function(z){return'- '+z}));(p[1].links||[]).slice(0,1).forEach(function(l){t.push(l.t+': '+site+l.u)});
+      var n=t.join('\n').length;if(used+n>6000)t=t.slice(0,3);used+=t.join('\n').length;o=o.concat(t)})}
+    o.push('',T(X.keep)+':');(s.d.length?s.d:D?[D.slug]:[]).filter(Boolean).slice(0,4).forEach(function(z){o.push(site+L1+'/d/'+z+'/?utm_source=chat_wa')});if(!s.d.length&&!D)o.push(site+L1+'/?utm_source=chat_wa');o.push('',T(X.affw));return o.join('\n');
   }
   function waBtn(){var a=el('a','kc-wa');a.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 12.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a7.6 7.6 0 01-3.8-3.3c-.3-.5.3-.5.8-1.6v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4z"/></svg>';a.appendChild(el('span','',T(X.wa)));a.href='https://wa.me/?text='+encodeURIComponent(summary());a.target='_blank';a.rel='noopener';a.addEventListener('click',function(){a.href='https://wa.me/?text='+encodeURIComponent(summary());ping('whatsapp')});return a}
   function save(){store('kc',{m:st.m.slice(-24),s:st.s,id:st.id,k:st.k,w:st.w})}

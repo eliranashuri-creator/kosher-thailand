@@ -45,9 +45,10 @@ async function ask(env, system, messages) {
 }
 
 const short = s => { if (!s || s.length <= 150) return s || ''; const i = s.lastIndexOf('. ', 150); return i > 50 ? s.slice(0, i + 1) : s.slice(0, s.lastIndexOf(' ', 140)) + '...'; };
-const noHe = (l, c) => { if (l === 'he') return c; const h = x => /[א-ת]/.test(x || ''); if (h(c.c)) c.c = ''; if (h(c.w)) c.w = ''; c.s = (c.s || []).filter(x => !h(x)); return c; }; // טקסט שאין לו תרגום לא מוצג בכרטיס באנגלית ובצרפתית
+const noHe = (l, c) => { if (l === 'he') return c; const h = x => /[א-ת]/.test(x || ''); if (h(c.c)) c.c = ''; if (h(c.w)) c.w = ''; if (h(c.h)) c.h = ''; if (h(c.ad)) c.ad = ''; c.s = (c.s || []).filter(x => !h(x)); return c; }; // טקסט שאין לו תרגום לא מוצג בכרטיס באנגלית ובצרפתית
 // כרטיס לתצוגה. הקישור תמיד מהמאגר, אף פעם לא מהמודל
-const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', nm: it.nm, d: it.d, lv: it.lv, w: it.w, c: it.t === 'hotel' ? it.c : it.t === 'tour' ? short(it.f[0]) : '', s: it.t === 'hotel' ? [it.f[0]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, ls: it.ls, fly: it.fly, tpl: it.tpl });
+const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', nm: it.nm, d: it.d, lv: it.lv, w: it.w, c: it.t === 'hotel' ? it.c : it.t === 'tour' ? short(it.f[0]) : '', s: it.t === 'hotel' ? [it.f[0]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, ls: it.ls, fly: it.fly, tpl: it.tpl,
+  ...(it.t === 'food' || it.t === 'shops' ? { ad: it.f[2], p: it.f[3], h: it.f[4] } : it.t === 'chabad' ? { ad: it.f[1], p: it.f[2] } : {}) }); // כתובת, טלפון ושעות: לסיכום בוואטסאפ
 
 // הצעד הבא בתכנון: אם המודל לא הציע, משלימים לפי מה שעוד לא דובר עליו
 const NEXT = {
@@ -209,6 +210,19 @@ export async function cleanup(env) {
   ]);
 }
 
+// קישור קצר מהסיכום בוואטסאפ: chat.kohsher.com/g/he/phuket/h-phuket-1. היעד נלקח רק מהמאגר, אף פעם לא מהכתובת
+export async function goto(u, env) {
+  const m = u.pathname.match(/^\/g\/(he|en|fr)\/([a-z-]{2,30})\/([a-z0-9-]{3,60})$/), home = 'https://kohsher.com/'; if (!m) return home;
+  const page = home + (m[1] === 'he' ? '' : m[1] + '/') + 'd/' + m[2] + '/?utm_source=chat_wa';
+  let it; try { it = (await kbReader(env.KB_BASE, env.FETCH || fetch).get(`${m[1]}/d-${m[2]}.json`)).items[m[3]]; } catch { return home; }
+  if (!it) return page;
+  if (it.x && !it.fly) return it.x.replace('cmp=kohsher-chat', 'cmp=kohsher-wa').replace('marker=815182.chat', 'marker=815182.wa');
+  if (!it.bk) return it.nav || page;
+  const b = new URL(it.bk), q = u.searchParams, t = trip({ ci: q.get('ci'), co: q.get('co'), adults: +q.get('a') || 0, kids: (q.get('k') || '').split('.').filter(Boolean) }, today()); let x = '';
+  if (t.ci) { for (const [k, v] of [['checkin', t.ci], ['checkout', t.co], ['group_adults', t.ad || 2], ['no_rooms', 1], ['group_children', t.kids?.length || 0]]) b.searchParams.set(k, v); (t.kids || []).forEach(n => b.searchParams.append('age', n)); x = `&checkin=${t.ci}&checkout=${t.co}&adults=${t.ad || 2}`; }
+  return `https://www.stay22.com/allez/booking?aid=kosherguides&campaign=kohsher-wa&lang=${m[1]}&link=${encodeURIComponent(b)}${x}`;
+}
+
 export default {
   async fetch(req, env, ctx) {
     if (!env.STATE_SECRET) env = { ...env, STATE_SECRET: 'kohsher-state:' + (env.AI_API_KEY || crypto.randomUUID()) }; // סוד אחד פחות להזין: החתימה נגזרת ממפתח ה-AI
@@ -219,6 +233,7 @@ export default {
       if (!env.REPORT_KEY || await mac(env.STATE_SECRET, a) !== await mac(env.STATE_SECRET, env.REPORT_KEY)) return new Response('{}', { status: 401, headers: H });
       return new Response(JSON.stringify(await report(env, Math.min(90, Math.max(1, +u.searchParams.get('days') || 7)))), { headers: H });
     }
+    if (u.pathname.startsWith('/g/') && (req.method === 'GET' || req.method === 'HEAD')) return new Response(null, { status: 302, headers: { location: await goto(u, env), 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
     if (!ok) return new Response('{}', { status: 403, headers: H });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...H, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
     if (req.method !== 'POST' || +(req.headers.get('content-length') || 0) > 30000) return new Response('{}', { status: 405, headers: H });
