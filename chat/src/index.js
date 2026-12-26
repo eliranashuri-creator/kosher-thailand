@@ -1,7 +1,7 @@
 // השרת של הצ'אט: בודק מגבלות, שולף מהמאגר, שואל את המודל ומחזיר תשובה עם כפתורים שנבנו בקוד.
 import { kbReader, search, topics, destsIn, mentioned } from './kb.js';
 import { RULES, SCHEMA, MODEL, TOPICS, siteData } from './prompt.js';
-import { clean, fixText, unsupported, trip, NO_OFFER } from './guard.js';
+import { clean, fixText, unsupported, trip, NO_OFFER, isHalacha, isBooked } from './guard.js';
 import { seal, open, mac } from './seal.js';
 
 const LIM = { conv: 12, vis: 20, ip: 60, chars: 400, out: 700 };
@@ -48,6 +48,23 @@ const short = s => { if (!s || s.length <= 150) return s || ''; const i = s.last
 const noHe = (l, c) => { if (l === 'he') return c; const h = x => /[א-ת]/.test(x || ''); if (h(c.c)) c.c = ''; if (h(c.w)) c.w = ''; c.s = (c.s || []).filter(x => !h(x)); return c; }; // טקסט שאין לו תרגום לא מוצג בכרטיס באנגלית ובצרפתית
 // כרטיס לתצוגה. הקישור תמיד מהמאגר, אף פעם לא מהמודל
 const card = (i, it) => ({ id: i, t: it.t, n: it.n || '', nm: it.nm, d: it.d, lv: it.lv, w: it.w, c: it.t === 'hotel' ? it.c : it.t === 'tour' ? short(it.f[0]) : '', s: it.t === 'hotel' ? [it.f[0]] : it.t === 'food' || it.t === 'shops' ? [it.f[0], it.f[1]] : it.t === 'chabad' ? [it.f[1]] : it.t === 'tour' ? [it.f[1]].filter(Boolean) : [], u: it.u, nav: it.nav, bk: it.bk, x: it.x, b: it.b, ls: it.ls, fly: it.fly, tpl: it.tpl });
+
+// הצעד הבא בתכנון: אם המודל לא הציע, משלימים לפי מה שעוד לא דובר עליו
+const NEXT = {
+  hotel: ['מלון ליד בית הכנסת', 'A hotel near the synagogue', 'Un hôtel près de la synagogue'], food: ['איפה אוכלים כשר?', 'Where can we eat kosher?', 'Où manger casher ?'], chabad: ['איך נרשמים לסעודות שבת?', 'How do we sign up for Shabbat meals?', "Comment s'inscrire aux repas de Chabbat ?"],
+  tour: ['מה כדאי לעשות?', 'What is worth doing?', 'Que faire sur place ?'], transfer: ['איך מגיעים מהשדה?', 'How do we get from the airport?', "Comment venir de l'aéroport ?"], esim: ['איזה סים לקנות?', 'Which SIM to get?', 'Quelle carte SIM prendre ?']
+};
+function next(ask, st, lang, D) {
+  const l = { he: 0, en: 1, fr: 2 }[lang], out = ask.slice(0, 2), left = Object.keys(NEXT).filter(k => !st.tl.includes(k) && !(k === 'hotel' && st.booked) && (D || k === 'esim'));
+  const cover = out.flatMap(topics); for (const k of left) { if (out.length >= 3) break; if (!cover.includes(k)) out.push(NEXT[k][l]); }
+  return out;
+}
+// שני מלונות שמתאימים לנוסעים, מהקרוב לרחוק, וקישור לכל המלונות באזור
+function stay(D, st, lang) {
+  const kids = st.trip.kids?.length, fam = i => /family|famil|kids|connecting/i.test(i.x2 + ' ' + i.c) || /משפח|ילדים/.test(i.c), near = `o-near-${D.dest.s}-1`;
+  let l = Object.entries(D.items).filter(([, i]) => i.t === 'hotel' && !(kids && i.f[4])); if (kids) l = [...l.filter(x => fam(x[1])), ...l.filter(x => !fam(x[1]))];
+  return D.items[near] ? { items: l.slice(0, 2).map(([i, x]) => noHe(lang, card(i, x))), all: card(near, D.items[near]) } : null;
+}
 
 // הקישורים שהגולש ביקש במפורש בשאלה הזו, לפי סדר עדיפות
 function wanted(q, tps, dest, items, named) {
@@ -101,11 +118,11 @@ export async function chat(req, env, ctx) {
   if (!env.AI_API_KEY) return stop(M.cap, { end: false });
 
   // נתוני האתר לשאלה הזו
-  const need = [...new Set([dest, ...named.map(x => x[1])].filter(Boolean))].slice(0, 3), files = await Promise.all(need.map(d => kb.get(`${lang}/d-${d}.json`)));
+  const need = [...new Set([dest, ...inQ, ...named.map(x => x[1])].filter(Boolean))].slice(0, 3), files = await Promise.all(need.map(d => kb.get(`${lang}/d-${d}.json`)));
   const items = Object.assign({}, ...files.map(f => f.items)), D = dest ? files[need.indexOf(dest)] : null;
   if (!need.length) { const f = await kb.get(`${lang}/d-${dests[0].s}.json`); items['o-esim'] = f.items['o-esim']; }
-  const { text: data, valid } = siteData({ D, items, tps, named: named.map(x => x[0]), chunks, dests });
-  st.trip = trip(b.trip && { ci: b.trip.ci, co: b.trip.co, adults: +b.trip.ad || 0 }, day, st.trip);
+  const { text: data, valid } = siteData({ D, others: files.filter(f => f !== D && inQ.includes(f.dest.s)), items, tps, named: named.map(x => x[0]), chunks, dests });
+  st.trip = trip(b.trip && { ci: b.trip.ci, co: b.trip.co, adults: +b.trip.ad || 0, kids: b.trip.kids }, day, st.trip);
   const system = [{ type: 'text', text: RULES, cache_control: { type: 'ephemeral' } }];
   const messages = st.h.slice(-5).flatMap(([u, a]) => [{ role: 'user', content: u }, { role: 'assistant', content: a }]);
   messages.push({ role: 'user', content: `SITE DATA\n${data}\n\nToday: ${day}. Page: ${path}. Known trip: ${JSON.stringify(st.trip)}. ALREADY OFFERED: ${st.off.join(', ') || 'nothing'}.\n\nUSER MESSAGE\n${q}` });
@@ -121,24 +138,44 @@ export async function chat(req, env, ctx) {
   const o = r.out; if (!o) { ctx.waitUntil(db.prepare('UPDATE day SET errors=errors+1 WHERE day=?').bind(day).run()); return stop(M.err, { end: false }); }
 
   // בדיקת התשובה
-  let say = fixText(o.say), scope = o.scope, topic = TOPICS.includes(o.topic) ? o.topic : 'other', known = !!o.known;
+  let say = fixText(o.say), points = (o.points || []).map(fixText).filter(Boolean).slice(0, 4), question = fixText(o.question), scope = o.scope, topic = TOPICS.includes(o.topic) ? o.topic : 'other', known = !!o.known;
   const offered = [], src = chunks[(o.page | 0) - 1], body = { links: src && scope === 'ok' ? [{ u: src.u, t: src.t }] : [], cards: [], offer: null };
-  if (scope === 'owner') { say = M.owner; body.links = [{ u: (lang === 'he' ? '' : '/' + lang) + '/site-info/', t: M.ownerPage }]; }
-  else if (unsupported(say, data + ' ' + st.h.map(x => x[1]).join(' ') + ' ' + q).length) { say = M.num; known = false; body.links = links(src ? [src, ...chunks] : chunks).slice(0, 1); }
+  if (scope === 'owner') { say = M.owner; points = []; question = ''; body.links = [{ u: (lang === 'he' ? '' : '/' + lang) + '/site-info/', t: M.ownerPage }]; }
+  else { // משפט או נקודה עם מספר שלא מופיע בנתונים יורדים, והשאר נשאר
+    const base = data + ' ' + st.h.map(x => x[1]).join(' ') + ' ' + q, bad = x => unsupported(x, base).length > 0;
+    points = points.filter(x => !bad(x)); if (bad(question)) question = '';
+    if (bad(say)) { say = say.split(/(?<=[.?])\s+/).filter(x => !bad(x)).join(' '); if (!say) { say = M.num; known = false; body.links = links(src ? [src, ...chunks] : chunks).slice(0, 1); } }
+  }
   if (scope === 'other') { st.bad++; if (st.bad >= 3) { say = M.bye; body.end = true; } }
   if (scope === 'ok') {
-    const quiet = NO_OFFER.has(topic), ids = [...new Set((o.cards || []).map(x => String(x).replace(/[[\]\s]/g, '')))].filter(x => valid.has(x) && !x.startsWith('o-')).slice(0, 3);
-    body.cards = ids.filter(i => !(quiet && /hotel|tour/.test(items[i].t))).map(i => noHe(lang, card(i, items[i])));
+    if (isHalacha(q)) topic = 'halacha'; if (o.booked || isBooked(q)) st.booked = 1;
+    const quiet = NO_OFFER.has(topic), noStay = st.booked && !(link && qt.includes('hotel')), ids = [...new Set((o.cards || []).map(x => String(x).replace(/[[\]\s]/g, '')))].filter(x => valid.has(x) && !x.startsWith('o-')).slice(0, 3);
+    body.cards = ids.filter(i => !(quiet && /hotel|tour/.test(items[i].t)) && !(items[i].wp && !named.some(x => x[0] === i))
+      && !(/hotel|tour/.test(items[i].t) && st.off.includes(i) && !qt.includes(items[i].t) && !named.some(x => x[0] === i) && !link)).map(i => noHe(lang, card(i, items[i])));
     const of = String(o.offer || '').replace(/[[\]\s]/g, '');
-    const asked = wanted(q, link ? tps : qt, dest, items, named);
-    if (of && valid.has(of) && !quiet && (!st.off.includes(of) || asked.includes(of)) && !ids.includes(of)) body.offer = noHe(lang, card(of, items[of]));
+    const asked = wanted(q, link ? tps : qt, dest, items, named).filter(i => !(noStay && /^(h-|o-near)/.test(i)));
+    if (of && valid.has(of) && !quiet && !(items[of].wp && !named.some(x => x[0] === of)) && (!st.off.includes(of) || asked.includes(of)) && !ids.includes(of)) body.offer = noHe(lang, card(of, items[of]));
     // מי שביקש מלון, סיור, הסעה וכדומה תמיד מקבל כפתור, גם אם המודל שכח
     if (!quiet && asked.length && !body.offer && !body.cards.some(c => c.bk || c.x)) body.offer = noHe(lang, card(asked[0], items[asked[0]]));
-    for (const c of [...body.cards.filter(c => /hotel|tour/.test(c.t)), body.offer].filter(Boolean)) offered.push(c.id);
     st.trip = trip(o.trip, day, st.trip);
+    // תיבת לינה: מופיעה פעם אחת ברגע שיש הקשר של תכנון, ועוד תזכורת אחת אחרי ארבע תשובות. לא אחרי "כבר הזמנתי"
+    // כמה שירותים בשאלה אחת (הסעה וגם סים): כפתור לכל אחד
+    if (!quiet) for (const i of asked.filter(i => /^o-(transfer|flight|car|bike|esim)/.test(i) && i !== body.offer?.id).slice(0, 2)) if (body.offer) body.cards.push({ ...noHe(lang, card(i, items[i])), o: 1 });
+    // השוואה בין יעדים: קישור למלונות בכל אחד מהם
+    if (!quiet && !noStay && inQ.length > 1) for (const d of inQ.slice(0, 3)) { const i = `o-near-${d}-1`; if (items[i] && body.offer?.id !== i && !body.cards.some(c => c.id === i)) body.cards.push({ ...noHe(lang, card(i, items[i])), o: 1 }); }
+    if (noStay) { body.cards = body.cards.filter(c => c.t !== 'hotel'); if (body.offer && /hotel|near/.test(body.offer.t)) body.offer = null; }
+    // אחרי מלונות מסוימים - גם קישור לכל המלונות סביב אותו בית כנסת, פעם אחת
+    const nr = dest && `o-near-${dest}-1`; if (!body.offer && body.cards.some(c => c.t === 'hotel' && c.d === dest) && items[nr] && !st.off.includes(nr)) body.offer = noHe(lang, card(nr, items[nr]));
+    const hasStay = [...body.cards, body.offer].some(c => c && /hotel|near/.test(c.t)), due = st.lt == null ? st.n >= 1 || st.trip.ci || st.trip.kids?.length || !qt.length : (st.ln || 0) < 2 && st.n - st.lt >= 4;
+    if (hasStay) { st.lt = st.n; st.ln = (st.ln || 0) + 1; }
+    else if (D && due && !quiet && !st.booked) { body.stay = stay(D, st, lang); if (body.stay) { st.lt = st.n; st.ln = (st.ln || 0) + 1; offered.push(...body.stay.items.map(c => c.id), body.stay.all.id); } }
+    for (const c of [...body.cards.filter(c => /hotel|tour/.test(c.t)), body.offer].filter(Boolean)) offered.push(c.id);
   }
-  body.say = say; body.trip = st.trip; body.ask = scope === 'ok' ? (o.ask || []).map(fixText).filter(x => x && x.length < 70).slice(0, 2) : [];
-  body.id = id(); st.n++; st.at = Date.now(); st.dest = dest; st.page = pageDest; st.tp = tps; st.off = [...new Set([...st.off, ...offered])].slice(-20); st.h = [...st.h, [q, say]].slice(-6);
+  // אותו דף לא מוצע לקריאה פעמיים באותה שיחה
+  if (scope === 'ok' && known) body.links = body.links.filter(l => !(st.pg || []).includes(l.u.split('#')[0])); st.pg = [...new Set([...(st.pg || []), ...body.links.map(l => l.u.split('#')[0])])].slice(-12);
+  body.say = say; body.points = points; body.question = scope === 'ok' && !body.end ? question : ''; body.trip = st.trip; body.ask = scope === 'ok' ? (o.ask || []).map(fixText).filter(x => x && x.length < 60 && /[א-ת]/.test(x) === (lang === 'he')).slice(0, 2) : [];
+  if (scope === 'ok' && !body.end) { st.tl = [...new Set([...(st.tl || []), ...qt, ...(body.stay || offered.some(i => /^h-|^o-near/.test(i)) ? ['hotel'] : [])])]; body.ask = next(body.ask, st, lang, D); }
+  body.id = id(); st.n++; st.at = Date.now(); st.dest = dest; st.page = pageDest; st.tp = tps; st.off = [...new Set([...st.off, ...offered])].slice(-20); st.h = [...st.h, [q, [say, ...points.map(x => '- ' + x), question].filter(Boolean).join('\n')]].slice(-6);
   body.left = LIM.conv - st.n; body.state = await seal(env.STATE_SECRET, st);
   if (env.DEV === '1') body.debug = { cost: r.cost, usage: r.usage, data: data.length, dest, tps, named };
   ctx.waitUntil(db.prepare('INSERT INTO q (id,day,conv,lang,path,dest,topic,scope,text,known,offer) VALUES (?,?,?,?,?,?,?,?,?,?,?)')

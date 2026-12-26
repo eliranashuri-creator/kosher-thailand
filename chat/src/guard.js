@@ -8,7 +8,7 @@ const MONEY = /(?:[₪฿$€]\s?\d[\d,.]*)|(?:\d[\d,.]*\s?(?:₪|฿|\$|€|THB
 
 export function fixText(s) {
   return String(s || '').replace(/[—–]/g, '-').replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, '$1').replace(/https?:\/\/\S+|www\.\S+/g, '').replace(/[*_#`<>]/g, '').replace(/\[[acfhso]-[\w-]+\]/g, '')
-    .replace(/!+/g, '.').replace(/ {2,}/g, ' ').replace(/ +([.,])/g, '$1').trim();
+    .replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g, (_, y, m, d) => `${+d}.${+m}.${y}`).replace(/!+/g, '.').replace(/ {2,}/g, ' ').replace(/ +([.,])/g, '$1').trim();
 }
 // מספרים רגישים חייבים להופיע בנתונים שנשלחו: מחירים, טלפונים ושעות
 export function unsupported(say, data) {
@@ -24,6 +24,12 @@ export function trip(t, today, old = {}) {
   const out = { ...old };
   if (t && ok(t.ci) && ok(t.co) && t.co > t.ci && Date.parse(t.co) - Date.parse(t.ci) <= 60 * 864e5) { out.ci = t.ci; out.co = t.co; }
   if (t && Number.isInteger(+t.adults) && +t.adults >= 1 && +t.adults <= 6) out.ad = +t.adults;
+  if (t && Array.isArray(t.kids) && t.kids.length) out.kids = t.kids.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 17).slice(0, 8);
   return out;
 }
-export const NO_OFFER = new Set(['kashrut', 'health_safety']);
+export const NO_OFFER = new Set(['kashrut', 'halacha', 'health_safety']);
+
+// שאלה בהלכה: "מותר/אסור" יחד עם שבת, כשרות או תפילה
+const PERM = /מותר|אסור|הלכ|allowed|permitted|halach|forbidden|permis|interdit|halakh/i, HOLY = /שבת|חשמל|מעלית|עירוב|טבילה|ברכ|בישול|תפיל|כשר|shabb|elevator|eruv|electric|kosher|chabbat|ascenseur|casher/i;
+export const isHalacha = q => PERM.test(q) && HOLY.test(q);
+export const isBooked = q => /(כבר|יש לנו)\s*(הזמנ|סגר|מלון)|הזמנו (כבר )?מלון|סגרנו מלון|already (booked|have a hotel)|we booked|d[ée]j[àa] r[ée]serv/i.test(q);

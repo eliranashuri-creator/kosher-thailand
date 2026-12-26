@@ -1,5 +1,5 @@
 // נרמול מילים לחיפוש. אותו קוד רץ בבניית המאגר ובשרת, כדי שהמילים יתאימו.
-const STOP = new Set(('של על את זה עם או גם כל לא יש אין הוא היא הם אני אתם אנחנו מה מי איך איפה מתי למה כמה האם אם כי רק עוד יותר ' +
+const STOP = new Set(('אחד אחת שניים שתיים שני שתי שלוש שלושה שלושת ארבע ארבעה ארבעת חמש חמישה שש שישה שבע שבעה שמונה עשר עשרה כמה הרבה קצת מאוד יום ימים שבוע שבועיים one two three four five six seven un deux trois quatre cinq jours semaine של על את זה עם או גם כל לא יש אין הוא היא הם אני אתם אנחנו מה מי איך איפה מתי למה כמה האם אם כי רק עוד יותר ' +
   'the a an of to in on for and or is are was be it this that with at by from i we you my our do does can what where when how which there have has ' +
   'le la les un une des du de et ou est sont a au aux en dans pour par sur avec ce cette ces je nous vous mon ma mes nos que qui quoi quel quelle quels quelles comment quand il elle y se').split(' '));
 const PRE = /^[והבלכמש]{1,2}(?=[א-ת]{3,})/;

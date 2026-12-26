@@ -119,3 +119,31 @@ test('סיור: מסומן אם הקישור לסיור אחד או לרשימה
   for (const l in d) for (const [id, i] of Object.entries(d[l].items)) if (i.t === 'tour') { const list = /\/s\/\?q=|search/.test(decodeURIComponent(i.x)); assert.equal(!!i.ls, list, id); list ? many++ : one++; }
   assert.ok(one && many); console.log('סיור אחד', one / 3, 'רשימה', many / 3);
 });
+
+test('תיבת לינה: משפחה עם תאריכים מקבלת אותה בתשובה הראשונה, בלי מלון למבוגרים בלבד, ופעם אחת', async () => {
+  const e = env(); ai(() => ({ topic: 'itinerary', trip: { ci: '2027-02-08', co: '2027-02-15', adults: 2, kids: [3, 6, 9] } })); let r = await go(e, { q: 'אנחנו זוג עם שלושה ילדים, מה כדאי לדעת?', path: '/d/koh-samui/' });
+  assert.equal(r.stay.items.length, 2); for (const c of r.stay.items) assert.doesNotMatch(c.n, /Avani|Kimpton/); assert.deepEqual(r.trip.kids, [3, 6, 9]); assert.match(r.stay.all.bk, /latitude/);
+  let shown = 0; for (let i = 0; i < 7; i++) { r = await go(e, { q: 'ומה עוד?', path: '/d/koh-samui/', state: r.state }); if (r.stay) shown++; } assert.equal(shown, 1);
+});
+test('מי שכבר הזמין מלון לא מקבל תיבת לינה, וגם לא בשאלת כשרות', async () => {
+  const e = env(); ai(() => ({ booked: true, topic: 'food' })); const r = await go(e, { q: 'כבר הזמנו מלון, מה עוד?', path: '/d/phuket/' }); assert.equal(r.stay, undefined); assert.ok(!r.ask.some(x => /מלון/.test(x)));
+  const f = env(); ai(() => ({ topic: 'kashrut' })); assert.equal((await go(f, { q: 'זה כשר למהדרין?', path: '/d/phuket/' })).stay, undefined);
+});
+test('מקום פולחן לא מוצע מיוזמת הצ\'אט, אבל מוצג כששואלים עליו', async () => {
+  const e = env(); ai(() => ({ topic: 'attractions', cards: ['a-hkt-bigbuddha', 'a-hkt-phiphi'], offer: 'a-hkt-chalong' })); const r = await go(e, { q: 'מה עושים עם ילדים?', path: '/d/phuket/' }); assert.deepEqual(r.cards.map(c => c.id), ['a-hkt-phiphi']); assert.notEqual(r.offer?.id, 'a-hkt-chalong');
+  const s = await go(e, { q: 'ספר לי על הבודהה הגדול של פוקט' }); assert.ok(s.cards.some(c => c.id === 'a-hkt-bigbuddha'));
+});
+test('תמיד יש שאלות המשך, על מה שעוד לא דובר', async () => { const e = env(); ai(() => ({ ask: [] })); const r = await go(e, { q: 'איפה אוכלים כשר?', path: '/d/phuket/' }); assert.ok(r.ask.length >= 2); assert.ok(!r.ask.some(x => /אוכלים/.test(x))); });
+
+test('כבר הזמינו מלון, או שאלה בהלכה: בלי שום הצעת לינה', async () => {
+  const e = env(); ai(() => ({ topic: 'food', cards: ['h-phuket-1'], offer: 'o-near-phuket-1' })); const r = await go(e, { q: 'כבר הזמנו מלון. איפה אוכלים?', path: '/d/phuket/' }); assert.equal(r.offer, null); assert.equal(r.stay, undefined); assert.equal(r.cards.length, 0);
+  const f = env(); ai(() => ({ topic: 'chabad_shabbat', offer: 'o-near-phuket-1' })); const h = await go(f, { q: 'מותר להשתמש במעלית של המלון בשבת?', path: '/d/phuket/' }); assert.equal(h.offer, null); assert.equal(h.stay, undefined);
+  assert.equal(fixText('נבדק ב-2026-12-06.'), 'נבדק ב-6.12.2026.');
+});
+
+test('הסעה וגם סים: שני כפתורים. השוואה בין יעדים: נתונים וקישור למלונות בשניהם', async () => {
+  const e = env(); ai(() => ({ topic: 'transport', offer: 'o-transfer-koh-samui' })); const r = await go(e, { q: 'איך מגיעים מהשדה בקוסמוי ומה עם סים?' }); assert.deepEqual([r.offer.id, ...r.cards.map(c => c.id)], ['o-transfer-koh-samui', 'o-esim']);
+  const f = env(), calls = ai(() => ({ topic: 'chabad_shabbat' })); const s = await go(f, { q: 'מתלבטים בין פוקט לקוסמוי, מה עדיף לשבת?' }); const d = calls[0].messages.at(-1).content; assert.match(d, /DESTINATION פוקט/); assert.match(d, /DESTINATION קוסמוי/);
+  const ids = [s.offer?.id, ...s.cards.map(c => c.id)]; assert.ok(ids.includes('o-near-phuket-1') && ids.includes('o-near-koh-samui-1'));
+});
+test('שאלות המשך בשפת השאלה', async () => { const e = env(); ai(() => ({ ask: ['כן, שומרים שבת', 'What to do?'] })); const r = await go(e, { q: 'Hotels in Koh Samui please', lang: 'he' }); assert.ok(r.ask.length && !r.ask.some(x => /[א-ת]/.test(x))); });
