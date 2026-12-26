@@ -2974,5 +2974,6 @@ if __name__ == "__main__":
     chat_src()
     import subprocess
     subprocess.run(["node", os.path.join(ROOT, "chat/build-kb.mjs")], check=True)
+    import newtab; newtab.run(OUT)  # קישור לאתר אחר נפתח בלשונית חדשה. תמיד אחרון
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built", n, "files into", OUT)
