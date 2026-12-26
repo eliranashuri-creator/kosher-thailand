@@ -1,7 +1,7 @@
 // השרת של הצ'אט: בודק מגבלות, שולף מהמאגר, שואל את המודל ומחזיר תשובה עם כפתורים שנבנו בקוד.
 import { kbReader, search, topics, destsIn, mentioned } from './kb.js';
 import { RULES, SCHEMA, MODEL, TOPICS, siteData } from './prompt.js';
-import { clean, fixText, unsupported, trip, NO_OFFER, isHalacha, isBooked } from './guard.js';
+import { clean, fixText, unsupported, trip, NO_OFFER, isHalacha, isBooked, cutKashrut, kashrutAll } from './guard.js';
 import { seal, open, mac } from './seal.js';
 
 const LIM = { conv: 12, vis: 20, ip: 60, chars: 400, out: 700 };
@@ -138,11 +138,11 @@ export async function chat(req, env, ctx) {
   const o = r.out; if (!o) { ctx.waitUntil(db.prepare('UPDATE day SET errors=errors+1 WHERE day=?').bind(day).run()); return stop(M.err, { end: false }); }
 
   // בדיקת התשובה
-  let say = fixText(o.say), points = (o.points || []).map(fixText).filter(Boolean).slice(0, 4), question = fixText(o.question), scope = o.scope, topic = TOPICS.includes(o.topic) ? o.topic : 'other', known = !!o.known;
+  const fx = x => cutKashrut(fixText(x)); let say = fx(o.say), points = (o.points || []).map(fx).filter(Boolean).slice(0, 4), question = fixText(o.question), scope = o.scope, topic = TOPICS.includes(o.topic) ? o.topic : 'other', known = !!o.known;
   const offered = [], src = chunks[(o.page | 0) - 1], body = { links: src && scope === 'ok' ? [{ u: src.u, t: src.t }] : [], cards: [], offer: null };
   if (scope === 'owner') { say = M.owner; points = []; question = ''; body.links = [{ u: (lang === 'he' ? '' : '/' + lang) + '/site-info/', t: M.ownerPage }]; }
   else { // משפט או נקודה עם מספר שלא מופיע בנתונים יורדים, והשאר נשאר
-    const base = data + ' ' + st.h.map(x => x[1]).join(' ') + ' ' + q, bad = x => unsupported(x, base).length > 0;
+    const base = data + ' ' + st.h.map(x => x[1]).join(' ') + ' ' + q, bad = x => unsupported(x, base).length > 0 || kashrutAll(x);
     points = points.filter(x => !bad(x)); if (bad(question)) question = '';
     if (bad(say)) { say = say.split(/(?<=[.?])\s+/).filter(x => !bad(x)).join(' '); if (!say) { say = M.num; known = false; body.links = links(src ? [src, ...chunks] : chunks).slice(0, 1); } }
   }

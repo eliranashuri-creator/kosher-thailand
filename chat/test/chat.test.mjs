@@ -147,3 +147,8 @@ test('הסעה וגם סים: שני כפתורים. השוואה בין יעד�
   const ids = [s.offer?.id, ...s.cards.map(c => c.id)]; assert.ok(ids.includes('o-near-phuket-1') && ids.includes('o-near-koh-samui-1'));
 });
 test('שאלות המשך בשפת השאלה', async () => { const e = env(); ai(() => ({ ask: ['כן, שומרים שבת', 'What to do?'] })); const r = await go(e, { q: 'Hotels in Koh Samui please', lang: 'he' }); assert.ok(r.ask.length && !r.ask.some(x => /[א-ת]/.test(x))); });
+
+test('אין הכללה על כשרות, גם אם המודל כתב', async () => {
+  const e = env(); ai(() => ({ topic: 'food', say: 'בקוסמוי יש כמה מסעדות כשרות, כולן בהשגחה מהדרין. הקרובה ביותר היא סיטרה.', points: ['כל המקומות בהשגחת חב״ד', 'סיטרה: בשרי, מהדרין'] }));
+  const r = await go(e, { q: 'איפה אוכלים כשר בקוסמוי?' }); assert.equal(r.say, 'בקוסמוי יש כמה מסעדות כשרות. הקרובה ביותר היא סיטרה.'); assert.deepEqual(r.points, ['סיטרה: בשרי, מהדרין']);
+});
