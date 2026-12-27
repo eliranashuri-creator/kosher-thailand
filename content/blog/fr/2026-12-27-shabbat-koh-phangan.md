@@ -11,7 +11,7 @@ Vendredi, 15 h 30. Le ferry de Samui accoste à Thong Sala, le quai est plein de
 
 ## Chabbat à Koh Phangan : ce que propose le Beth Habad
 
-Le Beth Habad de Koh Phangan, aussi appelé « la Maison israélienne », fonctionne toute l'année. Ce qu'on y trouve :
+Le Beth Habad de Koh Phangan, aussi appelé « la Maison israélienne », occupe un seul complexe. Les repas de Chabbat dépendent de la saison, vérifiez à l'avance. Ce qu'on y trouve :
 
 - **Offices de Chabbat.** Minha et Kabbalat Chabbat au coucher du soleil, et Chaharit le samedi matin.
 - **Repas de Chabbat.** Dîner du vendredi soir après l'office et déjeuner du samedi. Uniquement sur réservation.
@@ -26,7 +26,7 @@ Téléphone, carte et fiche du Beth Habad sur la [page Koh Phangan](/d/koh-phang
 
 ## À quelle heure commence Chabbat à Koh Phangan
 
-Koh Phangan est proche de l'équateur, les horaires bougent donc très peu dans l'année. D'après Hebcal :
+D'après Hebcal :
 
 - **25-26 décembre 2026 :** allumage 17 h 48
 - **1er-2 janvier 2027 (paracha Chemot) :** allumage 17 h 52, sortie de Chabbat 18 h 44

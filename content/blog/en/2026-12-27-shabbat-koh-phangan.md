@@ -11,7 +11,7 @@ Friday, 3:30 pm. The ferry from Samui docks at Thong Sala, the pier is full of b
 
 ## Shabbat on Koh Phangan: what the Chabad House offers
 
-Chabad Koh Phangan, also called "the Israeli House", runs all year. What it has:
+Chabad Koh Phangan, also called "the Israeli House", is a single compound. Shabbat meals depend on the season, so check ahead. What it has:
 
 - **Shabbat prayers.** Mincha and Kabbalat Shabbat at sundown, and Shacharit on Saturday morning.
 - **Shabbat meals.** Friday night dinner after prayers and Saturday lunch. Advance booking only.
@@ -26,7 +26,7 @@ Phone, map and the Chabad card are on the [Koh Phangan page](/d/koh-phangan/).
 
 ## When does Shabbat start on Koh Phangan
 
-Koh Phangan is close to the equator, so the times barely move through the year. According to Hebcal:
+According to Hebcal:
 
 - **25-26 December 2026:** candle lighting 17:48
 - **1-2 January 2027 (Parashat Shemot):** candle lighting 17:52, Shabbat ends 18:44
