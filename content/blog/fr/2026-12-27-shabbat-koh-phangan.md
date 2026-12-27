@@ -1,7 +1,7 @@
 ---
 title: "Chabbat à Koh Phangan : Beth Habad à Sri Thanu, casher et Full Moon Party"
 description: "Chabbat à Koh Phangan : Beth Habad à Sri Thanu avec repas sur réservation, restaurant carné et épicerie, où dormir, horaires et Full Moon Party un vendredi."
-image_alt: Illustration d'une plage tropicale avec une tortue de mer, un récif de corail et des falaises vertes à l'horizon
+image_alt: Illustration d'une plage calme de Koh Phangan au coucher du soleil, avec cocotiers et bateau en bois
 summary: Chabbat à Koh Phangan se passe au Beth Habad du secteur de Sri Thanu, sur la côte ouest de l'île : Kabbalat Chabbat et dîner le vendredi, Chaharit et déjeuner le samedi, sur réservation. Il y a un restaurant carné et une épicerie casher, et aucune autre nourriture casher sur l'île. Le 1er janvier 2027, allumage à 17 h 52 et sortie de Chabbat à 18 h 44. La Full Moon Party de janvier 2027 tombe le vendredi 22 janvier.
 ---
 

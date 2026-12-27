@@ -1,7 +1,7 @@
 ---
 title: "Shabbat on Koh Phangan: Chabad in Sri Thanu, kosher food and the Full Moon Party"
 description: "Shabbat on Koh Phangan: Chabad in Sri Thanu with meals by booking, a meat restaurant and grocery, where to stay, Shabbat times and Full Moon Party Fridays."
-image_alt: Illustration of a tropical beach with a sea turtle, a coral reef and green cliffs on the horizon
+image_alt: Illustration of a quiet Koh Phangan beach at sunset, with coconut palms and a wooden longtail boat
 summary: Shabbat on Koh Phangan centers on the Chabad House in the Sri Thanu area, on the island's west side - Kabbalat Shabbat and dinner on Friday, Shacharit and lunch on Saturday, by advance booking. It has a meat restaurant and a kosher grocery, and there's no other kosher food on the island. On 1 January 2027 candle lighting is at 17:52 and Shabbat ends at 18:44. The January 2027 Full Moon Party falls on Friday 22 January.
 ---
 
