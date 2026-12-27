@@ -1127,6 +1127,16 @@ def dest_page(d):
     REG("<0><1></1><3></3></0> הרשמה בוואטסאפ", "<0><1></1><3></3></0> Sign up on WhatsApp", "<0><1></1><3></3></0> S'inscrire sur WhatsApp")
     btn_sh = (f'<a class="btn pri wabtn" href="{wa_link(cw["phone"], WA_HELLO + ". אשמח להירשם לסעודת שבת. מספר סועדים: ")}" {EXT}>{WA_ICON} ' + L3("הרשמה בוואטסאפ", "Sign up on WhatsApp", "S'inscrire sur WhatsApp") + '</a>') if cw else ""
     q_food = L3("איפה אוכלים כשר ב%s?" % X, "Where can you eat kosher in %s?" % XE, "Où manger casher à %s ?" % XE)
+    if slug == "koh-samui":
+        q_food = L3("מסעדות כשרות ב%s" % X, "Kosher restaurants in %s" % XE, "Restaurants casher à %s" % XE)
+    FQ = list(G["faq"])
+    faq_more = ""
+    if slug == "koh-samui":
+        FQ.append((L3("מה זמני השבת בקוסמוי?", "What are the Shabbat times in Koh Samui?", "Quels sont les horaires de Chabbat à Koh Samui ?"),
+                   L3("תאילנד קרובה לקו המשווה, ולכן בקוסמוי השבת נכנסת ויוצאת בשעה כמעט קבועה כל השנה. צאת השבת נעה בערך בין 18:30 ל-19:20, לפי העונה. הזמנים של השבת הקרובה מופיעים בעמוד הזה ובעמוד זמני השבת בתאילנד.",
+                      "Thailand is close to the equator, so on Koh Samui Shabbat starts and ends at almost the same time all year. Shabbat ends roughly between 18:30 and 19:20, depending on the season. This week's times are on this page and on the Shabbat times in Thailand page.",
+                      "La Thaïlande est proche de l'équateur : à Koh Samui, le Chabbat commence et se termine presque à la même heure toute l'année. Il se termine entre 18h30 et 19h20 environ, selon la saison. Les horaires de cette semaine figurent sur cette page et sur la page des horaires de Chabbat en Thaïlande.")))
+        faq_more = '<p class="small" style="margin-top:12px"><a href="%s/shabbat/">%s</a></p>' % (BASE, e(L3("זמני שבת בקוסמוי ובכל יעד בתאילנד", "Shabbat times in Koh Samui and every destination in Thailand", "Horaires de Chabbat à Koh Samui et dans chaque destination en Thaïlande")))
     if food:
         a_food = L3("מסעדות כשרות ב%s: מקום אחד בתעודה" % X, "Kosher restaurants in %s: 1 certified place" % XE, "Restaurants casher à %s : 1 adresse certifiée" % XE) if nfc == 1 else L3("מסעדות כשרות ב%s: %d מקומות בתעודה" % (X, nfc), "Kosher restaurants in %s: %d certified places" % (XE, nfc), "Restaurants casher à %s : %d adresses certifiées" % (XE, nfc))
         a_food = L3J([a_food, L3(", %d מהם בהשגחת מהדרין" % nm, ", %d of them mehadrin" % nm, ", dont %d mehadrin" % nm) if nm else "", "."], "")
@@ -1246,7 +1256,7 @@ def dest_page(d):
 <section class="sec" id="todo"><h2>{e(q_todo)}</h2>{btn_todo}<p class="sub">מה ישראלים אוהבים לעשות כאן. הסיורים המאורגנים כמעט תמיד כוללים ארוחה לא כשרה, ולכן בכל אטרקציה יש טיפ.</p>{attr_teaser(d) if (slug in APAGES and not APAGES[slug].get('draft')) else ''}{('<div class="tr-only" data-tro="1">' + israelis + klook_widget(d) + '</div><!--/tro-->') if (slug in APAGES and not APAGES[slug].get('draft')) else israelis + klook_widget(d)}</section>
 <section class="sec" id="getting">{ill("transport", "טוק-טוק, סירת לונגטייל ורכבת בין עצי דקל", "ill sec-ill")}<h2>{e(q_get)}</h2>{getting}<h3 style="margin-top:18px">בתוך {e(d['name'])}</h3><p>{e(G['around'])}</p></section>
 {reads_html}{cont_html}
-<section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(G['faq'])}</section>
+<section class="sec" id="faq"><h2>שאלות נפוצות על {e(d['name'])} הכשרה</h2>{faq_html(FQ)}{faq_more}</section>
 <p class="small muted he-only" lang="en" dir="ltr" style="text-align:left;margin-top:28px">Kosher {e(d['en'])}: {JE}, {'kosher restaurants with their certification level, ' if food else ''}Shabbat times and hotels within walking distance of {JE2}. Verified {UPD}.</p>
 <div class="sec only-m">{guide_cta}</div>
 <p class="small muted" style="margin-top:24px">נבדק לאחרונה: {UPD_HE}</p>
@@ -1283,7 +1293,7 @@ def dest_page(d):
             "address": {"@type": "PostalAddress", "addressLocality": d["en"], "addressCountry": "TH"},
             **({"geo": {"@type": "GeoCoordinates", "latitude": h["lat"], "longitude": h["lon"]}} if h.get("lat") else {}),
             "url": booking_hotel(h["booking_slug"])}} for i, h in enumerate(hotels)],
-    }, faq_ld(G["faq"]), breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
+    }, faq_ld(FQ), breadcrumb([("בית", ""), (reg["name"], "#r-" + d["region"]), (d["name"], "d/%s/" % slug)])]
     nfood = ("מקום אחד בתעודה" if nfc == 1 else "%d מקומות בתעודה" % nfc)
     desc = ("אוכל כשר ב%s: %s, %s עם רמת הכשרות, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, nfood, JW)) if nfc else ("%s כשר: %s, סעודות שבת, זמני שבת, איפה לישון ליד %s ושאלות נפוצות." % (d["name"], JW, JW))
     _k = "%s <0>%s</0>" % (d["name"], d["en"])
@@ -1389,6 +1399,12 @@ def home():
 {dest_filter()}<div class="tiles" id="dtiles">{''.join(dest_tile(d) for d in DESTS)}</div>
 <p class="small muted" id="dnone" hidden>{e(L3("אין יעד שמתאים לסינון הזה.", "No destination matches this filter.", "Aucune destination ne correspond à ce filtre."))}</p>
 <p class="he-only alinks"><b>דפי אטרקציות:</b> {" · ".join('<a href="%s/d/%s/attractions/">%s</a>' % (BASE, d["slug"], e(d["name"])) for d in DESTS if d["slug"] in APAGES and not APAGES[d["slug"]].get("draft"))}</p></section>
+
+<section class="sec" id="near"><h2>{e(L3("מסעדות כשרות קרוב אליכם בתאילנד", "Kosher restaurants near me in Thailand", "Restaurants casher près de moi en Thaïlande"))}</h2>
+<p>{e(L3("כבר בתאילנד ומחפשים מסעדה כשרה קרובה? לכל יעד יש רשימה של המקומות בתעודה, עם רמת הכשרות, שעות פתיחה וטלפון:", "Already in Thailand and looking for a kosher restaurant nearby? Each destination has a list of certified places, with the kashrut level, opening hours and phone:", "Déjà en Thaïlande et à la recherche d'un restaurant casher à proximité ? Chaque destination a sa liste d'adresses certifiées, avec le niveau de cacherout, les horaires et le téléphone :"))}</p>
+<ul><li><a href="{BASE}/blog/kosher-restaurants-bangkok/">{e(L3("מסעדות כשרות בבנגקוק", "Kosher restaurants in Bangkok", "Restaurants casher à Bangkok"))}</a></li><li><a href="{BASE}/blog/kosher-restaurants-phuket/">{e(L3("מסעדות כשרות בפוקט", "Kosher restaurants in Phuket", "Restaurants casher à Phuket"))}</a></li><li><a href="{BASE}/blog/kosher-restaurants-koh-samui/">{e(L3("מסעדות כשרות בקוסמוי", "Kosher restaurants in Koh Samui", "Restaurants casher à Koh Samui"))}</a></li><li><a href="{BASE}/blog/kosher-restaurants-thailand/">{e(L3("מסעדות כשרות בכל תאילנד, לפי יעד", "Kosher restaurants across Thailand, by destination", "Restaurants casher dans toute la Thaïlande, par destination"))}</a></li></ul>
+<p>{e(L3("נוסעים לכמה יעדים? המדריך האישי מרכז בחוברת אחת את כל המקומות הכשרים בדרך.", "Visiting several places? The personal guide puts every kosher spot on your route in one booklet.", "Plusieurs étapes ? Le guide personnel réunit dans un livret toutes les adresses casher de votre itinéraire."))} <a href="{BASE}/my-guide/">{e(L3("להכין את המדריך האישי", "Make your personal guide", "Préparer votre guide personnel"))}</a></p>
+</section>
 
 <section class="sec mapsec" id="map">
 <div class="card mapcard"><div class="sh"><div><h2>ארבעה אזורים, ארבע עונות</h2><p class="sub">לכל אזור עונה אחרת. מסלול טוב מתחיל בשאלה מתי נוסעים.</p></div></div>{map_block()}</div>
