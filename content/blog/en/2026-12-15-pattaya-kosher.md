@@ -60,6 +60,16 @@ What Israelis like in Pattaya, according to the data on the site:
 
 Beach days and short outings, with kosher food through the hotel or food you brought. Three days in the city are usually enough.
 
+## Kosher food at Pattaya's markets
+
+At Pattaya's markets, including the floating market, there is no supervised stall on our list. You can still enjoy the market if you know what to buy:
+
+- **Fresh fruit.** According to Chabad Thailand, fresh cut fruit from stalls may be eaten. If you are stricter, buy whole fruit and ask for it to be cut in front of you.
+- **Shakes made only from fruit, ice and sugar.** Ask for "mai sai nom", meaning no milk, and check that the blender is clean.
+- **What not to buy:** food cooked at the stall, mango sticky rice, and fruit with sauce or toppings. Buy packaged products only with a recognized kosher symbol.
+
+All the details are in the [guide to Thai fruit and kashrut](/blog/thai-fruits-kosher/).
+
 ## Getting there
 
 From Bangkok's Suvarnabhumi Airport it is about an hour and a half by taxi or bus. Most Israelis land in Bangkok, so Pattaya is a natural stop after the capital. You can see the whole trip on the [Bangkok page](/d/bangkok/) and in the [kosher trip guide](/blog/kosher-trip-thailand-guide/).
@@ -81,6 +91,10 @@ The Shilat Avenue hotel's site lists a kosher restaurant called "Birkat Eliyahu"
 ### Is there a synagogue in Pattaya?
 
 Yes, the Sephardi synagogue "Moshe VeYosef" at the Shilat Avenue hotel.
+
+### Is there kosher food at the market in Pattaya?
+
+There is no supervised stall at Pattaya's markets. According to Chabad Thailand, fresh cut fruit from stalls may be eaten, and shakes should be made only from fruit, ice and sugar. Food cooked at a stall is not kosher.
 
 ### How long is the trip from Bangkok to Pattaya?
 

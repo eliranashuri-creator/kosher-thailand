@@ -60,6 +60,16 @@ Ce que les Israéliens aiment à Pattaya, d'après les données du site :
 
 Des jours de plage et de courtes sorties, avec une nourriture casher via l'hôtel ou apportée. Trois jours en ville suffisent en général.
 
+## Manger casher dans les marchés de Pattaya
+
+Dans les marchés de Pattaya, y compris le marché flottant, aucun stand n'est sous supervision dans notre liste. On peut profiter du marché à condition de savoir quoi acheter :
+
+- **Fruits frais.** Selon Chabad Thaïlande, les fruits frais coupés vendus sur les stands peuvent être consommés. Les plus stricts achètent un fruit entier et le font couper devant eux.
+- **Smoothies uniquement à base de fruits, de glace et de sucre.** Demandez « mai sai nom », c'est-à-dire sans lait, et vérifiez que le mixeur est propre.
+- **À éviter :** les plats cuisinés sur le stand, le riz gluant à la mangue et les fruits avec sauce ou garniture. Les produits emballés, uniquement avec un symbole casher reconnu.
+
+Tous les détails dans le [guide des fruits thaïlandais et de la cacherout](/blog/thai-fruits-kosher/).
+
 ## Comment venir
 
 De l'aéroport Suvarnabhumi de Bangkok, comptez environ une heure et demie en taxi ou en bus. La plupart des Israéliens atterrissent à Bangkok, donc Pattaya est une étape naturelle après la capitale. Voir tout le voyage sur la [page Bangkok](/d/bangkok/) et dans le [guide du voyage casher](/blog/kosher-trip-thailand-guide/).
@@ -81,6 +91,10 @@ Le site de l'hôtel Shilat Avenue mentionne un restaurant casher appelé « Birk
 ### Y a-t-il une synagogue à Pattaya ?
 
 Oui, la synagogue séfarade « Moshé VeYossef » à l'hôtel Shilat Avenue.
+
+### Y a-t-il de la nourriture casher au marché de Pattaya ?
+
+Aucun stand n'est sous supervision dans les marchés de Pattaya. Selon Chabad Thaïlande, les fruits frais coupés vendus sur les stands peuvent être consommés, et les smoothies se commandent uniquement à base de fruits, de glace et de sucre. Les plats cuisinés sur un stand ne sont pas casher.
 
 ### Combien de temps dure le trajet de Bangkok à Pattaya ?
 
