@@ -218,7 +218,7 @@ export async function report(env, days) {
 }
 
 export async function cleanup(env) {
-  const old = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10), two = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10);
+  const old = new Date(Date.now() - 89 * 864e5).toISOString().slice(0, 10), two = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   await env.DB.batch([
     env.DB.prepare("INSERT OR IGNORE INTO sums SELECT day, lang, dest, topic, count(*), sum(known), sum(offer<>''), sum(click<>'') FROM q WHERE day<? GROUP BY day, lang, dest, topic").bind(old),
     env.DB.prepare('DELETE FROM q WHERE day<?').bind(old), env.DB.prepare('DELETE FROM hits WHERE day<?').bind(two)
