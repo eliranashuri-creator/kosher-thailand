@@ -1670,6 +1670,7 @@
  "GreeKosher - כשר ביוון": "GreeKosher - kosher in Greece",
  "ShabbatMap - מלונות ליד בית חב״ד בעולם": "ShabbatMap - hotels near Chabad worldwide",
  "LinoTrip - מתכנן טיול לווייטנאם": "LinoTrip - Vietnam trip planner (Hebrew)",
+ "זמן לריטריט - ריטריטים בישראל ובחו״ל": "RetreaTime - retreats in Israel and abroad (Hebrew)",
  "בקצרה: אנחנו לא מבקשים מכם להירשם, לא שומרים פרטים אישיים, לא שמים עוגיות משלנו ולא מוכרים מידע. אוספים רק סטטיסטיקה אנונימית על השימוש באתר. הנה הפירוט המלא.": "In short: we do not ask you to register, do not store personal details, do not set cookies of our own and do not sell information. We only collect anonymous usage statistics. Here are the full details.",
  "בבדיקה": "in verification",
  "<0><1>{n0}</1> בבדיקה</0><4><5>{n1}</5> בית כנסת</4><8><9>{n2}</9> מלון ליד</8>": "<0><1>{n0}</1> in verification</0><4><5>{n1}</5> synagogue</4><8><9>{n2}</9> hotel nearby</8>",
