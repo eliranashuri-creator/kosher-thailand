@@ -26,7 +26,7 @@ There is no travelling on Shabbat, and a taxi in Chaweng is a story of its own a
 |---|---|---|
 | BedTime Samui | 1 min | Budget, staff familiar with Shabbat observers |
 | Samui Green Hotel | 2 min | Budget |
-| Avani Chaweng Samui | 2 min | Luxury, adults only |
+| SEEN Samui Beach Club Hotel by Avani (formerly Avani Chaweng Samui) | 2 min | Luxury, adults only |
 | Banana Fan Sea Resort | 3 min | On the beach |
 | Centara Reserve Samui | 6 min | Luxury, on the beach |
 

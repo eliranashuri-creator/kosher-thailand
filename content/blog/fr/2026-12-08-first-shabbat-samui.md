@@ -26,7 +26,7 @@ On ne se déplace pas en véhicule le Chabbat, et un taxi à Chaweng est de tout
 |---|---|---|
 | BedTime Samui | 1 min | Économique, personnel habitué aux observants |
 | Samui Green Hotel | 2 min | Économique |
-| Avani Chaweng Samui | 2 min | Luxe, adultes uniquement |
+| SEEN Samui Beach Club Hotel by Avani (anciennement Avani Chaweng Samui) | 2 min | Luxe, adultes uniquement |
 | Banana Fan Sea Resort | 3 min | En bord de plage |
 | Centara Reserve Samui | 6 min | Luxe, en bord de plage |
 

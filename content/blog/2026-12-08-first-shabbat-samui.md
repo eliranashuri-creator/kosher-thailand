@@ -37,7 +37,7 @@ draft_key: s1sm
 |---|---|---|
 | BedTime Samui | דקה | תקציבי, צוות שמכיר שומרי שבת |
 | Samui Green Hotel | 2 דק' | תקציבי |
-| Avani Chaweng Samui | 2 דק' | יוקרה, למבוגרים בלבד |
+| SEEN Samui Beach Club Hotel by Avani (לשעבר Avani Chaweng Samui) | 2 דק' | יוקרה, למבוגרים בלבד |
 | Banana Fan Sea Resort | 3 דק' | על החוף |
 | Centara Reserve Samui | 6 דק' | יוקרה, על החוף |
 
