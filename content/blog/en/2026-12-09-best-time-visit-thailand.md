@@ -1,6 +1,6 @@
 ---
-title: "When to visit Thailand and where: seasons, rain and destinations by month"
-description: "When is the best time to visit Thailand? A guide by region: Phuket and Krabi, Koh Samui and Koh Phangan, Chiang Mai and Pai, Bangkok and Pattaya. The rainy season, the dry months and how to choose a destination by month."
+title: "Best time to visit Thailand by month and region"
+description: "The best time to visit Thailand depends on the region: Phuket and Krabi from November to February, Koh Samui and Koh Phangan from April to September."
 image_alt: Karon Viewpoint in Phuket with three beaches and clear water
 summary: Thailand has no single best month for the whole country, because the two coasts get their rain in different seasons. The Andaman coast (Phuket, Krabi) is most pleasant from November to February, and the Gulf coast (Koh Samui, Koh Phangan) from April to September, with steady rain there from October to January and a peak in November. The north is best from November to February. So in the Israeli winter choose the Andaman coast, and in summer the Gulf.
 ---
