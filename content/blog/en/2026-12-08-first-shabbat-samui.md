@@ -18,6 +18,10 @@ Koh Samui is probably the most convenient place in Thailand to keep Shabbat. But
 
 > What surprises most first-time visitors: Shabbat comes in early. Thailand is close to the equator, so candle-lighting in Koh Samui is roughly between 5:30 and 6:25 pm all year round, without the winter-summer difference we are used to.
 
+## Shabbat times in Koh Samui
+
+Through the year, candle-lighting in Koh Samui is roughly between 5:30 and 6:25 pm, and Shabbat ends roughly between 6:30 and 7:20 pm. This week's exact times for Chaweng, updated automatically, are on the [Shabbat times in Thailand page](/shabbat/).
+
 ## Where to sleep: walking distance is everything
 
 There is no travelling on Shabbat, and a taxi in Chaweng is a story of its own anyway. A few hotels whose walk to the Chabad House is measured in minutes:
@@ -43,6 +47,14 @@ Watch out for magnetic cards: in some hotels the door opens only with a card. As
 ## And what you eat the rest of the week
 
 Around the Chabad House and in Bophut there are more than 20 certified places: meat restaurants, pizzerias, bakeries, sushi and even Mexican. Some have Chabad mehadrin supervision and some Igud HaRabanim. [The difference between the levels](/kashrut/) - and if you keep chalav Yisrael, pay special attention to the dairy places.
+
+## FAQ
+
+### What are the Shabbat times in Koh Samui?
+Candle-lighting in Koh Samui is roughly between 5:30 and 6:25 pm through the year, and Shabbat ends roughly between 6:30 and 7:20 pm. This week's exact times are on the [Shabbat times page](/shabbat/).
+
+### Until when do I register for the Shabbat meal at Chabad Koh Samui?
+Usually until Thursday, by WhatsApp or phone. In the high season and on holiday Shabbatot, register even before you land.
 
 ## Sources
 
