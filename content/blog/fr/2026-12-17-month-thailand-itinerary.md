@@ -129,7 +129,7 @@ Les Beth Habad de Bangkok, Chiang Mai, Phuket et Koh Samui, sur rendez-vous. Nou
 - [FlightConnections - Phuket-Koh Samui](https://www.flightconnections.com/flights-from-hkt-to-usm)
 - [FlightsFrom - Koh Samui-Bangkok](https://www.flightsfrom.com/USM-BKK)
 - [Rome2Rio - Ao Nang-Koh Samui par terre et mer](https://www.rome2rio.com/s/Ao-Nang/Ko-Samui-Island)
-- [12Go - ferries Koh Samui-Koh Phangan](https://12go.asia/en/travel/koh-samui/koh-phangan?z=14704)
+- [12Go - ferries Koh Samui-Koh Phangan](https://12go.asia/en/travel/koh-samui/koh-phangan)
 - [Direct Ferries - horaires des ferries pour Koh Phangan](https://www.directferries.com/koh_samui_bangrak_pier_koh_phangan_thong_sala_pier_ferry.htm)
 - [Visit Thailand Today - saison des brûlis dans le nord](https://www.visitthailandtoday.com/guides/burning-season-thailand)
 - [Visit Thailand Today - Nouvel An chinois 2027](https://www.visitthailandtoday.com/guides/chinese-new-year-thailand)
