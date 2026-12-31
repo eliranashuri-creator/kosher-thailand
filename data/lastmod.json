@@ -17,19 +17,19 @@
 },
 "chabad/bangkok-even-chen/": {
 "d": "2026-12-31",
-"h": "00ca811848409fde3500ccbad09a57a9"
+"h": "4a00d94dbe7025d1a9d0a786b692fa31"
 },
 "chabad/bangkok-khao-san/": {
 "d": "2026-12-31",
-"h": "12cfb2e5260657694851e7a09db67f2d"
+"h": "9ccdd77854991f3757c996c3e6ea3d34"
 },
 "chabad/bangkok-sukhumvit/": {
 "d": "2026-12-31",
-"h": "20bc72d4eb81794f174a0f72b5ed594a"
+"h": "7053c4b9558ceb106ab27b56adc11e07"
 },
 "chabad/chiang-mai/": {
 "d": "2026-12-31",
-"h": "1698dd465e03f92382c5d1f5f8971ea2"
+"h": "d1b17345a8411920237091439ca06f67"
 },
 "chabad/koh-phangan/": {
 "d": "2026-12-31",
@@ -37,7 +37,7 @@
 },
 "chabad/koh-samui/": {
 "d": "2026-12-31",
-"h": "a22078fe4340af621a447d6b332373c1"
+"h": "1ba3fe44b9be589bf62a0054c4e820c4"
 },
 "chabad/krabi-hillel/": {
 "d": "2026-12-31",
@@ -49,19 +49,19 @@
 },
 "chabad/pattaya/": {
 "d": "2026-12-31",
-"h": "d2f50c57f62074932c0f915366b1fc2b"
+"h": "ed77d417bd1efd52d98a412b076bbec3"
 },
 "chabad/phuket/": {
 "d": "2026-12-31",
-"h": "85419b5928cf521ee36588d9ffa15116"
+"h": "d0957d6f63a07e9db495432d3d5b2d4e"
 },
 "chanukah/": {
 "d": "2026-12-31",
-"h": "7546e94e69eb4be969949da54261f17c"
+"h": "a50a754a2f0349d495fcf9d1b09c89f5"
 },
 "d/bangkok/": {
 "d": "2026-12-31",
-"h": "992c258666378556b1a3016f68fae11f"
+"h": "46f1c860694954ef4fb488d0573ff233"
 },
 "d/bangkok/airport-transfer/": {
 "d": "2026-12-31",
@@ -105,7 +105,7 @@
 },
 "d/chiang-mai/": {
 "d": "2026-12-31",
-"h": "d94624c28869156891ff935d0bc4884c"
+"h": "31824c461bf9606a3f40aa45efb4a574"
 },
 "d/chiang-mai/attractions/": {
 "d": "2026-12-31",
@@ -161,7 +161,7 @@
 },
 "d/koh-samui/": {
 "d": "2026-12-31",
-"h": "559c85a72438881ca5df68b2d4088b39"
+"h": "1e00a7a072e6f3b8c8021cf73e899dd6"
 },
 "d/koh-samui/attractions/": {
 "d": "2026-12-31",
@@ -229,7 +229,7 @@
 },
 "d/pattaya/": {
 "d": "2026-12-31",
-"h": "b5b77164a2308165da0f6e37e8f21335"
+"h": "e03dc04947767f8f7bc71338a0c1634a"
 },
 "d/pattaya/attractions/": {
 "d": "2026-12-31",
@@ -249,7 +249,7 @@
 },
 "d/phuket/": {
 "d": "2026-12-31",
-"h": "d0120364fafd0edfa6870e9d2c54417d"
+"h": "932a0a74276664cb4c3de664df79d3fd"
 },
 "d/phuket/airport-transfer/": {
 "d": "2026-12-31",
@@ -316,16 +316,16 @@
 "h": "cfbff18aa7334e56ce02b81b68c212cf"
 },
 "en/blog/chabad-houses-thailand/": {
-"d": "2026-12-29",
-"h": "4df3afb6324bfd639dd5381390cc013b"
+"d": "2026-12-31",
+"h": "cee8e362cfe7dbaaa08dbd1958614961"
 },
 "en/blog/esim-thailand-israelis/": {
 "d": "2026-12-29",
 "h": "e281d6e99f0907d68235a0e2c968ae70"
 },
 "en/blog/first-shabbat-koh-samui/": {
-"d": "2026-12-30",
-"h": "498ae63f7adcee6282edda5db26e1ff3"
+"d": "2026-12-31",
+"h": "c3473baa726d2722b825548db23550e9"
 },
 "en/blog/israelis-behaviour-campaign-thailand/": {
 "d": "2026-12-29",
@@ -356,8 +356,8 @@
 "h": "3998571d6e99c7a569e4f15a967b9657"
 },
 "en/blog/kosher-restaurants-koh-samui/": {
-"d": "2026-12-29",
-"h": "668e1c784e996d94d8385ded5ac5e408"
+"d": "2026-12-31",
+"h": "260d38f90ff4d48024a7dbebd3550a79"
 },
 "en/blog/kosher-restaurants-phuket/": {
 "d": "2026-12-29",
@@ -401,7 +401,7 @@
 },
 "en/blog/shabbat-chiang-mai/": {
 "d": "2026-12-31",
-"h": "3f47db40f4c682b4aac8bd960ec33a7d"
+"h": "9130d02302535f12680b156fc4772985"
 },
 "en/blog/shabbat-koh-phangan/": {
 "d": "2026-12-29",
@@ -424,36 +424,36 @@
 "h": "fedfc14fb95795e0b4e3f78650f06407"
 },
 "en/blog/two-week-thailand-itinerary-shabbat/": {
-"d": "2026-12-29",
-"h": "834b4965f4e5ba3a0b00ecf851f2ad3f"
+"d": "2026-12-31",
+"h": "a6bdb0de5d9b6a731b88f276f0a5ce60"
 },
 "en/blog/visa-30-days-israelis/": {
 "d": "2026-12-29",
 "h": "2d9725ef4d944d1e7806927f31e30e02"
 },
 "en/chabad/bangkok-even-chen/": {
-"d": "2026-12-29",
-"h": "de2a44ca286aabe4d2833e46c0253630"
+"d": "2026-12-31",
+"h": "d9a3d39aaea04afdd395d5d1f6009b83"
 },
 "en/chabad/bangkok-khao-san/": {
-"d": "2026-12-29",
-"h": "08e20ae31d471a6685ea29ec05116540"
+"d": "2026-12-31",
+"h": "898b9c4fb2c3e9c45a4adf7298009b0d"
 },
 "en/chabad/bangkok-sukhumvit/": {
-"d": "2026-12-29",
-"h": "3c8f4aa8959c21c2a441a6a06472ae05"
+"d": "2026-12-31",
+"h": "c60603228767a8fee49447f6ee14eca6"
 },
 "en/chabad/chiang-mai/": {
-"d": "2026-12-29",
-"h": "ec64446ea4f1904d23c754164242a177"
+"d": "2026-12-31",
+"h": "1a3a4be42c4fa5d1fafd2bb14216c2f7"
 },
 "en/chabad/koh-phangan/": {
 "d": "2026-12-29",
 "h": "67d92f6078c8a6951a5d3b559d26afc0"
 },
 "en/chabad/koh-samui/": {
-"d": "2026-12-29",
-"h": "fe32e8f2558d67092dd0c2d15e2dd464"
+"d": "2026-12-31",
+"h": "30caf08cdc2586463ce066e9e796eedf"
 },
 "en/chabad/krabi-hillel/": {
 "d": "2026-12-29",
@@ -464,32 +464,32 @@
 "h": "95da2ca564bc7d4a15d96522b7792ba5"
 },
 "en/chabad/pattaya/": {
-"d": "2026-12-29",
-"h": "0017d00179f8c128e25e382a8cf017de"
+"d": "2026-12-31",
+"h": "f3c9b4f6df9f8bd2ce4a9df414630b58"
 },
 "en/chabad/phuket/": {
-"d": "2026-12-29",
-"h": "386d9b018736c67f0bd4b182e1827718"
+"d": "2026-12-31",
+"h": "532395c03691b9709bd167b209db156e"
 },
 "en/chanukah/": {
-"d": "2026-12-29",
-"h": "1c1cd07442afd4cd1206bf274a767e10"
+"d": "2026-12-31",
+"h": "d854df5e1f8a02c6a96c1406f8be8731"
 },
 "en/d/bangkok/": {
-"d": "2026-12-29",
-"h": "5601126d388ca5905ed5481bec978db9"
+"d": "2026-12-31",
+"h": "75dbfccbcbdb11abd2065bbca2ae47f4"
 },
 "en/d/chiang-mai/": {
-"d": "2026-12-29",
-"h": "dab9993cfe296bd022bdab23e55676a3"
+"d": "2026-12-31",
+"h": "66d32ac0913d88e727571fdbc9259ab1"
 },
 "en/d/koh-phangan/": {
 "d": "2026-12-29",
 "h": "0cc04e6700a54fef583d3f9fbd11d78d"
 },
 "en/d/koh-samui/": {
-"d": "2026-12-29",
-"h": "01be99f038c11095d012c13c7de5719c"
+"d": "2026-12-31",
+"h": "6dc2f20db14d70febe65bc15f5172152"
 },
 "en/d/krabi/": {
 "d": "2026-12-29",
@@ -500,12 +500,12 @@
 "h": "5fb9c0bb5964af2e896c5fce32ef0fff"
 },
 "en/d/pattaya/": {
-"d": "2026-12-29",
-"h": "a88d73c65a7de9bca8469d81cc2fb7ec"
+"d": "2026-12-31",
+"h": "1438c0ecc871f529481db6043b5da542"
 },
 "en/d/phuket/": {
-"d": "2026-12-29",
-"h": "734a7b286183fa1e423e2c1c7c59bd3f"
+"d": "2026-12-31",
+"h": "89e969af57afcf716a823db81a029d80"
 },
 "en/etiquette/": {
 "d": "2026-12-29",
@@ -513,19 +513,19 @@
 },
 "en/hotels/": {
 "d": "2026-12-31",
-"h": "9d3660c339bd2c599c7ef4bff9d23811"
+"h": "0b169c537d664ce46eda7ac48f8d65d1"
 },
 "en/hotels/avani-chaweng-samui/": {
 "d": "2026-12-29",
 "h": "97d4b43c563fb2398c0aca3495e6112a"
 },
 "en/hotels/banana-fan-sea-resort/": {
-"d": "2026-12-29",
-"h": "4af145bade39d3402bc7be4f9c9b4368"
+"d": "2026-12-31",
+"h": "8d5449df2d4c79b691013b0cef4f9c70"
 },
 "en/hotels/centara-reserve-samui/": {
-"d": "2026-12-29",
-"h": "454e4e574f30d3204c2db4654f3694ed"
+"d": "2026-12-31",
+"h": "20940545be436b9d09c00318bab39e29"
 },
 "en/hotels/chillax-heritage-khaosan/": {
 "d": "2026-12-29",
@@ -544,12 +544,12 @@
 "h": "9ab46c3603e069c9517a939dd63caeb8"
 },
 "en/hotels/kimpton-kitalay-samui/": {
-"d": "2026-12-29",
-"h": "22bd69ed570882079280c884ac6730ef"
+"d": "2026-12-31",
+"h": "50ebb5b57cd158093b4b29ed812a4075"
 },
 "en/hotels/mercure-samui-chaweng-tana/": {
-"d": "2026-12-29",
-"h": "1ed0a6d11c8841503f1344b8a590efca"
+"d": "2026-12-31",
+"h": "4540ed602bfd61f7eaf766e496aa5c4e"
 },
 "en/hotels/movenpick-myth-patong/": {
 "d": "2026-12-29",
@@ -565,7 +565,7 @@
 },
 "en/hotels/shangri-la-chiang-mai/": {
 "d": "2026-12-31",
-"h": "3a146456bc828b58647cd093169c8ea5"
+"h": "698b4a54f18c3db0001efb892ad9971a"
 },
 "en/hotels/sheraton-grande-sukhumvit/": {
 "d": "2026-12-29",
@@ -580,12 +580,12 @@
 "h": "8a3e85b0ab0cf0824a3677737b86ffa5"
 },
 "en/hotels/the-library-samui/": {
-"d": "2026-12-29",
-"h": "e3a670711e0dac9af10077344432e1d6"
+"d": "2026-12-31",
+"h": "ea6c52c38880866db49c80b7d2a01d28"
 },
 "en/hotels/yaang-come-village/": {
 "d": "2026-12-31",
-"h": "5d58820b883aae3d30ef0f43f6fc662d"
+"h": "50c36fe851acd14960a256b6227718e4"
 },
 "en/info/": {
 "d": "2026-12-29",
@@ -608,16 +608,16 @@
 "h": "9c33b7562afad1095c4a14c7e3fb0069"
 },
 "en/pesach/": {
-"d": "2026-12-29",
-"h": "a1f629f91a213a01812b585eb1ecb70c"
+"d": "2026-12-31",
+"h": "55428244606e7918df097e1e6de16036"
 },
 "en/privacy/": {
 "d": "2026-12-29",
 "h": "e11940ecb295167c5a74ae8a4cd79dbe"
 },
 "en/rosh-hashana/": {
-"d": "2026-12-29",
-"h": "df67049dd4643e73add9dd79420272eb"
+"d": "2026-12-31",
+"h": "aeed9826220c46af55443e83a7f56ba7"
 },
 "en/shabbat/": {
 "d": "2026-12-29",
@@ -656,16 +656,16 @@
 "h": "9ab4d73f1e262ac28ae3ec25ce4e40e2"
 },
 "fr/blog/chabad-houses-thailand/": {
-"d": "2026-12-29",
-"h": "f74069c3351d8359a2d189dfd8b40ebb"
+"d": "2026-12-31",
+"h": "2f91d6e745c57c2e68d00d47f1e78ac0"
 },
 "fr/blog/esim-thailand-israelis/": {
 "d": "2026-12-29",
 "h": "586c54dfbca346e31ef451fbc30b74c5"
 },
 "fr/blog/first-shabbat-koh-samui/": {
-"d": "2026-12-29",
-"h": "797d03382bf7c9e25e1f80c97416678e"
+"d": "2026-12-31",
+"h": "be1c7fdd7cba6a3d08577421d6646fac"
 },
 "fr/blog/israelis-behaviour-campaign-thailand/": {
 "d": "2026-12-29",
@@ -696,8 +696,8 @@
 "h": "5cee8bce50328892a83518e66853950c"
 },
 "fr/blog/kosher-restaurants-koh-samui/": {
-"d": "2026-12-29",
-"h": "5f8e03a468f2f4dd5ad8d06e84ea9c75"
+"d": "2026-12-31",
+"h": "a002506f55dbd108c6b6ee86be8f2715"
 },
 "fr/blog/kosher-restaurants-phuket/": {
 "d": "2026-12-29",
@@ -741,7 +741,7 @@
 },
 "fr/blog/shabbat-chiang-mai/": {
 "d": "2026-12-31",
-"h": "fb8a08b6160b77479ae8c79376e7652f"
+"h": "b601cc08e69d161d7b1dfcfea8ee0117"
 },
 "fr/blog/shabbat-koh-phangan/": {
 "d": "2026-12-29",
@@ -764,36 +764,36 @@
 "h": "47fc59dc75472ad1790af7a3f6c1a9b0"
 },
 "fr/blog/two-week-thailand-itinerary-shabbat/": {
-"d": "2026-12-29",
-"h": "3bf817173f70877169cfa080c99103a8"
+"d": "2026-12-31",
+"h": "0e3b81bb42d15a53066e9273b2dd68fc"
 },
 "fr/blog/visa-30-days-israelis/": {
 "d": "2026-12-29",
 "h": "463fb54b2f2db28ec00aa4e5b50e6322"
 },
 "fr/chabad/bangkok-even-chen/": {
-"d": "2026-12-29",
-"h": "742336fd34ee4efd1c64061823da052f"
+"d": "2026-12-31",
+"h": "a2b1487bd62298a130d8e75b85ba2c58"
 },
 "fr/chabad/bangkok-khao-san/": {
-"d": "2026-12-29",
-"h": "a0d53ae90658b7cbf232acc4b1e47fcb"
+"d": "2026-12-31",
+"h": "0b588b7a1ccb17e87cc583b92c6fc70f"
 },
 "fr/chabad/bangkok-sukhumvit/": {
-"d": "2026-12-29",
-"h": "ffaf2b71981641fbc146fe0e52d7189e"
+"d": "2026-12-31",
+"h": "f1b2e256953e7eb740f596a3212ba328"
 },
 "fr/chabad/chiang-mai/": {
-"d": "2026-12-29",
-"h": "a164dbfd7ac2d4325b5b6dbe6a6fb703"
+"d": "2026-12-31",
+"h": "4f88e41d9b51fe031b1bb0091bc5bb3b"
 },
 "fr/chabad/koh-phangan/": {
 "d": "2026-12-29",
 "h": "84106cc7db9c88580559732a99659747"
 },
 "fr/chabad/koh-samui/": {
-"d": "2026-12-29",
-"h": "f6f9a2aa7eab3dfbdbde7427642fdf59"
+"d": "2026-12-31",
+"h": "26b172a18993afebf32d56f94e813c66"
 },
 "fr/chabad/krabi-hillel/": {
 "d": "2026-12-29",
@@ -804,32 +804,32 @@
 "h": "58a4b446c31d7cfd9a07903e69ed4cd9"
 },
 "fr/chabad/pattaya/": {
-"d": "2026-12-29",
-"h": "eb8f87172b09a6488053111ef8a415c5"
+"d": "2026-12-31",
+"h": "fd5509e15fff0c5084e907e08aea8866"
 },
 "fr/chabad/phuket/": {
-"d": "2026-12-29",
-"h": "72a2b663456e34eb34698eebd1e018b5"
+"d": "2026-12-31",
+"h": "14523944367fb9b926377fce37972223"
 },
 "fr/chanukah/": {
-"d": "2026-12-29",
-"h": "11bc15c3ea58fcf4642bad8068a8962b"
+"d": "2026-12-31",
+"h": "4a586b6cfd522912e5dcdf1223950f7f"
 },
 "fr/d/bangkok/": {
-"d": "2026-12-29",
-"h": "5b938572d1a8077928a8ecda374f3a0e"
+"d": "2026-12-31",
+"h": "fb3bf8d740e4355046f8404b65439812"
 },
 "fr/d/chiang-mai/": {
-"d": "2026-12-29",
-"h": "1da4b6cf20607f86970ca76f0c646f18"
+"d": "2026-12-31",
+"h": "1cad3a08d936a2d632e926f8c5993bc5"
 },
 "fr/d/koh-phangan/": {
 "d": "2026-12-29",
 "h": "1ce4a072dcda40ba1ac5eea52d2c96e3"
 },
 "fr/d/koh-samui/": {
-"d": "2026-12-29",
-"h": "8d0a724f1f4f2a769ad36fa49e36ce3c"
+"d": "2026-12-31",
+"h": "2a2777a66f1c0fcf8915b7a67589fb6b"
 },
 "fr/d/krabi/": {
 "d": "2026-12-29",
@@ -840,12 +840,12 @@
 "h": "aa5823891a0d82c07d08009b14370990"
 },
 "fr/d/pattaya/": {
-"d": "2026-12-29",
-"h": "286be81fb22b0a20da5e725312b4f743"
+"d": "2026-12-31",
+"h": "2e15b2fee87e38a439b1b484995fa4e8"
 },
 "fr/d/phuket/": {
-"d": "2026-12-29",
-"h": "5841c3adb23b06157814d1c06d1f2939"
+"d": "2026-12-31",
+"h": "129caef64c815ea093e12c53dfbc0b49"
 },
 "fr/etiquette/": {
 "d": "2026-12-29",
@@ -853,19 +853,19 @@
 },
 "fr/hotels/": {
 "d": "2026-12-31",
-"h": "060e623602498b6f286d8b7e4b933710"
+"h": "cf84f5a6f0481bbfead5ed7dfeaef3bd"
 },
 "fr/hotels/avani-chaweng-samui/": {
 "d": "2026-12-29",
 "h": "3e0fe2b45211a29cba1e090a4cbca2c8"
 },
 "fr/hotels/banana-fan-sea-resort/": {
-"d": "2026-12-29",
-"h": "d54f1e62ea679a5afa6aceb0765d45ca"
+"d": "2026-12-31",
+"h": "314117c99ae9e84ac8ad95f3544372da"
 },
 "fr/hotels/centara-reserve-samui/": {
-"d": "2026-12-29",
-"h": "0280b42a4bc76d442a68cba06952661a"
+"d": "2026-12-31",
+"h": "e5dd8381d22d2659ad5994d45cc78219"
 },
 "fr/hotels/chillax-heritage-khaosan/": {
 "d": "2026-12-29",
@@ -884,12 +884,12 @@
 "h": "8fa96af46e9c8b44c8c5b085d67e3904"
 },
 "fr/hotels/kimpton-kitalay-samui/": {
-"d": "2026-12-29",
-"h": "2c5679bf62bdef5c8b6bd70c0ca5992f"
+"d": "2026-12-31",
+"h": "75ac77ccb4c0ad92174ffdcd6234c04f"
 },
 "fr/hotels/mercure-samui-chaweng-tana/": {
-"d": "2026-12-29",
-"h": "a02f447e7de093a2238cf5410ee12d0c"
+"d": "2026-12-31",
+"h": "f8ed49e97ba2ac4f0951a11afee1ed97"
 },
 "fr/hotels/movenpick-myth-patong/": {
 "d": "2026-12-29",
@@ -905,7 +905,7 @@
 },
 "fr/hotels/shangri-la-chiang-mai/": {
 "d": "2026-12-31",
-"h": "f4a64047bbe6bbd95db6692adee3c5bf"
+"h": "071199bd2ba6d30703c710b0cdee079c"
 },
 "fr/hotels/sheraton-grande-sukhumvit/": {
 "d": "2026-12-29",
@@ -920,12 +920,12 @@
 "h": "b4cfb660b76cea78e8e556d227508784"
 },
 "fr/hotels/the-library-samui/": {
-"d": "2026-12-29",
-"h": "c9333ee5063a14d72fa4f464f69e89e5"
+"d": "2026-12-31",
+"h": "7180273fed9ec5be7d093c4571001be6"
 },
 "fr/hotels/yaang-come-village/": {
 "d": "2026-12-31",
-"h": "f610a036ff587dc5b615473b2829b891"
+"h": "a888b85c1291242398f6edcd1fdc0994"
 },
 "fr/info/": {
 "d": "2026-12-29",
@@ -948,16 +948,16 @@
 "h": "d6c24c262f613be3ad5b0911ab152e55"
 },
 "fr/pesach/": {
-"d": "2026-12-29",
-"h": "81ad563f1f43c4cbd993e95afbc31c2f"
+"d": "2026-12-31",
+"h": "f19fb0b94ac3491972fe57f825599484"
 },
 "fr/privacy/": {
 "d": "2026-12-29",
 "h": "344dad9e196cf62f689bd9330289964a"
 },
 "fr/rosh-hashana/": {
-"d": "2026-12-29",
-"h": "311814ee5e97fd8a9ba9c5b5f4483bc0"
+"d": "2026-12-31",
+"h": "7ec104c24b8e040dc3001e49c3b3a90f"
 },
 "fr/shabbat/": {
 "d": "2026-12-29",
@@ -969,7 +969,7 @@
 },
 "hotels/": {
 "d": "2026-12-31",
-"h": "3a0b8142cd38686be6ea8b43d8537de2"
+"h": "cecffb25987850e3b7b65aa59b9853d6"
 },
 "hotels/avani-chaweng-samui/": {
 "d": "2026-12-31",
@@ -977,11 +977,11 @@
 },
 "hotels/banana-fan-sea-resort/": {
 "d": "2026-12-31",
-"h": "6c5498a65e573b86d910490ea6f536dc"
+"h": "a0b91e79ca01c6c16fd6713d41fb4538"
 },
 "hotels/centara-reserve-samui/": {
 "d": "2026-12-31",
-"h": "1e3af9bade33e94acfa8f194092f1780"
+"h": "8df063b1889cfef7be6360cd2863eb4e"
 },
 "hotels/chillax-heritage-khaosan/": {
 "d": "2026-12-31",
@@ -1001,11 +1001,11 @@
 },
 "hotels/kimpton-kitalay-samui/": {
 "d": "2026-12-31",
-"h": "50310bbeb265a7b77b3c0bdb645cfce1"
+"h": "ee783930e340edc2fc5f1cb067de376d"
 },
 "hotels/mercure-samui-chaweng-tana/": {
 "d": "2026-12-31",
-"h": "a1d85d4ed2be928aae669565f29d55ae"
+"h": "b7950917f2a9257ec9a08cbc2b44f803"
 },
 "hotels/movenpick-myth-patong/": {
 "d": "2026-12-31",
@@ -1021,7 +1021,7 @@
 },
 "hotels/shangri-la-chiang-mai/": {
 "d": "2026-12-31",
-"h": "76954f2ab12894ae9c5ea80b5dd5329d"
+"h": "fe5a96e151bcdfa71884f00c4eedd520"
 },
 "hotels/sheraton-grande-sukhumvit/": {
 "d": "2026-12-31",
@@ -1037,11 +1037,11 @@
 },
 "hotels/the-library-samui/": {
 "d": "2026-12-31",
-"h": "b93c841df00b978f8e00a3faf9f1fb50"
+"h": "b91f279b0e34b7ed29152efc2220c30a"
 },
 "hotels/yaang-come-village/": {
 "d": "2026-12-31",
-"h": "b10ec42a98ce7f2a74574ee18de3d5bc"
+"h": "0ad53dfd172d4159a9304b9fa146440a"
 },
 "info/": {
 "d": "2026-12-31",
@@ -1065,7 +1065,7 @@
 },
 "pesach/": {
 "d": "2026-12-31",
-"h": "71d1e1e7fed8a815f29abfd0a8077570"
+"h": "8cb10580887d48a5bd758cd1aa229757"
 },
 "privacy/": {
 "d": "2026-12-31",
@@ -1073,7 +1073,7 @@
 },
 "rosh-hashana/": {
 "d": "2026-12-31",
-"h": "5cbbcd90e3b82ef150ee79cd7c77a889"
+"h": "6261de092e1efc6557db9867bf5675ab"
 },
 "shabbat/": {
 "d": "2026-12-29",

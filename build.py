@@ -585,7 +585,7 @@ def hc_ic(k, lbl=""):
     a = ' role="img" aria-label="%s"' % e(lbl) if lbl else ' aria-hidden="true"'
     return '<svg class="ico" viewBox="0 0 24 24"%s>%s</svg>' % (a, HC_ICONS[k])
 HC_FEAT = [('shabbat', L3("מתאים לשומרי שבת", "Suits Shabbat observers", "Adapté aux pratiquants du Chabbat")),
-           ('key', L3("מפתח רגיל (לאשר מול המלון)", "Regular key (confirm with hotel)", "Clé ordinaire (à confirmer)")),
+           ('key', L3("מפתח רגיל (מבקשים מהמלון מראש)", "Regular key (ask the hotel in advance)", "Clé ordinaire (à demander à l'avance)")),
            ('kosher', L3("אפשרות לאוכל כשר במלון", "Kosher food option at the hotel", "Option casher à l'hôtel")),
            ('beach', L3("על החוף", "On the beach", "Sur la plage")),
            ('pool', L3("בריכה", "Pool", "Piscine")),
@@ -595,8 +595,9 @@ HC_FEAT = [('shabbat', L3("מתאים לשומרי שבת", "Suits Shabbat obser
 HC_TIER = {"תקציבי": 1, "ביניים": 2, "יוקרה": 3}
 def hc_feats(h):
     t = h["info"] + " " + h.get("flag", ""); f = set()
-    if h["fit"] == "שומרי שבת": f.add("shabbat")
-    if "מפתח" in t: f.add("key")
+    key, hlp = SHB.get(h.get("booking_slug"), (None, None))  # מקור אחד לכל האתר: src/hotel_pages.py
+    if h["fit"] == "שומרי שבת" or key in ("official", "hotel") or hlp == "hotel": f.add("shabbat")
+    if key in ("official", "hotel", "reported"): f.add("key")
     if "כשר" in t or h["fit"] in ("ארוחת בוקר כשרה", "ידידותי לכשרות"): f.add("kosher")
     if "חוף" in t: f.add("beach")
     if "בריכ" in t: f.add("pool")
@@ -658,7 +659,7 @@ def hotel_concept(hs, d, anchors, uid, ruler=True, tools=True):
     bar = ""
     if tools and len(rows) >= 4:
         have = set().union(*[hc_feats(h) for m, h in rows]); tiers = {HC_TIER.get(h["tier"], 2) for m, h in rows}
-        chips = [("all", L3("הכל", "All", "Tous"))] + [(k, l) for k, l in [("shabbat", L3("שומרי שבת", "Shabbat", "Chabbat")), ("family", L3("משפחות", "Families", "Familles")), ("beach", L3("על החוף", "On the beach", "Sur la plage")), ("pool", L3("בריכה", "Pool", "Piscine"))] if k in have]
+        chips = [("all", L3("הכל", "All", "Tous"))] + [(k, l) for k, l in [("shabbat", L3("שומרי שבת", "Shabbat", "Chabbat")), ("key", L3("מפתח רגיל", "Regular key", "Clé ordinaire")), ("family", L3("משפחות", "Families", "Familles")), ("beach", L3("על החוף", "On the beach", "Sur la plage")), ("pool", L3("בריכה", "Pool", "Piscine"))] if k in have]
         chips += [(k, l) for k, l, t in [("t1", L3("תקציבי", "Budget", "Économique"), 1), ("t3", L3("יוקרה", "Luxury", "Luxe"), 3)] if t in tiers]
         filt = '<div class="hfilt" role="group" aria-label="%s">' % e(L3("סינון מלונות", "Filter hotels", "Filtrer les hôtels")) + "".join(
             '<button type="button" data-hf="%s" aria-pressed="%s" class="%s%s">%s</button>' % (k, "true" if k == "all" else "false", "on " if k == "all" else "", ("icm icm-" + k) if k in HC_ICONS else "", e(l)) for k, l in chips) + "</div>"
@@ -676,10 +677,13 @@ def hotel_concept(hs, d, anchors, uid, ruler=True, tools=True):
         r = rec.get(h["name"])
         frm = ('<div class="hc-from">%s</div>' % e(walk_from(h))) if not one and "·" in walk_from(h) else ""
         flag = ('<p class="hc-flag">%s</p>' % e(h["flag"])) if h.get("flag") else ""
+        cf = HCONF.get(h.get("booking_slug")); hp = hurl(h) if h.get("booking_slug") else None
+        conf = ('<p class="hc-ok icm icm-shabbat">%s</p>' % e(L3(*cf["card"]))) if cf else ""
+        if hp: conf += '<a class="hc-more" href="%s/%s" aria-label="%s">%s</a>' % (BASE, hp, e(L3("שבת במלון: %s" % h["name"], "Shabbat at the hotel: %s" % h["name"], "Chabbat à l'hôtel : %s" % h["name"])), e(L3("שבת במלון: כל הפרטים", "Shabbat at the hotel: details", "Chabbat à l'hôtel : détails")))
         cls = " ".join(["hc"] + ["f-" + x for x in sorted(f)] + ["t%d" % t])
         lis += ('<li class="%s" id="%s">%s<div class="hc-n" aria-hidden="true">%d</div><div class="hc-d"><div class="hc-w">%s</div><div class="hc-mm">%s</div></div>'
                 '<div class="hc-m"><div class="hc-t"><h3 id="%s-n">%s</h3>%s</div>%s<div class="hc-f">%s</div><p>%s</p>%s</div><div class="hc-c">%s</div></li>') % (
-            cls, hid, ('<div class="hc-rec icm icm-star">%s</div>' % e(r)) if r else "", k + 1, e(a), e(b), hid, e(h["name"]), tier, frm, fe, e(h["info"]), flag, btn)
+            cls, hid, ('<div class="hc-rec icm icm-star">%s</div>' % e(r)) if r else "", k + 1, e(a), e(b), hid, e(h["name"]), tier, frm, fe, e(h["info"]), flag + conf, btn)
     empty = '<p class="hc-empty" hidden>%s</p>' % e(L3("אין מלון ברשימה שעונה על הסינון. נסו סינון אחר, או מלונות נוספים למטה.", "No hotel on the list matches this filter. Try another filter, or more hotels below.", "Aucun hôtel de la liste ne correspond à ce filtre. Essayez un autre filtre, ou d'autres hôtels plus bas."))
     return '<div class="hconcept">%s%s<ol class="hcl">%s</ol>%s</div>' % (rl, bar, lis, empty)
 
@@ -1289,7 +1293,7 @@ def dest_page(d):
     }, {
         "@context": "https://schema.org", "@type": "ItemList", "name": "מלונות ליד " + JW + " ב" + d["name"],
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
-            "@type": "LodgingBusiness", "name": h["name"], "description": h["info"],
+            "@type": "LodgingBusiness", "name": h["name"], "description": h["info"] + (" " + HCONF[h["booking_slug"]]["card"][0] if h["booking_slug"] in HCONF else ""),
             "address": {"@type": "PostalAddress", "addressLocality": d["en"], "addressCountry": "TH"},
             **({"geo": {"@type": "GeoCoordinates", "latitude": h["lat"], "longitude": h["lon"]}} if h.get("lat") else {}),
             "url": booking_hotel(h["booking_slug"])}} for i, h in enumerate(hotels)],
@@ -2052,8 +2056,14 @@ def post_strip(p, d, L):
     def place_of(h, txt):  # הקרוב ביותר הוא לפעמים בית כנסת שאינו בית חב״ד
         if "חב״ד" in nearest(h)[1]: return txt
         return txt.replace("מחב״ד", "מבית הכנסת").replace("ליד חב״ד", "ליד בית הכנסת").replace("next to Chabad", "next to the synagogue").replace("from Chabad", "from the synagogue").replace("à côté du Beth Habad", "à côté de la synagogue").replace("du Beth Habad", "de la synagogue")
-    lis = "".join('<li><span><strong><bdi dir="ltr">%s</bdi></strong><small>%s · %s</small></span><a class="btn pri" href="%s" %s aria-label="%s">%s</a></li>' % (
-        e(h["name"]), e(S["tier"][h["tier"]]), e(place_of(h, dist(m))), e(booking_hotel(h["booking_slug"])), SP, e(S["aria"] % h["name"]), e(S["go"])) for m, h in sorted(pick, key=lambda x: x[0]))
+    LX = ("he", "en", "fr").index(L); pre = BASE if L == "he" else "%s/%s" % (BASE, L)
+    def okl(h):
+        cf = HCONF.get(h["booking_slug"])
+        return '<small class="hs-ok">%s <a href="%s/%s">%s</a></small>' % (e(cf["short"][LX]), pre, hurl(h), e(("לפרטים", "Details", "Détails")[LX])) if cf else ""
+    for m, h in hs:  # מלון שאישר לנו מפתח לשבת מופיע תמיד בכתבות על היעד
+        if m <= 1500 and SHB.get(h["booking_slug"], (None,))[0] == "hotel" and (m, h) not in pick: pick.append((m, h))
+    lis = "".join('<li><span><strong><bdi dir="ltr">%s</bdi></strong><small>%s · %s</small>%s</span><a class="btn pri" href="%s" %s aria-label="%s">%s</a></li>' % (
+        e(h["name"]), e(S["tier"][h["tier"]]), e(place_of(h, dist(m))), okl(h), e(booking_hotel(h["booking_slug"])), SP, e(S["aria"] % h["name"]), e(S["go"])) for m, h in sorted(pick, key=lambda x: x[0]))
     jew = [c["name"] for c in P["chabad"] if c["dest"] == d["slug"] and c.get("lat")]
     has = any("חב״ד" in n for n in jew) or any("בית הכנסת" in n for n in jew)
     syn = lambda txt: txt if any("חב״ד" in n for n in jew) else txt.replace("ליד חב״ד", "ליד בית הכנסת").replace("near Chabad", "near the synagogue").replace("près du Beth Habad", "près de la synagogue")
@@ -2323,7 +2333,7 @@ def machine(pub=()):
         if hs:
             F += ["", "### Hotels near Chabad (sorted by estimated walking distance)"]
             for h in hs:
-                F.append("- %s | %s | %s | %s" % (h["name"], h["tier"], walk_label(h), h["info"]))
+                F.append("- %s | %s | %s | %s" % (h["name"], h["tier"], walk_label(h), h["info"] + (" " + HCONF[h["booking_slug"]]["card"][0] if h["booking_slug"] in HCONF else "")))
             F += ["", "Source: %s/hotels/" % URL]
         F += ["", "### Where to stay"] + ["- %s: %s" % (a, b) for a, b in G["stay"]]
         if d["slug"] in APAGES:
