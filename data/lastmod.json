@@ -400,8 +400,8 @@
 "h": "3d9d539118df1543b05194fdc5dc84d0"
 },
 "en/blog/shabbat-chiang-mai/": {
-"d": "2026-12-29",
-"h": "023d798fe1320f85ffa45e51cde7225d"
+"d": "2026-12-31",
+"h": "3f47db40f4c682b4aac8bd960ec33a7d"
 },
 "en/blog/shabbat-koh-phangan/": {
 "d": "2026-12-29",
@@ -512,8 +512,8 @@
 "h": "f22ed3c729e2ca1d4ce9aaea793b764a"
 },
 "en/hotels/": {
-"d": "2026-12-29",
-"h": "28dfb8622d88a63526644382a9d25f0f"
+"d": "2026-12-31",
+"h": "9d3660c339bd2c599c7ef4bff9d23811"
 },
 "en/hotels/avani-chaweng-samui/": {
 "d": "2026-12-29",
@@ -564,8 +564,8 @@
 "h": "03b9405c9807357b351434b84a26b017"
 },
 "en/hotels/shangri-la-chiang-mai/": {
-"d": "2026-12-29",
-"h": "8c4e950bf4cf94f4609ea5825869eeca"
+"d": "2026-12-31",
+"h": "3a146456bc828b58647cd093169c8ea5"
 },
 "en/hotels/sheraton-grande-sukhumvit/": {
 "d": "2026-12-29",
@@ -575,13 +575,17 @@
 "d": "2026-12-29",
 "h": "1d8e13dc9eb8c65d902b50dc5ed393bd"
 },
+"en/hotels/the-empress-chiang-mai/": {
+"d": "2026-12-31",
+"h": "8a3e85b0ab0cf0824a3677737b86ffa5"
+},
 "en/hotels/the-library-samui/": {
 "d": "2026-12-29",
 "h": "e3a670711e0dac9af10077344432e1d6"
 },
 "en/hotels/yaang-come-village/": {
-"d": "2026-12-29",
-"h": "3b3c0f9d61c04444f067fc75a354e21e"
+"d": "2026-12-31",
+"h": "5d58820b883aae3d30ef0f43f6fc662d"
 },
 "en/info/": {
 "d": "2026-12-29",
@@ -736,8 +740,8 @@
 "h": "2c7ef43912a9f69628d23f384d9bbb66"
 },
 "fr/blog/shabbat-chiang-mai/": {
-"d": "2026-12-29",
-"h": "60c84e33bddac34601e21c7cc47052ef"
+"d": "2026-12-31",
+"h": "fb8a08b6160b77479ae8c79376e7652f"
 },
 "fr/blog/shabbat-koh-phangan/": {
 "d": "2026-12-29",
@@ -848,8 +852,8 @@
 "h": "b26e9be6b66e7ed7ad60624a6227ff90"
 },
 "fr/hotels/": {
-"d": "2026-12-29",
-"h": "9a99cea3274b8c527766217165851760"
+"d": "2026-12-31",
+"h": "060e623602498b6f286d8b7e4b933710"
 },
 "fr/hotels/avani-chaweng-samui/": {
 "d": "2026-12-29",
@@ -900,8 +904,8 @@
 "h": "f3ab58ddbd784a573c6b5b1ba60af738"
 },
 "fr/hotels/shangri-la-chiang-mai/": {
-"d": "2026-12-29",
-"h": "03787fd8ca94c85fa4221c0f87024728"
+"d": "2026-12-31",
+"h": "f4a64047bbe6bbd95db6692adee3c5bf"
 },
 "fr/hotels/sheraton-grande-sukhumvit/": {
 "d": "2026-12-29",
@@ -911,13 +915,17 @@
 "d": "2026-12-29",
 "h": "00a3aeac5072e88fcc8c4cb1a3ed1026"
 },
+"fr/hotels/the-empress-chiang-mai/": {
+"d": "2026-12-31",
+"h": "b4cfb660b76cea78e8e556d227508784"
+},
 "fr/hotels/the-library-samui/": {
 "d": "2026-12-29",
 "h": "c9333ee5063a14d72fa4f464f69e89e5"
 },
 "fr/hotels/yaang-come-village/": {
-"d": "2026-12-29",
-"h": "e6173ad7c401decec0b69c8588dbbe5d"
+"d": "2026-12-31",
+"h": "f610a036ff587dc5b615473b2829b891"
 },
 "fr/info/": {
 "d": "2026-12-29",
@@ -961,7 +969,7 @@
 },
 "hotels/": {
 "d": "2026-12-31",
-"h": "1df2074154002747a55401fa7ba3cb57"
+"h": "3a0b8142cd38686be6ea8b43d8537de2"
 },
 "hotels/avani-chaweng-samui/": {
 "d": "2026-12-31",
@@ -1013,7 +1021,7 @@
 },
 "hotels/shangri-la-chiang-mai/": {
 "d": "2026-12-31",
-"h": "11cf8d177ad713ea7559878343e90943"
+"h": "76954f2ab12894ae9c5ea80b5dd5329d"
 },
 "hotels/sheraton-grande-sukhumvit/": {
 "d": "2026-12-31",
@@ -1023,13 +1031,17 @@
 "d": "2026-12-31",
 "h": "e0bdeb9cb4329469639f405889daaf2b"
 },
+"hotels/the-empress-chiang-mai/": {
+"d": "2026-12-31",
+"h": "6f3b15cf319992c95544951cb6751d0d"
+},
 "hotels/the-library-samui/": {
 "d": "2026-12-31",
 "h": "b93c841df00b978f8e00a3faf9f1fb50"
 },
 "hotels/yaang-come-village/": {
 "d": "2026-12-31",
-"h": "5f433d651eaa96acb07c4b3cfdc2fae0"
+"h": "b10ec42a98ce7f2a74574ee18de3d5bc"
 },
 "info/": {
 "d": "2026-12-31",

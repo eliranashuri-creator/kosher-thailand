@@ -220,11 +220,13 @@
   }
  },
  "the-empress-chiangmai": {
+  "src": "https://empresshotels.com/theEmpressChiangMaiHotel",
+  "f": "Confirmed to KohSher in writing by the hotel on 31.12.2026: a guest can get a regular metal key instead of a key card. Staff can open the room door on Friday night and Saturday. Low-floor room with stair access subject to availability. Lights and air conditioning do NOT stay on without a card in the slot, even with a metal key. Late check-out until 18:00 costs THB 500 per room; after 18:00 the rate of one night is charged (Shabbat in Chiang Mai ends after 18:00 all year, so plan an extra night). From the hotel's website: swimming pool and fitness center, standard rooms 31 sqm for two guests, suites from 38 sqm, 199/42 Chang Klan Road.",
   "a": "אמפרס empress",
   "c": {
-   "he": "מלון גדול ומרכזי, נוח גם לשוק הלילה.",
-   "en": "A large, central hotel, also handy for the Night Bazaar.",
-   "fr": "Grand hôtel central, pratique aussi pour le Night Bazaar."
+   "he": "מלון גדול ומרכזי ליד שוק הלילה, עם בריכה. המלון אישר לנו שאפשר לקבל מפתח מתכת לשבת.",
+   "en": "A large, central hotel near the Night Bazaar, with a pool. The hotel confirmed to us that a metal key is available for Shabbat.",
+   "fr": "Grand hôtel central près du Night Bazaar, avec piscine. L'hôtel nous a confirmé qu'une clé en métal est disponible pour Chabbat."
   }
  },
  "lanna-palace-2004": {

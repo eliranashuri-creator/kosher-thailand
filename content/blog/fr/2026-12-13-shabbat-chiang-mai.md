@@ -41,9 +41,11 @@ La vieille ville est à 15-25 minutes à pied, et Nimman est trop loin. Le plus 
 | Hôtel | Marche | Style |
 |---|---|---|
 | Shangri-La | 3 min | Luxe, même rue |
-| The Empress | 5 min | Milieu de gamme, grand et central |
+| The Empress | 3 min | Milieu de gamme, grand et central |
 | Lanna Palace | 7 min | Économique |
 | Yaang Come Village | 10 min | Boutique de style Lanna |
+
+The Empress nous a confirmé par écrit (31.12.2026) qu'il est possible d'obtenir une clé en métal à la place de la carte. L'éclairage et la climatisation exigent toujours une carte dans la chambre, et un départ samedi soir est facturé comme une nuit de plus. [Tous les détails](/hotels/the-empress-chiang-mai/).
 
 Liens de réservation et carte : [hôtels à Chiang Mai](/d/chiang-mai/#hotels).
 
@@ -89,7 +91,7 @@ Oui, sur Chang Klan Road près du Night Bazaar. Il a une synagogue, un restauran
 Écrivez au Beth Habad sur WhatsApp ou appelez. Entre novembre et février, réservez tôt.
 
 ### Où dormir à Chiang Mai pour Chabbat ?
-Près du Night Bazaar. Le Shangri-La est à 3 minutes à pied du Beth Habad, The Empress à 5 minutes et le Lanna Palace à 7 minutes.
+Près du Night Bazaar. Le Shangri-La est à 3 minutes à pied du Beth Habad, The Empress à 3 minutes et le Lanna Palace à 7 minutes.
 
 ### À quelle heure commence Chabbat à Chiang Mai ?
 En décembre, allumage vers 17 h 30 et sortie vers 18 h 25. En été, allumage vers 18 h 45.

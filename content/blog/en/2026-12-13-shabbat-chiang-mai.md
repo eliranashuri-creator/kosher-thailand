@@ -41,9 +41,11 @@ The Old City is 15-25 minutes on foot, and Nimman is too far. The easiest is to 
 | Hotel | Walk | Style |
 |---|---|---|
 | Shangri-La | 3 min | Luxury, same street |
-| The Empress | 5 min | Mid-range, large and central |
+| The Empress | 3 min | Mid-range, large and central |
 | Lanna Palace | 7 min | Budget |
 | Yaang Come Village | 10 min | Lanna-style boutique |
+
+The Empress confirmed to us in writing (31.12.2026) that you can get a metal key instead of a key card. The lights and air conditioning still need a card in the room, and leaving on Saturday night costs the same as another night. [Full details](/hotels/the-empress-chiang-mai/).
 
 Booking links and map: [Chiang Mai hotels](/d/chiang-mai/#hotels).
 
@@ -89,7 +91,7 @@ Yes, on Chang Klan Road near the Night Bazaar. It has a synagogue, a meat restau
 Message the Chabad House on WhatsApp or call. Between November and February, book early.
 
 ### Where should I stay in Chiang Mai for Shabbat?
-Near the Night Bazaar. Shangri-La is 3 minutes' walk from Chabad, The Empress 5 minutes and Lanna Palace 7 minutes.
+Near the Night Bazaar. Shangri-La and The Empress are 3 minutes' walk from Chabad, and Lanna Palace 7 minutes.
 
 ### When does Shabbat start in Chiang Mai?
 In December candle lighting is around 17:30 and Shabbat ends around 18:25. In summer candle lighting is around 18:45.
