@@ -2769,6 +2769,9 @@ def chabad_page(c):
     # דפים עם הרבה חשיפות ובלי קליקים: גוגל כבר מציג כתובת וטלפון, אז הכותרת אומרת מה יש כאן מעבר לזה
     if slug in ("koh-phangan", "koh-samui", "pai", "chiang-mai"):
         ttl = L3("%s: סעודות שבת, מסעדה ומלונות בהליכה %d" % (nm_he, YEAR), "%s: Shabbat meals, restaurant, hotels nearby %d" % (full_en, YEAR), "%s : repas de Chabbat, restaurant, hôtels %d" % (full_fr, YEAR))
+    # "chabad pattaya" במקום 3.9 בלי קליקים: הכותרת עונה מיד שאין בעיר בית חב״ד ואיפה עושים שבת
+    if slug == "pattaya":
+        ttl = L3("חב״ד בפטאיה? בית הכנסת משה ויוסף: שבת ומלונות %d" % YEAR, "Chabad Pattaya? Moshe ve-Yosef Synagogue: Shabbat, hotels %d" % YEAR, "Habad Pattaya ? Synagogue Moché ve-Yossef : Chabbat, hôtels %d" % YEAR)
     L3(ttl + " | KohSher", AUTO[ttl][0] + " | KohSher", AUTO[ttl][1] + " | KohSher")
     REG("<0>/</0><2>%s</2>" % nm_he, "<0>/</0><2>%s</2>" % nm_en, "<0>/</0><2>%s</2>" % nm_fr)
     desc = L3("%s: כתובת, טלפון, סעודות שבת, מניין, זמני שבת ומלונות במרחק הליכה." % full, "%s: address, phone, Shabbat meals, minyan, Shabbat times and hotels within walking distance." % full_en, "%s : adresse, téléphone, repas de Chabbat, minyan, horaires de Chabbat et hôtels à distance de marche." % full_fr)
@@ -2778,6 +2781,8 @@ def chabad_page(c):
         desc = L3("בית חב״ד קוסמוי (נכתב גם קו סמוי וקוסומוי) נמצא בבופוט, באזור חוף צ'אוונג. סעודות שבת בהרשמה בוואטסאפ עד יום חמישי, מניין יומי, מסעדה ומקווה.", "Chabad Koh Samui is in Bophut, in the Chaweng Beach area. Shabbat meals by WhatsApp registration by Thursday, a daily minyan, a restaurant and a mikveh.", "Beth Habad de Koh Samui, à Bophut près de Chaweng Beach : repas de Chabbat sur inscription WhatsApp avant jeudi, minyan quotidien, restaurant et mikvé.")
     if slug == "koh-phangan":
         desc = L3("בית חב״ד קופנגן (נכתב גם חב״ד קו פנגן) נמצא באזור שרי תנו: מסעדה בשרית, מכולת כשרה וסעודות שבת. איך נרשמים, זמני שבת ומלונות במרחק הליכה.", "Chabad Koh Phangan is in the Sri Thanu area: a meat restaurant, a kosher grocery and Shabbat meals. How to register, Shabbat times and hotels within walking distance.", "Beth Habad de Koh Phangan, secteur de Sri Thanu : restaurant de viande, épicerie casher et repas de Chabbat. Inscription, horaires et hôtels à distance de marche.")
+    if slug == "pattaya":
+        desc = L3("חב״ד בפטאיה: אין בעיר בית חב״ד. השבת מתקיימת בבית הכנסת משה ויוסף שבמלון Shilat Avenue. כתובת, טלפון, זמני שבת ומלונות במרחק הליכה.", "Chabad Pattaya: there is no Chabad House in the city. Shabbat is held at the Moshe ve-Yosef synagogue in the Shilat Avenue hotel. Address, phone, Shabbat times.", "Habad Pattaya : la ville n'a pas de Beth Habad. Le Chabbat a lieu à la synagogue Moché ve-Yossef, à l'hôtel Shilat Avenue. Adresse, téléphone, horaires de Chabbat.")
     if slug == "phuket":
         desc = L3("בית חב״ד פוקט, תאילנד, נמצא בפטונג: מניין יומי, מסעדה בשרית, קפה חלבי, מכולת, מקווה וסעודות שבת בהרשמה בוואטסאפ עד יום חמישי.", "Chabad Phuket, Thailand, is in Patong: daily minyan, meat restaurant, dairy café, grocery, mikveh and Shabbat meals by WhatsApp registration by Thursday.", "Beth Habad de Phuket, Thaïlande, à Patong : minyan quotidien, restaurant de viande, café laitier, épicerie, mikvé et repas de Chabbat sur inscription WhatsApp.")
     tu = transfer_url(d["slug"])

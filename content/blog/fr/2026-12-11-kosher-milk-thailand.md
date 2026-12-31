@@ -5,9 +5,9 @@ summary: Le Habad de Thaïlande déconseille le lait et les produits laitiers lo
 image_alt: Les rayons d'une épicerie casher en Thaïlande avec des produits emballés, une 'hala, du vin et des bougies de Chabbat
 ---
 
-En Thaïlande, on n'achète pas son lait casher dans le frigo du 7-Eleven. **Le Habad de Thaïlande déconseille le lait et les produits laitiers locaux sans surveillance, même si vous ne respectez pas le 'halav Israël.** On trouve du 'halav Israël dans les établissements du comité de cacherout du Habad, et des cafés lactés sous surveillance à Bangkok, Koh Samui et Phuket. Voici le détail.
+En Thaïlande, on n'achète ni son lait ni ses produits laitiers kasher dans le frigo du 7-Eleven. **Le Habad de Thaïlande déconseille le lait et les produits laitiers locaux sans surveillance, même si vous ne respectez pas le 'halav Israël.** On trouve du 'halav Israël dans les établissements du comité de cacherout du Habad, et des cafés lactés sous surveillance à Bangkok, Koh Samui et Phuket. Voici le détail.
 
-## Pourquoi ne pas acheter le lait au supermarché
+## Produits laitiers kasher : pourquoi pas au supermarché
 
 Dans certains pays, comme les États-Unis, beaucoup s'appuient sur le contrôle public de la production laitière, même sans surveillance juive (ce qu'on appelle le « 'halav stam »). Selon le [Habad de Thaïlande](https://www.jewishthailand.com/3202590), le contrôle public de la production laitière en Thaïlande n'est pas jugé assez fiable pour cela : leur recommandation est donc d'éviter le lait et les produits laitiers fabriqués en Thaïlande sans surveillance. La [liste de produits du comité de cacherout](https://www.thaikashrut.com/category/kosher-product-list.html) n'a pas de catégorie lait et n'indique pas le 'halav Israël.
 

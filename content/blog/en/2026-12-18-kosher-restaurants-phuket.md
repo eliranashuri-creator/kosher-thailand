@@ -1,6 +1,6 @@
 ---
-title: "Kosher restaurants in Phuket 2027: 6 places in Patong, near the Chabad House"
-description: "Kosher restaurants in Phuket: 6 supervised places, almost all on Rat-U-Thit Road in Patong near the Chabad House. Meat, dairy, sushi and pizza, hours, phones and what is open on Friday."
+title: "Kosher Phuket 2027: restaurants, Chabad and Shabbat in Patong"
+description: "Kosher Phuket: 6 supervised restaurants, almost all on Rat-U-Thit Road in Patong near the Chabad House. Meat, dairy, sushi and pizza, hours and Friday times."
 image_alt: Illustration of a table with kosher dishes and a kashrut certificate on the wall
 summary: Phuket has 6 kosher restaurants, 5 supervised by the Chabad Thailand Kashrut Committee and one by Igud HaRabanim. Five are on Rat-U-Thit Road in Patong, within 100 meters of the Chabad House, and Japanico is about a kilometer away on the beach road. On Friday most close between 14:30 and 16:00.
 ---
