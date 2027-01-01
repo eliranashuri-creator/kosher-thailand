@@ -140,7 +140,7 @@ draft_key: oow5
 - [FlightConnections - פוקט לקוסמוי](https://www.flightconnections.com/flights-from-hkt-to-usm)
 - [FlightsFrom - קוסמוי לבנגקוק](https://www.flightsfrom.com/USM-BKK)
 - [Rome2Rio - או-נאנג לקוסמוי ביבשה ובים](https://www.rome2rio.com/s/Ao-Nang/Ko-Samui-Island)
-- [12Go - מעבורות מקוסמוי לקופנגן](https://12go.asia/en/travel/koh-samui/koh-phangan?z=14704)
+- [12Go - מעבורות מקוסמוי לקופנגן](https://12go.asia/en/travel/koh-samui/koh-phangan)
 - [Direct Ferries - לוח המעבורות לקופנגן](https://www.directferries.com/koh_samui_bangrak_pier_koh_phangan_thong_sala_pier_ferry.htm)
 - [Visit Thailand Today - עונת העשן בצפון](https://www.visitthailandtoday.com/guides/burning-season-thailand)
 - [Visit Thailand Today - ראש השנה הסיני 2027](https://www.visitthailandtoday.com/guides/chinese-new-year-thailand)

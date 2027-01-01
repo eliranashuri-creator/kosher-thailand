@@ -1938,7 +1938,7 @@ def _parse_post(path):
             _m = re.search(r"(<h2>%s</h2>)(.*?)(?=<h2>|\Z)" % re.escape(hd), html_body, re.S)
             html_body = html_body[:_m.start(2)] + re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", _acc, _m.group(2), flags=re.S) + html_body[_m.end(2):]
     html_body = html_body.replace('href="/', 'href="%s/' % BASE)  # קישורים פנימיים יחסיים לשורש האתר
-    html_body = re.sub(r'<a href="(https?://(?!%s)[^"]+)"' % re.escape(URL.split("://")[1]), r'<a href="\1" target="_blank" rel="noopener"', html_body)
+    html_body = re.sub(r'<a href="(https?://(?!%s)[^"]+)"(?![^>]*\srel=)' % re.escape(URL.split("://")[1]), r'<a href="\1" target="_blank" rel="noopener"', html_body)
     html_body = html_body.replace("{YESIM}", e(YESIM))  # קישור שותפים (eSIM), נרשם אחרי סימון הקישורים החיצוניים
     html_body = re.sub(r"\{CARS:([a-z-]+)\}", lambda m_: e(cars(m_.group(1))), html_body)
     html_body = re.sub(r"\{BIKES:([a-z-]+)\}", lambda m_: e(bikes(m_.group(1))), html_body)
